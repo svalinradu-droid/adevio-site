@@ -344,7 +344,7 @@ header .logo{transition:opacity .25s}header.top .logo{opacity:0;pointer-events:n
 <label>Orașul<input name="oras"></label>
 <label class="full">Cu ce faci facturile acum?<select name="fact"><option>Oblio</option><option>SmartBill</option><option>FGO</option><option>Alt program</option><option>Le face contabilul</option><option>Nu emit facturi încă</option></select></label>
 <button class="btn pri full" type="submit">Trimite</button>
-<small class="full">Se deschide un e-mail gata completat către adevio.app@gmail.com. Datele le folosim doar ca să te anunțăm. <a href="/confidentialitate">Confidențialitate</a></small>
+<small class="full">Se deschide un e-mail gata completat către contact@adevio.ro. Datele le folosim doar ca să te anunțăm. <a href="/confidentialitate">Confidențialitate</a></small>
 </form>
 </div>
 </div></section>
@@ -362,10 +362,10 @@ header .logo{transition:opacity .25s}header.top .logo{opacity:0;pointer-events:n
 <details><summary>Ce se întâmplă cu datele după perioada gratuită?</summary><p>Nu se șterge nimic. Le poți vedea și descărca oricând; ca să lucrezi mai departe, alegi un abonament.</p></details>
 </div></section>
 
-<footer><div class="w"><span>© Adevio · aplicație pentru meseriași, făcută în Craiova</span><a href="mailto:adevio.app@gmail.com">adevio.app@gmail.com</a><span class="sp"><a href="/termeni">Termeni</a><a href="/confidentialitate">Confidențialitate</a><a href="https://anpc.ro" rel="noopener" target="_blank">ANPC</a></span></div></footer>
+<footer><div class="w"><span>© Adevio · aplicație pentru meseriași, făcută în Craiova</span><a href="mailto:contact@adevio.ro">contact@adevio.ro</a><span class="sp"><a href="/termeni">Termeni</a><a href="/confidentialitate">Confidențialitate</a><a href="https://anpc.ro" rel="noopener" target="_blank">ANPC</a></span></div></footer>
 <script>
 (function(){const h=document.querySelector("header");const f=()=>h.classList.toggle("top",scrollY<120);addEventListener("scroll",f,{passive:true});f()})();
-(function(){const f=document.getElementById('wl');if(!f)return;f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f);const b='Bună ziua! Vreau să fiu anunțat la lansarea Adevio.\nNume: '+d.get('nume')+'\nContact: '+d.get('tel')+'\nMeserie: '+d.get('meserie')+(d.get('oras')?'\nOraș: '+d.get('oras'):'')+'\nFacturare: '+d.get('fact');location.href='mailto:adevio.app@gmail.com?subject='+encodeURIComponent('Adevio - anunță-mă la lansare')+'&body='+encodeURIComponent(b)})})();
+(function(){const f=document.getElementById('wl');if(!f)return;f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f);const b='Bună ziua! Vreau să fiu anunțat la lansarea Adevio.\nNume: '+d.get('nume')+'\nContact: '+d.get('tel')+'\nMeserie: '+d.get('meserie')+(d.get('oras')?'\nOraș: '+d.get('oras'):'')+'\nFacturare: '+d.get('fact');location.href='mailto:contact@adevio.ro?subject='+encodeURIComponent('Adevio - anunță-mă la lansare')+'&body='+encodeURIComponent(b)})})();
 </script>
 
 <script>
