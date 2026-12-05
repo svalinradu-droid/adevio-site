@@ -199,12 +199,27 @@ header .logo{transition:opacity .25s}header.top .logo{opacity:0;pointer-events:n
 @media(max-width:860px){.tgw{grid-template-columns:1fr;gap:26px}.tog-sec{padding:44px 0}.ph2{width:260px}.s2{height:480px}
 .vwrap{grid-template-columns:1fr;gap:20px}.vtx h3{font-size:22px}.vtx li{font-size:15px}.vid-sec{padding:40px 0}}
 @media(prefers-reduced-motion:reduce){.fg{display:none}}
+
+.acc-sec{background:#16181C;color:#F4F4F2;padding:60px 0;position:relative;overflow:hidden}
+.acc-sec:after{content:'';position:absolute;width:480px;height:480px;right:-160px;bottom:-200px;background:radial-gradient(circle,rgba(226,86,11,.3),transparent 65%);filter:blur(30px);pointer-events:none}
+.acc-h{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end;margin-bottom:24px;position:relative}.acc-h h2{font-size:clamp(26px,3.2vw,38px);line-height:1.08}.acc-h p{color:#B9BCC2;margin:0;font-size:16px}.acc-sec .kick{color:#F08A4B}
+.acc-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;position:relative}
+.acc-i{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.acc-i i{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(226,86,11,.15);color:#FF8A3D;margin-bottom:4px}.acc-i i svg{width:22px;height:22px}
+.acc-i b{font-size:15.5px}.acc-i span{color:#A8ABB1;font-size:13.5px;line-height:1.45}
+.acc-f{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;position:relative}
+.acc-soon{border-radius:14px;padding:18px;background:linear-gradient(135deg,rgba(226,86,11,.22),rgba(226,86,11,.06));border:1px solid rgba(226,86,11,.45)}
+.acc-soon .tag{display:inline-block;background:#E2560B;color:#16181C;font-weight:700;font-size:11.5px;border-radius:99px;padding:3px 9px;margin-bottom:8px;letter-spacing:.03em;text-transform:uppercase}.acc-soon b{display:block;font-size:17px;margin-bottom:4px}.acc-soon p{margin:0;color:#D5D7DB;font-size:14.5px}
+.acc-l{list-style:none;margin:0;padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,.09);display:grid;gap:9px;align-content:center}
+.acc-l li{display:flex;gap:10px;color:#C9CBCF;font-size:14.5px}.acc-l li:before{content:'✓';color:#FF8A3D;font-weight:700}
+@media(max-width:860px){.acc-h,.acc-f{grid-template-columns:1fr;gap:12px}.acc-g{grid-template-columns:1fr 1fr}.acc-sec{padding:44px 0}.acc-i{padding:13px}.acc-i span{font-size:12.5px}}
+@media(max-width:340px){.acc-g{grid-template-columns:1fr}}@media(max-width:860px){.acc-i i{width:34px;height:34px}.acc-i b{font-size:14px}}
 </style>
 </head>
 <body>
 <header class="top"><div class="w">
 <a class="logo" href="/"><svg width="30" height="30" viewBox="0 0 40 40" role="img" aria-label="Sigla Adevio"><rect width="40" height="40" rx="10" fill="#2B2E35"/><path d="M20 7L33 33H26.5L20 19.5L13.5 33H7z" fill="#E2560B" stroke="#E2560B" stroke-width="1" stroke-linejoin="round"/><path d="M12.5 27.5l3.6 3.4l9-9.8" fill="none" stroke="#F4F4F2" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Adevio</a>
-<nav aria-label="Secțiuni"><a href="#video">Cum arată</a><a href="#functii">Funcții</a><a href="#instalare">Instalare</a><a href="#pret">Preț</a><a href="#intrebari">Întrebări</a></nav>
+<nav aria-label="Secțiuni"><a href="#video">Cum arată</a><a href="#functii">Funcții</a><a href="#contabil">Contabil</a><a href="#instalare">Instalare</a><a href="#pret">Preț</a><a href="#intrebari">Întrebări</a></nav>
 <a class="btn pri" href="/app/">Deschide aplicația</a>
 </div></header>
 
@@ -301,6 +316,15 @@ header .logo{transition:opacity .25s}header.top .logo{opacity:0;pointer-events:n
 </div>
 </div></section>
 
+
+<section class="acc-sec" id="contabil"><div class="w">
+<div class="acc-h"><div><p class="kick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 19h8"/></svg>Pentru contabilul tău</p><h2>Contabilul primește tot,<br>fără să mai ceară nimic.</h2></div>
+<p>Fiecare bon, factură și material scos din stoc devine document numerotat. La final de lună îi dai contabilului totul dintr-o apăsare: PDF pentru dosar, Excel pentru program.</p></div>
+<div class="acc-g"><div class="acc-i"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 12l2 2 4-4M9 17h6"/></svg></i><b>Note de recepție (NIR)</b><span>Numerotate automat, la fiecare bon și factură, cu toate elementele cerute.</span></div><div class="acc-i"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16M9 9v11"/></svg></i><b>Bonuri de consum</b><span>Ce material a ieșit din stoc, cât și pe ce lucrare.</span></div><div class="acc-i"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></i><b>Fișa de magazie</b><span>Pe fiecare material: intrări, ieșiri, stoc și valoare după fiecare mișcare.</span></div><div class="acc-i"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5zM3 8v8l9 5 9-5V8"/></svg></i><b>Situația stocurilor</b><span>Stoc inițial, intrări, ieșiri și stoc final pe orice perioadă, în cantitate și în lei.</span></div><div class="acc-i"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></i><b>Lista de inventariere</b><span>Stoc scriptic și faptic, plusuri și minusuri, cu semnăturile comisiei.</span></div><div class="acc-i"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><b>Export lunar în Excel</b><span>Intrări, devize și încasări pe lună, cu formule, gata de importat.</span></div></div>
+<div class="acc-f"><div class="acc-soon"><span class="tag">În curând</span><b>Cont separat pentru contabil</b><p>Îi dai acces doar la citire: intră singur, alege luna și descarcă ce documente îi trebuie, fără să te mai sune.</p></div>
+<ul class="acc-l"><li>PDF, Excel, e-mail sau WhatsApp pentru fiecare document</li><li>Toate notele dintr-o lună, fiecare pe pagina ei, într-un singur PDF</li><li>Cu TVA sau fără TVA, după cum e firma</li></ul></div>
+</div></section>
+
 <section id="instalare" style="padding-top:0"><div class="w">
 <div class="sh"><h2>Instalează pe telefon</h2><p>Deschizi aplicația o dată și o pui pe ecran, ca pe oricare alta.</p></div>
 <div class="two inst">
@@ -333,6 +357,7 @@ header .logo{transition:opacity .25s}header.top .logo{opacity:0;pointer-events:n
 <details><summary>Pot să-mi fac devizul cum vreau eu?</summary><p>Da. Alegi dacă apar materialele, manopera (pe ore, sumă fixă sau din valoarea finală) și deplasarea. Fiecare deviz se poate schimba separat.</p></details>
 <details><summary>Citește singură bonurile?</summary><p>Citirea automată din poză vine odată cu lansarea. Până atunci, în demo încarci fișierul SPV (e-Factura) sau scrii produsele de mână.</p></details>
 <details><summary>Cât costă?</summary><p>Primele 20 de lucrări sunt gratuite, cu toate funcțiile, oricât îți ia să ajungi la ele (cel mult 12 luni). Primii 100 de abonați plătesc apoi 19 lei pe lună, cu prețul blocat 12 luni. Lasă-ne datele la „Anunță-mă la lansare” și te contactăm primul.</p></details>
+<details><summary>Ce primește contabilul meu?</summary><p>Note de recepție, bonuri de consum, fișe de magazie, situația stocurilor, liste de inventariere și un export lunar în Excel cu intrări, devize și încasări. Acum i le trimiți tu din aplicație; în curând va avea cont propriu, doar cu drept de citire, ca să le descarce singur.</p></details>
 <details><summary>Ce se întâmplă cu datele după perioada gratuită?</summary><p>Nu se șterge nimic. Le poți vedea și descărca oricând; ca să lucrezi mai departe, alegi un abonament.</p></details>
 </div></section>
 
