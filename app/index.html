@@ -128,7 +128,7 @@ td.click{cursor:pointer}td.click:hover{color:var(--accT)}
 @media(max-width:480px){.dvadd{gap:6px}.dvb{gap:4px}.dvadd .btn{padding:0 4px;font-size:12px}}
 .row .btn,.g2 .btn{white-space:normal;line-height:1.15;padding-top:4px;padding-bottom:4px}
 
-.g2>label,.g3>label{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.g2>label:not(.chk):not(.btn):not(.tog),.g3>label:not(.chk):not(.btn):not(.tog){display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
 input,select,textarea{min-width:0;max-width:100%}
 select{text-overflow:ellipsis}
 input[type=date],input[type=month],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;width:100%;text-align:left;line-height:1.2}
@@ -260,7 +260,7 @@ function nomen(){const m=new Map();const add=(den,um,pu)=>{den=String(den||'').t
  return [...m.values()].sort((a,b)=>b.n-a.n)}
 
 /* ---------- ACASĂ și ONBOARDING ---------- */
-function vOnb(){return `<div class="card" data-ctx="set"><h1>${onbEdit?'Butoanele de pe ecran':'Bun venit în Adevio'}</h1><p class="hint" style="margin:4px 0 10px">Alege ce vrei să ai pe ecranul principal. Poți schimba oricând.</p>
+function vOnb(){return `<div class="card" data-ctx="set"><h1>${onbEdit?'Butoanele de pe ecran':'Bun venit în Adevio'}</h1>${onbEdit?'':`<h2 style="margin-top:8px">Firma ta este plătitoare de TVA?</h2><div class="g2" style="margin:6px 0 4px"><button class="btn ${SD.tvaOn?'dark':''}" data-a="onb-tva" data-v="1">Da, cu TVA</button><button class="btn ${SD.tvaOn?'':'dark'}" data-a="onb-tva" data-v="0">Nu, fără TVA</button></div><p class="hint" style="margin:0 0 12px">${SD.tvaOn?'Devizele, ofertele și rapoartele vor avea TVA.':'Toate documentele vor fi fără TVA. Potrivit pentru PFA, II și firme neplătitoare.'} Poți schimba oricând din Setări.</p><h2>Butoanele de pe ecran</h2>`}<p class="hint" style="margin:4px 0 10px">Alege ce vrei să ai pe ecranul principal. Poți schimba oricând.</p>
  <div class="g2">${Object.entries(TILES).map(([k,t])=>`<label class="chk"><input type="checkbox" data-tile="${k}" ${SD.tiles.includes(k)?'checked':''}> ${t}</label>`).join('')}</div>
  <div class="row" style="margin-top:12px"><button class="btn pri" data-a="onb-ok">${onbEdit?'Salvează':'Începe'}</button>${onbEdit?'<button class="btn" data-a="onb-cancel">Renunță</button>':'<button class="btn" data-a="demo">Vreau întâi date de exemplu</button>'}</div></div>`}
 function vAcasa(){if(!S.set.onb||onbEdit){if(!SD)SD=clone(S.set);return vOnb()}
@@ -690,7 +690,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  try{switch(a){
  case'go':await go(b.dataset.v);break;
  case'tile':{const k=b.dataset.k;if(k==='debit'){await go('rapoarte')}else if(k==='lucrare'){await go('lucrari');LD=newLuc();cur={t:'luc',id:null};LT='date';render()}else if(k==='incarca'){await go('documente');DD=newDoc();render()}else await go(k);break}
- case'onb-ok':await put({...S.set,meserie:SD.meserie,tiles:SD.tiles.length?SD.tiles:DEFSET.tiles,onb:true,tv2:true,tv3:true,tv4:true});SD=null;onbEdit=false;render();window.scrollTo(0,0);break;
+ case'onb-tva':SD.tvaOn=b.dataset.v==='1';render();break;
+ case'onb-ok':await put({...S.set,tvaOn:onbEdit?S.set.tvaOn:!!SD.tvaOn,meserie:SD.meserie,tiles:SD.tiles.length?SD.tiles:DEFSET.tiles,onb:true,tv2:true,tv3:true,tv4:true});SD=null;onbEdit=false;render();window.scrollTo(0,0);break;
  case'onb-edit':await go('acasa');SD=clone(S.set);onbEdit=true;render();break;
  case'back':if(PV){PV=null;render();window.scrollTo(0,0);break}if(await leaveOk()){const open=cur||DD||MD||CD||BD||RD||onbEdit;const rv=cur?LRet:null;const ret=DD?.ret;cur=null;LD=null;DD=null;MD=null;CD=null;BD=null;RD=null;SD=null;onbEdit=false;dirty=false;LRet=null;if(ret&&byId('luc',ret)){openLuc(ret,'deviz');break}if(!open||view==='setari'||rv)await go(rv||'acasa');else{render();window.scrollTo(0,0)}}break;
  case'onb-cancel':onbEdit=false;SD=null;render();break;
