@@ -154,11 +154,14 @@ input[type=date]::-webkit-calendar-picker-indicator,input[type=month]::-webkit-c
 
 .ib.hi{width:28px;height:28px;min-height:0;border-radius:50%;border:1.5px solid currentColor;font:italic 700 15px Georgia,serif;display:grid;place-items:center;padding:0;opacity:.85}
 .ib.hi[hidden]{display:none}
-.hbub{position:fixed;z-index:60;width:min(300px,calc(100vw - 16px));background:var(--ink);color:#F4F4F2;border-radius:12px;padding:12px 34px 12px 14px;box-shadow:0 16px 40px -10px rgba(0,0,0,.5);font-size:13.5px;line-height:1.45;animation:hbIn .18s ease-out}
-.hbub b{display:block;font-size:14px;margin-bottom:3px;color:#fff}.hbub p{margin:0;color:#D5D7DB}.hbub .hm2{display:block;margin-top:6px;font-size:12px;color:#9DA1A8}.hbub .hm2 b{display:inline;font-style:italic;font-family:Georgia,serif}
-.hbub .tail{position:absolute;top:-14px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:15px solid var(--ink)}
-.hbub .hx{position:absolute;top:6px;right:6px;width:24px;height:24px;border:0;border-radius:6px;background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-size:12px;line-height:24px;padding:0}
-@keyframes hbIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.hbg{position:fixed;inset:0;z-index:59;background:rgba(10,11,13,.55);animation:hbF .2s}
+.hbub{position:fixed;z-index:60;left:50%;top:50%;transform:translate(-50%,-50%);width:min(340px,calc(100vw - 32px));min-height:300px;background:#1F2228;color:#FFFFFF;border:1px solid #3A3D44;border-radius:20px;padding:26px 22px 18px;box-shadow:0 30px 70px -10px rgba(0,0,0,.6);text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;animation:hbIn .22s ease-out}
+.hbub .hic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:rgba(226,86,11,.18);color:#FF8A3D;margin-top:6px}.hbub .hic svg{width:28px;height:28px}
+.hbub b{font-size:20px;font-weight:700;color:#FFFFFF}.hbub p{margin:0;color:#E4E6EA;font-size:16px;line-height:1.5}
+.hbub .hok{margin-top:auto;width:100%;min-height:44px;border:0;border-radius:12px;background:#E2560B;color:#16181C;font:700 16px Inter,system-ui,sans-serif;cursor:pointer}
+.hbub .hm2{font-size:12.5px;color:#A8ABB1}.hbub .hm2 i{font-family:Georgia,serif;font-weight:700;color:#fff}
+.hbub .hx{position:absolute;top:-12px;right:-12px;width:36px;height:36px;border-radius:50%;border:3px solid #1F2228;background:#E2560B;color:#16181C;font:700 15px Inter,sans-serif;display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 6px 16px rgba(226,86,11,.5)}
+@keyframes hbIn{from{opacity:0;transform:translate(-50%,-46%) scale(.96)}to{opacity:1;transform:translate(-50%,-50%)}}@keyframes hbF{from{opacity:0}}
 </style>
 </head>
 <body><div id="hb"></div>
@@ -797,7 +800,7 @@ let HOPEN=null;
 function helpKey(){if(PV||!ready||(!S.set.onb&&view==='acasa'))return null;if(view==='lucrari'&&cur?.t==='luc')return 'lt-'+LT;if(view==='stoc'&&MD)return MD.id?'mat':null;if(view==='stoc'&&SV)return 'stoc-'+SV;if(view==='oferte'&&FD)return 'dof';if(cur||DD||MD||CD||BD||RD||FD)return null;return view}
 function helpUI(){const k=helpKey(),h=HELP[k];const bt=$('#hi');if(bt)bt.hidden=!h;const hb=$('#hb');if(!hb)return;const seen=(S.set.help||{})[k];
  if(!h||(seen&&HOPEN!==k)){hb.innerHTML='';return}
- hb.innerHTML=`<div class="hbub" role="dialog" aria-label="${esc(h[0])}"><i class="tail"></i><button class="hx" data-a="help-x" aria-label="Închide">✕</button><b>${esc(h[0])}</b><p>${esc(h[1])}</p><span class="hm2">Oricând îl redeschizi din butonul <b>i</b>.</span></div>`;
+ const ik=(k.startsWith('lt-')?'lucrari':k==='mat'||k.startsWith('stoc')?'stoc':k==='dof'?'oferte':k==='documente'?'incarca':k);hb.innerHTML=`<div class="hbg" data-a="help-x"></div><div class="hbub" role="dialog" aria-modal="true" aria-label="${esc(h[0])}"><button class="hx" data-a="help-x" aria-label="Închide">✕</button><div class="hic">${ico(ik)}</div><b>${esc(h[0])}</b><p>${esc(h[1])}</p><button class="hok" data-a="help-x">Am înțeles</button><span class="hm2">Oricând îl redeschizi din butonul <i>i</i> de sus.</span></div>`;return;
  const r=bt.getBoundingClientRect(),b=hb.firstChild;const bw=b.offsetWidth;const rt=Math.max(8,Math.min(innerWidth-r.right-2,innerWidth-bw-8));b.style.top=(r.bottom+12)+'px';b.style.right=rt+'px';b.querySelector('.tail').style.right=Math.max(10,innerWidth-r.right-rt+r.width/2-7)+'px'}
 const V={receptii:vReceptii,notite:vNotite,calc:vCalc,devize:vDevize,oferte:vOferte,acasa:vAcasa,lucrari:vLucrari,documente:vDocumente,stoc:vStoc,clienti:vClienti,rapoarte:vRapoarte,setari:vSetari};
 function render(){document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));$('#mode').textContent=mode==='cont'?'Salvat în cont':mode==='local'?'Doar pe acest dispozitiv':'Se încarcă…';
