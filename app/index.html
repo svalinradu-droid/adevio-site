@@ -36,10 +36,10 @@ main{max-width:1080px;margin:0 auto;padding:10px max(3vw,10px) 110px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-.btn{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;white-space:nowrap}
+.btn{min-height:34px;padding:0 12px;font-size:14px;border-radius:9px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;white-space:nowrap}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#16181C;font-weight:600}
 .btn.dark{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.btn.sm{min-height:34px;padding:0 10px;font-size:13px}.btn.ghost{background:transparent}.btn.danger{color:var(--bad)}
+.btn.sm{min-height:28px;padding:0 9px;font-size:12.5px;border-radius:8px}.btn.ghost{background:transparent}.btn.danger{color:var(--bad)}
 .btn:disabled{opacity:.5}
 .btn:focus-visible,.ib:focus-visible,nav a:focus-visible,.tile:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 label{display:block;font-size:13px;color:var(--mute);font-weight:500}
@@ -72,7 +72,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{t
 .tbl td,.tbl th{padding:6px 5px}.ofl label{margin-bottom:6px}.ofh{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}.g2.kk,.g3.kk{gap:6px}.om{display:none}.m{font-size:12px;color:var(--mute)}tr.ex{opacity:.45}.topbar input{flex:1;margin:0}
 .tbl{min-width:640px;font-size:14px}.tbl tbody tr{cursor:pointer}.tbl tbody tr:hover td{background:var(--acc2)}
 .pvw{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:auto;padding:10px;margin-top:10px}
-.lacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}.lacts .btn{min-height:52px;white-space:normal;line-height:1.2}
+.lacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}.lacts .btn{min-height:40px;white-space:normal;line-height:1.2;font-size:13.5px}
 .savebar{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--card);border-top:1px solid var(--line);padding:6px max(3vw,10px) calc(6px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:flex-end}
 .warnbox{background:var(--warn);border-radius:10px;padding:10px 12px;font-size:14px;margin:8px 0}
 .bad{color:var(--bad)}.ok{color:var(--ok)}
@@ -89,7 +89,7 @@ nav a.dk{display:none}
 .lhead{margin:0 0 8px;font-size:14px}
 .split,.split2{display:grid;grid-template-columns:minmax(0,1fr);gap:0 14px}.side{display:none}.mlive tr.sel td{background:var(--acc2)}
 .live{padding:10px}.live .P{transform-origin:0 0}
-.dvadd{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:6px;margin-top:8px}.dvadd .btn{white-space:normal;line-height:1.15;min-height:44px;padding:0 8px}
+.dvadd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin-top:8px;align-items:end}.dvl{display:block;font-size:11.5px;color:var(--mute);margin:0 0 3px 2px}.dvb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.dvadd .btn{white-space:nowrap;min-height:32px;padding:0 9px;font-size:13px;width:100%;justify-content:center}
 details.more{margin-top:8px;border-top:1px solid var(--line);padding-top:6px}details.more summary{cursor:pointer;color:var(--accT);font-weight:600;font-size:13px;min-height:32px;display:flex;align-items:center}
 .addf.editing{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc2)}
 .bri{padding:8px 0;border-bottom:1px solid var(--line)}.bri.on{background:var(--acc2);margin:0 -12px;padding:8px 12px}
@@ -123,6 +123,10 @@ td.click{cursor:pointer}td.click:hover{color:var(--accT)}
  .ln{grid-template-columns:repeat(3,minmax(0,1fr)) 44px}.ln .d{grid-column:1/4}.ln .x{grid-column:4;grid-row:1}.ln .tot{grid-column:1/-1;padding:0}
  table.st thead{display:none}table.st tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}table.st td{border:0;padding:2px 0;display:flex;justify-content:space-between;gap:10px;text-align:right}table.st td::before{content:attr(data-l);color:var(--mute);font-size:13px;text-align:left}
 }
+
+.tog{min-height:28px;padding:2px 10px;font-size:13px!important;gap:5px}.tog input{transform:scale(.85)}
+@media(max-width:480px){.dvadd{gap:6px}.dvb{gap:4px}.dvadd .btn{padding:0 4px;font-size:12px}}
+.row .btn,.g2 .btn{white-space:normal;line-height:1.15;padding-top:4px;padding-bottom:4px}
 </style>
 </head>
 <body>
@@ -285,7 +289,7 @@ function tDate(){const L=LD,cl=L.client,e=L.echip;const exp=e.montaj?addMonths(e
  ${cl.tip==='pj'?`<label>CUI<span class="row" style="flex-wrap:nowrap;gap:4px"><input data-f="client.cui" value="${esc(cl.cui)}"><button class="btn sm" data-a="anaf-cli" type="button">ANAF</button></span></label><label class="span">Nr. Reg. Com.<input data-f="client.regcom" value="${esc(cl.regcom)}"></label>`:`<label>CNP<input data-f="client.cnp" inputmode="numeric" value="${esc(cl.cnp)}"></label><label class="span">CI serie, nr.<input data-f="client.ci" value="${esc(cl.ci)}"></label>`}</div></details>
  <p class="hint" id="cli-hint" style="margin-top:6px">${byId('cli',L.clientId)?'Client existent, datele se actualizează la salvare.':'Client nou: se salvează automat la Clienți.'}</p></div>
  <div class="card"><h2>Acte pentru client</h2><div class="g2 kk"><button class="btn" data-a="act-pv">Proces-verbal de recepție${L.acte?.pv?' nr. '+L.acte.pv.nr:''}</button><button class="btn" data-a="act-cg">Certificat de garanție${L.acte?.cg?' nr. '+L.acte.cg.nr:''}</button></div><p class="hint" style="margin-top:6px">Se completează din datele lucrării și ale echipamentului.</p></div>
- <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Poze lucrare</h2><label class="btn sm" style="margin:0">📷 Adaugă<input type="file" accept="image/*" multiple id="poza-in" hidden></label></div>
+ <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Poze lucrare</h2><label class="btn sm" style="margin:0">+ Poză<input type="file" accept="image/*" multiple id="poza-in" hidden></label></div>
  ${(L.poze||[]).length?`<div class="pozes">${L.poze.map((p,i)=>`<button class="poza" data-a="poza-open" data-i="${i}"><img src="${p.src}" alt="Poză ${i+1}"></button>`).join('')}</div>`:'<p class="hint" style="margin-top:6px">Înainte, în timpul și după lucrare.</p>'}</div></div>`}
 function livePage(body,w=740){return `<div class="P" data-w="${w}" style="width:${w}px;padding:12px"><style>${PCSS}</style>${body}</div>`}
 function liveOf(){return livePage(docOfertaBody(LD,true))}
@@ -322,8 +326,8 @@ function tDev(){const L=LD,dv=L.deviz,c=devCalc(L),on=tvaOn();const ls=devLines(
  ${O.depl?`<div class="g3 k" style="margin-top:8px"><label>Deplasare<select data-f="deviz.opt.deplMod"><option value="km" ${sel(O.deplMod,'km')}>Pe km</option><option value="suma" ${sel(O.deplMod,'suma')}>Sumă fixă</option></select></label>${O.deplMod==='suma'?`<label>Sumă${on?' fără TVA':''}<input data-f="deviz.deplSuma" inputmode="decimal" value="${esc(dv.deplSuma)}"></label>`:`<label>Km<input data-f="deviz.deplKm" inputmode="decimal" value="${esc(dv.deplKm)}"></label><label>Lei / km${on?' fără TVA':''}<input data-f="deviz.deplTarif" inputmode="decimal" value="${esc(dv.deplTarif)}"></label>`}</div>`:''}
  <div class="g3 k" style="margin-top:8px">${O.mat?`<label>Adaos materiale %<input data-f="deviz.adaos" inputmode="decimal" value="${esc(dv.adaos)}"></label>`:''}${on&&(O.man||O.depl)?`<label>TVA manoperă %<input data-f="deviz.tvaMan" inputmode="decimal" value="${esc(dv.tvaMan)}"></label>`:''}<label>Data devizului<input type="date" data-f="deviz.data" value="${esc(dv.data)}"></label></div></div>
  <div id="dv-warn">${c.neg?`<div class="warnbox">Materialele depășesc valoarea lucrării cu <b>${leiL(-c.manC)}</b>.</div>`:''}</div>
- ${O.mat?`<div class="dvadd"><button class="btn pri" data-a="add-doc-luc">📷 Încarcă bon / factură</button><button class="btn ${DVS?'dark':''}" data-a="dv-stoc-t">Din stoc</button><button class="btn" data-a="dv-addman">+ Manual</button><button class="btn" data-a="tpl-open">Șablon</button></div>
- ${DVS?`<div class="card row" style="margin:8px 0 0"><input id="dv-stoc" list="dl-mat" placeholder="Alege materialul din stoc" style="flex:2 1 150px;margin:0" autocomplete="off"><input id="dv-sq" inputmode="decimal" placeholder="Cant." style="flex:0 1 70px;margin:0"><button class="btn sm dark" data-a="dv-addstoc">Adaugă</button></div><datalist id="dl-mat">${S.mat.filter(m=>!m.arhivat).map(m=>`<option value="${esc(m.den)}">${qt(m.cant)} ${esc(m.um)}</option>`).join('')}</datalist>`:''}
+ ${O.mat?`<div class="dvadd"><div><span class="dvl">Automat, din poză</span><button class="btn pri" data-a="add-doc-luc">📷 Bon / factură</button></div><div><span class="dvl">Manual</span><div class="dvb"><button class="btn" data-a="dv-addman">+ Rând</button><button class="btn ${DVS?'dark':''}" data-a="dv-stoc-t">+ Din stoc</button><button class="btn" data-a="tpl-open">+ Șablon</button></div></div></div>
+ ${DVS?`<div class="card row" style="margin:8px 0 0"><input id="dv-stoc" list="dl-mat" placeholder="Alege materialul din stoc" style="flex:2 1 150px;margin:0" autocomplete="off"><input id="dv-sq" inputmode="decimal" placeholder="Cant." style="flex:0 1 70px;margin:0"><button class="btn sm dark" data-a="dv-addstoc">+ Adaugă</button></div><datalist id="dl-mat">${S.mat.filter(m=>!m.arhivat).map(m=>`<option value="${esc(m.den)}">${qt(m.cant)} ${esc(m.um)}</option>`).join('')}</datalist>`:''}
  ${(dv.manual||[]).length?`<div class="card" style="margin:8px 0 0"><h2 style="font-size:14px">Rânduri manuale</h2>${dv.manual.map((m,i)=>`<div class="ln"><label class="d">Denumire<input data-f="deviz.manual.${i}.den" value="${esc(m.den)}" list="dl-nom"></label><label>Cant.<input data-f="deviz.manual.${i}.cant" inputmode="decimal" value="${esc(m.cant)}"></label><label>UM<input data-f="deviz.manual.${i}.um" value="${esc(m.um)}" list="dl-um"></label><label>Preț fără TVA<input data-f="deviz.manual.${i}.pu" inputmode="decimal" value="${esc(m.pu)}"></label>${on?`<label>TVA %<input data-f="deviz.manual.${i}.tva" inputmode="decimal" value="${esc(m.tva)}"></label>`:'<div></div>'}<div></div><button class="ib x" data-a="dv-rm" data-src="man" data-i="${i}" aria-label="Elimină">✕</button></div>`).join('')}</div>`:''}
  <div class="card scroll" style="margin-top:8px">${ls.length?`<table class="tbl"><thead><tr><th>Denumire</th><th class="n">Cant.</th><th class="n hm">Preț</th>${on?'<th class="n hm">TVA</th>':''}<th class="n">Valoare</th><th></th></tr></thead><tbody>${ls.map(l=>`<tr style="cursor:default" class="${l.cant<=0?'ex':''}"><td ${l.src==='doc'?`class="click" data-a="open-doc" data-i="${esc(l.docId)}" title="Deschide bonul / factura"`:''}>${esc(l.den)}<div class="m">${l.src==='doc'?'📄 '+esc(l.docLbl)+(l.moved?` · ${qt(l.moved)} în stoc`:''):l.src==='stoc'?'din stoc':'manual'}</div></td><td class="n">${qt(l.cant)} ${esc(l.um)}<div class="m om">× ${lei(l.pu)}</div></td><td class="n hm">${lei(l.pu)}</td>${on?`<td class="n hm">${l.tva}%</td>`:''}<td class="n"><b>${lei(l.cant*l.pu)}</b></td><td>${l.src==='doc'?`<button class="ib" data-a="dv-move" data-k="${esc(l.k)}" title="Mută în stoc ce a rămas" aria-label="Mută în stoc">↩</button>`:`<button class="ib" data-a="dv-rm" data-src="${l.src}" data-i="${l.idx}" aria-label="Elimină">✕</button>`}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">Niciun material încă. Încarcă un bon sau o factură, adaugă din stoc sau manual.</p>'}</div>
  `:''}
@@ -356,7 +360,7 @@ function memBox(){const ML=memList();return `<div class="row" style="justify-con
  <div style="max-height:40vh;overflow:auto">${ML.map((m,i)=>`<div class="it"><div><div class="${m.done?'hint':''}" style="${m.done?'text-decoration:line-through':''}">${esc(m.t)}</div><div class="m">${fd(m.d)}${m.rep?' · se repetă la '+m.rep+' luni':''}</div></div><div class="row"><button class="btn sm" data-a="mem-done" data-i="${i}">${m.done?'Redeschide':'Făcut'}</button><button class="ib" data-a="mem-rm" data-i="${i}" aria-label="Șterge">✕</button></div></div>`).join('')||'<p class="empty">Niciun memento.</p>'}</div>
  <div style="border-top:1px solid var(--line);margin-top:8px;padding-top:8px"><label>Ce trebuie făcut<input id="mem-t" placeholder="ex. Revizie pompă de căldură"></label>
  <div class="g2 kk" style="margin-top:6px"><label>Când<input id="mem-d" type="date" value="${addMonths(today(),12)}"></label><label>Repetă<select id="mem-r"><option value="">Nu</option><option value="6">La 6 luni</option><option value="12">Anual</option><option value="24">La 2 ani</option></select></label></div>
- <div class="row" style="margin-top:8px"><button class="btn pri" data-a="mem-add" style="flex:1">Adaugă memento</button><button class="btn" data-a="modal-x">Gata</button></div></div>`}
+ <div class="row" style="margin-top:8px"><button class="btn pri" data-a="mem-add" style="flex:1">+ Memento</button><button class="btn" data-a="modal-x">Gata</button></div></div>`}
 /* editor notițe */
 let NE=null,NRange=null;
 function cleanHTML(h){const t=document.createElement('template');t.innerHTML=h;t.content.querySelectorAll('script,style,iframe,object,embed,link,meta,form').forEach(x=>x.remove());t.content.querySelectorAll('*').forEach(el=>{[...el.attributes].forEach(a=>{const n=a.name.toLowerCase();if(n.startsWith('on')||(n==='src'&&!/^data:image\//.test(a.value))||(n==='href'))el.removeAttribute(a.name)});if(el.tagName==='IMG'&&!el.getAttribute('src'))el.remove()});return t.innerHTML}
@@ -382,7 +386,7 @@ function vOferte(){const L=S.luc.filter(x=>ofTotal(x)>0||(x.oferta?.linii||[]).s
 /* ---------- DOCUMENTE DE ACHIZIȚIE ---------- */
 function vDocumente(){if(DD)return vDocEd();const f=norm(q.d);
  const D=S.doc.filter(d=>(df==='toate'||(df==='alocat'?!d.lucId&&!d.stoc:df==='stoc'?d.stoc:false))&&(!f||norm(d.furnizor+' '+d.nr+' '+d.linii.map(l=>l.den).join(' ')).includes(f)));
- return `<div class="head"><h1>Bonuri și facturi</h1><button class="btn pri" data-a="new-doc">Adaugă</button></div>
+ return `<div class="head"><h1>Bonuri și facturi</h1><button class="btn pri" data-a="new-doc">+ Adaugă</button></div>
  <div class="chips">${[['toate','Toate'],['alocat','De alocat'],['stoc','În stoc']].map(([k,t])=>`<button class="${df===k?'on':''}" data-a="df" data-k="${k}">${t}</button>`).join('')}</div>
  <div class="card">
  ${D.map(d=>{const L=byId('luc',d.lucId);return `<div class="it click" data-a="open-doc" data-i="${esc(d.id)}"><div><div class="t">${esc(d.furnizor||'Furnizor necunoscut')}${d.nr?' · nr. '+esc(d.nr):''}</div><div class="m">${fd(d.data)} · ${L?esc(L.titlu):d.stoc?'în stoc':'<b class="bad">nealocat</b>'}</div></div><span class="v">${leiL(docTotal(d))}</span></div>`}).join('')||'<p class="empty">Niciun document.</p>'}</div>`}
@@ -406,7 +410,7 @@ function vDocEd(){const d=DD;const dest=d.stoc?'stoc':(d.lucId||'');const dup=d.
 
 /* ---------- STOC ---------- */
 function vStoc(){if(MD)return vMat();const f=norm(q.s);const M=S.mat.filter(m=>!m.arhivat&&(!f||norm(m.den).includes(f)));const val=M.reduce((s,m)=>s+num(m.cant)*num(m.puFara),0);
- return `<div class="head"><h1>Stoc</h1><div class="row"><button class="btn" data-a="new-doc-stoc">Din bon sau factură</button><button class="btn pri" data-a="new-mat">Adaugă material</button></div></div>
+ return `<div class="head"><h1>Stoc</h1><div class="row"><button class="btn" data-a="new-doc-stoc">+ Din bon / factură</button><button class="btn pri" data-a="new-mat">+ Material</button></div></div>
  <div class="card"><div class="scroll"><table class="tbl" style="cursor:pointer"><thead><tr><th>Denumire</th><th class="n">Cantitate</th><th>UM</th><th class="n">Preț fără TVA</th><th class="n hm">Preț cu TVA</th><th class="n hm">Valoare</th></tr></thead><tbody>
  ${M.map(m=>`<tr class="click" data-a="open-mat" data-i="${esc(m.id)}"><td><b>${esc(m.den)}</b>${num(m.min)>0&&num(m.cant)<=num(m.min)?' <span class="pill p-lucru">de cumpărat</span>':''}</td><td class="n">${qt(m.cant)}</td><td>${esc(m.um)}</td><td class="n">${lei(m.puFara)}</td><td class="n hm">${lei(num(m.puFara)*(1+num(m.tva??S.set.tva)/100))}</td><td class="n hm">${lei(num(m.cant)*num(m.puFara))}</td></tr>`).join('')}</tbody></table></div>
  ${M.length?`<p class="hint" style="margin-top:8px">Valoare stoc (fără TVA): <b>${leiL(val)}</b></p>`:'<p class="empty">Stocul e gol.</p>'}</div>`}
@@ -424,11 +428,11 @@ async function stocIn(den,um,qty,puFara,tva,ref){let m=S.mat.find(x=>x.den===den
 
 /* ---------- CLIENȚI ---------- */
 function vClienti(){if(CD)return vCli();const f=norm(q.c);const C=S.cli.filter(c=>!c.arhivat&&(!f||norm(c.nume+' '+c.tel+' '+c.adresa).includes(f)));
- return `<div class="head"><h1>Clienți</h1><button class="btn pri" data-a="new-cli">Client nou</button></div><div class="card scroll">${C.length?`<table class="tbl"><thead><tr><th>Nr.</th><th>Nume</th><th>Telefon</th><th class="hm">Adresă</th><th class="n hm">Lucrări</th><th class="n">Valoare</th></tr></thead><tbody>${C.map((c,i)=>{const L=S.luc.filter(x=>x.clientId===c.id);return `<tr data-a="open-cli" data-i="${esc(c.id)}"><td>${i+1}</td><td><b>${esc(c.nume)}</b></td><td>${esc(c.tel||'')}</td><td class="hm">${esc(c.adresa||'')}</td><td class="n hm">${L.length}</td><td class="n">${lei(L.reduce((s,x)=>s+devCalc(x).val,0))}</td></tr>`}).join('')}</tbody></table>`:'<p class="empty">Niciun client. Se adaugă automat din lucrări.</p>'}</div>`}
+ return `<div class="head"><h1>Clienți</h1><button class="btn pri" data-a="new-cli">+ Client nou</button></div><div class="card scroll">${C.length?`<table class="tbl"><thead><tr><th>Nr.</th><th>Nume</th><th>Telefon</th><th class="hm">Adresă</th><th class="n hm">Lucrări</th><th class="n">Valoare</th></tr></thead><tbody>${C.map((c,i)=>{const L=S.luc.filter(x=>x.clientId===c.id);return `<tr data-a="open-cli" data-i="${esc(c.id)}"><td>${i+1}</td><td><b>${esc(c.nume)}</b></td><td>${esc(c.tel||'')}</td><td class="hm">${esc(c.adresa||'')}</td><td class="n hm">${L.length}</td><td class="n">${lei(L.reduce((s,x)=>s+devCalc(x).val,0))}</td></tr>`}).join('')}</tbody></table>`:'<p class="empty">Niciun client. Se adaugă automat din lucrări.</p>'}</div>`}
 function vCli(){const c=CD;const L=c.id?S.luc.filter(x=>x.clientId===c.id):[];return `<div data-ctx="cli"><div class="head"><h1>${c.id?esc(c.nume):'Client nou'}</h1></div><div class="card"><div class="g2"><label class="span">Nume / firmă<input data-f="nume" value="${esc(c.nume)}"></label>
  <label>Tip<select data-f="tip"><option value="pf" ${c.tip!=='pj'?'selected':''}>Persoană fizică</option><option value="pj" ${c.tip==='pj'?'selected':''}>Firmă</option></select></label>${c.tip==='pj'?`<label>CUI<input data-f="cui" value="${esc(c.cui)}"></label><label>Nr. Reg. Com.<input data-f="regcom" value="${esc(c.regcom)}"></label>`:`<label>CNP (opțional)<input data-f="cnp" value="${esc(c.cnp)}"></label><label>CI (opțional)<input data-f="ci" value="${esc(c.ci)}"></label>`}
  <label class="span">Adresă<input data-f="adresa" value="${esc(c.adresa)}"></label><label>Telefon<input data-f="tel" value="${esc(c.tel)}"></label><label>E-mail<input data-f="email" value="${esc(c.email)}"></label></div></div>
- ${c.id?`<div class="card"><h2>Lucrări</h2>${L.map(x=>`<div class="it click" data-a="open-luc" data-i="${esc(x.id)}"><div><div class="t">${esc(x.titlu)}</div><div class="m">${pill(x.status)}</div></div><span class="v">${leiL(devCalc(x).val||ofTotal(x))}</span></div>`).join('')||'<p class="empty">Nicio lucrare.</p>'}<button class="btn sm dark" data-a="luc-for" style="margin-top:8px">Lucrare nouă pentru client</button></div>`:''}</div>
+ ${c.id?`<div class="card"><h2>Lucrări</h2>${L.map(x=>`<div class="it click" data-a="open-luc" data-i="${esc(x.id)}"><div><div class="t">${esc(x.titlu)}</div><div class="m">${pill(x.status)}</div></div><span class="v">${leiL(devCalc(x).val||ofTotal(x))}</span></div>`).join('')||'<p class="empty">Nicio lucrare.</p>'}<button class="btn sm dark" data-a="luc-for" style="margin-top:8px">+ Lucrare nouă</button></div>`:''}</div>
  ${savebar('save-cli')}${c.id?`<div><button class="btn danger" data-a="del-cli">${L.length?'Arhivează clientul':'Șterge clientul'}</button></div>`:''}`}
 
 /* ---------- RAPOARTE ---------- */
