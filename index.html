@@ -247,21 +247,19 @@ details summary::-webkit-details-marker{display:none}
 <label style="display:flex;flex-direction:column;gap:6px;font-size:14px">Telefon<input name="tel" required type="tel" autocomplete="tel" style="font:inherit;font-size:16px;padding:12px;border-radius:10px;border:1px solid #4A4E56;background:#0D0E10;color:#F4F4F2"></label>
 <label style="display:flex;flex-direction:column;gap:6px;font-size:14px">Meseria<select name="meserie" style="font:inherit;font-size:16px;padding:12px;border-radius:10px;border:1px solid #4A4E56;background:#0D0E10;color:#F4F4F2"><option>Instalator</option><option>Electrician</option><option>Constructor</option><option>Altceva</option></select></label>
 <label style="display:flex;flex-direction:column;gap:6px;font-size:14px">Orașul<input name="oras" style="font:inherit;font-size:16px;padding:12px;border-radius:10px;border:1px solid #4A4E56;background:#0D0E10;color:#F4F4F2"></label>
-<button type="submit" style="font:inherit;font-weight:600;font-size:17px;padding:15px;border-radius:12px;border:0;background:#25D366;color:#0D0E10;cursor:pointer">Trimite pe WhatsApp</button>
-<button type="button" id="wl-mail" style="font:inherit;font-weight:600;font-size:15px;padding:12px;border-radius:12px;border:1px solid #4A4E56;background:none;color:#F4F4F2;cursor:pointer">sau trimite pe e-mail</button>
+<button type="submit" style="font:inherit;font-weight:600;font-size:17px;padding:15px;border-radius:12px;border:0;background:#E2560B;color:#16181C;cursor:pointer">Trimite</button>
 </form></div></section>
 
 <footer style="background:#16181C;color:#A8ABB1">
 <div style="max-width:1200px;margin:0 auto;padding:40px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;font-size:14px;line-height:1.7">
-<div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;color:#F4F4F2">Adevio</span><span>Aplicație pentru meseriași, făcută în Craiova.</span><span><a href="mailto:adevio.app@gmail.com" style="color:#C9CBCF">adevio.app@gmail.com</a> · <a href="tel:+40762292573" style="color:#C9CBCF">0762 292 573</a></span></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;color:#F4F4F2">Adevio</span><span>Aplicație pentru meseriași, făcută în Craiova.</span><span><a href="mailto:adevio.app@gmail.com" style="color:#C9CBCF">adevio.app@gmail.com</a></span></div>
 <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start"><a href="/termeni" style="color:#C9CBCF">Termeni</a><a href="/confidentialitate" style="color:#C9CBCF">Confidențialitate și cookie-uri</a><a href="https://anpc.ro" rel="noopener" target="_blank" style="color:#C9CBCF">ANPC</a></div>
 </div></footer>
 
 </div>
 <script>
 (function(){const f=document.getElementById('wl');if(!f)return;const msg=()=>{const d=new FormData(f);return 'Bună ziua! Vreau să fiu anunțat la lansarea Adevio.\nNume: '+d.get('nume')+'\nTelefon: '+d.get('tel')+'\nMeserie: '+d.get('meserie')+(d.get('oras')?'\nOraș: '+d.get('oras'):'')};
-f.addEventListener('submit',e=>{e.preventDefault();window.open('https://wa.me/40762292573?text='+encodeURIComponent(msg()),'_blank')});
-document.getElementById('wl-mail').addEventListener('click',()=>{if(!f.reportValidity())return;location.href='mailto:adevio.app@gmail.com?subject='+encodeURIComponent('Adevio - anunță-mă la lansare')+'&body='+encodeURIComponent(msg())})})();
+f.addEventListener('submit',e=>{e.preventDefault();location.href='mailto:adevio.app@gmail.com?subject='+encodeURIComponent('Adevio - anunță-mă la lansare')+'&body='+encodeURIComponent(msg())})})();
 </script>
 </body>
 </html>
