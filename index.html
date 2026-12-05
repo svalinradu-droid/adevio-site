@@ -141,12 +141,70 @@ footer .w{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}footer a{
 .lapv svg{width:190px;height:140px}.phv svg{width:90px;height:124px}
 }
 header .logo{transition:opacity .25s}header.top .logo{opacity:0;pointer-events:none}header.top{border-bottom-color:transparent}
+
+.tog-sec{background:#0F1013;color:#F4F4F2;padding:64px 0;position:relative;overflow:hidden}
+.tog-sec:before{content:'';position:absolute;width:520px;height:520px;left:-160px;top:-160px;background:radial-gradient(circle,rgba(226,86,11,.25),transparent 65%);filter:blur(40px)}
+.tgw{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.tog-sec .st p{color:#B9BCC2}.tog-sec .kick{color:#F08A4B}
+.tsteps{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px}
+.tsteps li{display:flex;align-items:center;gap:10px;color:#7C8088;font-size:15px;transition:color .3s}
+.tsteps li:before{content:'';width:10px;height:10px;border-radius:50%;border:2px solid #4A4E56;flex:none;transition:.3s}
+.tsteps li.on{color:#fff}.tsteps li.on:before{background:#E2560B;border-color:#E2560B;box-shadow:0 0 0 4px rgba(226,86,11,.25)}
+.ph2{justify-self:center;width:280px;border-radius:30px;background:#0B0C0E;border:1px solid #33363C;padding:10px;box-shadow:0 40px 80px -24px rgba(0,0,0,.7)}
+.s2{position:relative;height:520px;background:#F4F4F2;border-radius:21px;overflow:hidden;color:#16181C;font-size:12px}
+.b2{display:flex;align-items:center;gap:7px;background:#16181C;color:#F4F4F2;padding:11px 12px;font:700 14px 'Space Grotesk',Inter,sans-serif}.b2 svg{width:20px;height:20px}
+.hm{padding:10px}
+.pick{margin-left:auto;width:max-content;border:1px solid #E2E3E5;background:#fff;border-radius:8px;padding:4px 9px;font-size:11px;margin-bottom:8px;transition:.2s}
+.tls{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.tl{background:#fff;border:1px solid #E2E3E5;border-radius:11px;padding:10px 8px;min-height:70px;display:flex;flex-direction:column;justify-content:space-between;transition:opacity .35s,transform .35s;font-weight:600;font-size:11px;line-height:1.2}
+.tl svg{width:18px;height:18px;color:#E2560B}.tl:first-child{background:#16181C;color:#fff;border-color:#16181C}
+.tl.off{opacity:0;transform:scale(.85);pointer-events:none}.tls.few .tl.off{display:none}.tls.few{grid-template-columns:1fr;gap:9px}.tls.few .tl{min-height:96px;font-size:15px;padding:14px}.tls.few .tl svg{width:24px;height:24px}
+.pnl{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.18);padding:12px 14px 14px;transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.pnl.up{transform:none}.pnl>b{display:block;font-size:13px;margin-bottom:6px}
+.ck{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid #F0F0EE;font-size:12px}
+.ck i{width:16px;height:16px;border-radius:4px;border:1.5px solid #B9BCC2;display:grid;place-items:center;transition:.2s}
+.ck.on i{background:#E2560B;border-color:#E2560B}.ck.on i:after{content:'';width:8px;height:4px;border:solid #fff;border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-1px)}
+.svb{margin-top:9px;background:#E2560B;color:#16181C;font-weight:700;text-align:center;border-radius:9px;padding:8px;transition:.2s}
+.fg{position:absolute;width:26px;height:26px;border-radius:50%;background:rgba(226,86,11,.35);border:2px solid #E2560B;left:50%;top:50%;opacity:0;transition:left .45s ease,top .45s ease,opacity .3s;pointer-events:none;z-index:5}
+.fg.tap{animation:tap .35s}@keyframes tap{50%{transform:scale(.7);background:rgba(226,86,11,.7)}}
+.hot{box-shadow:0 0 0 3px rgba(226,86,11,.35)}
+.vid-sec{background:var(--bg);padding:56px 0}
+.vchips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}.vchips::-webkit-scrollbar{display:none}
+.vch{position:relative;flex:none;display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font:600 14px Inter,sans-serif;color:var(--ink);cursor:pointer;overflow:hidden}
+.vch svg{width:17px;height:17px;color:var(--acc)}.vch b{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--acc)}
+.vch.on{background:var(--ink);color:#fff;border-color:var(--ink)}.vch.on b{animation:prog var(--dur,7s) linear forwards}.vch.on.paused b{animation-play-state:paused}
+@keyframes prog{to{width:100%}}
+.vwrap{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;margin-top:10px}
+.vtx h3{font-size:28px;margin-bottom:10px}.vtx ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.vtx li{display:flex;gap:10px;color:var(--mute);font-size:16px;opacity:0;transform:translateY(6px);animation:up .5s forwards}.vtx li:before{content:'';flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--acc)}
+.vpp{margin-top:18px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;font:600 13px Inter,sans-serif;cursor:pointer;color:var(--ink)}
+.vs{padding:10px;height:calc(100% - 42px);overflow:hidden}
+.vs .a{opacity:0;transform:translateY(8px)}.vs .a.in{animation:up .45s forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.vs .t1{font:700 15px 'Space Grotesk',Inter,sans-serif;margin:2px 0 8px}
+.vs .cd{background:#fff;border:1px solid #E2E3E5;border-radius:10px;padding:8px 10px;margin-bottom:7px}
+.vs .rw{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #F0F0EE}.vs .rw:last-child{border:0}
+.vs .m{color:#5C6068;font-size:10.5px}.vs .bt{display:inline-block;border:1px solid #E2E3E5;background:#fff;border-radius:7px;padding:4px 8px;font-size:10.5px;margin:0 4px 4px 0}.vs .bt.p{background:#E2560B;border-color:#E2560B;color:#16181C;font-weight:700}.vs .bt.d{background:#16181C;color:#fff;border-color:#16181C}
+.vs .tabs{display:flex;gap:4px;margin-bottom:8px}.vs .tabs span{border:1px solid #E2E3E5;border-radius:99px;padding:3px 8px;background:#fff;font-size:10.5px}.vs .tabs .on{background:#16181C;color:#fff;border-color:#16181C}
+.vs .ok{background:#FFF1E8;color:#B8420A;border-radius:8px;padding:6px 8px;font-weight:600;margin-bottom:7px}
+.vs .tot{display:flex;justify-content:space-between;font-weight:700;font-size:13px;padding-top:6px}
+.vs .bars{display:flex;align-items:flex-end;gap:8px;height:110px;padding:6px 4px 0;border-bottom:1px solid #E2E3E5}.vs .bars i{flex:1;background:linear-gradient(#FF8A3D,#E2560B);border-radius:4px 4px 0 0;height:0;transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.vs .doc{background:#fff;border:1px solid #D5D7DB;border-radius:4px;padding:10px;font-size:9.5px;box-shadow:0 8px 20px -8px rgba(0,0,0,.25)}.vs .doc h4{margin:0 0 6px;text-align:center;font-size:11px}
+.vs .doc table{width:100%;border-collapse:collapse}.vs .doc td,.vs .doc th{border:1px solid #CFCFCF;padding:3px;font-size:9px}
+.vs .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:8px}.vs .keys span{background:#fff;border:1px solid #E2E3E5;border-radius:8px;text-align:center;padding:9px 0;font-weight:600;transition:.15s}.vs .keys span.pr{background:#E2560B;color:#fff}
+.vs .disp{background:#16181C;color:#fff;border-radius:10px;padding:12px;text-align:right;font:700 22px 'Space Grotesk',Inter,sans-serif;min-height:52px}
+.vs .chk{display:flex;align-items:center;gap:6px;padding:3px 0}.vs .chk i{width:12px;height:12px;border:1.5px solid #B9BCC2;border-radius:3px}.vs .chk.on i{background:#E2560B;border-color:#E2560B}
+.vs .cols{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:7px}.vs .cols span{border:1px solid #E2E3E5;border-radius:99px;padding:2px 7px;font-size:10px;background:#fff;transition:.2s}.vs .cols span.on{background:#FFF1E8;border-color:#E2560B;color:#B8420A}
+.vs .hide{display:none}
+@media(max-width:860px){.tgw{grid-template-columns:1fr;gap:26px}.tog-sec{padding:44px 0}.ph2{width:260px}.s2{height:480px}
+.vwrap{grid-template-columns:1fr;gap:20px}.vtx h3{font-size:22px}.vtx li{font-size:15px}.vid-sec{padding:40px 0}}
+@media(prefers-reduced-motion:reduce){.fg{display:none}}
 </style>
 </head>
 <body>
 <header class="top"><div class="w">
 <a class="logo" href="/"><svg width="30" height="30" viewBox="0 0 40 40" role="img" aria-label="Sigla Adevio"><rect width="40" height="40" rx="10" fill="#2B2E35"/><path d="M20 7L33 33H26.5L20 19.5L13.5 33H7z" fill="#E2560B" stroke="#E2560B" stroke-width="1" stroke-linejoin="round"/><path d="M12.5 27.5l3.6 3.4l9-9.8" fill="none" stroke="#F4F4F2" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Adevio</a>
-<nav aria-label="Secțiuni"><a href="#functii">Funcții</a><a href="#instalare">Instalare</a><a href="#pret">Preț</a><a href="#intrebari">Întrebări</a></nav>
+<nav aria-label="Secțiuni"><a href="#video">Cum arată</a><a href="#functii">Funcții</a><a href="#instalare">Instalare</a><a href="#pret">Preț</a><a href="#intrebari">Întrebări</a></nav>
 <a class="btn pri" href="/app/">Deschide aplicația</a>
 </div></header>
 
@@ -204,14 +262,39 @@ header .logo{transition:opacity .25s}header.top .logo{opacity:0;pointer-events:n
 </div>
 </section>
 
+
+<section class="tog-sec" id="cum-arata"><div class="w tgw">
+<div class="st">
+<p class="kick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M3 12h3M18 12h3M12 3v3M12 18v3"/></svg>Fiecare vede doar ce folosește</p>
+<h2>Toate unealtele sunt acolo.<br>Tu alegi ce vezi.</h2>
+<p>Adevio are multe funcții, pentru multe meserii. Pe cele de care nu ai nevoie le ascunzi dintr-o bifă, iar ecranul rămâne curat și simplu. Când ai nevoie de ele, le pornești la loc, oricând.</p>
+<ol class="tsteps" id="tsteps"><li data-s="0">Ecranul complet, cu toate butoanele</li><li data-s="1">Ascunzi ce nu folosești</li><li data-s="2">Rămân doar Lucrări, Devize și Calculator</li><li data-s="3">Le pornești la loc oricând</li></ol>
+</div>
+<div class="ph2" id="tg-ph" aria-hidden="true"><div class="s2">
+<div class="b2"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#2B2E35"/><path d="M20 7L33 33H26.5L20 19.5L13.5 33H7z" fill="#E2560B"/><path d="M12.5 27.5l3.6 3.4l9-9.8" fill="none" stroke="#F4F4F2" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Adevio</div>
+<div class="hm"><div class="pick" data-t="pick">Alege butoanele</div><div class="tls"><div class="tl keep" data-k="lucrari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3zM8 7V4h8v3"/></svg><span>Lucrări</span></div><div class="tl" data-k="notite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M9 11h6M9 15h4"/></svg><span>Notițe generale</span></div><div class="tl keep" data-k="devize"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span>Devize</span></div><div class="tl" data-k="oferte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="17" r="3"/></svg><span>Deviz ofertă</span></div><div class="tl" data-k="stoc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5zM3 8v8l9 5 9-5V8"/></svg><span>Stocuri restante</span></div><div class="tl" data-k="receptii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 12l2 2 4-4M9 17h6"/></svg><span>Note de recepție</span></div><div class="tl" data-k="rapoarte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Rapoarte</span></div><div class="tl" data-k="clienti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/></svg><span>Clienți</span></div><div class="tl keep" data-k="calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 12h8M8 17h8"/></svg><span>Calculator</span></div></div></div>
+<div class="pnl"><b>Butoanele de pe ecran</b><div class="ck on keep" data-k="lucrari"><i></i>Lucrări</div><div class="ck on" data-k="notite"><i></i>Notițe generale</div><div class="ck on keep" data-k="devize"><i></i>Devize</div><div class="ck on" data-k="oferte"><i></i>Deviz ofertă</div><div class="ck on" data-k="stoc"><i></i>Stocuri restante</div><div class="ck on" data-k="receptii"><i></i>Note de recepție</div><div class="ck on" data-k="rapoarte"><i></i>Rapoarte</div><div class="ck on" data-k="clienti"><i></i>Clienți</div><div class="ck on keep" data-k="calc"><i></i>Calculator</div><div class="svb" data-t="save">Salvează</div></div>
+<i class="fg"></i>
+</div></div>
+</div></section>
+
+<section class="vid-sec" id="video"><div class="w">
+<div class="sh"><h2>Cum arată, buton cu buton</h2><p>Apasă pe un buton și vezi ce faci acolo. Se derulează singure, ca un video scurt.</p></div>
+<div class="vchips" id="vchips"><button class="vch" data-k="lucrari" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3zM8 7V4h8v3"/></svg><span>Lucrări</span><b></b></button><button class="vch" data-k="notite" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M9 11h6M9 15h4"/></svg><span>Notițe generale</span><b></b></button><button class="vch" data-k="devize" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span>Devize</span><b></b></button><button class="vch" data-k="oferte" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="17" r="3"/></svg><span>Deviz ofertă</span><b></b></button><button class="vch" data-k="stoc" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5zM3 8v8l9 5 9-5V8"/></svg><span>Stocuri restante</span><b></b></button><button class="vch" data-k="receptii" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 12l2 2 4-4M9 17h6"/></svg><span>Note de recepție</span><b></b></button><button class="vch" data-k="rapoarte" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Rapoarte</span><b></b></button><button class="vch" data-k="clienti" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/></svg><span>Clienți</span><b></b></button><button class="vch" data-k="calc" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 12h8M8 17h8"/></svg><span>Calculator</span><b></b></button></div>
+<div class="vwrap">
+<div class="ph2 vph" aria-hidden="true"><div class="s2"><div class="b2" id="v-title">Lucrări</div><div class="vs" id="v-scr"></div><i class="fg" id="v-fg"></i></div></div>
+<div class="vtx"><h3 id="v-h">Lucrări</h3><ul id="v-b"></ul><button class="vpp" id="v-pp" type="button" aria-label="Pauză">❚❚ Pauză</button></div>
+</div>
+</div></section>
+
 <section id="functii"><div class="w">
-<div class="sh"><h2>Ce face Adevio</h2><p>Tot ce ține de o lucrare, de la deviz ofertă la nota de recepție, fără caiet și fără Excel.</p></div>
+<div class="sh"><h2>Ce face Adevio</h2><p>Tot ce ține de o lucrare și de stoc, de la deviz ofertă la inventar, fără caiet și fără Excel.</p></div>
 <div class="grid">
 <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="17" r="3"/></svg><h3>Deviz ofertă</h3><p>Direct de pe ecranul principal, fără lucrare. Alegi coloanele: cod produs, observații și altele.</p></div>
 <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><h3>Devize pe măsura ta</h3><p>Materiale, manoperă pe ore sau din total, deplasare. Bifezi ce apare.</p></div>
 <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><h3>Bonuri și facturi</h3><p>Poză, fișier SPV sau scris de mână. Denumirile rămân ca pe document.</p></div>
 <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 12l2 2 4-4M9 17h6"/></svg><h3>Note de recepție automate</h3><p>Fiecare bon și factură are nota ei de recepție. Le tipărești pe lucrare sau pe lună.</p></div>
-<div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5zM3 8v8l9 5 9-5V8"/></svg><h3>Stocuri restante</h3><p>Vezi de pe ce bon a rămas fiecare material și în ce lucrări l-ai folosit.</p></div>
+<div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5zM3 8v8l9 5 9-5V8"/></svg><h3>Gestiune stocuri</h3><p>Note de recepție, bonuri de consum, fișă de magazie, situația stocurilor pe perioadă și inventar.</p></div>
 <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Profit și încasări</h3><p>Vezi cât ai câștigat pe fiecare lucrare și ce ai de încasat.</p></div>
 <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M9 13l2 2 4-4"/></svg><h3>Acte pentru client</h3><p>Proces-verbal de recepție și certificat de garanție, din datele lucrării.</p></div>
 <div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M9 11h6M9 15h4"/></svg><h3>Notițe și ajutor</h3><p>Notițe cu poze și desen, mementouri, calculator de scări. La fiecare ecran, butonul <b>i</b> îți spune ce faci acolo.</p></div>
@@ -228,7 +311,7 @@ header .logo{transition:opacity .25s}header.top .logo{opacity:0;pointer-events:n
 
 <section id="pret" style="padding-top:0"><div class="w">
 <div class="price">
-<div class="pc"><p>Abonament lunar</p><div class="big">Preț la lansare</div><p>Aplicația e în testare pe lucrări reale. Primii înscriși primesc perioada de probă gratuită.</p><ul><li>Toate funcțiile, pe telefon și pe laptop</li><li>Datele tale rămân la tine</li><li>Fără contract, renunți oricând</li></ul></div>
+<div class="pc"><p>Încercare gratuită</p><div class="big">Primele 20 de lucrări gratuite</div><p>Cu toate funcțiile, fără card și fără restricții. Pentru firmele cu puține lucrări, proba ține până la 12 luni.</p><ul><li><b style="color:#fff">Ofertă de lansare:</b> primii 100 de abonați plătesc 19 lei pe lună, preț blocat 12 luni</li><li>Toate funcțiile, pe telefon și pe laptop</li><li>Datele tale rămân la tine și nu se șterg</li><li>Fără contract, renunți oricând</li></ul></div>
 <form class="wl" id="wl">
 <h3>Anunță-mă la lansare</h3>
 <label>Nume<input name="nume" required autocomplete="name"></label>
@@ -249,13 +332,78 @@ header .logo{transition:opacity .25s}header.top .logo{opacity:0;pointer-events:n
 <details><summary>Merge dacă nu sunt plătitor de TVA?</summary><p>Da. Alegi „Nu, fără TVA” când pornești aplicația (sau scoți bifa „Firma este plătitoare de TVA” din Setări) și toate devizele, ofertele și rapoartele se fac fără TVA. Dacă devii plătitor, pui bifa la loc.</p></details>
 <details><summary>Pot să-mi fac devizul cum vreau eu?</summary><p>Da. Alegi dacă apar materialele, manopera (pe ore, sumă fixă sau din valoarea finală) și deplasarea. Fiecare deviz se poate schimba separat.</p></details>
 <details><summary>Citește singură bonurile?</summary><p>Citirea automată din poză vine odată cu lansarea. Până atunci, în demo încarci fișierul SPV (e-Factura) sau scrii produsele de mână.</p></details>
-<details><summary>Când se lansează și cât costă?</summary><p>Prețul se anunță la lansare. Lasă-ne datele la „Anunță-mă la lansare” și te contactăm primul.</p></details>
+<details><summary>Cât costă?</summary><p>Primele 20 de lucrări sunt gratuite, cu toate funcțiile, oricât îți ia să ajungi la ele (cel mult 12 luni). Primii 100 de abonați plătesc apoi 19 lei pe lună, cu prețul blocat 12 luni. Lasă-ne datele la „Anunță-mă la lansare” și te contactăm primul.</p></details>
+<details><summary>Ce se întâmplă cu datele după perioada gratuită?</summary><p>Nu se șterge nimic. Le poți vedea și descărca oricând; ca să lucrezi mai departe, alegi un abonament.</p></details>
 </div></section>
 
 <footer><div class="w"><span>© Adevio · aplicație pentru meseriași, făcută în Craiova</span><a href="mailto:adevio.app@gmail.com">adevio.app@gmail.com</a><span class="sp"><a href="/termeni">Termeni</a><a href="/confidentialitate">Confidențialitate</a><a href="https://anpc.ro" rel="noopener" target="_blank">ANPC</a></span></div></footer>
 <script>
 (function(){const h=document.querySelector("header");const f=()=>h.classList.toggle("top",scrollY<120);addEventListener("scroll",f,{passive:true});f()})();
 (function(){const f=document.getElementById('wl');if(!f)return;f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f);const b='Bună ziua! Vreau să fiu anunțat la lansarea Adevio.\nNume: '+d.get('nume')+'\nContact: '+d.get('tel')+'\nMeserie: '+d.get('meserie')+(d.get('oras')?'\nOraș: '+d.get('oras'):'');location.href='mailto:adevio.app@gmail.com?subject='+encodeURIComponent('Adevio - anunță-mă la lansare')+'&body='+encodeURIComponent(b)})})();
+</script>
+
+<script>
+(function(){
+const sl=ms=>new Promise(r=>setTimeout(r,ms));
+/* ---- secțiunea cu bife ---- */
+const ph=document.getElementById('tg-ph');if(ph){const s2=ph.querySelector('.s2'),fg=ph.querySelector('.fg'),pnl=ph.querySelector('.pnl'),tls=ph.querySelector('.tls'),st=[...document.querySelectorAll('#tsteps li')];let run=false,vis=false;
+ const step=i=>st.forEach((l,j)=>l.classList.toggle('on',j===i));
+ const tapEl=async el=>{const r=el.getBoundingClientRect(),b=s2.getBoundingClientRect();fg.style.opacity=1;fg.style.left=(r.left-b.left+r.width/2-13)+'px';fg.style.top=(r.top-b.top+r.height/2-13)+'px';await sl(480);fg.classList.remove('tap');void fg.offsetWidth;fg.classList.add('tap');el.classList.add('hot');await sl(260);el.classList.remove('hot')};
+ const loop=async()=>{if(run)return;run=true;while(vis){
+  step(0);tls.classList.remove('few');tls.querySelectorAll('.tl').forEach(t=>t.classList.remove('off'));pnl.querySelectorAll('.ck').forEach(c=>c.classList.add('on'));fg.style.opacity=0;await sl(1800);
+  step(1);await tapEl(ph.querySelector('[data-t=pick]'));pnl.classList.add('up');await sl(600);
+  for(const c of pnl.querySelectorAll('.ck:not(.keep)')){if(!vis)break;await tapEl(c);c.classList.remove('on');tls.querySelector('.tl[data-k="'+c.dataset.k+'"]').classList.add('off');await sl(120)}
+  await tapEl(pnl.querySelector('[data-t=save]'));pnl.classList.remove('up');fg.style.opacity=0;await sl(400);tls.classList.add('few');
+  step(2);await sl(3200);
+  step(3);await tapEl(ph.querySelector('[data-t=pick]'));pnl.classList.add('up');await sl(500);
+  for(const c of pnl.querySelectorAll('.ck:not(.keep)')){c.classList.add('on');await sl(90)}
+  await tapEl(pnl.querySelector('[data-t=save]'));pnl.classList.remove('up');tls.classList.remove('few');tls.querySelectorAll('.tl').forEach(t=>t.classList.remove('off'));fg.style.opacity=0;await sl(2200)}
+  run=false};
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)loop()},{threshold:.35}).observe(ph)}
+/* ---- secțiunea video ---- */
+const scr=document.getElementById('v-scr');if(!scr)return;
+const D=(d,h,c='')=>`<div class="a ${c}" data-d="${d}">${h}</div>`;
+const S={
+lucrari:{b:['Fiecare lucrare are clientul, adresa și echipamentul.','Oferta, devizul, notițele și pozele stau toate în aceeași lucrare.','De aici faci procesul-verbal și certificatul de garanție.'],
+ h:()=>D(0,'<div class="t1">Lucrări</div>')+D(300,'<div class="cd"><div class="rw"><span><b>Ion Popescu</b><br><span class="m">Montaj centrală · Craiova</span></span><b>8.450</b></div></div>')+D(600,'<div class="cd" data-tap="1"><div class="rw"><span><b>Maria Ionescu</b><br><span class="m">Renovare baie · Filiaşi</span></span><b>12.300</b></div></div>')+D(900,'<div class="cd"><div class="rw"><span><b>SC Delta SRL</b><br><span class="m">Instalație electrică</span></span><b>21.900</b></div></div>')+D(2600,'<div class="tabs"><span class="on">Date</span><span>Deviz</span><span>Ofertă</span><span>Notițe</span></div>')+D(2900,'<div class="cd"><div class="m">Client</div><b>Maria Ionescu</b><div class="m" style="margin-top:4px">Echipament</div><b>Gresie, faianță, obiecte sanitare</b></div>')+D(3400,'<span class="bt">Proces-verbal</span><span class="bt">Certificat de garanție</span><span class="bt">+ Poză</span>')},
+devize:{b:['Faci poză la bon: produsele intră singure în deviz.','Bifezi ce apare: materiale, manoperă pe ore, deplasare pe km.','PDF, Excel, WhatsApp sau e-mail dintr-o apăsare.'],
+ h:()=>D(0,'<div class="tabs"><span>Date</span><span class="on">Deviz</span><span>Ofertă</span></div>')+D(300,'<span class="bt p" data-tap="1">📷 Bon / factură</span><span class="bt">+ Rând</span><span class="bt">+ Din stoc</span>')+D(1500,'<div class="ok">✓ Bon citit · 3 produse</div>')+D(1800,'<div class="cd"><div class="rw"><span>Adeziv gresie 25 kg</span><b>4 × 51,40</b></div><div class="rw"><span>Silicon sanitar</span><b>2 × 18,17</b></div><div class="rw"><span>Cablu 3×2,5 mm</span><b>10 m</b></div></div>')+D(2600,'<div class="cd"><div class="rw"><span>Materiale</span><b data-count="425.30">0</b></div><div class="rw"><span>Manoperă · 8 h × 150</span><b data-count="1200">0</b></div><div class="rw"><span>Deplasare · 30 km</span><b data-count="60">0</b></div><div class="tot"><span>Total</span><span><span data-count="1685.30">0</span> lei</span></div></div>')+D(3800,'<span class="bt p">Salvează PDF</span><span class="bt">Excel</span><span class="bt">WhatsApp</span>')},
+oferte:{b:['Faci un deviz sau o ofertă direct, fără să creezi o lucrare.','Alegi coloanele: cod produs, observații, TVA și altele.','Dacă clientul acceptă, apeși „Creează lucrare”.'],
+ h:()=>D(0,'<div class="t1">Deviz ofertă nou</div>')+D(300,'<div class="cols"><span class="on">Nr.</span><span id="c-cod">Cod produs</span><span class="on">UM</span><span class="on">Preț</span><span id="c-obs">Observații</span></div>')+D(700,'<div class="cd"><div class="rw"><span><span class="hide" id="v-cod">M01 · </span>Montaj gresie</span><b>20 mp × 60</b></div><div class="rw"><span><span class="hide" id="v-cod2">A02 · </span>Adeziv</span><b>8 × 35</b></div><div class="m hide" id="v-obs">Obs.: sac de 25 kg</div><div class="tot"><span>Total</span><span><span data-count="1480">0</span> lei</span></div></div>')+D(3800,'<span class="bt p">Previzualizează · PDF</span><span class="bt d" data-tap="1">+ Creează lucrare</span>'),
+ x:async()=>{await sl(1500);document.getElementById('c-cod')?.classList.add('on');['v-cod','v-cod2'].forEach(i=>document.getElementById(i)?.classList.remove('hide'));await sl(900);document.getElementById('c-obs')?.classList.add('on');document.getElementById('v-obs')?.classList.remove('hide')}},
+notite:{b:['Notițe rapide, fără să intri într-o lucrare.','Text, liste, poze, tabele și desen cu degetul.','Mementouri: de exemplu revizia centralei peste un an.'],
+ h:()=>D(0,'<div class="t1">Notițe generale</div>')+D(300,'<div class="cd"><b>De luat mâine</b><div class="chk on"><i></i>Racorduri 3/4</div><div class="chk on"><i></i>Teflon</div><div class="chk"><i></i>Robinet colțar</div></div>')+D(1200,'<div class="cd"><b>Măsurători baie</b><div class="m" data-type="Perete lung 3,20 m · perete scurt 2,40 m · înălțime 2,50 m"></div></div>')+D(3200,'<div class="cd" style="border-color:#E2560B"><b>🔔 Revizie centrală</b><div class="m">Ion Popescu · 12.10.2027</div></div>')},
+stoc:{b:['Ce rămâne de la o lucrare intră în stoc, cu bonul de pe care a rămas.','Îl pui în altă lucrare și se scade singur.','Vezi oricând unde l-ai folosit și cât mai ai.'],
+ h:()=>D(0,'<div class="t1">Adeziv gresie 25 kg</div>')+D(300,'<div class="cd"><div class="m">În stoc</div><div style="font:700 26px Space Grotesk,Inter"><span data-count="10" data-dec="0">0</span> saci</div></div>')+D(900,'<div class="cd"><b>De pe ce documente a rămas</b><div class="rw"><span>Bonul nr. 0042 · Dedeman</span><b>10</b></div></div>')+D(1800,'<span class="bt p" data-tap="1">+ Pune în lucrare</span>')+D(2700,'<div class="cd"><b>Unde s-a folosit</b><div class="rw"><span>Renovare baie · M. Ionescu</span><b>−2</b></div></div>'),
+ x:async()=>{await sl(3000);const e=scr.querySelector('[data-count="10"]');if(e)e.textContent='8'}},
+receptii:{b:['Nota de recepție se face singură la fiecare bon sau factură.','Le alegi pe lună sau pe lucrare, fiecare pe pagina ei.','Le salvezi PDF, Excel sau le trimiți pe WhatsApp și e-mail.'],
+ h:()=>D(0,'<div class="t1">Note de recepție</div>')+D(300,'<div class="cd"><div class="rw"><span>12 · Dedeman · Bon 0042</span><b>425,30</b></div><div class="rw"><span>13 · Electro SRL · Factura 118</span><b>1.210,00</b></div></div>')+D(1000,'<span class="bt p">Salvează PDF</span><span class="bt">Excel</span><span class="bt" data-tap="1">WhatsApp</span><span class="bt">E-mail</span>')+D(2000,'<div class="doc"><h4>NOTĂ DE RECEPȚIE ȘI CONSTATARE DE DIFERENȚE<br>nr. 12</h4><table><tr><th>Denumire</th><th>UM</th><th>Doc.</th><th>Recep.</th></tr><tr><td>Adeziv 25 kg</td><td>sac</td><td>4</td><td>4</td></tr><tr><td>Silicon</td><td>buc</td><td>2</td><td>2</td></tr></table><div style="margin-top:6px">Comisia de recepție: ........</div></div>')},
+rapoarte:{b:['Rapoarte gata făcute: lunar, cheltuieli, profit, stoc.','Profitul real pe fiecare lucrare.','Export Excel pentru contabil, cu o apăsare.'],
+ h:()=>D(0,'<div class="t1">Rapoarte</div>')+D(300,'<div class="cd"><b>Încasări pe luni</b><div class="bars"><i data-h="40"></i><i data-h="65"></i><i data-h="50"></i><i data-h="85"></i><i data-h="70"></i><i data-h="95"></i></div></div>')+D(1800,'<div class="cd"><div class="rw"><span>Profit pe lucrări</span><b><span data-count="18" data-dec="0">0</span>%</b></div><div class="rw"><span>De încasat</span><b>3.450 lei</b></div></div>')+D(2800,'<span class="bt d" data-tap="1">Export pentru contabil</span><span class="bt">Devize în lot</span>')},
+clienti:{b:['Clienții se adaugă singuri când faci o lucrare.','Le vezi telefonul, adresa și toate lucrările.','Știi cât a lucrat fiecare cu tine.'],
+ h:()=>D(0,'<div class="t1">Clienți</div>')+D(300,'<div class="cd" data-tap="1"><div class="rw"><span><b>Ion Popescu</b><br><span class="m">0722 000 000 · Craiova</span></span><b>3 lucrări</b></div></div>')+D(600,'<div class="cd"><div class="rw"><span><b>Maria Ionescu</b><br><span class="m">Filiași</span></span><b>1 lucrare</b></div></div>')+D(2200,'<div class="cd"><b>Ion Popescu</b><div class="rw"><span>Montaj centrală</span><b>8.450</b></div><div class="rw"><span>Revizie</span><b>350</b></div><div class="tot"><span>Total</span><span>8.800 lei</span></div></div>')},
+calc:{b:['Calculator simplu, mereu la îndemână.','Suprafețe și volume: lungime × lățime × înălțime.','Scări: toate cotele treptelor, din înălțime și spațiu.'],
+ h:()=>D(0,'<div class="t1">Calculator</div>')+D(200,'<div class="disp" id="v-disp">0</div>')+D(300,'<div class="keys">'+'7 8 9 ÷ 4 5 6 × 1 2 3 − 0 , = +'.split(' ').map(k=>`<span data-k="${k}">${k}</span>`).join('')+'</div>')+D(4200,'<div class="cd" style="margin-top:8px"><b>Scară</b><div class="rw"><span>Înălțime 2,80 m</span><b>16 trepte</b></div><div class="rw"><span>Treaptă</span><b>17,5 × 28 cm</b></div></div>'),
+ x:async()=>{const d=document.getElementById('v-disp');const seq=['4',',','5','×','3','='];let txt='';for(const k of seq){await sl(450);const el=scr.querySelector(`.keys [data-k="${k}"]`);if(el){el.classList.add('pr');setTimeout(()=>el.classList.remove('pr'),200)}if(!d)return;if(k==='='){d.textContent='13,5 m²'}else{txt+=k;d.textContent=txt}}}}
+};
+const chips=[...document.querySelectorAll('.vch')],K=chips.map(c=>c.dataset.k),h=document.getElementById('v-h'),ul=document.getElementById('v-b'),tt=document.getElementById('v-title'),fg=document.getElementById('v-fg'),pp=document.getElementById('v-pp');
+let cur=0,timer=null,paused=false,vis=false,tok=0;const DUR=7000;
+const fmt=(v,dec)=>v.toLocaleString('ro-RO',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+async function play(i){const my=++tok;cur=i;const k=K[i],c=chips[i];chips.forEach(x=>x.classList.remove('on','paused'));void c.offsetWidth;c.classList.add('on');if(paused)c.classList.add('paused');
+ c.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+ const nm=c.querySelector('span').textContent;h.textContent=nm;tt.textContent=nm;ul.innerHTML=S[k].b.map((t,j)=>`<li style="animation-delay:${300+j*450}ms">${t}</li>`).join('');scr.innerHTML=S[k].h();fg.style.opacity=0;
+ scr.querySelectorAll('[data-d]').forEach(e=>setTimeout(()=>{if(my!==tok)return;e.classList.add('in');
+  e.querySelectorAll('[data-count]').forEach(n=>{const to=+n.dataset.count,dec=n.dataset.dec!=null?+n.dataset.dec:2,t0=performance.now();const f=t=>{if(my!==tok)return;const p=Math.min(1,(t-t0)/900);n.textContent=fmt(to*p,dec);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+  e.querySelectorAll('[data-type]').forEach(n=>{const s=n.dataset.type;let j=0;const f=()=>{if(my!==tok)return;n.textContent=s.slice(0,++j);if(j<s.length)setTimeout(f,35)};f()});
+  e.querySelectorAll('.bars i').forEach(b=>setTimeout(()=>b.style.height=b.dataset.h+'%',50));
+  const tp=e.matches('[data-tap]')?e:e.querySelector('[data-tap]');if(tp)setTimeout(()=>{if(my!==tok)return;const r=tp.getBoundingClientRect(),b=scr.parentElement.getBoundingClientRect();fg.style.opacity=1;fg.style.left=(r.left-b.left+r.width/2-13)+'px';fg.style.top=(r.top-b.top+r.height/2-13)+'px';setTimeout(()=>{fg.classList.remove('tap');void fg.offsetWidth;fg.classList.add('tap')},460);setTimeout(()=>{if(my===tok)fg.style.opacity=0},1200)},250)
+ },+e.dataset.d));
+ if(S[k].x)S[k].x();schedule()}
+function schedule(){clearTimeout(timer);if(paused||!vis)return;timer=setTimeout(()=>play((cur+1)%K.length),DUR)}
+chips.forEach((c,i)=>c.addEventListener('click',()=>{paused=false;pp.textContent='❚❚ Pauză';play(i)}));
+pp.addEventListener('click',()=>{paused=!paused;pp.textContent=paused?'▶ Pornește':'❚❚ Pauză';chips[cur].classList.toggle('paused',paused);if(paused)clearTimeout(timer);else play(cur)});
+let started=false;new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!started){started=true;play(0)}else schedule()},{threshold:.3}).observe(scr);
+})();
 </script>
 </body>
 </html>
