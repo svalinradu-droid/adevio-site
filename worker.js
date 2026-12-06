@@ -44,8 +44,8 @@ export default{
    const imgs=Array.isArray(b.images)?b.images.slice(0,4):[];
    const size=imgs.reduce((s,i)=>s+String(i.data||'').length,0);
    if(size>9e6)return J({error:'mare'},413);
-   const content=[...imgs.map(i=>i.media_type==='application/pdf'?({type:'document',source:{type:'base64',media_type:'application/pdf',data:String(i.data||'')}}):({type:'image',source:{type:'base64',media_type:/^image\/(jpeg|png|webp|gif)$/.test(i.media_type)?i.media_type:'image/jpeg',data:String(i.data||'')}})),{type:'text',text:String(b.prompt||'').slice(0,8000)}];
-   let r;try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'x-api-key':env.ANTHROPIC_API_KEY,'anthropic-version':'2023-06-01','content-type':'application/json'},body:JSON.stringify({model:MODEL,max_tokens:8000,messages:[{role:'user',content}]})})}catch(e){return J({error:'retea',detail:String(e)},502)}
+   const content=[...imgs.map(i=>i.media_type==='application/pdf'?({type:'document',source:{type:'base64',media_type:'application/pdf',data:String(i.data||'')}}):({type:'image',source:{type:'base64',media_type:/^image\/(jpeg|png|webp|gif)$/.test(i.media_type)?i.media_type:'image/jpeg',data:String(i.data||'')}})),{type:'text',text:String(b.prompt||'').slice(0,90000)}];
+   let r;try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'x-api-key':env.ANTHROPIC_API_KEY,'anthropic-version':'2023-06-01','content-type':'application/json'},body:JSON.stringify({model:MODEL,max_tokens:16000,messages:[{role:'user',content}]})})}catch(e){return J({error:'retea',detail:String(e)},502)}
    console.log('ai',r.status,size);
    let d={};try{d=await r.json()}catch(e){}
    if(!r.ok)return J({error:'ai',status:r.status,detail:d?.error?.message||''},502);
