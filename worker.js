@@ -1,4 +1,4 @@
-// Adevio: site static + /api/ai (citire bonuri cu Claude). Cheia stă doar în secretul ANTHROPIC_API_KEY.
+// Adevio: site static + /api/ai (citire bonuri cu Claude) + /api/anaf (date firmă după CUI, validare XML e-Factura). Cheia stă doar în secretul ANTHROPIC_API_KEY.
 const J=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'}});
 const MODEL='claude-sonnet-5-5';
 export default{
@@ -11,6 +11,29 @@ export default{
     let d={};try{d=await r.json()}catch(e){}
     return J({ok:r.ok,pas:'claude',status:r.status,raspuns:r.ok?(d.content||[]).map(c=>c.text||'').join(''):'',eroare:d?.error?.type||'',mesaj:d?.error?.message||''},r.ok?200:502)}
    catch(e){return J({ok:false,pas:'retea',mesaj:String(e)},502)}
+  }
+  if(url.pathname==='/api/anaf/cui'||url.pathname==='/api/anaf/valid'){
+   if(req.method!=='POST')return J({error:'metoda'},405);
+   let b;try{b=await req.json()}catch(e){return J({error:'cerere'},400)}
+   if(!env.COD_TEST||String(b.code||'').trim()!==String(env.COD_TEST).trim())return J({error:'cod'},401);
+   const H={'user-agent':'Adevio/1.0 (+https://adevio.ro)','accept':'application/json'};
+   if(url.pathname==='/api/anaf/cui'){
+    const cui=String(b.cui||'').replace(/\D/g,'');if(!cui||cui.length>10)return J({error:'cui'},400);
+    let r;try{r=await fetch('https://webservicesp.anaf.ro/api/PlatitorTvaRest/v9/tva',{method:'POST',headers:{...H,'content-type':'application/json'},body:JSON.stringify([{cui:+cui,data:new Date().toISOString().slice(0,10)}])})}catch(e){return J({error:'retea',detail:String(e)},502)}
+    const t=await r.text();let d=null;try{d=JSON.parse(t)}catch(e){}
+    console.log('anaf cui',r.status);
+    if(!r.ok||!d)return J({error:'anaf',status:r.status,detail:t.slice(0,200)},502);
+    const f=(d.found||[])[0];if(!f)return J({found:false});
+    const g=f.date_generale||{},a=f.adresa_sediu_social||{},v=f.inregistrare_scop_Tva||{};
+    const strada=[a.sdenumire_Strada,a.snumar_Strada?('nr. '+a.snumar_Strada):'',a.sdetalii_Adresa].filter(x=>String(x||'').trim()).join(', ');
+    return J({found:true,cui:String(g.cui||cui),nume:g.denumire||'',regcom:g.nrRegCom||'',adresa:g.adresa||'',strada,localitate:a.sdenumire_Localitate||'',judet:a.sdenumire_Judet||'',judetCod:a.scod_JudetAuto||'',codPostal:a.scod_Postal||g.codPostal||'',tel:g.telefon||'',tva:!!v.scpTVA,efactura:!!g.statusRO_e_Factura,stare:g.stare_inregistrare||''});
+   }
+   const xml=String(b.xml||'');if(!xml||xml.length>2e6)return J({error:'xml'},400);
+   let r;try{r=await fetch('https://webservicesp.anaf.ro/prod/FCTEL/rest/validare/FACT1',{method:'POST',headers:{...H,'content-type':'text/plain'},body:xml})}catch(e){return J({error:'retea',detail:String(e)},502)}
+   const t=await r.text();let d=null;try{d=JSON.parse(t)}catch(e){}
+   console.log('anaf valid',r.status);
+   if(!r.ok||!d)return J({error:'anaf',status:r.status,detail:t.slice(0,300)},502);
+   return J({stare:d.stare||'',mesaje:(d.Messages||d.messages||[]).map(m=>m.message||m.mesaj||JSON.stringify(m)),trace:d.trace_id||''});
   }
   if(url.pathname==='/api/ai'){
    if(req.method!=='POST')return J({error:'metoda'},405);
