@@ -246,7 +246,8 @@ const byId=(k,id)=>S[k].find(x=>x.id===id);
 
 
 /* ---------- AI prin serverul adevio.ro (cheia stă pe server; până la lansare cere codul de test) ---------- */
-const SRVAI={async json(prompt,o={}){let code='';try{code=localStorage.getItem('adevio.cod')||''}catch(e){}
+const APPV='6.12-c';
+const SRVAI={async json(prompt,o={}){try{return await SRVAI._json(prompt,o)}catch(e){if(e.msg)throw e;const x=new Error();x.msg='Eroare la trimitere ['+APPV+']: '+(e.name||'')+' '+String(e.message||e).slice(0,140);throw x}},async _json(prompt,o={}){let code='';try{code=localStorage.getItem('adevio.cod')||''}catch(e){}
  if(!code){code=(window.prompt('Codul de test pentru citirea automată (îl pui o singură dată pe acest dispozitiv):')||'').trim();if(!code)throw new Error('Fără cod de test');try{localStorage.setItem('adevio.cod',code)}catch(e){}}
  const images=[];for(const f of (o.images||[])){const u=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(f)});const m=/^data:([^;]+);base64,(.*)$/.exec(u);if(m)images.push({media_type:m[1],data:m[2]})}
  const r=await fetch('/api/ai',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code,prompt,images})});
@@ -255,7 +256,7 @@ const SRVAI={async json(prompt,o={}){let code='';try{code=localStorage.getItem('
  if(r.status===401){try{localStorage.removeItem('adevio.cod')}catch(e){}throw E('Cod de test greșit. La următoarea încercare îl scrii din nou.')}
  if(d.error==='lipsa_cod_server'||d.error==='lipsa_cheie_server')throw E('Serverul nu găsește '+(d.error==='lipsa_cod_server'?'COD_TEST':'ANTHROPIC_API_KEY')+' în Cloudflare (Settings → Variables and Secrets).');
  if(d.error==='ai')throw E('Claude a refuzat cererea ('+d.status+(d.detail?': '+String(d.detail).slice(0,120):'')+').');
- if(!r.ok)throw E('Serverul de citire nu a răspuns ('+(d.error||r.status)+').');
+ if(!r.ok)throw E('Serverul de citire nu a răspuns ('+(d.error||r.status)+(d.detail?': '+String(d.detail).slice(0,120):'')+') ['+APPV+'].');
  let t=String(d.text||'').replace(/```json|```/g,'');const i=t.indexOf('{'),j=t.lastIndexOf('}');if(i<0||j<i)throw E('Răspunsul AI nu a avut formatul așteptat. Mai încearcă o dată.');try{return JSON.parse(t.slice(i,j+1))}catch(x){throw E('Răspunsul AI nu a avut formatul așteptat. Mai încearcă o dată.')}}};
 async function init(){
  const fall=()=>{if(ready)return;mode='local';local=lsLoad();load(Object.values(local));ready=true;route()};
