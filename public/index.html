@@ -134,7 +134,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}footer a{
 .trust{justify-content:center}
 .hvis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:18px 14px 22px;max-width:440px;margin:0 auto;width:100%;box-sizing:border-box}.hvis .phone{width:236px}
 .chip{padding:7px 10px 7px 7px;gap:8px}.chip i{width:30px;height:30px;border-radius:9px}.chip i svg{width:17px;height:17px}.chip b{font-size:12.5px}.chip span{font-size:11px}
-.hvis .chip{position:static;animation:none;min-width:0}.hvis .chip span{min-width:0}.hvis .chip b{white-space:normal;line-height:1.2}.hvis .chip{padding:7px 8px 7px 7px}.hvis .c5,.hvis .c6{order:1}.hvis .phone{order:2;grid-column:1/-1;justify-self:center;margin:6px 0}.hvis .c1,.hvis .c2,.hvis .c3,.hvis .c4{order:3}
+.hvis .chip{position:static;animation:flm 4.8s ease-in-out infinite;min-width:0}.hvis .c6{animation-delay:-1.2s}.hvis .c1{animation-delay:-2.4s}.hvis .c2{animation-delay:-3.6s}.hvis .c3{animation-delay:-.6s}.hvis .c4{animation-delay:-3s}.hvis .chip span{min-width:0}.hvis .chip b{white-space:normal;line-height:1.2}.hvis .chip{padding:7px 8px 7px 7px}.hvis .c5,.hvis .c6{order:1}.hvis .phone{order:2;grid-column:1/-1;justify-self:center;margin:6px 0}.hvis .c1,.hvis .c2,.hvis .c3,.hvis .c4{order:3}
 .trades .w{flex-direction:column;gap:10px}.trl{justify-content:center;gap:8px 16px}.tr{font-size:13px}
 .mark{width:300px;right:-90px;bottom:auto;top:60px}
 .sl{grid-template-columns:1fr;gap:22px;margin-bottom:46px}.sl.rev .sv{order:0}
@@ -234,6 +234,7 @@ header .logo{transition:opacity .25s}header.top .logo{opacity:0;pointer-events:n
 .hflow .a1{animation:hfAr 6s ease-in-out 1.3s infinite}.hflow .a2{animation:hfAr 6s ease-in-out 3.3s infinite}
 @media(prefers-reduced-motion:reduce){.hflow li,.hflow .fa,.hflow .ic-pop,.hflow .ic-scan,.hflow .ic-ln{animation:none!important}.hflow .ic-scan{opacity:0}}
 @media(max-width:480px){.hflow{--hs:1.04;padding:0 4px}}
+@keyframes flm{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 </style>
 </head>
 <body>
