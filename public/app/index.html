@@ -179,6 +179,11 @@ select{-webkit-appearance:none;appearance:none;padding-right:28px;background-ima
 .dofr input{height:36px;min-height:36px}
 input[list]{padding-right:28px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%239DA1A8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;background-size:12px}input[list]::-webkit-calendar-picker-indicator{opacity:0;width:28px;margin-right:-28px;cursor:pointer}
 input[readonly]{opacity:.8;cursor:default}
+
+/* Butonul Înapoi: chenar vizibil și bară fixă sub antet */
+.topbar{position:sticky;top:var(--hdrH,56px);z-index:4;background:var(--bg);padding:6px 0;margin:-6px 0 6px}
+.backtop{border:2px solid var(--acc)!important;border-radius:10px;padding:0 12px!important;min-height:40px!important;height:40px;margin:0!important;color:var(--accT);background:var(--card)!important;flex:0 0 auto}
+.backtop:active{transform:translateY(1px)}
 </style>
 </head>
 <body><div id="hb"></div>
@@ -229,6 +234,7 @@ const S={set:clone(DEFSET),cli:[],luc:[],doc:[],mat:[],br:[],dn:[],rep:[],nota:[
 let SA=false,RF={mod:'luna',luna:new Date().toISOString().slice(0,7),luc:''};
 const modBr=()=>S.set.modBr!==false;
 const newOFF=()=>({den:'',carac:'',um:'buc',cant:'1',val:''});
+let NAVS=[],LRetCli=null;
 let PV=null,onbEdit=false,LRet=null,mode='init',col=null,ready=false,AI=null,AIimg=false,DL=null,local={},view='acasa',cur=null,LD=null,LT='deviz',OFF=newOFF(),OFE=null,DVS=false,MS='luc',CT='calc',CV={sh:'drept',u:'m',a:'',b:'',c:'',d:'',H:'',L:'',W:'90',t:'20',h:''},dirty=false,SV=null,PER={de:new Date().toISOString().slice(0,8)+'01',pana:new Date().toISOString().slice(0,10)},INV=null,FD=null,DD=null,MD=null,CD=null,SD=null,BD=null,RD=null,pend=false,q={l:'',c:'',d:'',s:'',n:''},lf='activ',df='toate';
 
 /* ---------- date ---------- */
@@ -338,7 +344,7 @@ function vLucrari(){if(cur?.t==='luc')return vLucrare();const f=norm(q.l);
 function newLuc(){return{kind:'luc',id:null,titlu:'',clientId:null,client:{nume:'',tip:'pf',cnp:'',ci:'',cui:'',regcom:'',adresa:'',tel:'',email:''},adresa:'',status:'lucru',creat:today(),ins:{comanda:'',polita:'',dataEv:'',tipServ:''},factura:{nr:'',data:''},
  oferta:{nr:null,data:today(),model:'valori',denumire:'',linii:[],total:'',valab:S.set.valab??14},deviz:{nr:null,data:today(),val:'',adaos:S.set.adaos,tvaMan:S.set.tvaMan,stoc:[],manual:[],mutat:{},opt:dvOpt({}),ore:'',tarifOra:S.set.tarifOra||'',manSuma:'',deplKm:'',deplTarif:S.set.deplTarif||'',deplSuma:''},plati:[],poze:[],acte:{},dofIds:[],note:[],mem:[],echip:{den:'',serie:'',montaj:'',garantie:24}}}
 function openLuc(id,tab){const L=byId('luc',id);if(!L)return;LD=clone({...newLuc(),...L});LD.deviz=clone({...newLuc().deviz,...(L.deviz||{})});LD.deviz.opt={...dvOpt(L)};LD.plati=clone(L.plati||[]);LD.poze=clone(L.poze||[]);LD.acte=clone(L.acte||{});LD.oferta=clone({...newLuc().oferta,...(L.oferta||{})});LD.oferta.linii=(LD.oferta.linii||[]).filter(l=>String(l.den||'').trim()||String(l.carac||'').trim()||num(l.val));OFF=newOFF();OFE=null;DVS=false;
- const c=byId('cli',L.clientId);if(c)LD.client=clone({...LD.client,...c});LRet=view==='lucrari'?null:view;cur={t:'luc',id};LT=tab||'deviz';dirty=false;view='lucrari';location.hash==='#lucrari'?render():location.hash='lucrari'}
+ const c=byId('cli',L.clientId);if(c)LD.client=clone({...LD.client,...c});if(view!=='documente'){LRetCli=(view==='clienti'&&CD?.id)?CD.id:null;LRet=view==='lucrari'?null:view}cur={t:'luc',id};LT=tab||'deviz';dirty=false;view='lucrari';location.hash==='#lucrari'?render():location.hash='lucrari'}
 const LTABS=[['date','Date'],['deviz','Deviz'],['oferta','Ofertă'],['note','Notițe']];
 function lucTabs(){const nn=(LD.note||[]).length+(LD.id?S.nota.filter(n=>n.lucId===LD.id).length:0);return `<div class="ltabs">${LTABS.map(([k,t])=>`<button class="${LT===k?'on':''}" data-a="lt" data-k="${k}">${t}${k==='note'&&nn?` <span class="cnt">${nn}</span>`:''}</button>`).join('')}</div>`}
 function vLucrare(){const L=LD;
@@ -861,12 +867,14 @@ function render(){document.querySelectorAll('#nav a').forEach(a=>a.classList.tog
  if(!ready)return;const y=window.scrollY;const showBack=view!=='acasa'||onbEdit||PV;const sq=!PV&&!cur&&!SV&&!FD&&!DD&&!MD&&!CD&&SQ[view];const lt=!PV&&cur?.t==='luc'&&view==='lucrari';$('#view').innerHTML=(SA?`<div class="demobar">Versiune demo · datele rămân doar pe acest dispozitiv · <a href="/">adevio.ro</a></div>`:'')+(showBack?`<div class="topbar"><button class="backtop" data-a="back" style="margin:0" aria-label="Înapoi">←<span class="${lt?'backlbl':''}"> Înapoi</span></button>${lt?lucTabs():''}${sq?`<input data-q="${sq[0]}" value="${esc(q[sq[0]])}" placeholder="${sq[1]}" type="search">`:''}</div>`:'')+(PV?vPreview():V[view]())+`<datalist id="dl-nom">${nomen().slice(0,400).map(n=>`<option value="${esc(n.den)}">`).join('')}</datalist><datalist id="dl-cli">${S.cli.filter(c=>!c.arhivat).map(c=>`<option value="${esc(c.nume)}">`).join('')}</datalist>`;
  const fi=$('#f-img');if(fi)fi.onchange=()=>{const fs=[...fi.files];if(!fs.length)return;startImgs(fs)};const fs=$('#f-spv');if(fs)fs.onchange=()=>fs.files[0]&&readSPV(fs.files[0]);
  const fr=$('#f-rest');if(fr)fr.onchange=()=>fr.files[0]&&restore(fr.files[0]);if(render.keep)window.scrollTo(0,y);render.keep=false;fitLive();calcUp();helpUI()}
-window.addEventListener('resize',()=>fitLive());
+window.addEventListener('resize',()=>{fitLive();setHdrH()});
+function setHdrH(){const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hdrH',h.offsetHeight+'px')}
+setTimeout(setHdrH,0);
 function startImgs(fs){const d=DD;const[f,...rest]=fs;d.file=f;d.img=URL.createObjectURL(f);d.queue=rest;d.tip='bon';if(AI&&AIimg)readAI();else{d.manual=true;d.linii=[{den:'',cant:1,um:'buc',pu:'',tva:S.set.tva}];render()}}
 async function leaveOk(){if(!dirty)return true;const r=await ask('Ai modificări nesalvate.','Salvează','Renunță','Rămân aici');if(r===2)return false;if(r===1){if(cur?.t==='luc')await saveLuc();else if(DD)return await saveDoc()}dirty=false;return true}
-async function route(){const h=location.hash.slice(1);const nv=V[h]?h:'acasa';if(nv!==view&&dirty){if(!await leaveOk()){history.replaceState(null,'','#'+view);return}}if(nv!==view){PV=null;cur=null;LD=null;SV=null;INV=null;FD=null;DD=null;MD=null;CD=null;BD=null;RD=null;if(nv!=='setari')SD=null}view=nv;render();window.scrollTo(0,0)}
+async function route(){const h=location.hash.slice(1);const nv=V[h]?h:'acasa';if(nv!==view&&dirty){if(!await leaveOk()){history.replaceState(null,'','#'+view);return}}if(nv!==view){NAVS=[];PV=null;cur=null;LD=null;SV=null;INV=null;FD=null;DD=null;MD=null;CD=null;BD=null;RD=null;if(nv!=='setari')SD=null}view=nv;render();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
-async function go(v){if(!await leaveOk())return;cur=null;LD=null;SV=null;INV=null;FD=null;DD=null;MD=null;CD=null;BD=null;RD=null;SD=null;dirty=false;view=v;if(location.hash!=='#'+v)location.hash=v;render();window.scrollTo(0,0)}
+async function go(v,push=true){if(!await leaveOk())return;if(v==='acasa')NAVS=[];else if(push&&v!==view&&view!=='acasa'){NAVS.push(view);if(NAVS.length>20)NAVS.shift()}cur=null;LD=null;SV=null;INV=null;FD=null;DD=null;MD=null;CD=null;BD=null;RD=null;SD=null;dirty=false;view=v;if(location.hash!=='#'+v)location.hash=v;render();window.scrollTo(0,0)}
 function setPath(o,p,v){const k=p.split('.');let t=o;for(let i=0;i<k.length-1;i++){t=t[k[i]];if(t==null)return}t[k.at(-1)]=v}
 const CTX=()=>({dof:FD,luc:LD,doc:DD,mat:MD,cli:CD,set:SD,br:BD,rep:RD});
 
@@ -902,7 +910,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  case'onb-tva':SD.tvaOn=b.dataset.v==='1';render();break;
  case'onb-ok':await put({...S.set,tvaOn:onbEdit?S.set.tvaOn:!!SD.tvaOn,meserie:SD.meserie,tiles:SD.tiles.length?SD.tiles:DEFSET.tiles,onb:true,tv2:true,tv3:true,tv4:true});SD=null;onbEdit=false;render();window.scrollTo(0,0);break;
  case'onb-edit':await go('acasa');SD=clone(S.set);onbEdit=true;render();break;
- case'back':if(PV){PV=null;render();window.scrollTo(0,0);break}if(await leaveOk()){const open=cur||SV||FD||DD||MD||CD||BD||RD||onbEdit;const rv=cur?LRet:null;const ret=DD?.ret;cur=null;LD=null;SV=null;INV=null;FD=null;DD=null;MD=null;CD=null;BD=null;RD=null;SD=null;onbEdit=false;dirty=false;LRet=null;if(ret&&byId('luc',ret)){openLuc(ret,'deviz');break}if(!open||view==='setari'||rv)await go(rv||'acasa');else{render();window.scrollTo(0,0)}}break;
+ case'back':if(PV){PV=null;render();window.scrollTo(0,0);break}if(await leaveOk()){const open=cur||SV||FD||DD||MD||CD||BD||RD||onbEdit;const rv=cur?LRet:null;const rc=cur?LRetCli:null;const ret=DD?.ret;const dfrom=DD?.from;cur=null;LD=null;SV=null;INV=null;FD=null;DD=null;MD=null;CD=null;BD=null;RD=null;SD=null;onbEdit=false;dirty=false;LRet=null;if(ret&&byId('luc',ret)){openLuc(ret,'deviz');break}if(dfrom&&!ret){if(NAVS.at(-1)===dfrom)NAVS.pop();await go(dfrom,false)}else if(rv){if(NAVS.at(-1)===rv)NAVS.pop();await go(rv,false);if(rv==='clienti'&&rc&&byId('cli',rc)){CD=clone(byId('cli',rc));render()}}else if(!open||view==='setari'){await go(NAVS.pop()||'acasa',false)}else{render();window.scrollTo(0,0)}}break;
  case'onb-cancel':onbEdit=false;SD=null;render();break;
  case'cancel':if(dirty&&!await ask('Renunți la modificări?','Renunț','Rămân'))break;dirty=false;if(cur?.t==='luc'&&cur.id)openLuc(cur.id,LT);else{cur=null;LD=null;SV=null;INV=null;FD=null;DD=null;MD=null;CD=null;BD=null;RD=null;SD=null;render()}break;
  case'calc':await go('calc');break;
@@ -1009,13 +1017,13 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  /* documente */
  case'df':df=b.dataset.k;render();break;
  case'new-doc':DD=newDoc();dirty=false;render();break;
- case'new-doc-stoc':await go('documente');DD=newDoc();DD.stoc=true;render();break;
+ case'new-doc-stoc':await go('documente');DD=newDoc();DD.stoc=true;DD.from='stoc';render();break;
  case'open-doc':{const d=byId('doc',id);if(!d)break;let ret=null;if(view!=='documente'){if(!await leaveOk())break;ret=cur?.t==='luc'?cur.id:null;cur=null;LD=null;view='documente';location.hash='documente'}DD={...newDoc(),...clone(d),manual:true,ret:ret||DD?.ret};dirty=false;render();window.scrollTo(0,0);break}
  case'doc-man':DD.manual=true;DD.linii=[{den:'',cant:1,um:'buc',pu:'',tva:S.set.tva}];render();break;
  case'doc-add':DD.linii.push({den:'',cant:1,um:'buc',pu:'',tva:S.set.tva});dirty=true;render.keep=true;render();break;
  case'doc-rm':DD.linii.splice(+id,1);dirty=true;render.keep=true;render();break;
  case'doc-ai':readAI();break;
- case'save-doc':if(await saveDoc()){dirty=false;const nx=DD.queue;const lid=DD.lucId,st=DD.stoc,ret=DD.ret;if(DD.img)URL.revokeObjectURL(DD.img);if(nx.length){DD=newDoc(lid);DD.stoc=st;DD.ret=ret;startImgs(nx)}else{DD=null;if(ret&&byId('luc',ret))openLuc(ret,'deviz');else render()}}break;
+ case'save-doc':if(await saveDoc()){dirty=false;const nx=DD.queue;const lid=DD.lucId,st=DD.stoc,ret=DD.ret,fr=DD.from;if(DD.img)URL.revokeObjectURL(DD.img);if(nx.length){DD=newDoc(lid);DD.stoc=st;DD.ret=ret;DD.from=fr;startImgs(nx)}else{DD=null;if(ret&&byId('luc',ret))openLuc(ret,'deviz');else if(fr){if(NAVS.at(-1)===fr)NAVS.pop();await go(fr,false)}else render()}}break;
  case'del-doc':if(await ask('Ștergi documentul? Materialele lui ies din deviz și manopera se recalculează.','Șterge','Nu')){await del(DD.id);DD=null;dirty=false;toast('Document șters');render()}break;
  /* stoc */
  case'new-mat':MD={kind:'mat',id:null,den:'',um:'buc',cant:0,puFara:'',tva:S.set.tva,min:0,mis:[]};render();break;
@@ -1032,7 +1040,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  case'open-cli':CD=clone(byId('cli',id));render();break;
  case'save-cli':if(!String(CD.nume).trim()){toast('Scrie numele');break}await put({...CD,id:CD.id||nid('cli'),nume:CD.nume.trim(),creat:CD.creat||today()});CD=null;toast('Client salvat');render();break;
  case'del-cli':{const L=S.luc.filter(x=>x.clientId===CD.id);if(L.length){if(await ask('Clientul are lucrări, așa că îl arhivez.','Arhivează','Nu')){await put({...byId('cli',CD.id),arhivat:true});CD=null;render()}}else if(await ask('Ștergi clientul?','Șterge','Nu')){await del(CD.id);CD=null;render()}break}
- case'luc-for':{const c=byId('cli',CD.id);CD=null;await go('lucrari');LD=newLuc();LD.clientId=c.id;LD.client={...LD.client,...c};cur={t:'luc',id:null};LT='date';render();break}
+ case'luc-for':{const c=byId('cli',CD.id);CD=null;await go('lucrari');LRet='clienti';LRetCli=c.id;LD=newLuc();LD.clientId=c.id;LD.client={...LD.client,...c};cur={t:'luc',id:null};LT='date';render();break}
  /* rapoarte */
  case'new-br':BD={id:null,de:today().slice(0,8)+'01',pana:today(),data:today(),lucIds:[],ins:{},tipServ:S.set.tipServ||'Asistență locativă'};render();window.scrollTo(0,0);break;
  case'br-edit':{const b2=byId('br',id);if(!b2)break;BD={...clone(b2),tipServ:b2.tipServ||S.set.tipServ||'',ins:Object.fromEntries(b2.lucIds.map(i=>{const L0=byId('luc',i);return[i,{comanda:L0?.ins?.comanda||'',polita:L0?.ins?.polita||'',dataEv:L0?.ins?.dataEv||''}]}))};render();window.scrollTo(0,0);break}
