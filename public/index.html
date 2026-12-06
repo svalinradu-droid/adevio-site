@@ -96,6 +96,8 @@ footer .w{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}footer a{
 .chip i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#FF8A3D,#E2560B);color:#16181C;flex:none}.chip i svg{width:20px;height:20px}
 .chip span{display:flex;flex-direction:column;font-size:12.5px;color:#A8ABB1;line-height:1.25}.chip b{color:#fff;font-size:14px;font-weight:600}
 .c1{left:-4%;top:12%}.c2{right:-6%;top:30%;animation-delay:-1.5s}.c3{left:-8%;bottom:22%;animation-delay:-3s}.c4{right:-2%;bottom:6%;animation-delay:-4.5s}
+.c5{right:-4%;top:-4%;animation-delay:-2.2s}
+.c6{left:-22%;top:44%;animation-delay:-3.7s}
 @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media(prefers-reduced-motion:reduce){.chip{animation:none}}
 .trades{position:relative;border-top:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02)}
@@ -130,9 +132,9 @@ footer .w{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}footer a{
 .hero .lead{margin-left:auto;margin-right:auto;font-size:16px}
 .cta{justify-content:center}.cta .btn{width:100%;max-width:340px}
 .trust{justify-content:center}
-.hvis{padding:26px 0 30px}.hvis .phone{width:236px}
+.hvis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:18px 14px 22px;max-width:440px;margin:0 auto;width:100%;box-sizing:border-box}.hvis .phone{width:236px}
 .chip{padding:7px 10px 7px 7px;gap:8px}.chip i{width:30px;height:30px;border-radius:9px}.chip i svg{width:17px;height:17px}.chip b{font-size:12.5px}.chip span{font-size:11px}
-.c1{left:0;top:6%}.c2{right:0;top:30%}.c3{left:0;bottom:26%}.c4{right:0;bottom:6%}
+.hvis .chip{position:static;animation:none;min-width:0}.hvis .chip span{min-width:0}.hvis .chip b{white-space:normal;line-height:1.2}.hvis .chip{padding:7px 8px 7px 7px}.hvis .c5,.hvis .c6{order:1}.hvis .phone{order:2;grid-column:1/-1;justify-self:center;margin:6px 0}.hvis .c1,.hvis .c2,.hvis .c3,.hvis .c4{order:3}
 .trades .w{flex-direction:column;gap:10px}.trl{justify-content:center;gap:8px 16px}.tr{font-size:13px}
 .mark{width:300px;right:-90px;bottom:auto;top:60px}
 .sl{grid-template-columns:1fr;gap:22px;margin-bottom:46px}.sl.rev .sv{order:0}
@@ -215,6 +217,7 @@ header .logo{transition:opacity .25s}header.top .logo{opacity:0;pointer-events:n
 @media(max-width:860px){.acc-h,.acc-f{grid-template-columns:1fr;gap:12px}.acc-g{grid-template-columns:1fr 1fr}.acc-sec{padding:44px 0}.acc-i{padding:13px}.acc-i span{font-size:12.5px}}
 @media(max-width:340px){.acc-g{grid-template-columns:1fr}}@media(max-width:860px){.acc-i i{width:34px;height:34px}.acc-i b{font-size:14px}}
 .hflow{list-style:none;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;padding:0;margin:16px 0 0}.hflow li{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid rgba(240,138,75,.35);background:rgba(226,86,11,.10);border-radius:999px;color:#F4F4F2;font-size:13.5px;font-weight:600;white-space:nowrap}.hflow svg{width:16px;height:16px;color:#F08A4B;flex:none}.hflow .fa{color:#F08A4B;font-weight:700;font-size:13px}@media(max-width:860px){.hflow{justify-content:center}}@media(max-width:480px){.hflow{gap:3px}.hflow li{font-size:12px;padding:5px 8px;gap:4px}.hflow svg{width:13px;height:13px}.hflow .fa{font-size:11px}}@media(max-width:350px){.hflow li{font-size:11px;padding:4px 6px}.hflow svg{display:none}}
+@media(min-width:861px) and (max-width:1120px){.c2{right:-1%}.c5{right:0}.c4{right:0}}
 </style>
 </head>
 <body>
@@ -244,6 +247,8 @@ header .logo{transition:opacity .25s}header.top .logo{opacity:0;pointer-events:n
 <div class="c"><div class="r"><span><b>Adeziv gresie 25 kg</b><br><span class="m">Bon 0042</span></span><b>51,40</b></div><div class="r"><span><b>Cablu 3×2,5 mm, 5 m</b><br><span class="m">Bon 0042</span></span><b>18,08</b></div><div class="r"><span><b>Silicon sanitar</b><br><span class="m">Bon 0042</span></span><b>18,17</b></div></div>
 <div class="c"><div class="r"><span>Materiale</span><b>87,65</b></div><div class="r"><span>Manoperă · 3 h</span><b>450,00</b></div><div class="r"><span>Deplasare · 20 km</span><b>40,00</b></div><div class="tot"><span>Total</span><span>577,65 lei</span></div></div>
 </div></div>
+<div class="chip c5"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></i><span><b>Deviz din poze</b>materiale, manoperă, total</span></div>
+<div class="chip c6"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="17" r="3"/></svg></i><span><b>Ofertă pentru client</b>gata de trimis</span></div>
 <div class="chip c1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></i><span><b>Cu sau fără TVA</b>tu alegi</span></div>
 <div class="chip c2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 13l2 2 4-4"/></svg></i><span><b>Nota de recepție nr. 12</b>făcută automat</span></div>
 <div class="chip c3"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></i><span><b>PDF · Excel</b>WhatsApp, e-mail</span></div>
