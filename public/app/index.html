@@ -244,9 +244,19 @@ async function put(d){d=clone(d);load([...all().filter(x=>x.id!==d.id),d]);
 async function del(id){load(all().filter(x=>x.id!==id));if(col){try{await col.doc(id).delete()}catch(e){toast('Nu am putut șterge')}}else{delete local[id];lsSave()}}
 const byId=(k,id)=>S[k].find(x=>x.id===id);
 
+
+/* ---------- AI prin serverul adevio.ro (cheia stă pe server; până la lansare cere codul de test) ---------- */
+const SRVAI={async json(prompt,o={}){let code='';try{code=localStorage.getItem('adevio.cod')||''}catch(e){}
+ if(!code){code=(window.prompt('Codul de test pentru citirea automată (îl pui o singură dată pe acest dispozitiv):')||'').trim();if(!code)throw new Error('Fără cod de test');try{localStorage.setItem('adevio.cod',code)}catch(e){}}
+ const images=[];for(const f of (o.images||[])){const u=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(f)});const m=/^data:([^;]+);base64,(.*)$/.exec(u);if(m)images.push({media_type:m[1],data:m[2]})}
+ const r=await fetch('/api/ai',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code,prompt,images})});
+ let d={};try{d=await r.json()}catch(e){}
+ if(r.status===401){try{localStorage.removeItem('adevio.cod')}catch(e){}toast('Cod de test greșit. Încearcă din nou.');throw new Error('cod')}
+ if(!r.ok){toast('Serverul de citire nu a răspuns ('+(d.error||r.status)+').');throw new Error(d.error||'srv')}
+ let t=String(d.text||'').replace(/```json|```/g,'');const i=t.indexOf('{'),j=t.lastIndexOf('}');if(i<0||j<i)throw new Error('json');return JSON.parse(t.slice(i,j+1))}};
 async function init(){
  const fall=()=>{if(ready)return;mode='local';local=lsLoad();load(Object.values(local));ready=true;route()};
- const C=window.claude;if(!C||!C.use){SA=true;DEFSET.modBr=false;fall();if(!S.set.onb&&!S.luc.length)demo();return}
+ const C=window.claude;if(!C||!C.use){SA=true;DEFSET.modBr=false;if(/^https:$/.test(location.protocol)&&/(^|\.)adevio\.ro$|\.workers\.dev$/.test(location.hostname)){AI=SRVAI;AIimg=true}fall();if(!S.set.onb&&!S.luc.length)demo();return}
  const t=setTimeout(()=>{if(!ready){fall();toast('Contul nu răspunde. Lucrezi pe acest dispozitiv.')}},10000);
  C.use('downloads').then(d=>DL=d).catch(()=>{});
  C.use('sample').then(async s=>{AI=s;if(s){try{AIimg=!!(await s.limits()).images}catch(e){}}}).catch(()=>{});
