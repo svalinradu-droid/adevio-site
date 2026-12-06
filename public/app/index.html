@@ -251,9 +251,12 @@ const SRVAI={async json(prompt,o={}){let code='';try{code=localStorage.getItem('
  const images=[];for(const f of (o.images||[])){const u=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(f)});const m=/^data:([^;]+);base64,(.*)$/.exec(u);if(m)images.push({media_type:m[1],data:m[2]})}
  const r=await fetch('/api/ai',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code,prompt,images})});
  let d={};try{d=await r.json()}catch(e){}
- if(r.status===401){try{localStorage.removeItem('adevio.cod')}catch(e){}toast('Cod de test greșit. Încearcă din nou.');throw new Error('cod')}
- if(!r.ok){toast('Serverul de citire nu a răspuns ('+(d.error||r.status)+').');throw new Error(d.error||'srv')}
- let t=String(d.text||'').replace(/```json|```/g,'');const i=t.indexOf('{'),j=t.lastIndexOf('}');if(i<0||j<i)throw new Error('json');return JSON.parse(t.slice(i,j+1))}};
+ const E=(m)=>{const e=new Error(m);e.msg=m;return e};
+ if(r.status===401){try{localStorage.removeItem('adevio.cod')}catch(e){}throw E('Cod de test greșit. La următoarea încercare îl scrii din nou.')}
+ if(d.error==='lipsa_cod_server'||d.error==='lipsa_cheie_server')throw E('Serverul nu găsește '+(d.error==='lipsa_cod_server'?'COD_TEST':'ANTHROPIC_API_KEY')+' în Cloudflare (Settings → Variables and Secrets).');
+ if(d.error==='ai')throw E('Claude a refuzat cererea ('+d.status+(d.detail?': '+String(d.detail).slice(0,120):'')+').');
+ if(!r.ok)throw E('Serverul de citire nu a răspuns ('+(d.error||r.status)+').');
+ let t=String(d.text||'').replace(/```json|```/g,'');const i=t.indexOf('{'),j=t.lastIndexOf('}');if(i<0||j<i)throw E('Răspunsul AI nu a avut formatul așteptat. Mai încearcă o dată.');try{return JSON.parse(t.slice(i,j+1))}catch(x){throw E('Răspunsul AI nu a avut formatul așteptat. Mai încearcă o dată.')}}};
 async function init(){
  const fall=()=>{if(ready)return;mode='local';local=lsLoad();load(Object.values(local));ready=true;route()};
  const C=window.claude;if(!C||!C.use){SA=true;DEFSET.modBr=false;if(/^https:$/.test(location.protocol)&&/(^|\.)adevio\.ro$|\.workers\.dev$/.test(location.hostname)){AI=SRVAI;AIimg=true}fall();if(!S.set.onb&&!S.luc.length)demo();return}
@@ -793,7 +796,7 @@ Reguli: "denumire" se copiază EXACT cum e scrisă pe document, literă cu liter
   d.furnizor=r?.furnizor||'';d.cui=r?.cui||'';d.nr=r?.nr||'';if(/^\d{4}-\d{2}-\d{2}$/.test(r?.data||''))d.data=r.data;d.incl=r?.preturi_cu_tva!==false;
   d.linii=(Array.isArray(r?.linii)?r.linii:[]).map(l=>({den:String(l.denumire??''),cant:l.cantitate??1,um:String(l.um||'buc'),pu:l.pret_unitar??'',tva:l.cota_tva??S.set.tva,sigur:l.sigur!==false&&l.pret_unitar!=null}));
   toast(d.linii.length?`Am citit ${d.linii.length} produse. Verifică-le.`:'Nu am găsit produse. Încearcă o poză mai clară.')}
- catch(e){toast(e.code==='rate_limited'?'Prea multe cereri. Mai încearcă peste un minut.':e.code==='not_granted'?'Citirea automată nu a fost permisă.':'Nu am putut citi documentul. Încearcă o poză mai clară.');d.manual=true}
+ catch(e){toast(e.msg?e.msg:e.code==='rate_limited'?'Prea multe cereri. Mai încearcă peste un minut.':e.code==='not_granted'?'Citirea automată nu a fost permisă.':'Nu am putut citi documentul. Încearcă o poză mai clară.');d.manual=true}
  if(DD===d){d.busy=false;render()}}
 const UMC={H87:'buc',C62:'buc',XPP:'buc',MTR:'m',KGM:'kg',LTR:'l',MTK:'mp',SET:'set',HUR:'h',XPK:'pac',XBX:'cutie',MTQ:'mc'};
 function parseUBL(xml){const x=new DOMParser().parseFromString(xml,'application/xml');const g=(el,n)=>el?el.getElementsByTagNameNS('*',n)[0]:null;const tx=(el,n)=>g(el,n)?.textContent?.trim()||'';

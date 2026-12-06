@@ -4,11 +4,13 @@ const MODEL='claude-sonnet-5-5';
 export default{
  async fetch(req,env){
   const url=new URL(req.url);
+  if(url.pathname==='/api/ai/stare')return J({server:true,cod_test_setat:!!env.COD_TEST,cheie_setata:!!env.ANTHROPIC_API_KEY,model:MODEL});
   if(url.pathname==='/api/ai'){
    if(req.method!=='POST')return J({error:'metoda'},405);
    let b;try{b=await req.json()}catch(e){return J({error:'cerere'},400)}
-   if(!env.COD_TEST||String(b.code||'')!==String(env.COD_TEST))return J({error:'cod'},401);
-   if(!env.ANTHROPIC_API_KEY)return J({error:'cheie'},500);
+   if(!env.COD_TEST)return J({error:'lipsa_cod_server'},500);
+   if(!env.ANTHROPIC_API_KEY)return J({error:'lipsa_cheie_server'},500);
+   if(String(b.code||'').trim()!==String(env.COD_TEST).trim())return J({error:'cod'},401);
    const imgs=Array.isArray(b.images)?b.images.slice(0,4):[];
    const size=imgs.reduce((s,i)=>s+String(i.data||'').length,0);
    if(size>9e6)return J({error:'mare'},413);
