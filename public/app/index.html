@@ -194,7 +194,10 @@ input[readonly]{opacity:.8;cursor:default}
 .backtop:active{transform:translateY(1px)}
 .seg3{display:flex;flex-wrap:wrap;gap:6px}
 .logoprev{width:64px;height:64px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#fff;padding:4px}.logoph{width:64px;height:64px;display:grid;place-items:center;border:1px dashed var(--line);border-radius:10px;color:var(--mute);font-size:12px;flex:none}.ctchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.chipb{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 9px;font-size:12px;cursor:pointer}.chipb:hover{border-color:var(--acc)}.ctprev{background:#fff;color:#111;border-radius:8px;padding:14px;font:12.5px/1.45 Arial,sans-serif;max-height:60vh;overflow:auto;border:1px solid var(--line)}.ctprev b{color:#111}
-a.btn{text-decoration:none;color:inherit}.abst{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.abst>div{display:flex;flex-direction:column;gap:2px}.abst .m{font-size:12.5px}.abstop{margin:10px 0 0;padding:10px;border-radius:10px;background:var(--bg,#f4f4f2);font-size:13.5px}.abbar{height:6px;border-radius:9px;background:var(--line);margin-top:10px;overflow:hidden}.abbar i{display:block;height:100%;background:var(--acc)}
+a.btn{text-decoration:none;color:inherit}.dbrow{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,.8fr) 30px 46px 46px 34px;gap:4px;align-items:center;margin-bottom:4px}.dbg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dbg label{display:flex;flex-direction:column;justify-content:flex-end;margin:0}.dbg label input{margin-top:4px}
+@media(max-width:640px){.dbrow:not(.b){grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,.8fr) 30px minmax(0,.9fr) minmax(0,.9fr);padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:6px}.dbrow:not(.b)>input:first-child{grid-row:1;grid-column:1/6}.dbrow:not(.b)>.btn{grid-row:1;grid-column:6;justify-self:end}.dbrow.hd:not(.b)>span:first-child,.dbrow.hd:not(.b)>span:last-child{display:none}.dbrow.hd:not(.b){border-bottom:0;padding-bottom:0;margin-bottom:2px}}
+.dbrow.b{grid-template-columns:minmax(0,2.4fr) minmax(0,1.3fr) minmax(0,.8fr) 34px}.dbrow input,.dbrow select{min-width:0;padding:6px 6px;font-size:14px;height:36px;box-sizing:border-box}.dbrow.hd{font-size:11.5px;color:var(--mut,#6b6f76);font-weight:600}.dbrow .btn{padding:0;width:34px;height:36px}.dbck{display:flex;align-items:center;justify-content:center;gap:0;font-size:14px;margin:0}.dbck input{width:16px;height:16px;padding:0}.dbst{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.dbst>div{display:flex;flex-direction:column;gap:2px}.dbst b{font-size:18px}.dbsh{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.dbcuts{font-size:13px;line-height:1.5;margin-top:6px}.err{color:#B3261E}.dbpdf .dbsh{page-break-inside:avoid}.dbpdf .m{color:#555;font-size:9pt}
+.abst{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.abst>div{display:flex;flex-direction:column;gap:2px}.abst .m{font-size:12.5px}.abstop{margin:10px 0 0;padding:10px;border-radius:10px;background:var(--bg,#f4f4f2);font-size:13.5px}.abbar{height:6px;border-radius:9px;background:var(--line);margin-top:10px;overflow:hidden}.abbar i{display:block;height:100%;background:var(--acc)}
 </style>
 </head>
 <body><div id="hb"></div>
@@ -211,7 +214,7 @@ a.btn{text-decoration:none;color:inherit}.abst{display:grid;grid-template-column
 <a href="#borderou" data-v="borderou" id="nav-br" class="dk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4zM4 9h16M9 9v11"/></svg>Borderou</a>
 <a href="#rapoarte" data-v="rapoarte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Rapoarte</a>
 <a href="#clienti" data-v="clienti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.2A5 5 0 0 1 21.5 19"/></svg>Clienți</a>
-<a href="#calc" data-v="calc" class="dk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 12h8M8 17h8"/></svg>Calculator</a>
+<a href="#calc" data-v="calc" class="dk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 12h8M8 17h8"/></svg>Calculator</a><a href="#debitare" data-v="debitare" class="dk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M12 4v16M3 12h9" stroke-dasharray="2.5 2"/></svg>Debitare</a>
 <a href="#setari" data-v="setari" class="dk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Cont</a>
 </nav>
 <main id="view"><p class="empty">Se încarcă…</p></main>
@@ -241,9 +244,9 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const addDays=(s,n)=>{const d=new Date(s);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
 const addMonths=(s,n)=>{const d=new Date(s);d.setMonth(d.getMonth()+n);return d.toISOString().slice(0,10)};
 const ST={oferta:'Ofertă',lucru:'În lucru',finalizata:'Finalizată',facturata:'Facturată',anulata:'Anulată'};
-const TILES={lucrari:'Lucrări',notite:'Notițe generale',devize:'Devize',oferte:'Deviz ofertă',contracte:'Contracte',stoc:'Stoc rămas',receptii:'Note de recepție',debit:'Borderou și debit note',clienti:'Clienți',rapoarte:'Rapoarte',calc:'Calculator'};
-const ICON={lucrare:'<path d="M12 5v14M5 12h14"/>',lucrari:'<path d="M3 7h18v13H3zM8 7V4h8v3"/>',incarca:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',stoc:'<path d="M21 8l-9-5-9 5 9 5zM3 8v8l9 5 9-5V8"/>',clienti:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.2A5 5 0 0 1 21.5 19"/>',rapoarte:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',debit:'<path d="M4 4h16v16H4zM4 9h16M9 9v11"/>',contracte:'<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 15.5h6M10 19h3"/><path d="M3 8v12a1 1 0 0 0 1 1h1"/>',devize:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',oferte:'<path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="17" r="3"/>',notite:'<path d="M5 3h10l4 4v14H5z"/><path d="M9 11h6M9 15h4"/>',receptii:'<path d="M6 3h9l3 3v15H6z"/><path d="M9 12l2 2 4-4M9 17h6"/>',calc:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 12h8M8 17h8"/>'};
-const DEFSET={kind:'set',id:'set_main',onb:false,nume:'',regcom:'',cif:'',sediu:'',judet:'',iban:'',banca:'',tel:'',email:'',tvaOn:true,tva:21,tvaMan:21,adaos:0,simplu:true,meserie:'termice',tiles:['lucrari','notite','devize','oferte','contracte','stoc','receptii','debit','rapoarte','clienti','calc'],modBr:true,next:{of:1,dv:1,br:1,dn:1,rec:1,pv:1,cg:1,dof:1,bc:1,inv:1,fc:1,ct:1},serie:{dv:'',of:'',dof:'',fc:'',ct:''},fcZile:15,fcMent:'',devOpt:{mat:true,man:true,manMod:'dif',depl:false,deplMod:'km'},tarifOra:'',deplTarif:'',valab:14,recCom1:'',recCom2:'',gestionar:'',garText:'1. Garanția acoperă defectele de montaj și de execuție a lucrării, pe perioada menționată.\n2. Pentru echipamente se aplică și garanția producătorului, conform documentelor acestuia.\n3. Garanția nu acoperă defectele cauzate de utilizarea necorespunzătoare, intervenția altor persoane, lipsa reviziilor periodice recomandate, variațiile de tensiune, calitatea apei sau alte cauze externe.\n4. Pentru orice reclamație, beneficiarul ne contactează la datele de mai sus și prezintă acest certificat.',tipServ:'Asistență locativă',pastPoze:false};
+const TILES={lucrari:'Lucrări',notite:'Notițe generale',devize:'Devize',oferte:'Deviz ofertă',contracte:'Contracte',stoc:'Stoc rămas',receptii:'Note de recepție',debit:'Borderou și debit note',clienti:'Clienți',rapoarte:'Rapoarte',calc:'Calculator',debitare:'Debitare'};
+const ICON={lucrare:'<path d="M12 5v14M5 12h14"/>',lucrari:'<path d="M3 7h18v13H3zM8 7V4h8v3"/>',incarca:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',stoc:'<path d="M21 8l-9-5-9 5 9 5zM3 8v8l9 5 9-5V8"/>',clienti:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.2A5 5 0 0 1 21.5 19"/>',rapoarte:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',debit:'<path d="M4 4h16v16H4zM4 9h16M9 9v11"/>',contracte:'<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 15.5h6M10 19h3"/><path d="M3 8v12a1 1 0 0 0 1 1h1"/>',devize:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',oferte:'<path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="17" r="3"/>',notite:'<path d="M5 3h10l4 4v14H5z"/><path d="M9 11h6M9 15h4"/>',receptii:'<path d="M6 3h9l3 3v15H6z"/><path d="M9 12l2 2 4-4M9 17h6"/>',calc:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 12h8M8 17h8"/>',debitare:'<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M12 4v16M3 12h9" stroke-dasharray="2.5 2"/>'};
+const DEFSET={kind:'set',id:'set_main',onb:false,nume:'',regcom:'',cif:'',sediu:'',judet:'',iban:'',banca:'',tel:'',email:'',tvaOn:true,tva:21,tvaMan:21,adaos:0,simplu:true,meserie:'termice',tiles:['lucrari','notite','devize','oferte','contracte','stoc','receptii','debit','rapoarte','clienti','calc','debitare'],modBr:true,next:{of:1,dv:1,br:1,dn:1,rec:1,pv:1,cg:1,dof:1,bc:1,inv:1,fc:1,ct:1},serie:{dv:'',of:'',dof:'',fc:'',ct:''},fcZile:15,fcMent:'',devOpt:{mat:true,man:true,manMod:'dif',depl:false,deplMod:'km'},tarifOra:'',deplTarif:'',valab:14,recCom1:'',recCom2:'',gestionar:'',garText:'1. Garanția acoperă defectele de montaj și de execuție a lucrării, pe perioada menționată.\n2. Pentru echipamente se aplică și garanția producătorului, conform documentelor acestuia.\n3. Garanția nu acoperă defectele cauzate de utilizarea necorespunzătoare, intervenția altor persoane, lipsa reviziilor periodice recomandate, variațiile de tensiune, calitatea apei sau alte cauze externe.\n4. Pentru orice reclamație, beneficiarul ne contactează la datele de mai sus și prezintă acest certificat.',tipServ:'Asistență locativă',pastPoze:false};
 const S={set:clone(DEFSET),cli:[],luc:[],doc:[],mat:[],br:[],dn:[],rep:[],nota:[],gen:[],tpl:[],dof:[],bc:[],inv:[],fct:[],ctm:[],ctr:[]};
 let SA=false,RF={mod:'luna',luna:new Date().toISOString().slice(0,7),luc:''};
 const modBr=()=>S.set.modBr!==false;
@@ -252,11 +255,11 @@ let NAVS=[],LRetCli=null,SESSD={};
 let PV=null,onbEdit=false,LRet=null,mode='init',col=null,ready=false,AI=null,AIimg=false,DL=null,local={},view='acasa',cur=null,LD=null,LT='deviz',OFF=newOFF(),OFE=null,DVS=false,MS='luc',CT='calc',CV={sh:'drept',u:'m',a:'',b:'',c:'',d:'',H:'',L:'',W:'90',t:'20',h:''},dirty=false,SV=null,PER={de:new Date().toISOString().slice(0,8)+'01',pana:new Date().toISOString().slice(0,10)},INV=null,FD=null,DD=null,MD=null,CD=null,SD=null,BD=null,RD=null,pend=false,q={l:'',c:'',d:'',s:'',n:''},lf='activ',df='toate';
 
 /* ---------- date ---------- */
-function load(docs){const K=['cli','luc','doc','mat','br','dn','rep','nota','gen','tpl','dof','bc','inv','fct','ctm','ctr'];K.forEach(k=>S[k]=[]);S.set=clone(DEFSET);
- for(const d of docs){if(!d||!d.kind)continue;if(d.kind==='set'){S.set={...clone(DEFSET),...d,next:{...DEFSET.next,...(d.next||{})}};if(!S.set.tv2){S.set.tiles=[...new Set([...S.set.tiles.filter(k=>k!=='borderou'),'devize','oferte','debit'])]}if(!S.set.tv3){S.set.tiles=['lucrari',...S.set.tiles.filter(k=>!['lucrare','incarca','lucrari'].includes(k))]}if(!S.set.tv4){const t=S.set.tiles.filter(k=>k!=='notite');t.splice(t.indexOf('lucrari')+1,0,'notite');if(!t.includes('calc'))t.push('calc');S.set.tiles=t;S.set.tv4=true}if(!S.set.tv5){const t=S.set.tiles.filter(k=>k!=='receptii');const i=t.indexOf('stoc');t.splice(i<0?t.length:i+1,0,'receptii');S.set.tiles=t;S.set.tv5=true}if(!S.set.tv6){const t=S.set.tiles.filter(k=>k!=='contracte');const i=t.indexOf('oferte');t.splice(i<0?t.length:i+1,0,'contracte');S.set.tiles=t;S.set.tv6=true}S.set.devOpt={...DEFSET.devOpt,...(S.set.devOpt||{})};S.set.serie={dv:'',of:'',dof:'',...(S.set.serie||{})}}else if(S[d.kind])S[d.kind].push(d)}
+function load(docs){const K=['cli','luc','doc','mat','br','dn','rep','nota','gen','tpl','dof','bc','inv','fct','ctm','ctr','dbt'];K.forEach(k=>S[k]=[]);S.set=clone(DEFSET);
+ for(const d of docs){if(!d||!d.kind)continue;if(d.kind==='set'){S.set={...clone(DEFSET),...d,next:{...DEFSET.next,...(d.next||{})}};if(!S.set.tv2){S.set.tiles=[...new Set([...S.set.tiles.filter(k=>k!=='borderou'),'devize','oferte','debit'])]}if(!S.set.tv3){S.set.tiles=['lucrari',...S.set.tiles.filter(k=>!['lucrare','incarca','lucrari'].includes(k))]}if(!S.set.tv4){const t=S.set.tiles.filter(k=>k!=='notite');t.splice(t.indexOf('lucrari')+1,0,'notite');if(!t.includes('calc'))t.push('calc');S.set.tiles=t;S.set.tv4=true}if(!S.set.tv5){const t=S.set.tiles.filter(k=>k!=='receptii');const i=t.indexOf('stoc');t.splice(i<0?t.length:i+1,0,'receptii');S.set.tiles=t;S.set.tv5=true}if(!S.set.tv6){const t=S.set.tiles.filter(k=>k!=='contracte');const i=t.indexOf('oferte');t.splice(i<0?t.length:i+1,0,'contracte');S.set.tiles=t;S.set.tv6=true}if(!S.set.tv7){const t=S.set.tiles.filter(k=>k!=='debitare');const i=t.indexOf('calc');t.splice(i<0?t.length:i+1,0,'debitare');S.set.tiles=t;S.set.tv7=true}S.set.devOpt={...DEFSET.devOpt,...(S.set.devOpt||{})};S.set.serie={dv:'',of:'',dof:'',...(S.set.serie||{})}}else if(S[d.kind])S[d.kind].push(d)}
  S.cli.sort((a,b)=>String(a.nume).localeCompare(b.nume,'ro'));S.mat.sort((a,b)=>String(a.den).localeCompare(b.den,'ro'));
  S.luc.sort((a,b)=>String(b.creat||'').localeCompare(a.creat||''));S.doc.sort((a,b)=>String(b.data||'').localeCompare(a.data||''));S.br.sort((a,b)=>b.nr-a.nr);S.dn.sort((a,b)=>b.nr-a.nr)}
-const all=()=>[S.set,...S.cli,...S.luc,...S.doc,...S.mat,...S.br,...S.dn,...S.rep,...S.nota,...S.gen,...S.tpl,...S.dof,...S.bc,...S.inv,...S.fct,...S.ctm,...S.ctr];
+const all=()=>[S.set,...S.cli,...S.luc,...S.doc,...S.mat,...S.br,...S.dn,...S.rep,...S.nota,...S.gen,...S.tpl,...S.dof,...S.bc,...S.inv,...S.fct,...S.ctm,...S.ctr,...S.dbt];
 const LSK='devio_v1';
 function lsLoad(){try{return JSON.parse(localStorage.getItem(LSK)||'{}')}catch(e){return{}}}
 function lsSave(){try{localStorage.setItem(LSK,JSON.stringify(local))}catch(e){toast('Spațiul local e plin. Fă un backup.')}}
@@ -267,7 +270,7 @@ const byId=(k,id)=>S[k].find(x=>x.id===id);
 
 
 /* ---------- AI prin serverul adevio.ro (cheia stă pe server; până la lansare cere codul de test) ---------- */
-const APPV='6.21';
+const APPV='6.22';
 const SRVAI={async json(prompt,o={}){try{return await SRVAI._json(prompt,o)}catch(e){if(e.msg)throw e;const x=new Error();x.msg='Eroare la trimitere ['+APPV+']: '+(e.name||'')+' '+String(e.message||e).slice(0,140);throw x}},async _json(prompt,o={}){let code='';try{code=localStorage.getItem('adevio.cod')||''}catch(e){}
  if(!code){code=(window.prompt('Codul Adevio (din e-mailul primit) sau codul de test. Îl pui o singură dată pe acest dispozitiv:')||'').trim().toUpperCase();if(!code)throw new Error('Fără cod Adevio');try{localStorage.setItem('adevio.cod',code)}catch(e){}}
  const images=[];for(const f of (o.images||[])){const u=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(f)});const m=/^data:([^;]+);base64,(.*)$/.exec(u);if(m)images.push({media_type:m[1],data:m[2]})}
@@ -1050,9 +1053,9 @@ function srvCode(){let c='';try{c=localStorage.getItem('adevio.cod')||''}catch(e
 // ---- Abonament: cod de utilizare, pachet, limite (merge doar pe adevio.ro; limitele se aplică doar după ce pornesc plățile pe server) ----
 let LIC=null,PLATI=false;
 const PLN={basic:'Basic',pro:'Pro',business:'Business',proba:'Probă gratuită',test:'Cod de test'};
-const FEAT={stoc:['pro','business'],facturi:['pro','business'],rapoarte:['pro','business'],contracte:['pro','business'],borderou:['business']};
-const FEATN={stoc:'Stocul și notele de recepție sunt',facturi:'Factura din deviz este',rapoarte:'Rapoartele și profitul pe lucrare sunt',contracte:'Contractele sunt',borderou:'Borderoul și debit notele sunt'};
-const VFEAT={stoc:'stoc',receptii:'stoc',rapoarte:'rapoarte',contracte:'contracte',borderou:'borderou'};
+const FEAT={stoc:['pro','business'],facturi:['pro','business'],rapoarte:['pro','business'],contracte:['pro','business'],debitare:['pro','business'],borderou:['business']};
+const FEATN={stoc:'Stocul și notele de recepție sunt',facturi:'Factura din deviz este',rapoarte:'Rapoartele și profitul pe lucrare sunt',contracte:'Contractele sunt',debitare:'Debitarea (plan de tăiere pentru plăci și bare) este',borderou:'Borderoul și debit notele sunt'};
+const VFEAT={stoc:'stoc',receptii:'stoc',rapoarte:'rapoarte',contracte:'contracte',debitare:'debitare',borderou:'borderou'};
 const PROBA_LUC=20;
 function licLoad(){try{LIC=JSON.parse(localStorage.getItem('adevio.lic')||'null');PLATI=localStorage.getItem('adevio.plati')==='1'}catch(e){}}
 function licSave(){try{localStorage.setItem('adevio.lic',JSON.stringify(LIC))}catch(e){}}
@@ -1215,7 +1218,137 @@ function helpUI(){const k=helpKey(),h=HELP[k];const bt=$('#hi');if(bt)bt.hidden=
  if(!h||(seen&&HOPEN!==k)){hb.innerHTML='';return}
  const ik=(k.startsWith('lt-')?'lucrari':k==='mat'||k.startsWith('stoc')?'stoc':k==='dof'?'oferte':k==='documente'?'incarca':k);hb.innerHTML=`<div class="hbg" data-a="help-x"></div><div class="hbub" role="dialog" aria-modal="true" aria-label="${esc(h[0])}"><button class="hx" data-a="help-x" aria-label="Închide">✕</button><div class="hic">${ico(ik)}</div><b>${esc(h[0])}</b><p>${esc(h[1])}</p><button class="hok" data-a="help-x">Am înțeles</button><span class="hm2">Oricând îl redeschizi din butonul <i>i</i> de sus.</span></div>`;return;
  const r=bt.getBoundingClientRect(),b=hb.firstChild;const bw=b.offsetWidth;const rt=Math.max(8,Math.min(innerWidth-r.right-2,innerWidth-bw-8));b.style.top=(r.bottom+12)+'px';b.style.right=rt+'px';b.querySelector('.tail').style.right=Math.max(10,innerWidth-r.right-rt+r.width/2-7)+'px'}
-const V={receptii:vReceptii,notite:vNotite,calc:vCalc,devize:vDevize,oferte:vOferte,acasa:vAcasa,lucrari:vLucrari,documente:vDocumente,stoc:vStoc,clienti:vClienti,rapoarte:vRapoarte,borderou:vBorderou,contracte:vContracte,setari:vSetari};
+// ---- Debitare: plăci (PAL, MDF, sticlă, tablă) și bare (țevi, profile, lemn) — calcul pe dispozitiv, fără internet ----
+let DT='placa',DBX=null,DBR=null,DBST=false;
+const DBDEF={placa:()=>({kind:'dbt',id:null,tip:'placa',nume:'',mat:'PAL 18 mm',L:2800,l:2070,gros:18,buc:'',pret:'',kerf:4,marg:10,fibra:false,pretCant:'',piese:[{n:'',w:'',h:'',q:1,rot:true,cL:0,cl:0}]}),
+ bara:()=>({kind:'dbt',id:null,tip:'bara',nume:'',mat:'Profil / țeavă',L:6000,buc:'',pret:'',kerf:3,cap:0,piese:[{n:'',w:'',q:1}]})};
+function dbCur(){if(!DBX)DBX={placa:DBDEF.placa(),bara:DBDEF.bara()};return DBX[DT]}
+const dbf2=v=>(+v||0).toLocaleString('ro-RO',{minimumFractionDigits:2,maximumFractionDigits:2});
+const dbn=v=>{const n=num(v);return isFinite(n)?n:0};
+const dbmm=v=>Math.round(dbn(v)*10)/10;
+function lexLess(a,b){for(let i=0;i<a.length;i++){if(a[i]<b[i]-1e-9)return true;if(a[i]>b[i]+1e-9)return false}return false}
+function shuffle(a,seed){let s=seed*9301+49297;const r=()=>{s=(s*9301+49297)%233280;return s/233280};for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+// Plăci: așezare cu tăieri drepte de la un capăt la altul (ghilotină), mai multe strategii, se păstrează cea mai bună.
+function pack2D(o){
+ const UW=o.W-2*o.t,UH=o.H-2*o.t;if(!(o.W>0&&o.H>0))return{err:'Scrie lungimea și lățimea plăcii.'};if(UW<=0||UH<=0)return{err:'Placa e prea mică după marginile de curățat.'};
+ const items=[];o.parts.forEach((p,pi)=>{for(let q=0;q<p.q;q++)items.push({pi,w:p.w,h:p.h,rot:p.rot&&p.w!==p.h})});
+ if(!items.length)return{err:'Adaugă cel puțin o piesă cu lungime, lățime și număr de bucăți.'};
+ if(items.length>1500)return{err:'Prea multe piese într-un singur calcul (maximum 1500). Împarte lista în două.'};
+ const bad=[...new Set(items.filter(it=>!((it.w<=UW&&it.h<=UH)||(it.rot&&it.h<=UW&&it.w<=UH))).map(it=>it.pi))];
+ if(bad.length)return{err:'Nu încap pe placă: '+bad.map(i=>(o.parts[i].n||('piesa '+(i+1)))+' ('+o.parts[i].w+'×'+o.parts[i].h+')').join(', ')+'. Placa utilă e '+UW+'×'+UH+' mm'+(o.anyFix?' (unele piese nu au voie să fie rotite)':'')+'.'};
+ const k=o.k;
+ function run(seq,fit,split){const sh=[];
+  for(const it of seq){let best=null;
+   const tryS=(s,frees)=>{for(let f=0;f<frees.length;f++){const F=frees[f];for(const r of(it.rot?[0,1]:[0])){const pw=r?it.h:it.w,ph=r?it.w:it.h;if(pw>F.w+1e-6||ph>F.h+1e-6)continue;const dw=F.w-pw,dh=F.h-ph;
+     const sc=fit===0?[F.w*F.h-pw*ph,Math.min(dw,dh)]:fit===1?[Math.min(dw,dh),Math.max(dw,dh)]:[Math.max(dw,dh),Math.min(dw,dh)];
+     if(!best||lexLess(sc,best.sc))best={sc,s,f,pw,ph,r}}}};
+   for(let s=0;s<sh.length;s++)tryS(s,sh[s].free);
+   if(!best){sh.push({free:[{x:o.t,y:o.t,w:UW,h:UH}],pl:[],cuts:[]});tryS(sh.length-1,sh[sh.length-1].free)}
+   const S0=sh[best.s],F=S0.free.splice(best.f,1)[0],pw=best.pw,ph=best.ph;
+   S0.pl.push({pi:it.pi,x:F.x,y:F.y,w:pw,h:ph,r:best.r});
+   const rw=F.w-pw,rh=F.h-ph,dw=rw-k,dh=rh-k;
+   let hor=split===0?rw<=rh:split===1?rw>rh:split===2;
+   if(rw<=1e-6)hor=true;if(rh<=1e-6)hor=false;
+   if(hor){if(rh>1e-6)S0.cuts.push({o:'h',x:F.x,y:F.y+ph,len:F.w,fw:F.w,fh:F.h,at:ph});if(rw>1e-6)S0.cuts.push({o:'v',x:F.x+pw,y:F.y,len:ph,fw:F.w,fh:ph,at:pw});
+    if(dh>0.5)S0.free.push({x:F.x,y:F.y+ph+k,w:F.w,h:dh});if(dw>0.5)S0.free.push({x:F.x+pw+k,y:F.y,w:dw,h:ph})}
+   else{if(rw>1e-6)S0.cuts.push({o:'v',x:F.x+pw,y:F.y,len:F.h,fw:F.w,fh:F.h,at:pw});if(rh>1e-6)S0.cuts.push({o:'h',x:F.x,y:F.y+ph,len:pw,fw:pw,fh:F.h,at:ph});
+    if(dw>0.5)S0.free.push({x:F.x+pw+k,y:F.y,w:dw,h:F.h});if(dh>0.5)S0.free.push({x:F.x,y:F.y+ph+k,w:pw,h:dh})}
+  }
+  const last=sh[sh.length-1];const lastUsed=last.pl.reduce((a,p)=>a+p.w*p.h,0);const bigFree=Math.max(0,...sh.flatMap(s=>s.free.map(f=>f.w*f.h)));
+  return{sh,score:[sh.length,lastUsed,-bigFree,sh.reduce((a,s)=>a+s.cuts.length,0)]}}
+ const A=it=>it.w*it.h,M=it=>Math.max(it.w,it.h);
+ const orders=[(a,b)=>A(b)-A(a)||M(b)-M(a),(a,b)=>M(b)-M(a)||A(b)-A(a),(a,b)=>b.w-a.w||b.h-a.h,(a,b)=>b.h-a.h||b.w-a.w,(a,b)=>(b.w+b.h)-(a.w+a.h)];
+ let best=null;const t0=Date.now();
+ const consider=seq=>{for(let fit=0;fit<3;fit++)for(let sp=0;sp<4;sp++){const r=run(seq,fit,sp);if(!best||lexLess(r.score,best.score))best=r}};
+ for(const ord of orders)consider(items.slice().sort(ord));
+ const lb=Math.ceil(items.reduce((a,it)=>a+A(it),0)/(UW*UH));
+ for(let seed=1;Date.now()-t0<450&&best.sh.length>lb||seed<6;seed++){if(Date.now()-t0>900)break;const base=items.slice().sort(orders[seed%orders.length]);const seq=base.map((it,i)=>({it,key:i+((seed*7919+i*104729)%1000)/1000*Math.max(3,items.length/4)})).sort((a,b)=>a.key-b.key).map(x=>x.it);consider(seq)}
+ const minR=o.minRest||100;
+ best.sh.forEach(s=>{s.rest=s.free.filter(f=>Math.min(f.w,f.h)>=minR).sort((a,b)=>b.w*b.h-a.w*a.h)});
+ return{sh:best.sh,UW,UH};
+}
+
+// Bare: tăiere pe lungime (first fit / best fit descrescător + încercări amestecate).
+function pack1D(o){
+ const U=o.L-2*o.t;if(!(o.L>0))return{err:'Scrie lungimea barei.'};if(U<=0)return{err:'Bara e prea scurtă după capetele de tăiat.'};
+ const items=[];o.parts.forEach((p,pi)=>{for(let q=0;q<p.q;q++)items.push({pi,w:p.w})});
+ if(!items.length)return{err:'Adaugă cel puțin o bucată cu lungime și număr de bucăți.'};
+ if(items.length>3000)return{err:'Prea multe bucăți într-un singur calcul (maximum 3000).'};
+ const bad=[...new Set(items.filter(it=>it.w>U+1e-6).map(it=>it.pi))];
+ if(bad.length)return{err:'Sunt mai lungi decât bara ('+U+' mm utili): '+bad.map(i=>(o.parts[i].n||('bucata '+(i+1)))+' ('+o.parts[i].w+' mm)').join(', ')+'.'};
+ const k=o.k;
+ function run(seq,bf){const bars=[];
+  for(const it of seq){let bi=-1,bl=Infinity;for(let i=0;i<bars.length;i++){const b=bars[i];const need=b.used+(b.p.length?k:0)+it.w;if(need<=U+1e-6){const left=U-need;if(!bf){bi=i;break}if(left<bl){bl=left;bi=i}}}
+   if(bi<0){bars.push({used:0,p:[]});bi=bars.length-1}const b=bars[bi];b.used+=(b.p.length?k:0)+it.w;b.p.push(it)}
+  const lefts=bars.map(b=>U-b.used);return{bars,score:[bars.length,-Math.max(...lefts),bars[bars.length-1].used]}}
+ let best=null;const t0=Date.now();const cons=s=>{for(const bf of[true,false]){const r=run(s,bf);if(!best||lexLess(r.score,best.score))best=r}};
+ cons(items.slice().sort((a,b)=>b.w-a.w));
+ const lb=Math.ceil(items.reduce((a,it)=>a+it.w,0)/U);
+ for(let seed=1;(Date.now()-t0<400&&best.bars.length>lb)||seed<8;seed++){if(Date.now()-t0>800)break;const s=items.slice().sort((a,b)=>b.w-a.w);const n=s.length;for(let j=0;j<Math.max(2,n/5);j++){const a=(seed*31+j*17)%n,c=(seed*13+j*7+1)%n;[s[a],s[c]]=[s[c],s[a]]}cons(s)}
+ best.bars.forEach(b=>{b.p.sort((x,y)=>y.w-x.w);const left=U-b.used;b.rest=left>k?left-k:0});
+ return{bars:best.bars,U};
+}
+
+const DBCOL=['#F8C9A8','#BFD9F2','#C9E7C2','#F3D9A0','#DCCDF2','#F2C4D4','#BFE6E0','#E7D3BD'];
+function dbCalc(){const D=dbCur();DBST=false;
+ if(D.tip==='placa'){const parts=D.piese.map(p=>({n:String(p.n||'').trim(),w:dbmm(p.w),h:dbmm(p.h),q:Math.max(0,Math.round(dbn(p.q))),rot:!D.fibra&&p.rot!==false,cL:+p.cL||0,cl:+p.cl||0})).filter(p=>p.w>0&&p.h>0&&p.q>0);
+  const R=pack2D({W:dbmm(D.L),H:dbmm(D.l),k:Math.max(0,dbmm(D.kerf)),t:Math.max(0,dbmm(D.marg)),parts,anyFix:parts.some(p=>!p.rot)});R.parts=parts;R.tip='placa';
+  if(!R.err){R.arie=parts.reduce((a,p)=>a+p.w*p.h*p.q,0)/1e6;R.ariePl=dbmm(D.L)*dbmm(D.l)/1e6;R.n=R.sh.length;R.util=R.arie/(R.n*R.ariePl)*100;R.cant=parts.reduce((a,p)=>a+p.q*(p.cL*p.w+p.cl*p.h),0)/1000;R.taieri=R.sh.reduce((a,s)=>a+s.cuts.length,0)}
+  DBR=R}
+ else{const parts=D.piese.map(p=>({n:String(p.n||'').trim(),w:dbmm(p.w),q:Math.max(0,Math.round(dbn(p.q)))})).filter(p=>p.w>0&&p.q>0);
+  const R=pack1D({L:dbmm(D.L),k:Math.max(0,dbmm(D.kerf)),t:Math.max(0,dbmm(D.cap)),parts});R.parts=parts;R.tip='bara';
+  if(!R.err){R.n=R.bars.length;R.tot=parts.reduce((a,p)=>a+p.w*p.q,0)/1000;R.util=R.tot/(R.n*dbmm(D.L)/1000)*100}
+  DBR=R}}
+function dbSheetSvg(R,s,si,D,big){const W=dbmm(D.L),H=dbmm(D.l);const vw=1000,sc=vw/W,vh=Math.max(60,H*sc);const P=R.parts;
+ const fs=Math.max(11,Math.min(22,vw/40));
+ return `<svg viewBox="-2 -2 ${vw+4} ${vh+4}" width="100%" style="display:block;max-width:${big?'100%':'720px'};background:#fff;border-radius:6px" role="img" aria-label="Placa ${si+1}"><rect x="0" y="0" width="${vw}" height="${vh}" fill="#ECEAE6" stroke="#8A8780" stroke-width="2"/>
+ ${s.rest.map(f=>`<rect x="${f.x*sc}" y="${f.y*sc}" width="${f.w*sc}" height="${f.h*sc}" fill="#DCEBD8" stroke="#7FA877" stroke-width="1" stroke-dasharray="6 4"/>${f.w*sc>70&&f.h*sc>22?`<text x="${(f.x+f.w/2)*sc}" y="${(f.y+f.h/2)*sc}" font-size="${fs*.8}" text-anchor="middle" dominant-baseline="middle" fill="#3F6B37" font-family="Arial">rest ${Math.round(f.w)}×${Math.round(f.h)}</text>`:''}`).join('')}
+ ${s.pl.map(p=>{const x=p.x*sc,y=p.y*sc,w=p.w*sc,h=p.h*sc,c=DBCOL[p.pi%DBCOL.length];const lab=(P[p.pi].n||'#'+(p.pi+1));const dims=Math.round(p.r?p.h:p.w)+'×'+Math.round(p.r?p.w:p.h)+(p.r?' ↻':'');
+  const show=w>48&&h>18,two=h>fs*2.6&&w>60;return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" stroke="#16181C" stroke-width="1.4"/>${show?`<text x="${x+w/2}" y="${y+h/2-(two?fs*.55:0)}" font-size="${fs}" text-anchor="middle" dominant-baseline="middle" font-family="Arial" font-weight="700" fill="#16181C">${esc(String(lab).slice(0,Math.max(3,Math.floor(w/(fs*.6)))))}</text>${two?`<text x="${x+w/2}" y="${y+h/2+fs*.65}" font-size="${fs*.85}" text-anchor="middle" dominant-baseline="middle" font-family="Arial" fill="#333">${dims}</text>`:''}`:''}`}).join('')}
+ </svg>`}
+function dbBarSvg(R,b,bi,D){const L=dbmm(D.L),t=dbmm(D.cap),k=dbmm(D.kerf);const vw=1000,sc=vw/L,h=46;let x=t;const P=R.parts;
+ let segs='';for(const it of b.p){const w=it.w*sc;const c=DBCOL[it.pi%DBCOL.length];segs+=`<rect x="${x*sc}" y="0" width="${w}" height="${h}" fill="${c}" stroke="#16181C" stroke-width="1.2"/>${w>34?`<text x="${x*sc+w/2}" y="${h/2}" font-size="15" text-anchor="middle" dominant-baseline="middle" font-family="Arial" font-weight="700" fill="#16181C">${Math.round(it.w)}</text>`:''}`;x+=it.w+k}
+ const restX=(t+b.used)*sc,restW=(L-t-b.used)*sc;
+ return `<svg viewBox="-2 -2 ${vw+4} ${h+4}" width="100%" style="display:block;background:#fff;border-radius:6px" role="img" aria-label="Bara ${bi+1}"><rect x="0" y="0" width="${vw}" height="${h}" fill="#ECEAE6" stroke="#8A8780" stroke-width="2"/>${segs}${restW>40?`<text x="${restX+restW/2}" y="${h/2}" font-size="14" text-anchor="middle" dominant-baseline="middle" font-family="Arial" fill="#3F6B37">rest ${Math.round(b.rest)}</text>`:''}</svg>`}
+function dbCutTxt(c,i){return `${i+1}. ${c.o==='h'?'↔':'↕'} Din bucata de ${Math.round(c.fw)}×${Math.round(c.fh)} mm, taie la <b>${Math.round(c.at)} mm</b> ${c.o==='h'?'(tăietură pe lungime)':'(tăietură pe lățime)'}`}
+function dbGroups(list,P){const g={};list.forEach(x=>{g[x.pi]=(g[x.pi]||0)+1});return Object.entries(g).map(([pi,n])=>`${esc(P[pi].n||'#'+(+pi+1))} ×${n}`).join(', ')}
+function dbCost(D,R){const pp=dbn(D.pret),pc=D.tip==='placa'?dbn(D.pretCant):0;const a=pp*R.n,b=pc*(R.cant||0);return{a,b,t:a+b}}
+function dbResHtml(D,R,forPdf){if(!R)return'';if(R.err)return `<div class="card"><p class="err" style="margin:0">${esc(R.err)}</p></div>`;
+ const disp=Math.round(dbn(D.buc)),lips=disp>0&&R.n>disp?R.n-disp:0;const C=dbCost(D,R);const L2=D.tip==='placa';
+ const stats=L2?[['Plăci necesare',R.n+(disp?' din '+disp:'')],['Folosit din plăci',f1(R.util)+'%'],['Arie piese',dbf2(R.arie)+' m²'],['Tăieturi',R.taieri],...(R.cant?[['Cant',dbf2(R.cant)+' m']]:[]),...(C.t?[['Cost material',dbf2(C.t)+' lei']]:[])]
+  :[['Bare necesare',R.n+(disp?' din '+disp:'')],['Folosit din bare',f1(R.util)+'%'],['Lungime totală bucăți',dbf2(R.tot)+' m'],...(C.t?[['Cost material',dbf2(C.t)+' lei']]:[])];
+ const st=`<div class="dbst">${stats.map(([t,v])=>`<div><span class="m">${t}</span><b>${v}</b></div>`).join('')}</div>${lips?`<p class="err" style="margin:8px 0 0">Ai ${disp} ${L2?'plăci':'bare'}. Îți mai trebuie ${lips}.</p>`:''}`;
+ let body='';
+ if(L2)body=R.sh.map((s,i)=>`<div class="dbsh"><div class="row" style="justify-content:space-between;align-items:baseline;margin-bottom:6px"><b>Placa ${i+1}${R.n>1?' din '+R.n:''}</b><span class="m">${dbGroups(s.pl,R.parts)}</span></div>${dbSheetSvg(R,s,i,D,forPdf)}${s.rest.length?`<p class="m" style="margin:6px 0 0">Resturi refolosibile: ${s.rest.slice(0,6).map(f=>Math.round(f.w)+'×'+Math.round(f.h)).join(', ')} mm</p>`:''}
+  ${forPdf?`<div class="dbcuts">${dbmm(D.marg)>0?`<div>0. Curăță marginile: ${dbmm(D.marg)} mm pe fiecare latură</div>`:''}${s.cuts.map((c,j)=>`<div>${dbCutTxt(c,j)}</div>`).join('')}</div>`:`<details style="margin-top:6px"><summary>Ordinea tăierilor (${s.cuts.length})</summary><div class="dbcuts">${dbmm(D.marg)>0?`<div>0. Curăță marginile: ${dbmm(D.marg)} mm pe fiecare latură</div>`:''}${s.cuts.map((c,j)=>`<div>${dbCutTxt(c,j)}</div>`).join('')}</div></details>`}</div>`).join('');
+ else body=R.bars.map((b,i)=>`<div class="dbsh"><div class="row" style="justify-content:space-between;align-items:baseline;margin-bottom:6px"><b>Bara ${i+1}</b><span class="m">${b.p.map(x=>Math.round(x.w)).join(' + ')} mm${b.rest?' · rest '+Math.round(b.rest)+' mm':''}</span></div>${dbBarSvg(R,b,i,D)}</div>`).join('');
+ const leg=`<p class="m" style="margin:8px 0 0">Calculul ține cont de pânză (${dbmm(D.kerf)} mm la fiecare tăietură)${L2?` și de marginea de curățat (${dbmm(D.marg)} mm)${D.fibra?'; piesele nu sunt rotite (fibră/desen)':'; ↻ = piesă rotită'}`:dbmm(D.cap)?` și de capetele tăiate (${dbmm(D.cap)} mm la fiecare capăt)`:''}. Verifică măsurile înainte de tăiere.</p>`;
+ return forPdf?`${st}${body}${leg}`:`<div class="card" id="db-res"><div class="row" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2 style="margin:0">Rezultat</h2><div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" data-a="db-pdf">PDF / Excel</button><button class="btn sm" data-a="db-luc">Pune în deviz</button></div></div>${DBST?'<p class="hint" style="margin:6px 0 0"><b>Ai schimbat datele.</b> Apasă „Calculează” ca să refaci planul.</p>':''}<div style="margin-top:10px">${st}</div>${body}${leg}</div>`}
+function vDebitare(){const D=dbCur();const L2=D.tip==='placa';const sv=S.dbt.slice().sort((a,b)=>(b.data||'').localeCompare(a.data||''));
+ const inp=(p,lab,ph,w)=>`<label${w?` style="grid-column:span ${w}"`:''}>${lab}<input data-db="${p}" inputmode="decimal" value="${esc(D[p]??'')}"${ph?` placeholder="${ph}"`:''}></label>`;
+ const rows=D.piese.map((p,i)=>L2?`<div class="dbrow"><input data-db="piese.${i}.n" value="${esc(p.n||'')}" placeholder="ex. Lateral" aria-label="Denumire piesa ${i+1}"><input data-db="piese.${i}.w" inputmode="decimal" value="${esc(p.w??'')}" placeholder="Lungime" aria-label="Lungime"><input data-db="piese.${i}.h" inputmode="decimal" value="${esc(p.h??'')}" placeholder="Lățime" aria-label="Lățime"><input data-db="piese.${i}.q" inputmode="numeric" value="${esc(p.q??'')}" aria-label="Bucăți"><label class="dbck" title="Se poate roti"><input type="checkbox" data-db="piese.${i}.rot" ${p.rot!==false&&!D.fibra?'checked':''} ${D.fibra?'disabled':''}>↻</label><select data-db="piese.${i}.cL" aria-label="Cant pe lungime">${[0,1,2].map(v=>`<option value="${v}" ${+p.cL===v?'selected':''}>${v}</option>`).join('')}</select><select data-db="piese.${i}.cl" aria-label="Cant pe lățime">${[0,1,2].map(v=>`<option value="${v}" ${+p.cl===v?'selected':''}>${v}</option>`).join('')}</select><button class="btn sm ghost danger" data-a="db-del" data-i="${i}" aria-label="Șterge piesa">✕</button></div>`
+  :`<div class="dbrow b"><input data-db="piese.${i}.n" value="${esc(p.n||'')}" placeholder="ex. Montant" aria-label="Denumire bucata ${i+1}"><input data-db="piese.${i}.w" inputmode="decimal" value="${esc(p.w??'')}" placeholder="Lungime" aria-label="Lungime"><input data-db="piese.${i}.q" inputmode="numeric" value="${esc(p.q??'')}" aria-label="Bucăți"><button class="btn sm ghost danger" data-a="db-del" data-i="${i}" aria-label="Șterge bucata">✕</button></div>`).join('');
+ return `<div class="head"><div><h1>Debitare</h1><div class="m">Plan de tăiere cu rest cât mai mic, cu pânza luată în calcul</div></div><button class="btn sm" data-a="db-new">Nou</button></div>
+ <div class="tabs">${[['placa','Plăci (PAL, MDF, sticlă)'],['bara','Bare și profile']].map(([k,t])=>`<button class="${DT===k?'on':''}" data-a="db-tab" data-k="${k}">${t}</button>`).join('')}</div>
+ <div class="split2"><div><div class="card"><h2>${L2?'Placa':'Bara'}</h2><div class="dbg">
+ <label style="grid-column:span 2">Material<input data-db="mat" value="${esc(D.mat||'')}" placeholder="${L2?'ex. PAL alb 18 mm':'ex. Profil CW 50, țeavă PPR 20'}"></label>
+ ${L2?inp('L','Lungime (mm)')+inp('l','Lățime (mm)')+inp('gros','Grosime (mm)')+inp('buc','Plăci disponibile','câte trebuie'):inp('L','Lungime bară (mm)')+inp('buc','Bare disponibile','câte trebuie')}
+ ${inp('kerf','Pânză (mm)')}${L2?inp('marg','Margine curățată (mm)'):inp('cap','Capăt tăiat (mm)')}
+ ${inp('pret',L2?'Preț placă (lei)':'Preț bară (lei)','opțional')}${L2?inp('pretCant','Cant (lei/m)','opțional'):''}
+ </div>${L2?`<label class="chk" style="margin-top:10px"><input type="checkbox" data-db="fibra" ${D.fibra?'checked':''}> Placa are fibră sau desen: piesele nu se rotesc</label>`:''}</div>
+ <div class="card"><h2>${L2?'Piese':'Bucăți'}</h2><div class="dbrow hd${L2?'':' b'}"><span>Denumire</span><span>Lungime</span>${L2?'<span>Lățime</span>':''}<span>Buc.</span>${L2?'<span title="Se poate roti">↻</span><span title="Câte laturi lungi au cant">Cant L</span><span title="Câte laturi scurte au cant">Cant l</span>':''}<span></span></div>${rows}
+ <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn sm" data-a="db-add">+ ${L2?'Piesă':'Bucată'}</button><button class="btn pri" data-a="db-calc">Calculează</button><button class="btn sm ghost" data-a="db-save">Salvează</button></div>
+ ${L2?'<p class="hint" style="margin-top:8px">Lungimea piesei e pe lungimea plăcii (pe fibră). „Cant L / Cant l”: pe câte laturi lungi / scurte pui cant (0, 1 sau 2).</p>':''}</div></div>
+ <div>${dbResHtml(D,DBR&&DBR.tip===D.tip?DBR:null)}
+ ${sv.length?`<div class="card"><h2>Debitări salvate</h2>${sv.map(d=>`<div class="it"><div class="click" data-a="db-open" data-i="${esc(d.id)}"><div class="t">${esc(d.nume||d.mat||'Debitare')}</div><div class="m">${d.tip==='placa'?'Plăci':'Bare'} · ${d.piese.length} rânduri · ${fd(d.data)}</div></div><button class="btn sm ghost danger" data-a="db-rm" data-i="${esc(d.id)}">Șterge</button></div>`).join('')}</div>`:''}</div></div>`}
+function xDebitare(D,R){const L2=D.tip==='placa';const rows=[['PLAN DE DEBITARE'],[D.mat||''],[],L2?['Placă (mm)',dbmm(D.L)+' × '+dbmm(D.l)+' × '+dbmm(D.gros)]:['Bară (mm)',dbmm(D.L)],['Pânză (mm)',dbmm(D.kerf)],[L2?'Plăci necesare':'Bare necesare',R.n],['Folosit (%)',r2(R.util)],...(L2&&R.cant?[['Cant (m)',r2(R.cant)]]:[]),[],L2?['Piesă','Lungime','Lățime','Buc.','Cant L','Cant l']:['Bucată','Lungime','Buc.'],
+ ...R.parts.map(p=>L2?[p.n,p.w,p.h,p.q,p.cL,p.cl]:[p.n,p.w,p.q]),[]];
+ if(L2){rows.push(['Placa','Piesă','Lungime','Lățime','X (mm)','Y (mm)','Rotită']);R.sh.forEach((s,i)=>s.pl.forEach(p=>rows.push([i+1,R.parts[p.pi].n||'#'+(p.pi+1),p.r?p.h:p.w,p.r?p.w:p.h,Math.round(p.x),Math.round(p.y),p.r?'da':''])))}
+ else{rows.push(['Bara','Bucăți (mm)','Rest (mm)']);R.bars.forEach((b,i)=>rows.push([i+1,b.p.map(x=>x.w).join(' + '),Math.round(b.rest)]))}
+ return['Debitare',rows,[22,16,12,10,10,10,8]]}
+
+const V={debitare:vDebitare,receptii:vReceptii,notite:vNotite,calc:vCalc,devize:vDevize,oferte:vOferte,acasa:vAcasa,lucrari:vLucrari,documente:vDocumente,stoc:vStoc,clienti:vClienti,rapoarte:vRapoarte,borderou:vBorderou,contracte:vContracte,setari:vSetari};
 function render(){thmIcon();document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));{const nb=$('#nav-br');if(nb)nb.style.display=modBr()?'':'none'}$('#mode').textContent=mode==='cont'?'Salvat în cont':mode==='local'?'Doar pe acest dispozitiv':'Se încarcă…';
  if(!ready)return;const y=window.scrollY;const showBack=view!=='acasa'||onbEdit||PV;const sq=!PV&&!cur&&!SV&&!FD&&!DD&&!MD&&!CD&&SQ[view];const lt=!PV&&cur?.t==='luc'&&view==='lucrari';$('#view').innerHTML=(SA?`<div class="demobar">Versiune demo · datele rămân doar pe acest dispozitiv · <a href="/">adevio.ro</a></div>`:'')+(showBack?`<div class="topbar"><button class="backtop" data-a="back" style="margin:0" aria-label="Înapoi">←<span class="${lt?'backlbl':''}"> Înapoi</span></button>${lt?lucTabs():''}${sq?`<input data-q="${sq[0]}" value="${esc(q[sq[0]])}" placeholder="${sq[1]}" type="search">`:''}</div>`:'')+(PV?vPreview():(VFEAT[view]&&!planOk(VFEAT[view])?vUpsell(VFEAT[view]):V[view]()))+`<datalist id="dl-nom">${nomen().slice(0,400).map(n=>`<option value="${esc(n.den)}">`).join('')}</datalist><datalist id="dl-jud">${Object.values(JUD).map(j=>`<option value="${j}">`).join('')}</datalist><datalist id="dl-cli">${S.cli.filter(c=>!c.arhivat).map(c=>`<option value="${esc(c.nume)}">`).join('')}</datalist>`;
  const fi=$('#f-img');if(fi)fi.onchange=()=>{const fs=[...fi.files];if(!fs.length)return;startImgs(fs)};const lgi=$('#logo-in');if(lgi)lgi.onchange=async()=>{const f=lgi.files[0];lgi.value='';if(!f)return;try{const src=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(f)});const im=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=src});const k=Math.min(1,480/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);let u=c.toDataURL('image/png');if(u.length>180000)u=c.toDataURL('image/webp',.9);if(u.length>180000||!/^data:image\/webp/.test(u)&&u.length>180000)u=c.toDataURL('image/jpeg',.88);SD.logo=u;dirty=true;render.keep=true;render();toast('Logo încărcat. Apasă „Salvează setările”.')}catch(e){toast('Nu am putut citi imaginea')}};const cmi=$('#ctm-in');if(cmi)cmi.onchange=()=>{const f=cmi.files[0];cmi.value='';if(f)ctImport(f)};const fint=$('#f-int');if(fint)fint.onchange=()=>{const fl=[...fint.files];fint.value='';if(fl.length)brReadForms(fl)};const fs=$('#f-spv');if(fs)fs.onchange=()=>fs.files[0]&&readSPV(fs.files[0]);
@@ -1233,6 +1366,7 @@ const CTX=()=>({dof:FD,luc:LD,doc:DD,mat:MD,cli:CD,set:SD,br:BD,rep:RD,ctr:CR,ct
 
 document.addEventListener('input',e=>{const el=e.target;if(el.dataset.q!==undefined){q[el.dataset.q]=el.value;const p=el.selectionStart;render();const n=$(`[data-q="${el.dataset.q}"]`);if(n){n.focus();try{n.setSelectionRange(p,p)}catch(_){}}return}
  if(el.dataset.rf!==undefined){RF[el.dataset.rf]=el.value;render.keep=true;render();return}if(el.dataset.off!==undefined){OFF[el.dataset.off]=el.value;return}if(el.id==='cx'){calcUp();return}
+ if(el.dataset.db!==undefined){const D=dbCur();const f=el.dataset.db;setPath(D,f,el.type==='checkbox'?el.checked:el.value);if(DBR&&!DBST){DBST=true;const r=$('#db-res');if(r&&!r.querySelector('.dbstale')){const p=document.createElement('p');p.className='hint dbstale';p.style.margin='6px 0 0';p.innerHTML='<b>Ai schimbat datele.</b> Apasă „Calculează” ca să refaci planul.';r.insertBefore(p,r.children[1]||null)}}if(f==='fibra'){render.keep=true;render()}return}
  if(el.dataset.cv!==undefined){CV[el.dataset.cv]=el.value;if(el.dataset.cv==='sh'||el.dataset.cv==='u'){render.keep=true;render()}else{if($('#sv-out'))$('#sv-out').innerHTML=svOut();if($('#sc-out'))$('#sc-out').innerHTML=scOut()}return}
  const ctx=el.closest('[data-ctx]')?.dataset.ctx;const T=CTX()[ctx];if(!T)return;
  if(el.dataset.tile){const k=el.dataset.tile;T.tiles=el.checked?[...T.tiles.filter(x=>x!==k),k]:T.tiles.filter(x=>x!==k);return}
@@ -1469,6 +1603,24 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  case'lot':{const de=$('#lot-de').value,pa=$('#lot-pana').value;const L=S.luc.filter(x=>x.deviz?.nr&&x.status!=='anulata'&&x.deviz.data>=de&&x.deviz.data<=pa);if(!L.length){toast('Niciun deviz în perioada aleasă');break}await pdf(shell('Devize',L.map((x,i)=>`<div class="${i<L.length-1?'pg':''}">${docDeviz(x)}</div>`).join('')),`Devize-${de}-${pa}`,false,'Devize',()=>L.map(xDeviz));break}
  case'xls-all':xlsAll();break;
  case'ct':CT=b.dataset.k;render();break;
+ case'db-tab':DT=b.dataset.k;render();break;
+ case'db-add':{const D=dbCur();const l=D.piese.at(-1)||{};D.piese.push(D.tip==='placa'?{n:'',w:'',h:'',q:1,rot:l.rot!==false,cL:l.cL||0,cl:l.cl||0}:{n:'',w:'',q:1});render.keep=true;render();setTimeout(()=>{const x=document.querySelectorAll('[data-db$=".n"]');x[x.length-1]?.focus()},30);break}
+ case'db-del':{const D=dbCur();D.piese.splice(+b.dataset.i,1);if(!D.piese.length)D.piese.push(D.tip==='placa'?{n:'',w:'',h:'',q:1,rot:true,cL:0,cl:0}:{n:'',w:'',q:1});render.keep=true;render();break}
+ case'db-calc':{toast('Calculez…');await new Promise(r=>setTimeout(r,30));dbCalc();render.keep=true;render();setTimeout(()=>{const r=$('#db-res');if(r&&innerWidth<900)r.scrollIntoView({behavior:'smooth',block:'start'})},60);break}
+ case'db-new':{if(!confirm('Începi o debitare nouă? Datele nesalvate de pe acest tab se pierd.'))break;dbCur();DBX[DT]=DBDEF[DT]();DBR=null;render();break}
+ case'db-save':{const D=dbCur();const nm=prompt('Numele debitării (ex. Dulap bucătărie Popescu):',D.nume||D.mat||'');if(nm===null)break;D.nume=nm.trim();if(!D.id)D.id=nid('dbt');D.data=today();const c=clone(D);const i=S.dbt.findIndex(x=>x.id===c.id);if(i>=0)S.dbt[i]=c;else S.dbt.push(c);await put(c);toast('Debitarea a fost salvată');render.keep=true;render();break}
+ case'db-open':{const d=S.dbt.find(x=>x.id===b.dataset.i);if(!d)break;dbCur();DT=d.tip;DBX[DT]=clone(d);dbCalc();render();window.scrollTo(0,0);break}
+ case'db-rm':{const d=S.dbt.find(x=>x.id===b.dataset.i);if(!d||!confirm('Ștergi debitarea „'+(d.nume||d.mat)+'”?'))break;S.dbt=S.dbt.filter(x=>x!==d);await del(d.id);if(DBX&&DBX[d.tip]&&DBX[d.tip].id===d.id)DBX[d.tip].id=null;render.keep=true;render();break}
+ case'db-pdf':{const D=dbCur();if(!DBR||DBR.err)break;const L2=D.tip==='placa';const R=DBR;
+  const tab=L2?`<table><tr><th>Piesă</th><th>Lungime</th><th>Lățime</th><th>Buc.</th><th>Cant L</th><th>Cant l</th></tr>${R.parts.map(p=>`<tr><td>${esc(p.n||'—')}</td><td>${p.w}</td><td>${p.h}</td><td>${p.q}</td><td>${p.cL}</td><td>${p.cl}</td></tr>`).join('')}</table>`:`<table><tr><th>Bucată</th><th>Lungime</th><th>Buc.</th></tr>${R.parts.map(p=>`<tr><td>${esc(p.n||'—')}</td><td>${p.w}</td><td>${p.q}</td></tr>`).join('')}</table>`;
+  const html=shell('Plan de debitare',`<p>${esc(S.set.nume||'')}</p><h1>PLAN DE DEBITARE</h1><p style="text-align:center">${esc(D.mat||'')} · ${L2?'placă '+dbmm(D.L)+' × '+dbmm(D.l)+' × '+dbmm(D.gros)+' mm':'bară '+dbmm(D.L)+' mm'} · pânză ${dbmm(D.kerf)} mm${D.nume?' · '+esc(D.nume):''}</p>${tab}<div class="dbpdf">${dbResHtml(D,R,true)}</div>`);
+  preview(html,'Debitare-'+(D.nume||D.mat||'plan').replace(/[^\p{L}\p{N}]+/gu,'-'),false,'Plan de debitare '+(D.nume||D.mat||''),()=>[xDebitare(D,R)]);break}
+ case'db-luc':{const D=dbCur();if(!DBR||DBR.err)break;const Ls=S.luc.slice().sort((a,b)=>(b.upd||b.data||'').localeCompare(a.upd||a.data||'')).slice(0,15);if(!Ls.length){toast('Nu ai încă nicio lucrare.');break}
+  modal(`<h2>Pune în devizul lucrării</h2><p class="hint">Se adaugă ca materiale: ${DBR.n} × ${D.tip==='placa'?'placă':'bară'} ${esc(D.mat||'')}${D.tip==='placa'&&DBR.cant?' și '+dbf2(DBR.cant)+' m de cant':''}.</p>${Ls.map(L=>`<div class="it"><div><div class="t">${esc(L.titlu||'Lucrare')}</div><div class="m">${esc(L.client?.nume||'')}</div></div><button class="btn sm pri" data-a="db-luc-ok" data-i="${esc(L.id)}">Adaugă</button></div>`).join('')}<div class="row" style="margin-top:10px"><button class="btn" data-a="modal-x">Renunță</button></div>`);break}
+ case'db-luc-ok':{const D=dbCur();const L=byId('luc',b.dataset.i);if(!L||!DBR||DBR.err)break;L.deviz=L.deviz||{};L.deviz.manual=L.deviz.manual||[];const tv=S.set.tva;
+  if(D.tip==='placa'){L.deviz.manual.push({den:(D.mat||'Placă')+' '+dbmm(D.L)+'×'+dbmm(D.l)+' mm',um:'buc',cant:DBR.n,pu:D.pret?r2(dbn(D.pret)):'',tva:tv});if(DBR.cant)L.deviz.manual.push({den:'Cant '+(D.mat||''),um:'m',cant:r2(DBR.cant),pu:D.pretCant?r2(dbn(D.pretCant)):'',tva:tv})}
+  else L.deviz.manual.push({den:(D.mat||'Bară')+' '+dbmm(D.L)+' mm',um:'buc',cant:DBR.n,pu:D.pret?r2(dbn(D.pret)):'',tva:tv});
+  await put(L);$('#modal').classList.remove('on');toast('Adăugat în devizul lucrării „'+(L.titlu||'')+'”');break}
  case'sc-alt':{const n=+b.dataset.n;CV.h=String(r2(num(CV.H)/n));render.keep=true;render();break}
  case'sc-auto':CV.h='';render.keep=true;render();break;
  case'sc-pdf':{const R=scaraCalc();if(!R)break;const r=R.best;preview(shell('Calcul scară',`<p>${esc(S.set.nume||'')}</p><h1>CALCUL SCARĂ DREAPTĂ</h1><p style="text-align:center">Înălțime de urcat ${f1(num(CV.H))} cm${num(CV.L)?' · lungime disponibilă '+f1(num(CV.L))+' cm':''}${num(CV.W)?' · lățime '+f1(num(CV.W))+' cm':''} · placă ${f1(num(CV.t))} cm</p><table>${scRows(r).map(([k,v])=>`<tr><td>${k}</td><td class="n"><b>${v}</b></td></tr>`).join('')}</table><br>${scaraSVG(r)}`),'Calcul-scara',false,'Calcul scară');break}
