@@ -55,6 +55,10 @@ section{padding:44px 0}
 .band .w{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;color:var(--mute);font-size:14px}.band b{color:var(--ink)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .two.inst{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.chip i{position:relative;box-shadow:0 0 0 1px rgba(255,160,90,.45),0 0 16px 2px rgba(242,107,29,.6),0 10px 28px -4px rgba(242,107,29,.85);animation:chipGlow 3.2s ease-in-out infinite}
+.chip.c6 i,.chip.c2 i{animation-delay:-1.6s}.chip.c1 i,.chip.c3 i{animation-delay:-.8s}
+@keyframes chipGlow{0%,100%{box-shadow:0 0 0 1px rgba(255,160,90,.4),0 0 14px 1px rgba(242,107,29,.5),0 10px 26px -6px rgba(242,107,29,.75)}50%{box-shadow:0 0 0 1px rgba(255,180,110,.65),0 0 26px 6px rgba(242,107,29,.75),0 12px 36px -2px rgba(242,107,29,1)}}
+@media (prefers-reduced-motion:reduce){.chip i{animation:none}}
 .inst ol{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:14px}.inst li{margin:3px 0}.inst h3{font-size:16px}
 .price{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
 .pc{background:var(--ink);color:#F4F4F2;border-radius:14px;padding:22px}
