@@ -361,7 +361,7 @@ const byId=(k,id)=>S[k].find(x=>x.id===id);
 
 
 /* ---------- AI prin serverul adevio.ro (cheia stă pe server; până la lansare cere codul de test) ---------- */
-const APPV='6.39';
+const APPV='6.40';
 const SRVAI={async json(prompt,o={}){try{return await SRVAI._json(prompt,o)}catch(e){if(e.msg)throw e;const x=new Error();x.msg='Eroare la trimitere ['+APPV+']: '+(e.name||'')+' '+String(e.message||e).slice(0,140);throw x}},async _json(prompt,o={}){let code='';try{code=localStorage.getItem('adevio.cod')||''}catch(e){}
  if(!code){code=(window.prompt('Codul Adevio (din e-mailul primit) sau codul de test. Îl pui o singură dată pe acest dispozitiv:')||'').trim().toUpperCase();if(!code)throw new Error('Fără cod Adevio');try{localStorage.setItem('adevio.cod',code)}catch(e){}}
  const images=[];for(const f of (o.images||[])){const u=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(f)});const m=/^data:([^;]+);base64,(.*)$/.exec(u);if(m)images.push({media_type:m[1],data:m[2]})}
@@ -1613,7 +1613,7 @@ stoc:['Stoc rămas','Materialele rămase de la lucrări sau cumpărate pe stoc. 
 receptii:['Note de recepție','Se fac singure pentru fiecare bon sau factură. Alegi luna sau lucrarea, apoi le salvezi PDF, Excel sau le trimiți pe WhatsApp și e-mail.'],
 rapoarte:['Rapoarte','Rapoarte gata făcute (lunar, cheltuieli, profit, stoc), devize tipărite în lot și exportul pentru contabil.'],
 clienti:['Clienți','Clienții se adaugă singuri când faci o lucrare. Aici le vezi datele, lucrările și valoarea lor.'],
-calc:['Calculator','Calculator simplu, suprafețe și volume, și cotele unei scări. Doar dimensiuni, fără prețuri.'],
+calc:['Calculator','Calculator simplu, suprafețe și volume, cotele unei scări și învelitoarea acoperișului (tablă sau țiglă). Doar dimensiuni și cantități, fără prețuri.'],
 documente:['Bonuri și facturi','Toate bonurile și facturile încărcate. Fiecare intră într-o lucrare sau în stoc și primește notă de recepție.'],
 'lt-deviz':['Devizul lucrării','Bifezi ce apare: materiale, manoperă, deplasare. Materialele le pui automat din poza sau PDF-ul bonului ori facturii, sau manual (+ Rând, + Din stoc, + Șablon). Ce rămâne muți în stoc cu ↩.'],
 'lt-oferta':['Oferta lucrării','Scrii un rând sus și apare imediat în ofertă. Alegi valoare pe rând sau doar total, valabilitatea și graficul de plăți.'],
@@ -1775,6 +1775,8 @@ function totopUI(){const b=document.getElementById('totop');if(!b)return;const a
 addEventListener('scroll',totopUI,{passive:true});
 document.addEventListener('click',e=>{if(!DVS)return;const t=e.target;if(!t||!t.closest||t.closest('#dvs-pan')||t.closest('[data-a="dv-stoc-t"]')||t.closest('#modal'))return;DVS=false;const act=t.closest('[data-a]');setTimeout(()=>{if(!DVS&&document.getElementById('dvs-pan')){render.keep=true;render()}},act?60:0)},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&DVS){DVS=false;render.keep=true;render()}});
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.ac!=null&&t.dataset.ac){AC[t.dataset.ac]=t.value;const o=$('#ac-out');if(o)o.innerHTML=acOut()}},true);
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.tagName==='SELECT'&&t.dataset.ac){AC[t.dataset.ac]=t.value;if(t.dataset.ac==='tip'&&t.value==='4'&&AC.pier==='10')AC.pier='15';render.keep=true;render()}},true);
 document.addEventListener('input',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.lf&&LF[view]){LF[view][t.dataset.lf]=t.value;const r=$('#lres');if(r)r.innerHTML=lfRes(view)}},true);
 document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.lf&&LF[view]){LF[view][t.dataset.lf]=t.value;const r=$('#lres');if(r)r.innerHTML=lfRes(view)}if(t&&t.type==='checkbox'){const l=t.closest('.tog');if(l)l.classList.toggle('on',t.checked)}},true);
 const V={facturi:()=>vLista('facturi'),ldev:()=>vLista('ldev'),lctr:()=>vLista('lctr'),materiale:vMateriale,electric:vElectric,calendar:vCalendar,debitare:vDebitare,receptii:vReceptii,notite:vNotite,calc:vCalc,devize:vDevize,oferte:vOferte,acasa:vAcasa,lucrari:vLucrari,documente:vDocumente,stoc:vStoc,clienti:vClienti,rapoarte:vRapoarte,borderou:vBorderou,contracte:vContracte,setari:vSetari};
@@ -2118,7 +2120,7 @@ async function restore(f){try{const j=JSON.parse(await f.text());if(j.app!=='dev
 /* ---------- calculator ---------- */
 const SH={drept:['Suprafață dreptunghi',[['a','Lungime'],['b','Lățime']]],camera:['Cameră: pardoseală și pereți',[['a','Lungime'],['b','Lățime'],['c','Înălțime'],['d','Uși + ferestre de scăzut (m²)']]],cerc:['Suprafață cerc',[['a','Diametru']]],tri:['Suprafață triunghi',[['a','Bază'],['b','Înălțime']]],paral:['Volum (placă, săpătură, cutie)',[['a','Lungime'],['b','Lățime'],['c','Înălțime / grosime']]],cil:['Volum cilindru (rezervor, boiler, țeavă)',[['a','Diametru'],['b','Înălțime / lungime']]]};
 const f3=v=>isFinite(v)?v.toLocaleString('ro-RO',{maximumFractionDigits:3}):'—',f1=v=>isFinite(v)?v.toLocaleString('ro-RO',{maximumFractionDigits:1}):'—';
-function vCalc(){return `<div class="head"><h1>Calculator</h1></div><div class="tabs">${[['calc','Calculator'],['sv','Suprafețe și volume'],['scara','Scări']].map(([k,t])=>`<button class="${CT===k?'on':''}" data-a="ct" data-k="${k}">${t}</button>`).join('')}</div>${CT==='calc'?calcBasic():CT==='sv'?calcSV():calcScara()}`}
+function vCalc(){return `<div class="head"><h1>Calculator</h1></div><div class="tabs">${[['calc','Calculator'],['sv','Suprafețe și volume'],['scara','Scări'],['acop','Acoperiș']].map(([k,t])=>`<button class="${CT===k?'on':''}" data-a="ct" data-k="${k}">${t}</button>`).join('')}</div>${CT==='calc'?calcBasic():CT==='sv'?calcSV():CT==='acop'?calcAcop():calcScara()}`}
 function calcBasic(){return `<div class="card cbox"><input id="cx" inputmode="decimal" placeholder="ex. 12*3,5+20%" autocomplete="off"><p id="cr" class="cres"></p><div class="calc">${['7','8','9','/','4','5','6','*','1','2','3','-','0',',','%','+','(',')','⌫','C'].map(k=>`<button class="btn" data-ck="${k}">${k}</button>`).join('')}<button class="btn pri wide" data-ck="=">=</button></div><p class="hint" style="margin-top:8px">„1500+19%” adună 19% la 1500. Pe laptop poți tasta direct și apăsa Enter.</p></div>`}
 function calcUp(){const x=$('#cx'),r=$('#cr');if(!x||!r)return;const v=evalc(x.value);r.textContent=v===null?'':'= '+v.toLocaleString('ro-RO',{maximumFractionDigits:4})}
 function calcSV(){const sh=SH[CV.sh]||SH.drept;return `<div class="split2"><div class="card"><label>Ce calculezi<select data-cv="sh">${Object.entries(SH).map(([k,v])=>`<option value="${k}" ${CV.sh===k?'selected':''}>${v[0]}</option>`).join('')}</select></label>
@@ -2130,6 +2132,33 @@ function svOut(){const k=CV.u==='cm'?.01:1;const a=num(CV.a)*k,b=num(CV.b)*k,c=n
  case'cerc':return R([['Suprafață',Math.PI*a*a/4,'m²'],['Circumferință',Math.PI*a,'m']]);case'tri':return R([['Suprafață',a*b/2,'m²']]);
  case'paral':return R([['Volum',a*b*c,'m³'],['Suprafața bazei',a*b,'m²']]);case'cil':{const v=Math.PI*a*a/4*b;return R([['Volum',v,'m³'],['Capacitate',v*1000,'litri'],['Suprafață laterală',Math.PI*a*b,'m²']])}
  default:return R([['Suprafață',a*b,'m²'],['Perimetru',2*(a+b),'m']])}}
+
+/* ---------- Calculator: învelitoarea acoperișului (tablă, țiglă) ---------- */
+const AC={tip:'2',L:'',l:'',s:'50',ung:'30',h:'',inv:'tabla',w:'1.1',buc:'12',coma:'3',pier:'10',rul:'75'};
+const ACF=[['L','Lungimea casei (m)','ex. 12'],['l','Lățimea casei (m)','ex. 9'],['s','Streașina, cât iese peste perete (cm)','50'],['ung','Panta acoperișului (grade)','30'],['h','sau înălțimea coamei peste pereți (m)','opțional']];
+function acCalc(){const n=v=>{const x=parseFloat(String(v??'').replace(',','.'));return isFinite(x)?x:0};const L=n(AC.L),l=n(AC.l),so=n(AC.s)/100,t=AC.tip;if(!L||!l)return null;
+ const half=t==='1'?l:l/2;let th=n(AC.ung)*Math.PI/180;if(n(AC.h)>0)th=Math.atan(n(AC.h)/half);if(!(th>0&&th<Math.PI/2.1))return{err:'Scrie o pantă între 1 și 85 de grade.'};
+ const a=L+2*so,b=l+2*so,run=t==='1'?b:b/2,cos=Math.cos(th),tan=Math.tan(th),raf=run/cos,area=a*b/cos,rise=half*tan;
+ const coama=t==='2'?a:t==='4'?Math.max(a-b,0):0,hb=(b/2)*tan,much=t==='4'?4*Math.sqrt(hb*hb+2*(b/2)*(b/2)):0,jg=t==='1'?a:t==='2'?2*a:2*(a+b),front=t==='4'?0:l*rise;
+ const p=n(AC.pier)/100,ar=area*(1+p),fol=area*1.1,R={th:th*180/Math.PI,rise,raf,area,ar,coama,much,jg,front,fol,rul:Math.ceil(fol/(n(AC.rul)||75)),t};
+ if(AC.inv==='tigla'){R.tig=Math.ceil(area*(1+p)*(n(AC.buc)||12));R.tc=Math.ceil((coama+much)*(n(AC.coma)||3))}
+ else{const w=n(AC.w)||1.1;R.w=w;if(t!=='4'){const per=Math.ceil(a/w),ln=Math.ceil((raf+0.05)*20)/20;R.foi=per*(t==='2'?2:1);R.lf=ln}}
+ return R}
+function acOut(){const R=acCalc();if(!R)return '<p class="empty">Scrie lungimea și lățimea casei.</p>';if(R.err)return `<p class="err">${esc(R.err)}</p>`;
+ const f=(v,d=2)=>v.toLocaleString('ro-RO',{minimumFractionDigits:d,maximumFractionDigits:d});const row=(a,b,c)=>`<div class="elr${c?' '+c:''}"><span>${a}</span><b>${b}</b></div>`;
+ return row('Panta',f(R.th,1)+'°')+row('Înălțimea coamei (peste pereți)',f(R.rise)+' m')+row('Lungime pe pantă (cu streașina)',f(R.raf)+' m')+row('Suprafața acoperișului',f(R.area)+' m²','big')+row('Cu '+(parseFloat(AC.pier)||0)+'% pierderi',f(R.ar)+' m²')+
+ (AC.inv==='tigla'?row('Țiglă',R.tig+' buc','big')+row('Țiglă de coamă',R.tc+' buc'):(R.foi?row(AC.inv==='cutata'?'Tablă cutată':'Tablă (țiglă metalică)',R.foi+' foi de '+f(R.lf)+' m','big')+row('Lățimea utilă a foii',f(R.w)+' m'):row(AC.inv==='cutata'?'Tablă cutată':'Tablă (țiglă metalică)',f(R.ar)+' m²','big')))+
+ (R.coama?row('Coamă',f(R.coama)+' m'):'')+(R.much?row('Muchii (coame înclinate)',f(R.much)+' m'):'')+row('Jgheab (lungimea streșinilor de jos)',f(R.jg)+' m')+(R.front?row(R.t==='1'?'Pereți laterali triunghiulari':'Frontoane (cele două capete)',f(R.front)+' m²'):'')+row('Folie anticondens (+10% suprapunere)',f(R.fol)+' m² · '+R.rul+' role')+
+ `<p class="hint" style="margin-top:8px">${R.t==='4'&&AC.inv!=='tigla'?'La patru ape foile se taie pe muchii; cere de la furnizor lista exactă de foi după schiță. ':''}Calcul pentru pante egale pe toate laturile. Valorile sunt orientative; verifică datele tehnice ale învelitorii alese.</p>`}
+function calcAcop(){const sel=(k,o)=>`<select data-ac="${k}">${o.map(([v,t])=>`<option value="${v}" ${AC[k]===v?'selected':''}>${t}</option>`).join('')}</select>`;
+ return `<div class="split2"><div class="card"><h2>Învelitoarea acoperișului</h2><p class="hint" style="margin-bottom:6px">Pentru tablă sau țiglă: suprafața de acoperit și cantitățile, fără structura de lemn.</p>
+ <div class="dbg"><label style="grid-column:1/-1">Forma acoperișului${sel('tip',[['1','O apă'],['2','Două ape'],['4','Patru ape']])}</label>${ACF.map(([k,t,ph])=>`<label>${t}<input data-ac="${k}" inputmode="decimal" value="${esc(AC[k])}" placeholder="${ph}"></label>`).join('')}
+ <label style="grid-column:1/-1">Învelitoare${sel('inv',[['tabla','Tablă (țiglă metalică)'],['cutata','Tablă cutată'],['tigla','Țiglă ceramică sau de beton']])}</label>
+ ${AC.inv==='tigla'?`<label>Țigle pe m²<input data-ac="buc" inputmode="decimal" value="${esc(AC.buc)}"></label><label>Țigle de coamă pe metru<input data-ac="coma" inputmode="decimal" value="${esc(AC.coma)}"></label>`:`<label>Lățimea utilă a foii (m)<input data-ac="w" inputmode="decimal" value="${esc(AC.w)}"></label>`}
+ <label>Pierderi (%)<input data-ac="pier" inputmode="decimal" value="${esc(AC.pier)}"></label><label>Folie: m² într-o rolă<input data-ac="rul" inputmode="decimal" value="${esc(AC.rul)}"></label></div>
+ <p class="hint" style="margin-top:8px">Țigle pe m², lățimea utilă a foii și m² dintr-o rolă au valori obișnuite. Le schimbi după produsul tău.</p></div>
+ <div class="card elres" style="border-top-color:var(--acc)"><h2>Rezultat</h2><div id="ac-out">${acOut()}</div></div></div>`}
+
 function calcScara(){const F=[['H','Înălțimea de urcat (de la pardoseala finită jos la cea de sus)','ex. 280'],['L','Lungimea disponibilă pe podea (opțional)','lasă gol dacă nu știi'],['W','Lățimea scării','ex. 90'],['t','Grosimea plăcii de la etaj (cu finisaj)','ex. 20'],['h','Înălțimea dorită a treptei (opțional)','automat']];
  return `<div class="split2"><div class="card"><h2>Scară dreaptă · date</h2><p class="hint" style="margin-bottom:6px">Toate valorile în centimetri.</p>${F.map(([k,t,ph])=>`<label style="margin-top:6px">${t}<input data-cv="${k}" inputmode="decimal" value="${esc(CV[k])}" placeholder="${ph}"></label>`).join('')}${CV.h?'<button class="btn sm ghost" data-a="sc-auto" style="margin-top:6px">Lasă aplicația să aleagă treapta</button>':''}</div>
  <div class="card"><h2>Cotele scării</h2><div id="sc-out">${scOut()}</div></div></div>`}
