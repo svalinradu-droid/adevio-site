@@ -74,7 +74,7 @@ export default{
    let d={};try{d=await r.json()}catch(e){}
    if(!r.ok)return J({error:'ai',status:r.status,detail:d?.error?.message||''},502);
    const text=(d.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('');
-   await P.numara(env,A);
+   try{await P.numara(env,A)}catch(e){console.log("numara",String(e))}
    return J({text,usage:d.usage||null,citiri:A.limita!=null?{...U,folosite:U.folosite+1}:null});
   }
   return env.ASSETS.fetch(req);
