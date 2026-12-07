@@ -48,13 +48,17 @@ export const getLic=(env,cod)=>env.LIC?kv.get(env,'lic:'+normCod(cod)):null;
 const putLic=(env,l)=>kv.put(env,'lic:'+l.cod,l);
 
 // Ce poate face un cod: test (COD_TEST), abonament plătit, probă. Folosit de /api/ai, /api/anaf și /api/licenta.
+const ziRo=iso=>new Date(iso).toLocaleDateString('en-CA',{timeZone:'Europe/Bucharest'}); // AAAA-LL-ZZ
+const sfZi=iso=>{const z=ziRo(iso);const t=Date.parse(z+'T23:59:59+02:00');return isNaN(t)?new Date(iso).getTime():t};
+export const oprit=l=>!!l&&(l.stare==='anulat'||!!l.anulareLa);
+export const finalAcces=l=>oprit(l)?sfZi(l.expira):new Date(l.expira).getTime()+GRATIE;
+const ziDupa=iso=>new Date(sfZi(iso)+1000).toISOString();
 export async function auth(env,code){
  const c=normCod(code);if(!c)return{ok:false,motiv:'cod'};
  if(env.COD_TEST&&c===normCod(env.COD_TEST))return{ok:true,plan:'test',limita:null};
  if(!env.LIC)return{ok:false,motiv:'cod'};
  const l=await getLic(env,c);if(!l||l.stare==='asteapta')return{ok:false,motiv:'cod'};
- const exp=new Date(l.expira).getTime();
- if(!(exp+GRATIE>Date.now()))return{ok:false,motiv:'expirat',lic:l};
+ if(!(finalAcces(l)>Date.now()))return{ok:false,motiv:'expirat',lic:l};
  if(l.stare==='blocat')return{ok:false,motiv:'cod',lic:l};
  return{ok:true,plan:l.plan,lic:l,limita:limita(l)};
 }
@@ -131,6 +135,9 @@ export const mail={
  reinnoire:(l,suma,f)=>({subiect:'Abonamentul Adevio a fost reînnoit',html:cadru('Abonament reînnoit',`<p>Am primit plata de <b>${fmtLei(suma)}</b> pentru <b>Adevio ${PLANS[l.plan].nume}</b>. Abonamentul e activ până pe <b>${fmtData(l.expira)}</b>.</p><p>Codul tău rămâne același: <b>${esc(l.cod)}</b>.</p>${linieFactura(f)}`),text:`Am primit plata de ${fmtLei(suma)} pentru Adevio ${PLANS[l.plan].nume}. Activ până pe ${fmtData(l.expira)}. Codul rămâne ${l.cod}.${f?.link?' Factura: '+f.link:''}`,atasament:atasFact(f)}),
  extra:(l,suma,f)=>({subiect:'Ai primit 100 de citiri în plus',html:cadru('100 de citiri în plus',`<p>Am primit plata de <b>${fmtLei(suma)}</b>. Pe codul <b>${esc(l.cod)}</b> ai acum <b>${EXTRA.citiri}</b> de citiri automate în plus, valabile luna aceasta.</p>${linieFactura(f)}`),text:`Am primit plata de ${fmtLei(suma)}. Ai 100 de citiri în plus pe codul ${l.cod}, luna aceasta.${f?.link?' Factura: '+f.link:''}`,atasament:atasFact(f)}),
  esuat:l=>({subiect:'Plata pentru Adevio nu a trecut',html:cadru('Plata nu a trecut',`<p>Nu am putut încasa reînnoirea abonamentului <b>Adevio ${PLANS[l.plan]?.nume||''}</b>. Banca mai încearcă automat în zilele următoare.</p><p>Ca să nu rămâi fără acces, verifică sau schimbă cardul din aplicație: <b>Setări → Abonament → Cardul și facturile</b>.</p>${btn(SITE+'/app/#setari','Deschide Setări')}<p style="font-size:13px;color:#7a7268">Datele tale nu se pierd. Abonamentul rămâne activ până pe ${fmtData(l.expira)}.</p>`),text:`Plata pentru reînnoirea Adevio nu a trecut. Verifică cardul în aplicație: Setări → Abonament. Activ până pe ${fmtData(l.expira)}.`}),
+ oprit:l=>({subiect:'Abonamentul Adevio a fost oprit',html:cadru('Ne pare rău că pleci',`<p>Bună${l.nume?', '+esc(l.nume.split(' ')[0]):''},</p><p>Am oprit abonamentul <b>Adevio ${PLANS[l.plan]?.nume||''}</b>, așa cum ai cerut. <b>Nu se mai ia niciun ban de pe card.</b></p><p>Poți folosi toate funcțiile aplicației până pe <b>${fmtData(l.expira)} inclusiv</b>. Începând cu <b>${fmtData(ziDupa(l.expira))}</b> nu mai poți folosi funcțiile aplicației (lucrări noi, devize, citiri automate). Lucrările și documentele făcute rămân pe dispozitivul tău.</p><p><b>Ne ajuți cu o părere?</b> Ce nu a mers, ce ți-a lipsit, ce te-ar face să revii? Răspunde direct la acest e-mail sau scrie în 2 minute aici. Citim tot și îmbunătățim aplicația după părerile voastre.</p>${btn(SITE+'/?feedback=1','Spune-ne ce să îmbunătățim')}<p style="font-size:13px;color:#7a7268">Te-ai răzgândit? Până pe ${fmtData(l.expira)} repornești abonamentul din aplicație: Setări → Abonament → Repornește abonamentul. După această dată te poți reabona oricând de pe adevio.ro.</p>`),text:`Am oprit abonamentul Adevio. Nu se mai ia niciun ban de pe card. Ai acces la toate funcțiile până pe ${fmtData(l.expira)} inclusiv; din ${fmtData(ziDupa(l.expira))} nu mai poți folosi funcțiile aplicației. Datele rămân pe dispozitivul tău. Ne spui ce să îmbunătățim? Răspunde la acest e-mail sau intră pe ${SITE}/?feedback=1`}),
+ repornit:l=>({subiect:'Abonamentul Adevio continuă',html:cadru('Ne bucurăm că rămâi!',`<p>Abonamentul <b>Adevio ${PLANS[l.plan]?.nume||''}</b> a fost repornit și se reînnoiește normal pe <b>${fmtData(l.expira)}</b>. Codul tău rămâne <b>${esc(l.cod)}</b>.</p>`),text:`Abonamentul Adevio a fost repornit și se reînnoiește pe ${fmtData(l.expira)}.`}),
+ pasiOprire:()=>({subiect:'Cum oprești abonamentul Adevio',html:cadru('Cum oprești abonamentul',`<p>Bună,</p><p>Am primit mesajul tău. Abonamentul se oprește din aplicație, în mai puțin de un minut:</p><ol style="padding-left:20px"><li>Deschide aplicația Adevio (adevio.ro/app) pe telefonul sau calculatorul pe care lucrezi.</li><li>Apasă <b>Setări</b> (rotița din meniu).</li><li>La <b>Abonament</b>, apasă <b>Oprește abonamentul</b>.</li><li>Confirmă cu <b>Da, oprește abonamentul</b>.</li></ol><p>Nu se mai ia niciun ban de pe card. Folosești aplicația până la sfârșitul perioadei deja plătite, iar datele tale rămân pe dispozitiv. Primești imediat un e-mail de confirmare.</p>${btn(SITE+'/app/#setari','Deschide Setări → Abonament')}<p>Nu găsești butonul sau nu ai acces la aplicație? Răspunde la acest e-mail cu codul tău Adevio (începe cu ADV-) sau cu e-mailul folosit la plată și oprim noi abonamentul în cel mult o zi lucrătoare.</p><p style="font-size:13px;color:#7a7268">Pașii sunt și aici: ${SITE}/oprire-abonament.html</p>`),text:`Abonamentul se oprește din aplicație: deschide adevio.ro/app → Setări → Abonament → Oprește abonamentul → Da, oprește abonamentul. Nu se mai ia niciun ban de pe card; folosești aplicația până la sfârșitul perioadei plătite. Nu găsești butonul? Răspunde la acest e-mail cu codul tău Adevio sau e-mailul folosit la plată. Pași: ${SITE}/oprire-abonament.html`}),
  incheiat:l=>({subiect:'Abonamentul Adevio s-a încheiat',html:cadru('Abonament încheiat',`<p>Abonamentul <b>Adevio ${PLANS[l.plan]?.nume||''}</b> nu se mai reînnoiește. Poți folosi aplicația cu toate funcțiile până pe <b>${fmtData(l.expira)}</b>.</p><p>Datele tale rămân pe dispozitiv. Te poți reabona oricând de pe site.</p>${btn(SITE+'/#preturi','Vezi pachetele')}`),text:`Abonamentul Adevio nu se mai reînnoiește. Ai acces până pe ${fmtData(l.expira)}. Te poți reabona de pe ${SITE}/#preturi.`}),
  proba:l=>({subiect:'Codul tău de probă Adevio',html:cadru('Bine ai venit în Adevio!',`<p>Ai ${PROBA.lucrari} de lucrări cu toate funcțiile și ${PROBA.citiri} de citiri automate (bonuri, facturi, PDF), gratuit, timp de cel mult 12 luni.</p><p>Codul tău:</p>${cutieCod(l.cod)}${pasiActivare(l.cod)}`),text:`Codul tău de probă Adevio: ${l.cod}. Îl pui în aplicație la Setări → Abonament sau deschizi ${SITE}/app/?cod=${l.cod}.`}),
 };
@@ -200,8 +207,10 @@ export async function webhook(req,env){
    case'checkout.session.completed':case'checkout.session.async_payment_succeeded':await onCheckoutGata(env,o);break;
    case'invoice.paid':await onFacturaPlatita(env,o);break;
    case'invoice.payment_failed':{const l=await licDinSub(env,subDin(o));if(l&&o.billing_reason!=='subscription_create'){await trimiteEmail(env,{to:l.email,...mail.esuat(l)})}break}
-   case'customer.subscription.updated':{const l=await licDinSub(env,o.id);if(l){l.anulareLa=o.cancel_at_period_end?(o.cancel_at?new Date(o.cancel_at*1000).toISOString():l.expira):null;await putLic(env,l)}break}
-   case'customer.subscription.deleted':{const l=await licDinSub(env,o.id);if(l){l.stare='anulat';l.anulareLa=null;await putLic(env,l);await trimiteEmail(env,{to:l.email,...mail.incheiat(l)})}break}
+   case'customer.subscription.updated':{const l=await licDinSub(env,o.id);if(l){const pleaca=!!(o.cancel_at_period_end||o.cancel_at);
+     if(pleaca){l.anulareLa=l.expira;if(!l.emailOprire){l.emailOprire=true;await putLic(env,l);await trimiteEmail(env,{to:l.email,...mail.oprit(l)})}else await putLic(env,l)}
+     else{const era=!!l.anulareLa;l.anulareLa=null;l.emailOprire=false;await putLic(env,l);if(era&&!l.emailRepornit)await trimiteEmail(env,{to:l.email,...mail.repornit(l)});if(l.emailRepornit){l.emailRepornit=false;await putLic(env,l)}}}break}
+   case'customer.subscription.deleted':{const l=await licDinSub(env,o.id);if(l){const anuntat=!!l.emailOprire;l.stare='anulat';l.anulareLa=l.anulareLa||l.expira;await putLic(env,l);if(!anuntat)await trimiteEmail(env,{to:l.email,...mail.incheiat(l)})}break}
   }
  }catch(e){console.log('webhook',ev.type,String(e));return J({error:'procesare',detaliu:String(e).slice(0,200)},500)}
  await env.LIC.put('evt:'+ev.id,'1',{expirationTtl:30*86400});
@@ -254,6 +263,34 @@ export async function portal(req,env){
  return J({url:s.url});
 }
 
+// Butonul „Oprește abonamentul” din aplicație: abonamentul nu se mai reînnoiește, accesul ține până la sfârșitul zilei în care expiră perioada plătită.
+export async function opreste(req,env,repornire=false){
+ if(!env.STRIPE_SECRET_KEY||!env.LIC)return J({error:'inchis'},403);
+ let b={};try{b=await req.json()}catch(e){}
+ const l=await getLic(env,b.code);if(!l||!l.sub||l.stare==='asteapta')return J({error:'cod'},404);
+ if(l.stare==='anulat')return J({error:repornire?'incheiat':'deja',expira:l.expira},409);
+ if(!repornire&&l.anulareLa)return J({ok:true,deja:true,expira:l.expira,ultimaZi:ziRo(l.expira)});
+ if(repornire&&!l.anulareLa)return J({ok:true,deja:true});
+ await stripe(env,'POST','subscriptions/'+l.sub,{cancel_at_period_end:repornire?'false':'true'});
+ if(repornire){l.anulareLa=null;l.emailOprire=false;l.emailRepornit=true;await putLic(env,l);await trimiteEmail(env,{to:l.email,...mail.repornit(l)})}
+ else{l.anulareLa=l.expira;l.emailOprire=true;l.motivOprire=String(b.motiv||'').slice(0,500);await putLic(env,l);await trimiteEmail(env,{to:l.email,...mail.oprit(l)})}
+ return J({ok:true,expira:l.expira,ultimaZi:ziRo(l.expira)});
+}
+// E-mailurile trimise la contact@adevio.ro despre oprirea abonamentului ajung aici (redirecționate de filtrul din Zoho) și primesc pașii automat.
+export async function emailPrimit(message,env){
+ const H=k=>message.headers.get(k)||'';
+ const adr=v=>{const m=/<([^>]+)>/.exec(v)||/([^\s<>"]+@[^\s<>"]+)/.exec(v);return m?m[1].trim().toLowerCase():''};
+ let to=adr(H('reply-to'))||adr(H('x-original-from'))||adr(H('from'));
+ if(!to||/@adevio\.ro$/.test(to))to=adr(message.from);
+ if(/zoho/i.test(H('from')+' '+message.from)||/verif|confirm/i.test(H('subject'))){console.log('mesaj de verificare',H('subject'));if(env.EMAIL_COPIE){try{await message.forward(env.EMAIL_COPIE)}catch(e){console.log('forward',String(e))}}return}
+ const auto=/auto-(replied|generated)/i.test(H('auto-submitted'))||/bulk|list|junk/i.test(H('precedence'))||/no-?reply|mailer-daemon|postmaster|bounce/i.test(to);
+ if(!to||auto||/@adevio\.ro$/.test(to)){console.log('email primit ignorat',to,auto);return}
+ if(env.LIC){const k='ard:'+to;if(await env.LIC.get(k)){console.log('deja raspuns',to);return}await env.LIC.put(k,'1',{expirationTtl:3*86400})}
+ const subj=H('subject').replace(/^(re|fwd?|tr):\s*/i,'');
+ const m=mail.pasiOprire();
+ const ok=await trimiteEmail(env,{to,...m,subiect:subj?('Re: '+subj).slice(0,150):m.subiect});
+ console.log('pasi oprire trimisi',to,ok);
+}
 export async function licenta(req,env){
  let b={};try{b=await req.json()}catch(e){}
  const a=await auth(env,b.code);
@@ -261,7 +298,7 @@ export async function licenta(req,env){
  if(!a.ok){return J({ok:false,motiv:a.motiv,plati,...(a.lic?{plan:a.lic.plan,expira:a.lic.expira}:{})},a.motiv==='expirat'?402:401)}
  const u=await citiri(env,a);
  const l=a.lic;
- return J({ok:true,plati,plan:a.plan,perioada:l?.perioada||null,expira:l?.expira||null,stare:l?.stare||'activ',anulareLa:l?.anulareLa||null,poatePortal:!!l?.customer,citiri:u,lucrari:a.plan==='proba'?PROBA.lucrari:null,email:l?.email?l.email.replace(/^(.).*(@.*)$/,'$1…$2'):''});
+ return J({ok:true,plati,plan:a.plan,perioada:l?.perioada||null,expira:l?.expira||null,ultimaZi:l?.expira?ziRo(l.expira):null,poateOpri:!!(l?.sub&&l.stare==='activ'),stare:l?.stare||'activ',anulareLa:l?.anulareLa||null,poatePortal:!!l?.customer,citiri:u,lucrari:a.plan==='proba'?PROBA.lucrari:null,email:l?.email?l.email.replace(/^(.).*(@.*)$/,'$1…$2'):''});
 }
 
 export async function proba(req,env){

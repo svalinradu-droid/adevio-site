@@ -30,5 +30,6 @@
     b.disabled=false;m.className='afb-m afb-err';m.textContent=x.d.error==='prea_multe'?'Ai trimis deja mai multe azi. Mulțumim!':'Nu am putut trimite. Scrie-ne la contact@adevio.ro.'}).catch(function(){b.disabled=false;m.className='afb-m afb-err';m.textContent='Fără conexiune. Mai încearcă.'})};
   setTimeout(function(){var f=d.querySelector('.afb-s button');if(f)f.focus()},50)}
  window.adevioFeedback=open;
+ try{if(/[?&]feedback=1/.test(location.search))setTimeout(function(){open({sursa:'site'})},400)}catch(e){}
  var sc=document.currentScript;if(sc&&sc.dataset.buton==='1'){var b=document.createElement('button');b.className='afb-b';b.type='button';b.innerHTML='<span>★</span> Părerea ta';b.onclick=function(){open({sursa:'site'})};document.body.appendChild(b)}
 })();

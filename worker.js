@@ -3,6 +3,7 @@ import*as P from './plata.js';
 const J=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'}});
 const MODEL='claude-sonnet-5-5';
 export default{
+ async email(message,env){try{await P.emailPrimit(message,env)}catch(e){console.log('email',String(e))}},
  async fetch(req,env){
   const url=new URL(req.url);
   if(url.pathname==='/api/ai/stare')return J({server:true,cod_test_setat:!!env.COD_TEST,cheie_setata:!!env.ANTHROPIC_API_KEY,model:MODEL});
@@ -23,6 +24,8 @@ export default{
     if(r==='/api/plata/checkout')return await P.checkout(req,env);
     if(r==='/api/plata/sesiune')return await P.sesiune(url,env);
     if(r==='/api/plata/portal')return await P.portal(req,env);
+    if(r==='/api/plata/opreste')return await P.opreste(req,env,false);
+    if(r==='/api/plata/reporneste')return await P.opreste(req,env,true);
     if(r==='/api/plata/admin')return await P.admin(req,env);
     if(r==='/api/licenta')return await P.licenta(req,env);
     if(r==='/api/proba')return await P.proba(req,env);
