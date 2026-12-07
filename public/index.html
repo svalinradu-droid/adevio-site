@@ -54,6 +54,7 @@ section{padding:44px 0}
 .band{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0}
 .band .w{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;color:var(--mute);font-size:14px}.band b{color:var(--ink)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two.inst{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 .inst ol{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:14px}.inst li{margin:3px 0}.inst h3{font-size:16px}
 .price{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
 .pc{background:var(--ink);color:#F4F4F2;border-radius:14px;padding:22px}
@@ -352,10 +353,12 @@ form.wl input,form.wl select{width:100%;min-width:0;box-sizing:border-box}form.w
 </div></section>
 
 <section id="instalare" style="padding-top:0"><div class="w">
-<div class="sh"><h2>Instalează pe telefon</h2><p>Deschizi aplicația o dată și o pui pe ecran, ca pe oricare alta.</p></div>
+<div class="sh"><h2>Instalează pe telefon și pe laptop</h2><p>O pui pe ecran ca pe oricare aplicație: pornește din iconiță, pe tot ecranul, și merge și fără internet.</p></div>
+<p style="margin:0 0 16px"><a class="btn pri" href="/app/?instalare=1">📲 Instalează aplicația</a></p>
 <div class="two inst">
-<div class="f"><h3>iPhone (Safari)</h3><ol><li>Deschide <a href="/app/">adevio.ro/app</a> în Safari.</li><li>Apasă <b>Share</b> (pătratul cu săgeată), apoi <b>Add to Home Screen</b>.</li></ol></div>
-<div class="f"><h3>Android (Chrome) și laptop</h3><ol><li>Deschide <a href="/app/">adevio.ro/app</a> în Chrome sau Edge.</li><li>Din meniul cu trei puncte alege <b>Instalează aplicația</b> (sau „Adaugă pe ecranul de pornire”).</li></ol></div>
+<div class="f"><h3>iPhone și iPad</h3><ol><li>Deschide <a href="/app/">adevio.ro/app</a> în Safari.</li><li>Apasă <b>Share</b> (pătratul cu săgeată), apoi <b>Adaugă pe ecranul principal</b>.</li></ol></div>
+<div class="f"><h3>Android și Samsung</h3><ol><li>Apasă butonul de mai sus sau deschide <a href="/app/">adevio.ro/app</a> în Chrome.</li><li>Alege <b>Instalează</b>. În Samsung Internet: meniul ≡ → <b>Adaugă pagina la</b> → <b>Ecran de pornire</b>.</li></ol></div>
+<div class="f"><h3>Laptop cu Windows sau Mac</h3><ol><li>Deschide <a href="/app/">adevio.ro/app</a> în Chrome sau Edge.</li><li>Apasă iconița de instalare din bara de adresă sau meniul ⋮ → <b>Instalează Adevio</b>. Pornește apoi din meniul Start sau din Dock.</li></ol></div>
 </div>
 </div></section>
 
