@@ -1,4 +1,5 @@
-// Adevio: site static + /api/ai (citire bonuri cu Claude) + /api/anaf (date firmă după CUI, validare XML e-Factura). Cheia stă doar în secretul ANTHROPIC_API_KEY.
+// Adevio: site static + /api/plata, /api/licenta, /api/proba (abonamente, vezi plata.js) + /api/ai (citire bonuri cu Claude) + /api/anaf (date firmă după CUI, validare XML e-Factura). Cheia stă doar în secretul ANTHROPIC_API_KEY.
+import*as P from './plata.js';
 const J=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'}});
 const MODEL='claude-sonnet-5-5';
 export default{
@@ -12,10 +13,25 @@ export default{
     return J({ok:r.ok,pas:'claude',status:r.status,raspuns:r.ok?(d.content||[]).map(c=>c.text||'').join(''):'',eroare:d?.error?.type||'',mesaj:d?.error?.message||''},r.ok?200:502)}
    catch(e){return J({ok:false,pas:'retea',mesaj:String(e)},502)}
   }
+  if(url.pathname.startsWith('/api/plata/')||url.pathname==='/api/licenta'||url.pathname==='/api/proba'){
+   const r=url.pathname;
+   try{
+    if(r==='/api/plata/stare')return P.stare(env);
+    if(req.method!=='POST'&&r!=='/api/plata/sesiune')return J({error:'metoda'},405);
+    if(r==='/api/plata/webhook')return await P.webhook(req,env);
+    if(r==='/api/plata/checkout')return await P.checkout(req,env);
+    if(r==='/api/plata/sesiune')return await P.sesiune(url,env);
+    if(r==='/api/plata/portal')return await P.portal(req,env);
+    if(r==='/api/plata/admin')return await P.admin(req,env);
+    if(r==='/api/licenta')return await P.licenta(req,env);
+    if(r==='/api/proba')return await P.proba(req,env);
+   }catch(e){console.log('plata',r,String(e));return J({error:'server',detail:String(e.message||e).slice(0,200)},502)}
+   return J({error:'necunoscut'},404);
+  }
   if(url.pathname==='/api/anaf/cui'||url.pathname==='/api/anaf/valid'){
    if(req.method!=='POST')return J({error:'metoda'},405);
    let b;try{b=await req.json()}catch(e){return J({error:'cerere'},400)}
-   if(!env.COD_TEST||String(b.code||'').trim()!==String(env.COD_TEST).trim())return J({error:'cod'},401);
+   if(!(await P.auth(env,b.code)).ok)return J({error:'cod'},401);
    const H={'user-agent':'Adevio/1.0 (+https://adevio.ro)','accept':'application/json'};
    if(url.pathname==='/api/anaf/cui'){
     const cui=String(b.cui||'').replace(/\D/g,'');if(!cui||cui.length>10)return J({error:'cui'},400);
@@ -38,9 +54,12 @@ export default{
   if(url.pathname==='/api/ai'){
    if(req.method!=='POST')return J({error:'metoda'},405);
    let b;try{b=await req.json()}catch(e){return J({error:'cerere'},400)}
-   if(!env.COD_TEST)return J({error:'lipsa_cod_server'},500);
+   if(!env.COD_TEST&&!env.LIC)return J({error:'lipsa_cod_server'},500);
    if(!env.ANTHROPIC_API_KEY)return J({error:'lipsa_cheie_server'},500);
-   if(String(b.code||'').trim()!==String(env.COD_TEST).trim())return J({error:'cod'},401);
+   const A=await P.auth(env,b.code);
+   if(!A.ok)return J({error:A.motiv==='expirat'?'expirat':'cod'},A.motiv==='expirat'?402:401);
+   const U=await P.citiri(env,A);
+   if(A.limita!=null&&U.folosite>=A.limita+U.extra)return J({error:'limita',citiri:U,plan:A.plan},429);
    const imgs=Array.isArray(b.images)?b.images.slice(0,4):[];
    const size=imgs.reduce((s,i)=>s+String(i.data||'').length,0);
    if(size>9e6)return J({error:'mare'},413);
@@ -50,7 +69,8 @@ export default{
    let d={};try{d=await r.json()}catch(e){}
    if(!r.ok)return J({error:'ai',status:r.status,detail:d?.error?.message||''},502);
    const text=(d.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('');
-   return J({text,usage:d.usage||null});
+   await P.numara(env,A);
+   return J({text,usage:d.usage||null,citiri:A.limita!=null?{...U,folosite:U.folosite+1}:null});
   }
   return env.ASSETS.fetch(req);
  }
