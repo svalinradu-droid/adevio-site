@@ -213,6 +213,7 @@ a.btn{text-decoration:none;color:inherit}.abst{display:grid;grid-template-column
 <div id="toast" role="status"></div>
 <div id="sheet"></div><div id="modal"><div class="card" id="mbox"></div></div>
 <datalist id="dl-um"><option value="buc"><option value="m"><option value="ml"><option value="mp"><option value="kg"><option value="l"><option value="set"><option value="pac"><option value="sac"><option value="rolă"><option value="h"></datalist>
+<script src="/feedback.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
@@ -261,7 +262,7 @@ const byId=(k,id)=>S[k].find(x=>x.id===id);
 
 
 /* ---------- AI prin serverul adevio.ro (cheia stă pe server; până la lansare cere codul de test) ---------- */
-const APPV='6.15';
+const APPV='6.16';
 const SRVAI={async json(prompt,o={}){try{return await SRVAI._json(prompt,o)}catch(e){if(e.msg)throw e;const x=new Error();x.msg='Eroare la trimitere ['+APPV+']: '+(e.name||'')+' '+String(e.message||e).slice(0,140);throw x}},async _json(prompt,o={}){let code='';try{code=localStorage.getItem('adevio.cod')||''}catch(e){}
  if(!code){code=(window.prompt('Codul Adevio (din e-mailul primit) sau codul de test. Îl pui o singură dată pe acest dispozitiv:')||'').trim().toUpperCase();if(!code)throw new Error('Fără cod Adevio');try{localStorage.setItem('adevio.cod',code)}catch(e){}}
  const images=[];for(const f of (o.images||[])){const u=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(f)});const m=/^data:([^;]+);base64,(.*)$/.exec(u);if(m)images.push({media_type:m[1],data:m[2]})}
@@ -353,7 +354,7 @@ function vAcasa(){if(!S.set.onb||onbEdit){if(!SD)SD=clone(S.set);return vOnb()}
  <div class="row" style="justify-content:flex-end;margin-bottom:6px"><button class="btn sm ghost" data-a="onb-edit">Alege butoanele</button></div>
  <div class="tiles">${S.set.tiles.filter(k=>TILES[k]&&(k!=='debit'||modBr())).map((k,i)=>`<button class="tile ${i===0?'main':''}" data-a="tile" data-k="${k}">${ico(k)}<span>${esc(TILES[k])}</span></button>`).join('')}</div>
  ${soon.length?`<section class="card"><h2>De făcut în curând</h2>${soon.map(x=>`<div class="it click" ${x.G?'data-a="go" data-v="notite"':`data-a="open-luc" data-i="${esc(x.L.id)}" data-t="note"`}><div><div class="t">${esc(x.m.t)}</div><div class="m">${x.G?'Notițe generale':esc(cliName(x.L))}</div></div><span class="pill">${fd(x.m.d)}</span></div>`).join('')}</section>`:''}
- <section class="card scroll"><h2>Lucrări recente</h2>${rec.length?`<table class="tbl" style="min-width:0"><tbody>${rec.map(L=>`<tr data-a="open-luc" data-i="${esc(L.id)}"><td><b>${esc(cliName(L))}</b><div class="m">${esc(L.titlu)}</div></td><td class="n">${lei(devCalc(L).val||ofTotal(L))}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">Nicio lucrare încă.</p>'}</section>`}
+ <section class="card scroll"><h2>Lucrări recente</h2>${rec.length?`<table class="tbl" style="min-width:0"><tbody>${rec.map(L=>`<tr data-a="open-luc" data-i="${esc(L.id)}"><td><b>${esc(cliName(L))}</b><div class="m">${esc(L.titlu)}</div></td><td class="n">${lei(devCalc(L).val||ofTotal(L))}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">Nicio lucrare încă.</p>'}</section>${onSrv()?'<div style="text-align:center;margin:12px 0 4px"><button class="btn sm ghost" data-a="feedback">★ Părerea ta despre Adevio</button></div>':''}`}
 
 /* ---------- LUCRĂRI ---------- */
 function vLucrari(){if(cur?.t==='luc')return vLucrare();const f=norm(q.l);
@@ -717,7 +718,7 @@ function vRepEd(){const R=RD;R.cols=R.cols.filter(k=>COLS[R.src][k]);const rows=
  <div class="row"><button class="btn dark" data-a="rep-html">Previzualizează / PDF</button><button class="btn" data-a="rep-xls">Excel</button><button class="btn" data-a="rep-save">Salvează ca șablon</button><button class="btn ghost" data-a="rep-close">Închide</button></div></div>`}
 
 /* ---------- SETĂRI ---------- */
-function vSetari(){if(!SD)SD=clone(S.set);const s=SD;const tp=thmPref();return `<div data-ctx="set"><div class="head"><h1>Setări</h1></div>${vAbon()}
+function vSetari(){if(!SD)SD=clone(S.set);const s=SD;const tp=thmPref();return `<div data-ctx="set"><div class="head"><h1>Setări</h1></div>${vAbon()}${onSrv()?`<div class="card"><h2>Părerea ta</h2><p class="hint" style="margin-bottom:8px">Spune-ne ce îți place, ce nu și ce ai vrea în plus. Citim tot și îți răspundem pe e-mail.</p><button class="btn" data-a="feedback">★ Trimite o părere</button></div>`:''}
  <div class="card"><h2>Aspect</h2><div class="seg3">${[['auto','Automat (ca telefonul)'],['light','Alb'],['dark','Negru']].map(([k,t])=>`<button class="btn sm ${tp===k?'pri':''}" data-a="theme-set" data-i="${k}">${t}</button>`).join('')}</div><p class="hint" style="margin-top:6px">Se aplică doar pe acest dispozitiv. Butonul ${thmDark()?'☀':'☾'} din bara de sus schimbă rapid între alb și negru.</p></div>
  <div class="card"><h2>Datele firmei</h2><div class="row logorow" style="gap:10px;align-items:center;margin-bottom:10px">${s.logo?`<img src="${s.logo}" alt="Logo" class="logoprev">`:`<span class="logoph">Logo</span>`}<div style="flex:1"><b>Logo firmă</b><div class="m">Apare pe deviz, ofertă, factură, contracte, proces-verbal, certificat de garanție și pe documentele de stoc. Nu apare pe borderou și debit note.</div></div><label class="btn sm" style="margin:0;cursor:pointer">${s.logo?'Schimbă':'Încarcă'}<input type="file" id="logo-in" accept="image/*" hidden></label>${s.logo?'<button class="btn sm ghost danger" data-a="logo-del" type="button">Șterge</button>':''}</div><div class="g2"><label class="span">Denumire<input data-f="nume" value="${esc(s.nume)}" placeholder="ex. SC Firma Mea SRL"></label><label>Nr. Reg. Com.<input data-f="regcom" value="${esc(s.regcom)}"></label><label>CIF<span class="row inb"><input data-f="cif" value="${esc(s.cif)}"><button class="btn anafb" data-a="anaf-firma" type="button">ANAF</button></span></label>
  <label class="span">Sediul (stradă, număr)<input data-f="sediu" value="${esc(s.sediu)}"></label><label>Localitatea<input data-f="localitate" value="${esc(s.localitate||'')}"></label><label>Județul<input data-f="judet" list="dl-jud" value="${esc(s.judet)}"></label><label>Cont (IBAN)<input data-f="iban" value="${esc(s.iban)}"></label><label>Banca<input data-f="banca" value="${esc(s.banca)}"></label><label>Telefon<input data-f="tel" value="${esc(s.tel)}"></label><label class="span">E-mail<input data-f="email" value="${esc(s.email)}"></label></div></div>
@@ -1291,6 +1292,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  case'ctm-ai':await ctmAI();break;
  case'anaf-ctr':{const d=await anaf(CR.client.cui);if(d){anafPut(CR.client,d);dirty=true;render.keep=true;render()}break}
  case'ct-ins':{const ta=$('#'+b.dataset.t);if(!ta)break;let k=id;if(k==='?'){k=(window.prompt('Numele rubricii (de ex. Avans, Termen de execuție):')||'').trim();if(!k)break}const ins='[['+k+']]';const st=ta.selectionStart??ta.value.length,en=ta.selectionEnd??st;ta.value=ta.value.slice(0,st)+ins+ta.value.slice(en);ta.focus();ta.setSelectionRange(st+ins.length,st+ins.length);ta.dispatchEvent(new Event('input',{bubbles:true}));break}
+ case'feedback':if(window.adevioFeedback){let code='';try{code=localStorage.getItem('adevio.cod')||''}catch(e){}window.adevioFeedback({sursa:'app',versiune:APPV,code})}else toast('Scrie-ne la contact@adevio.ro');break;
  case'go-set':$('#modal').classList.remove('on');await go('setari');setTimeout(()=>{const e=$('#abon');if(e)e.scrollIntoView({block:'start'})},50);break;
  case'lic-act':{const v=($('#lic-in')?.value||'').trim().toUpperCase().replace(/\s+/g,'');if(!v){toast('Scrie codul');break}try{localStorage.setItem('adevio.cod',v)}catch(e){}toast('Verific codul…');await licSync();toast(licOk()?'Cod activat: '+(PLN[LIC.plan]||LIC.plan):LIC?.motiv==='expirat'?'Codul e bun, dar abonamentul a expirat.':'Cod greșit. Verifică literele și cifrele.');render.keep=true;render();break}
  case'lic-out':try{localStorage.removeItem('adevio.cod');localStorage.removeItem('adevio.lic')}catch(e){}LIC=null;render.keep=true;render();break;

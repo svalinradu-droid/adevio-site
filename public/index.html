@@ -469,5 +469,6 @@ fetch('/api/plata/stare').then(function(r){return r.json()}).then(function(d){if
  document.querySelectorAll('.pbtn[data-plan]').forEach(function(a){a.textContent='Alege '+N[a.dataset.plan];a.setAttribute('href','#preturi');a.setAttribute('role','button');
   a.addEventListener('click',function(e){e.preventDefault();if(a.dataset.busy)return;a.dataset.busy=1;var t=a.textContent;a.textContent='Se deschide plata…';
    fetch('/api/plata/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({plan:a.dataset.plan,perioada:per()})}).then(function(r){return r.json()}).then(function(x){if(x.url){location.href=x.url}else{a.textContent=t;delete a.dataset.busy;alert('Plata nu a putut fi deschisă. Mai încearcă sau scrie-ne la contact@adevio.ro.')}}).catch(function(){a.textContent=t;delete a.dataset.busy;alert('Fără conexiune. Mai încearcă.')})})})}).catch(function(){})})();</script>
+<script src="/feedback.js" data-buton="1" defer></script>
 </body>
 </html>

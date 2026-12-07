@@ -299,3 +299,26 @@ export async function admin(req,env){
  }
  return J({error:'actiune'},400);
 }
+
+// ---------- feedback (site + aplicație) → e-mail la contact@adevio.ro, cu Reply-To pe clientul care a scris ----------
+export async function feedback(req,env){
+ let b={};try{b=await req.json()}catch(e){}
+ const stele=Math.round(+b.stele||0);if(stele<1||stele>5)return J({error:'stele'},400);
+ const pro=String(b.pro||'').trim().slice(0,3000),contra=String(b.contra||'').trim().slice(0,3000),idei=String(b.idei||'').trim().slice(0,3000);
+ const email=/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(String(b.email||'').trim())?String(b.email).trim().slice(0,120):'';
+ const nume=String(b.nume||'').trim().slice(0,80),sursa=b.sursa==='app'?'aplicație':'site',ver=String(b.versiune||'').slice(0,20);
+ if(String(b.web||''))return J({ok:true}); // capcană pentru roboți
+ if(env.LIC){const ip=req.headers.get('cf-connecting-ip')||'?';const k='ipf:'+ip+':'+new Date().toISOString().slice(0,10);const n=+(await env.LIC.get(k)||0);if(n>=10)return J({error:'prea_multe'},429);await env.LIC.put(k,String(n+1),{expirationTtl:2*86400})}
+ const plan=b.code?(await auth(env,b.code)).plan||'':'';
+ const rec={data:nowIso(),stele,pro,contra,idei,email,nume,sursa,ver,plan};
+ if(env.LIC)await env.LIC.put('fb:'+Date.now()+':'+Math.random().toString(36).slice(2,6),JSON.stringify(rec),{expirationTtl:730*86400});
+ const st='★'.repeat(stele)+'☆'.repeat(5-stele);
+ const bloc=(t,v)=>v?`<p style="margin:14px 0 4px"><b>${t}</b></p><div style="white-space:pre-wrap;background:#f4f1ec;border-radius:10px;padding:10px">${esc(v)}</div>`:'';
+ const html=cadru('Feedback nou: '+st,`<p style="font-size:26px;color:#f26b1d;margin:0">${st}</p><p class="m">${stele} din 5 · din ${sursa}${ver?' (v'+esc(ver)+')':''}${plan?' · pachet '+esc(PLANS[plan]?.nume||plan):''}</p>${bloc('Ce îi place',pro)}${bloc('Ce nu îi place',contra)}${bloc('Ce ar vrea să adăugăm',idei)}<p style="margin-top:16px">${email?'De la: '+esc(nume?nume+' · ':'')+'<a href="mailto:'+esc(email)+'">'+esc(email)+'</a>. Apasă „Răspunde” ca să-i scrii direct.':'Fără e-mail (nu se poate răspunde).'}</p>`);
+ const to=env.FEEDBACK_TO||'contact@adevio.ro';
+ let ok=false;
+ if(env.RESEND_API_KEY){const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{authorization:'Bearer '+env.RESEND_API_KEY,'content-type':'application/json'},body:JSON.stringify({from:env.EMAIL_FROM||'Adevio <contact@adevio.ro>',to:[to],reply_to:email||undefined,subject:'Feedback '+st+' ('+sursa+')'+(nume?' – '+nume:''),html,text:`${stele}/5 din ${sursa}\nPlace: ${pro}\nNu place: ${contra}\nIdei: ${idei}\nE-mail: ${email||'-'}`})});ok=r.ok;if(!ok)console.log('feedback email',r.status)}
+ console.log('feedback',stele,sursa,ok?'trimis':'salvat');
+ if(!ok&&!env.LIC)return J({error:'neconfigurat'},503);
+ return J({ok:true});
+}
