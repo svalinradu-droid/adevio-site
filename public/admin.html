@@ -115,19 +115,20 @@ $('#c-reload').onclick=incarcaCoduri;$('#c-man').onchange=incarcaCoduri;$('#c-q'
 function randCoduri(){const q=$('#c-q').value.trim().toLowerCase();const L=COD.filter(c=>!q||(c.cod+' '+c.nume+' '+c.contact+' '+c.nota).toLowerCase().includes(q));
  if(!L.length){$('#c-list').innerHTML='<p class="mut">Niciun cod.</p>';return}
  $('#c-list').innerHTML=L.map(c=>{const bl=c.stare==='blocat';const s=c.sync;
-  return `<div class="it" data-c="${esc(c.cod)}"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><b>${esc(c.nume||'(fără nume)')}</b> ${c.tester?'<span class="pill acc">tester</span>':''} <span class="pill ${bl?'bad':'ok'}">${bl?'blocat':esc(c.stare)}</span> <span class="pill">${esc(c.plan)}</span></div><span class="cod">${esc(c.cod)}</span></div>
+  return `<div class="it" data-c="${esc(c.cod)}"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><b>${esc(c.nume||'(fără nume)')}</b> ${c.tester?'<span class="pill acc">tester</span>':''}${c.oblio?' <span class="pill acc">Oblio</span>':''} <span class="pill ${bl?'bad':'ok'}">${bl?'blocat':esc(c.stare)}</span> <span class="pill">${esc(c.plan)}</span></div><span class="cod">${esc(c.cod)}</span></div>
   <div class="mut">${esc(c.contact)}${c.nota?' · '+esc(c.nota):''}</div>
   <div class="mut">Creat ${dt(c.creat)} · expiră ${String(c.expira).startsWith('2099')?'niciodată':dt(c.expira)} · citiri AI luna asta: ${c.citiri}${c.nelimitat?' (nelimitat)':''}</div>
   <div class="mut">Sincronizare: ${s?`${s.inregistrari} înregistrări, ${kb(s.marime)}, ultima ${dt(s.ultima)}${s.firme>1?', '+s.firme+' firme':''}`:'nimic pe server încă'}</div>
   <div class="mut" style="margin-top:6px">Dispozitive ${c.dev.length}/${c.maxDev}:</div>
   ${c.dev.map(d=>`<div class="dev"><span>${esc(d.nume||'dispozitiv')} · prima dată ${dt(d.prim)} · ultima ${dt(d.ultim)}</span><button class="g sm" data-a="scoate" data-d="${esc(d.id)}">Scoate</button></div>`).join('')||'<div class="mut">niciunul încă</div>'}
-  <div class="acts"><button class="g sm" data-a="link">Copiază linkul</button><button class="g sm" data-a="maxdev">Dispozitive maxime</button><button class="g sm" data-a="nel">${c.nelimitat?'Oprește nelimitat':'Fă nelimitat'}</button><button class="g sm" data-a="copii">Copii</button><button class="sm ${bl?'':'r'}" data-a="bloc">${bl?'Deblochează':'Blochează'}</button></div></div>`}).join('')}
+  <div class="acts"><button class="g sm" data-a="link">Copiază linkul</button><button class="g sm" data-a="maxdev">Dispozitive maxime</button><button class="g sm" data-a="nel">${c.nelimitat?'Oprește nelimitat':'Fă nelimitat'}</button><button class="g sm" data-a="oblio">${c.oblio?'Oprește Oblio':'Pornește Oblio'}</button><button class="g sm" data-a="copii">Copii</button><button class="sm ${bl?'':'r'}" data-a="bloc">${bl?'Deblochează':'Blochează'}</button></div></div>`}).join('')}
 $('#c-list').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const cod=b.closest('[data-c]').dataset.c;const c=COD.find(x=>x.cod===cod);
  switch(b.dataset.a){
   case'scoate':if(!confirm('Scoți dispozitivul? Pe el aplicația va cere codul din nou.'))return;await api('scoateDev',{cod,dev:b.dataset.d});toast('Dispozitiv scos');break;
   case'link':navigator.clipboard.writeText('https://adevio.ro/app/?cod='+cod).then(()=>toast('Link copiat'));return;
   case'maxdev':{const v=prompt('Câte dispozitive are voie acest cod?',c.maxDev);if(!v)return;await api('seteaza',{cod,maxDev:+v});toast('Salvat');break}
   case'nel':await api('seteaza',{cod,nelimitat:!c.nelimitat});toast('Salvat');break;
+  case'oblio':await api('seteaza',{cod,oblio:!c.oblio});toast(c.oblio?'Oblio oprit pentru acest cod':'Oblio pornit pentru acest cod');break;
   case'copii':document.querySelector('.tabs [data-t="copii"]').click();$('#k-cod').value=cod;$('#k-caut').click();return;
   case'bloc':{const bl=c.stare==='blocat';if(!bl&&!confirm('Blochezi codul? Aplicația nu mai pornește cu el până îl deblochezi.'))return;await api('blocheaza',{cod,deblocheaza:bl});toast(bl?'Deblocat':'Blocat');break}
  }incarcaCoduri()};
