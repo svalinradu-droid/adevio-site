@@ -149,6 +149,7 @@ input,select,textarea{min-width:0;max-width:100%}
 select{text-overflow:ellipsis}
 input[type=date],input[type=month],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;width:100%;text-align:left;line-height:1.2}
 .g3 input[type=date],.g3 input[type=month]{padding-left:6px;padding-right:4px}
+.rofw{display:block;position:relative;width:100%}.rofw>input{color:transparent!important;caret-color:transparent}.rofw>input::-webkit-datetime-edit{color:transparent}.rofs{position:absolute;inset:0;display:flex;align-items:center;pointer-events:none;color:var(--ink);white-space:nowrap;overflow:hidden;line-height:1.2}.rofs.ph{color:var(--mute)}
 input::-webkit-date-and-time-value{text-align:left;margin:0}
 input[type=date]::-webkit-calendar-picker-indicator,input[type=month]::-webkit-calendar-picker-indicator{margin-left:auto}
 .card,.split2>*{min-width:0}
@@ -371,7 +372,7 @@ const byId=(k,id)=>S[k].find(x=>x.id===id);
 
 
 /* ---------- AI prin serverul adevio.ro (cheia stă pe server; până la lansare cere codul de test) ---------- */
-const APPV='6.47';
+const APPV='6.48';
 const SRVAI={async json(prompt,o={}){try{return await SRVAI._json(prompt,o)}catch(e){if(e.msg)throw e;const x=new Error();x.msg='Eroare la trimitere ['+APPV+']: '+(e.name||'')+' '+String(e.message||e).slice(0,140);throw x}},async _json(prompt,o={}){let code='';try{code=localStorage.getItem('adevio.cod')||''}catch(e){}
  if(!code){code=(window.prompt('Codul Adevio (din e-mailul primit) sau codul de test. Îl pui o singură dată pe acest dispozitiv:')||'').trim().toUpperCase();if(!code)throw new Error('Fără cod Adevio');try{localStorage.setItem('adevio.cod',code)}catch(e){}}
  const images=[];for(const f of (o.images||[])){const u=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(f)});const m=/^data:([^;]+);base64,(.*)$/.exec(u);if(m)images.push({media_type:m[1],data:m[2]})}
@@ -2498,6 +2499,22 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
  if(e.key==='Escape'&&$('#modal').classList.contains('on')&&$('#mbox [data-a="modal-x"]')){closeModal();return}
  if(e.key==='Enter'&&!e.shiftKey){const t=e.target;if(t.dataset&&t.dataset.off!==undefined){e.preventDefault();$('[data-a="of-put"]')?.click()}else if(t.id==='cx'){e.preventDefault();const v=evalc(t.value);if(v!==null){t.value=String(r2(v)).replace('.',',');calcUp()}}else if(t.id==='dv-sq'||t.id==='dv-stoc'){e.preventDefault();$('[data-a="dv-addstoc"]')?.click()}}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)return;const x=$('#cx');if(!x)return;const k=b.dataset.ck;if(k==='C')x.value='';else if(k==='⌫')x.value=x.value.slice(0,-1);else if(k==='='){const v=evalc(x.value);if(v!==null)x.value=String(r2(v)).replace('.',',')}else x.value+=k;calcUp()});
+/* DATA ZZ.LL.AAAA: câmpurile de dată/oră/lună arată mereu formatul românesc (zi.lună.an, ora 24h), oricare ar fi limba telefonului sau a browserului. Valoarea internă rămâne AAAA-LL-ZZ. */
+(function(){const LN=['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie'];const PH={date:'zz.ll.aaaa',time:'--:--',month:'luna anul'};
+const txt=(t,v)=>{if(!v)return'';if(t==='date'){const p=v.split('-');return p.length===3?`${p[2]}.${p[1]}.${p[0]}`:v}if(t==='month'){const p=v.split('-');return p.length===2?`${LN[+p[1]-1]||p[1]} ${p[0]}`:v}if(t==='time')return v.slice(0,5);return v};
+const fine=matchMedia('(pointer:fine)').matches;
+function enh(el){if(el.dataset.rof)return;el.dataset.rof='1';const t=el.type;const w=document.createElement('span');w.className='rofw';const s=document.createElement('span');s.className='rofs';s.setAttribute('aria-hidden','true');
+ el.parentNode.insertBefore(w,el);w.appendChild(el);w.appendChild(s);
+ const cs=getComputedStyle(el);w.style.marginTop=cs.marginTop;w.style.marginBottom=cs.marginBottom;el.style.marginTop='0';el.style.marginBottom='0';
+ s.style.paddingLeft=(parseFloat(cs.paddingLeft)+parseFloat(cs.borderLeftWidth))+'px';s.style.fontSize=cs.fontSize;if(t!=='time')s.style.right='26px';s.style.fontWeight=cs.fontWeight;
+ const D=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
+ const fs0=parseFloat(cs.fontSize)||15;const fit=()=>{let f=fs0;s.style.fontSize=f+'px';while(f>11&&s.scrollWidth>s.clientWidth+1){f-=.5;s.style.fontSize=f+'px'}};const upd=()=>{const v=D.get.call(el);s.textContent=txt(t,v)||PH[t]||'';s.classList.toggle('ph',!v);fit()};if(window.ResizeObserver)new ResizeObserver(()=>fit()).observe(el);
+ Object.defineProperty(el,'value',{configurable:true,get(){return D.get.call(el)},set(v){D.set.call(el,v);upd()}});
+ el.addEventListener('input',upd);el.addEventListener('change',upd);el.addEventListener('blur',upd);
+ if(fine&&el.showPicker)el.addEventListener('click',()=>{try{if(!el.disabled&&!el.readOnly)el.showPicker()}catch(_){}});
+ upd()}
+const scan=r=>{if(!r||!r.querySelectorAll)return;if(r.matches&&r.matches('input[type=date],input[type=time],input[type=month]'))enh(r);r.querySelectorAll('input[type=date],input[type=time],input[type=month]').forEach(enh)};
+new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n)})}).observe(document.body,{childList:true,subtree:true});scan(document.body)})();
 if(pinSet()){PINLOCK=true;pinUI()}
 route();init();
 }
