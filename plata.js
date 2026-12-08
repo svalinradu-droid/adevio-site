@@ -46,7 +46,7 @@ const kv={
  put(env,k,v,ttl){return env.LIC.put(k,JSON.stringify(v),ttl?{expirationTtl:ttl}:undefined)},
 };
 export const getLic=(env,cod)=>env.LIC?kv.get(env,'lic:'+normCod(cod)):null;
-const putLic=(env,l)=>kv.put(env,'lic:'+l.cod,l);
+export const putLic=(env,l)=>kv.put(env,'lic:'+l.cod,l);
 
 // Ce poate face un cod: test (COD_TEST), abonament plătit, probă. Folosit de /api/ai, /api/anaf și /api/licenta.
 const ziRo=iso=>new Date(iso).toLocaleDateString('en-CA',{timeZone:'Europe/Bucharest'}); // AAAA-LL-ZZ

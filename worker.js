@@ -15,9 +15,9 @@ export default{
     return J({ok:r.ok,pas:'claude',status:r.status,raspuns:r.ok?(d.content||[]).map(c=>c.text||'').join(''):'',eroare:d?.error?.type||'',mesaj:d?.error?.message||''},r.ok?200:502)}
    catch(e){return J({ok:false,pas:'retea',mesaj:String(e)},502)}
   }
-  if(url.pathname==='/api/sync'||url.pathname==='/api/sync/sterge'||url.pathname==='/api/problema'){
+  if(url.pathname==='/api/sync'||url.pathname==='/api/sync/sterge'||url.pathname==='/api/problema'||url.pathname==='/api/cont'){
    if(req.method!=='POST')return J({error:'metoda'},405);
-   try{if(url.pathname==='/api/sync')return await S.sync(req,env);if(url.pathname==='/api/sync/sterge')return await S.sterge(req,env);return await S.problema(req,env)}catch(e){console.log('sync',String(e));return J({error:'server',detail:String(e.message||e).slice(0,200)},502)}
+   try{if(url.pathname==='/api/sync')return await S.sync(req,env);if(url.pathname==='/api/sync/sterge')return await S.sterge(req,env);if(url.pathname==='/api/cont')return await S.cont(req,env);return await S.problema(req,env)}catch(e){console.log('sync',String(e));return J({error:'server',detail:String(e.message||e).slice(0,200)},502)}
   }
   if(url.pathname.startsWith('/api/plata/')||url.pathname==='/api/licenta'||url.pathname==='/api/proba'||url.pathname.startsWith('/api/feedback')){
    const r=url.pathname;
