@@ -15,6 +15,7 @@
 //  EMAIL_FROM                ex. „Adevio <contact@adevio.ro>”
 //  PROBA_ACTIVA=1            permite coduri de probă gratuite din site (implicit urmează PLATI_ACTIVE)
 
+import*as SY from './sync.js';
 const SITE='https://adevio.ro';
 export const PLANS={
  basic:{nume:'Basic',m:39,y:390,citiri:60},
@@ -62,7 +63,7 @@ export async function auth(env,code){
  if(l.stare==='blocat')return{ok:false,motiv:'cod',lic:l};
  return{ok:true,plan:l.plan,lic:l,limita:limita(l)};
 }
-const limita=l=>l.plan==='proba'?PROBA.citiri:(PLANS[l.plan]?.citiri||0);
+const limita=l=>l.nelimitat?null:l.plan==='proba'?PROBA.citiri:(PLANS[l.plan]?.citiri||0);
 const cheieCitiri=l=>'use:'+l.cod+':'+(l.plan==='proba'?'total':luna());
 export async function citiri(env,a){
  if(!a.lic)return{folosite:0,limita:null,extra:0};
@@ -296,9 +297,12 @@ export async function licenta(req,env){
  const a=await auth(env,b.code);
  const plati=platiActive(env);
  if(!a.ok){return J({ok:false,motiv:a.motiv,plati,...(a.lic?{plan:a.lic.plan,expira:a.lic.expira}:{})},a.motiv==='expirat'?402:401)}
- const u=await citiri(env,a);
  const l=a.lic;
- return J({ok:true,plati,plan:a.plan,perioada:l?.perioada||null,expira:l?.expira||null,ultimaZi:l?.expira?ziRo(l.expira):null,poateOpri:!!(l?.sub&&l.stare==='activ'),stare:l?.stare||'activ',anulareLa:l?.anulareLa||null,poatePortal:!!l?.customer,citiri:u,lucrari:a.plan==='proba'?PROBA.lucrari:null,email:l?.email?l.email.replace(/^(.).*(@.*)$/,'$1…$2'):''});
+ if(l){const dev=String(b.dev||'').slice(0,40);if(dev){l.dev=Array.isArray(l.dev)?l.dev:[];const max=+l.maxDev||(l.manual?2:3);let d=l.dev.find(x=>x.id===dev);const now=nowIso();
+  if(!d){if(l.dev.length>=max)return J({ok:false,motiv:'dispozitive',max,plati,plan:l.plan},403);d={id:dev,nume:String(b.devNume||'').slice(0,80),prim:now,ultim:now};l.dev.push(d);await putLic(env,l)}
+  else if(Date.now()-Date.parse(d.ultim||0)>3600e3){d.ultim=now;if(b.devNume)d.nume=String(b.devNume).slice(0,80);await putLic(env,l)}}}
+ const u=await citiri(env,a);
+ return J({ok:true,plati,nume:l?.nume||'',bunVenit:!!l?.manual,maxDev:l?(+l.maxDev||(l.manual?2:3)):null,plan:a.plan,perioada:l?.perioada||null,expira:l?.expira||null,ultimaZi:l?.expira?ziRo(l.expira):null,poateOpri:!!(l?.sub&&l.stare==='activ'),stare:l?.stare||'activ',anulareLa:l?.anulareLa||null,poatePortal:!!l?.customer,citiri:u,lucrari:a.plan==='proba'?PROBA.lucrari:null,email:l?.email?l.email.replace(/^(.).*(@.*)$/,'$1…$2'):''});
 }
 
 export async function proba(req,env){
@@ -324,10 +328,22 @@ export async function admin(req,env){
  if(!env.COD_TEST||normCod(b.code)!==normCod(env.COD_TEST))return J({error:'cod'},401);
  switch(b.actiune){
   case'cod':{if(!env.LIC)return J({error:'fara_kv'},503);const plan=PLANS[b.plan]||b.plan==='proba'?b.plan:'business';const zile=Math.min(3660,Math.max(1,+b.zile||30));
-   const l={cod:codNou(),plan,perioada:null,stare:'activ',manual:true,email:String(b.email||''),nume:String(b.nume||''),creat:nowIso(),expira:new Date(Date.now()+zile*864e5).toISOString(),plati:[]};await putLic(env,l);
+   const l={cod:codNou(),plan,perioada:null,stare:'activ',manual:true,tester:!!b.tester,email:String(b.email||''),nume:String(b.nume||''),contact:String(b.contact||'').slice(0,120),nota:String(b.nota||'').slice(0,300),nelimitat:!!b.nelimitat,maxDev:Math.min(20,Math.max(1,+b.maxDev||2)),dev:[],creat:nowIso(),expira:b.faraExpirare?'2099-12-31T21:00:00.000Z':new Date(Date.now()+zile*864e5).toISOString(),plati:[]};await putLic(env,l);
    let trimis=false;if(b.trimite&&l.email)trimis=await trimiteEmail(env,{to:l.email,...(plan==='proba'?mail.proba(l):{subiect:'Codul tău Adevio',html:cadru('Codul tău Adevio',`<p>Ai acces la Adevio ${esc(PLANS[plan]?.nume||'')} până pe <b>${fmtData(l.expira)}</b>.</p>${cutieCod(l.cod)}${pasiActivare(l.cod)}`),text:'Codul tău Adevio: '+l.cod})});
    return J({ok:true,cod:l.cod,plan,expira:l.expira,trimis})}
   case'info':{const l=await getLic(env,b.cod);return J(l?{ok:true,lic:l}:{ok:false})}
+  case'lista':{if(!env.LIC)return J({error:'fara_kv'},503);const ks=[];let cur;do{const r=await env.LIC.list({prefix:'lic:',cursor:cur,limit:1000});ks.push(...r.keys);cur=r.list_complete?null:r.cursor}while(cur&&ks.length<3000);
+   const out=[];for(const k of ks){const l=JSON.parse(await env.LIC.get(k.name)||'null');if(!l)continue;if(b.doarManuale&&!l.manual)continue;const u=+(await env.LIC.get('use:'+l.cod+':'+(l.plan==='proba'?'total':luna()))||0);const si=await SY.info(env,l.cod).catch(()=>null);
+    out.push({cod:l.cod,nume:l.nume||'',contact:l.contact||l.email||'',nota:l.nota||'',plan:l.plan,stare:l.stare,manual:!!l.manual,tester:!!l.tester,nelimitat:!!l.nelimitat,expira:l.expira,creat:l.creat,maxDev:+l.maxDev||(l.manual?2:3),dev:l.dev||[],citiri:u,sync:si})}
+   out.sort((a,b)=>String(b.creat).localeCompare(String(a.creat)));return J({ok:true,coduri:out})}
+  case'seteaza':{const l=await getLic(env,b.cod);if(!l)return J({ok:false});if(b.maxDev!=null)l.maxDev=Math.min(20,Math.max(1,+b.maxDev||1));if(b.nume!=null)l.nume=String(b.nume).slice(0,80);if(b.contact!=null)l.contact=String(b.contact).slice(0,120);if(b.nota!=null)l.nota=String(b.nota).slice(0,300);if(b.nelimitat!=null)l.nelimitat=!!b.nelimitat;await putLic(env,l);return J({ok:true,lic:l})}
+  case'scoateDev':{const l=await getLic(env,b.cod);if(!l)return J({ok:false});l.dev=(l.dev||[]).filter(d=>d.id!==b.dev);await putLic(env,l);return J({ok:true,dev:l.dev})}
+  case'probleme':{if(!env.LIC)return J({error:'fara_kv'},503);const r=await env.LIC.list({prefix:'pb:',limit:1000});const out=[];for(const k of r.keys.slice(-150))out.push({id:k.name,...JSON.parse(await env.LIC.get(k.name)||'{}')});return J({ok:true,probleme:out.reverse()})}
+  case'problemaRezolvata':{const t=await env.LIC.get(String(b.id||''));if(!t)return J({ok:false});const o=JSON.parse(t);o.stare=b.redeschide?'nou':'rezolvat';await env.LIC.put(String(b.id),JSON.stringify(o),{expirationTtl:730*86400});return J({ok:true})}
+  case'feedback':{if(!env.LIC)return J({error:'fara_kv'},503);const r=await env.LIC.list({prefix:'fb:',limit:1000});const out=[];for(const k of r.keys.slice(-150))out.push(JSON.parse(await env.LIC.get(k.name)||'{}'));return J({ok:true,feedback:out.reverse()})}
+  case'copii':return J({ok:true,copii:await SY.copii(env,normCod(b.cod))});
+  case'copie':{const t=await SY.copie(env,normCod(b.cod),String(b.zi||''));return t?new Response(t,{headers:{'content-type':'application/json; charset=utf-8','content-disposition':'attachment; filename="adevio-'+normCod(b.cod)+'-'+String(b.zi||'')+'.json"'}}):J({ok:false},404)}
+  case'restaureaza':return J({ok:await SY.restaureaza(env,normCod(b.cod),String(b.zi||''))});
   case'blocheaza':{const l=await getLic(env,b.cod);if(!l)return J({ok:false});l.stare=b.deblocheaza?'activ':'blocat';await putLic(env,l);return J({ok:true,stare:l.stare})}
   case'tva':{if(!oblioOk(env))return J({error:'fara_oblio'},503);return J(await oblio(env,'GET','nomenclature/vat_rates?cif='+encodeURIComponent(env.OBLIO_CIF)))}
   case'serii':{if(!oblioOk(env))return J({error:'fara_oblio'},503);return J(await oblio(env,'GET','nomenclature/series?cif='+encodeURIComponent(env.OBLIO_CIF)))}

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Adevio · Administrare</title>
+<style>
+:root{--bg:#F4F4F2;--card:#fff;--ink:#16181C;--mut:#6B6F76;--line:#E3E3DF;--acc:#E2560B;--ok:#1E8A4C;--bad:#C0362C}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--ink);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+header b{font-size:17px}header .sp{flex:1}header button{background:transparent;color:#fff;border:1px solid #555}
+main{max-width:1000px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+h2{font-size:16px;margin:0 0 10px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
+.tabs button{background:#fff;border:1px solid var(--line);color:var(--ink);padding:9px 4px;font-weight:600}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+button{font:inherit;border:0;border-radius:9px;padding:9px 14px;background:var(--acc);color:#fff;cursor:pointer;font-weight:600}
+button.g{background:#fff;color:var(--ink);border:1px solid var(--line)}button.r{background:var(--bad)}button.sm{padding:5px 10px;font-size:13px}
+input,select,textarea{font:inherit;width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 4px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.chk{display:flex;gap:8px;align-items:center;margin-top:8px;color:var(--ink)}.chk input{width:auto}
+.mut{color:var(--mut);font-size:13px}.pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:600;background:#eee}
+.pill.ok{background:#E2F4E9;color:var(--ok)}.pill.bad{background:#FBE5E3;color:var(--bad)}.pill.acc{background:#FDE9DD;color:var(--acc)}
+.cod{font-family:ui-monospace,Menlo,monospace;font-weight:700;letter-spacing:.5px}
+.it{border-top:1px solid var(--line);padding:10px 0}.it:first-child{border-top:0}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dev{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);border-radius:8px;padding:6px 8px;margin-top:5px;font-size:13px}
+.box{background:var(--bg);border-radius:9px;padding:10px;margin-top:10px;word-break:break-all}
+.hide{display:none}#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:9px;opacity:0;transition:.2s;pointer-events:none}
+#toast.on{opacity:1}pre{white-space:pre-wrap;margin:6px 0 0;font:inherit}
+@media(max-width:600px){.row,.row3{grid-template-columns:1fr}.tabs{gap:4px}.tabs button{font-size:12.5px;padding:9px 2px}}
+</style>
+</head>
+<body>
+<header><b>Adevio · Administrare</b><span class="sp"></span><button id="iesi" class="sm hide">Ieși</button></header>
+<main>
+<div id="login" class="card">
+ <h2>Intră</h2>
+ <p class="mut">Folosește codul de administrare (secretul COD_TEST din Cloudflare). Rămâne doar în acest tab și se șterge când îl închizi.</p>
+ <label>Cod administrare</label><input id="pw" type="password" autocomplete="current-password">
+ <div class="acts"><button id="intra">Intră</button></div>
+</div>
+<div id="app" class="hide">
+ <div class="tabs">
+  <button data-t="nou" class="on">Cod nou</button><button data-t="coduri">Coduri</button><button data-t="probleme">Probleme</button><button data-t="feedback">Păreri</button><button data-t="copii">Copii</button>
+ </div>
+
+ <div id="t-nou" class="card">
+  <h2>Cod nou pentru tester</h2>
+  <div class="row"><div><label>Nume</label><input id="n-nume" placeholder="Ion Popescu"></div><div><label>Contact (telefon / e-mail)</label><input id="n-contact"></div></div>
+  <div class="row3">
+   <div><label>Plan</label><select id="n-plan"><option value="business">Business</option><option value="pro">Pro</option><option value="basic">Basic</option></select></div>
+   <div><label>Dispozitive maxime</label><input id="n-dev" type="number" min="1" max="20" value="2"></div>
+   <div><label>Zile (dacă nu e fără expirare)</label><input id="n-zile" type="number" min="1" value="30"></div>
+  </div>
+  <label>Notă (doar pentru tine)</label><input id="n-nota" placeholder="ex. instalator, Craiova">
+  <label class="chk"><input id="n-tester" type="checkbox" checked> Tester</label>
+  <label class="chk"><input id="n-nel" type="checkbox" checked> Citiri AI nelimitate</label>
+  <label class="chk"><input id="n-fara" type="checkbox" checked> Fără expirare (până îl oprești tu)</label>
+  <div class="acts"><button id="creeaza">Creează codul</button></div>
+  <div id="n-rez" class="box hide"></div>
+ </div>
+
+ <div id="t-coduri" class="card hide">
+  <h2>Coduri</h2>
+  <div class="row"><input id="c-q" placeholder="Caută după nume, cod, contact"><label class="chk" style="margin:0"><input id="c-man" type="checkbox" checked> Doar coduri create manual</label></div>
+  <div class="acts"><button class="g sm" id="c-reload">Reîncarcă</button></div>
+  <div id="c-list" style="margin-top:8px"></div>
+ </div>
+
+ <div id="t-probleme" class="card hide"><h2>Probleme raportate</h2><div class="acts"><button class="g sm" data-r="probleme">Reîncarcă</button></div><div id="p-list"></div></div>
+ <div id="t-feedback" class="card hide"><h2>Păreri</h2><div class="acts"><button class="g sm" data-r="feedback">Reîncarcă</button></div><div id="f-list"></div></div>
+ <div id="t-copii" class="card hide">
+  <h2>Copii de siguranță (zilnice, ultimele 7 zile)</h2>
+  <p class="mut">Pentru fiecare cod sincronizat se păstrează o copie pe zi, 8 zile. Poți descărca o copie (fișier JSON) sau poți readuce datele pe server la ziua aleasă; dispozitivele o primesc la următoarea sincronizare.</p>
+  <div class="row"><input id="k-cod" placeholder="Cod (ex. ADV-XXXX-XXXX-XXXX)"><div><button id="k-caut">Arată copiile</button></div></div>
+  <div id="k-list" style="margin-top:8px"></div>
+ </div>
+</div>
+</main>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);let PW=sessionStorage.getItem('adv.adm')||'';let COD=[];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dt=s=>{if(!s)return'—';const d=new Date(s);return isNaN(d)?'—':d.toLocaleString('ro-RO',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})};
+const kb=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
+async function api(actiune,o={},raw){const r=await fetch('/api/plata/admin',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:PW,actiune,...o})});
+ if(r.status===401){sessionStorage.removeItem('adv.adm');PW='';arata(false);toast('Cod de administrare greșit');throw new Error('cod')}
+ if(raw)return r;return r.json()}
+function arata(on){$('#login').classList.toggle('hide',on);$('#app').classList.toggle('hide',!on);$('#iesi').classList.toggle('hide',!on)}
+$('#intra').onclick=async()=>{PW=$('#pw').value.trim();if(!PW)return;try{const r=await api('lista',{doarManuale:true});if(r.ok){sessionStorage.setItem('adv.adm',PW);arata(true);COD=r.coduri;}}catch(e){}};
+$('#pw').onkeydown=e=>{if(e.key==='Enter')$('#intra').click()};
+$('#iesi').onclick=()=>{sessionStorage.removeItem('adv.adm');PW='';arata(false)};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['nou','coduri','probleme','feedback','copii'].forEach(t=>$('#t-'+t).classList.toggle('hide',t!==b.dataset.t));
+ if(b.dataset.t==='coduri')incarcaCoduri();if(b.dataset.t==='probleme')incarcaPb();if(b.dataset.t==='feedback')incarcaFb()});
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>b.dataset.r==='probleme'?incarcaPb():incarcaFb());
+
+$('#creeaza').onclick=async()=>{const nume=$('#n-nume').value.trim();if(!nume){toast('Scrie numele');return}
+ const r=await api('cod',{plan:$('#n-plan').value,nume,contact:$('#n-contact').value.trim(),nota:$('#n-nota').value.trim(),tester:$('#n-tester').checked,nelimitat:$('#n-nel').checked,faraExpirare:$('#n-fara').checked,zile:+$('#n-zile').value||30,maxDev:+$('#n-dev').value||2});
+ if(!r.ok){toast('Nu s-a putut crea');return}
+ const link='https://adevio.ro/app/?cod='+encodeURIComponent(r.cod);
+ const msg=`Salut, ${nume.split(' ')[0]}! Îți mulțumesc că testezi Adevio.\n\nDeschide linkul de pe telefon sau laptop și codul se activează singur:\n${link}\n\nCodul tău: ${r.cod}\nÎl poți folosi pe maximum ${+$('#n-dev').value||2} dispozitive (de ex. telefon + laptop), iar datele se sincronizează între ele.\n\nDacă găsești o problemă, apasă „Raportează o problemă” din aplicație. Mulțumesc!`;
+ const e=$('#n-rez');e.classList.remove('hide');e.innerHTML=`<div>Cod creat: <span class="cod">${esc(r.cod)}</span> · expiră: ${r.expira.startsWith('2099')?'niciodată':dt(r.expira)}</div><div style="margin-top:6px">Link: <a href="${esc(link)}" target="_blank">${esc(link)}</a></div><pre id="n-msg">${esc(msg)}</pre>
+ <div class="acts"><button class="sm" id="n-wa">Trimite pe WhatsApp</button><button class="g sm" id="n-copy">Copiază mesajul</button></div>`;
+ $('#n-wa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+ $('#n-copy').onclick=()=>{navigator.clipboard.writeText(msg).then(()=>toast('Mesaj copiat'))};
+ ['#n-nume','#n-contact','#n-nota'].forEach(s=>$(s).value='')};
+
+async function incarcaCoduri(){$('#c-list').innerHTML='<p class="mut">Se încarcă…</p>';const r=await api('lista',{doarManuale:$('#c-man').checked});COD=r.coduri||[];randCoduri()}
+$('#c-reload').onclick=incarcaCoduri;$('#c-man').onchange=incarcaCoduri;$('#c-q').oninput=randCoduri;
+function randCoduri(){const q=$('#c-q').value.trim().toLowerCase();const L=COD.filter(c=>!q||(c.cod+' '+c.nume+' '+c.contact+' '+c.nota).toLowerCase().includes(q));
+ if(!L.length){$('#c-list').innerHTML='<p class="mut">Niciun cod.</p>';return}
+ $('#c-list').innerHTML=L.map(c=>{const bl=c.stare==='blocat';const s=c.sync;
+  return `<div class="it" data-c="${esc(c.cod)}"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><b>${esc(c.nume||'(fără nume)')}</b> ${c.tester?'<span class="pill acc">tester</span>':''} <span class="pill ${bl?'bad':'ok'}">${bl?'blocat':esc(c.stare)}</span> <span class="pill">${esc(c.plan)}</span></div><span class="cod">${esc(c.cod)}</span></div>
+  <div class="mut">${esc(c.contact)}${c.nota?' · '+esc(c.nota):''}</div>
+  <div class="mut">Creat ${dt(c.creat)} · expiră ${String(c.expira).startsWith('2099')?'niciodată':dt(c.expira)} · citiri AI luna asta: ${c.citiri}${c.nelimitat?' (nelimitat)':''}</div>
+  <div class="mut">Sincronizare: ${s?`${s.inregistrari} înregistrări, ${kb(s.marime)}, ultima ${dt(s.ultima)}${s.firme>1?', '+s.firme+' firme':''}`:'nimic pe server încă'}</div>
+  <div class="mut" style="margin-top:6px">Dispozitive ${c.dev.length}/${c.maxDev}:</div>
+  ${c.dev.map(d=>`<div class="dev"><span>${esc(d.nume||'dispozitiv')} · prima dată ${dt(d.prim)} · ultima ${dt(d.ultim)}</span><button class="g sm" data-a="scoate" data-d="${esc(d.id)}">Scoate</button></div>`).join('')||'<div class="mut">niciunul încă</div>'}
+  <div class="acts"><button class="g sm" data-a="link">Copiază linkul</button><button class="g sm" data-a="maxdev">Dispozitive maxime</button><button class="g sm" data-a="nel">${c.nelimitat?'Oprește nelimitat':'Fă nelimitat'}</button><button class="g sm" data-a="copii">Copii</button><button class="sm ${bl?'':'r'}" data-a="bloc">${bl?'Deblochează':'Blochează'}</button></div></div>`}).join('')}
+$('#c-list').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const cod=b.closest('[data-c]').dataset.c;const c=COD.find(x=>x.cod===cod);
+ switch(b.dataset.a){
+  case'scoate':if(!confirm('Scoți dispozitivul? Pe el aplicația va cere codul din nou.'))return;await api('scoateDev',{cod,dev:b.dataset.d});toast('Dispozitiv scos');break;
+  case'link':navigator.clipboard.writeText('https://adevio.ro/app/?cod='+cod).then(()=>toast('Link copiat'));return;
+  case'maxdev':{const v=prompt('Câte dispozitive are voie acest cod?',c.maxDev);if(!v)return;await api('seteaza',{cod,maxDev:+v});toast('Salvat');break}
+  case'nel':await api('seteaza',{cod,nelimitat:!c.nelimitat});toast('Salvat');break;
+  case'copii':document.querySelector('.tabs [data-t="copii"]').click();$('#k-cod').value=cod;$('#k-caut').click();return;
+  case'bloc':{const bl=c.stare==='blocat';if(!bl&&!confirm('Blochezi codul? Aplicația nu mai pornește cu el până îl deblochezi.'))return;await api('blocheaza',{cod,deblocheaza:bl});toast(bl?'Deblocat':'Blocat');break}
+ }incarcaCoduri()};
+
+async function incarcaPb(){$('#p-list').innerHTML='<p class="mut">Se încarcă…</p>';const r=await api('probleme');const L=r.probleme||[];
+ $('#p-list').innerHTML=L.length?L.map(p=>`<div class="it"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(p.nume||'anonim')}</b><span><span class="pill ${p.stare==='rezolvat'?'ok':'bad'}">${p.stare==='rezolvat'?'rezolvat':'nou'}</span> <span class="mut">${dt(p.data)}</span></span></div>
+ <pre>${esc(p.text)}</pre><div class="mut">${p.ecran?'Ecran: '+esc(p.ecran)+' · ':''}${p.versiune?'v'+esc(p.versiune)+' · ':''}${esc(p.disp||'')}${p.contact?' · contact: '+esc(p.contact):''}${p.cod?' · <span class="cod">'+esc(p.cod)+'</span>':''}</div>
+ <div class="acts"><button class="g sm" data-id="${esc(p.id)}" data-re="${p.stare==='rezolvat'?1:''}">${p.stare==='rezolvat'?'Redeschide':'Marchează rezolvat'}</button></div></div>`).join(''):'<p class="mut">Nicio problemă raportată.</p>'}
+$('#p-list').onclick=async e=>{const b=e.target.closest('button[data-id]');if(!b)return;await api('problemaRezolvata',{id:b.dataset.id,redeschide:!!b.dataset.re});incarcaPb()};
+
+async function incarcaFb(){$('#f-list').innerHTML='<p class="mut">Se încarcă…</p>';const r=await api('feedback');const L=r.feedback||[];
+ $('#f-list').innerHTML=L.length?L.map(f=>`<div class="it"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${'★'.repeat(f.stele||0)}${'☆'.repeat(5-(f.stele||0))} ${esc(f.nume||'anonim')}</b><span class="mut">${dt(f.data)} · ${esc(f.sursa||'')}${f.plan?' · '+esc(f.plan):''}${f.ver?' · v'+esc(f.ver):''}</span></div>
+ ${f.pro?'<pre><b>Îi place:</b> '+esc(f.pro)+'</pre>':''}${f.contra?'<pre><b>Nu îi place:</b> '+esc(f.contra)+'</pre>':''}${f.idei?'<pre><b>Idei:</b> '+esc(f.idei)+'</pre>':''}${f.email?'<div class="mut">'+esc(f.email)+'</div>':''}</div>`).join(''):'<p class="mut">Nicio părere încă.</p>'}
+
+$('#k-caut').onclick=async()=>{const cod=$('#k-cod').value.trim().toUpperCase();if(!cod)return;const r=await api('copii',{cod});const L=r.copii||[];
+ $('#k-list').innerHTML=L.length?L.map(z=>`<div class="dev"><span>${esc(z)}</span><span><button class="g sm" data-z="${esc(z)}" data-a="dl">Descarcă</button> <button class="sm r" data-z="${esc(z)}" data-a="rest">Readu datele</button></span></div>`).join(''):'<p class="mut">Nicio copie pentru acest cod.</p>'};
+$('#k-list').onclick=async e=>{const b=e.target.closest('button[data-z]');if(!b)return;const cod=$('#k-cod').value.trim().toUpperCase(),zi=b.dataset.z;
+ if(b.dataset.a==='dl'){const r=await api('copie',{cod,zi},true);if(!r.ok){toast('Copia nu mai există');return}const bl=await r.blob();const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='adevio-'+cod+'-'+zi+'.json';a.click();return}
+ if(!confirm('Readuci datele de pe server la '+zi+'? Ce s-a schimbat după această zi se pierde de pe server.'))return;const r=await api('restaureaza',{cod,zi});toast(r.ok?'Date readuse. Dispozitivele le primesc la următoarea sincronizare.':'Nu s-a putut')};
+
+if(PW)api('lista',{doarManuale:true}).then(r=>{if(r.ok){arata(true);COD=r.coduri}}).catch(()=>{});
+</script>
+</body>
+</html>
