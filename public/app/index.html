@@ -361,7 +361,7 @@ const byId=(k,id)=>S[k].find(x=>x.id===id);
 
 
 /* ---------- AI prin serverul adevio.ro (cheia stă pe server; până la lansare cere codul de test) ---------- */
-const APPV='6.40';
+const APPV='6.41';
 const SRVAI={async json(prompt,o={}){try{return await SRVAI._json(prompt,o)}catch(e){if(e.msg)throw e;const x=new Error();x.msg='Eroare la trimitere ['+APPV+']: '+(e.name||'')+' '+String(e.message||e).slice(0,140);throw x}},async _json(prompt,o={}){let code='';try{code=localStorage.getItem('adevio.cod')||''}catch(e){}
  if(!code){code=(window.prompt('Codul Adevio (din e-mailul primit) sau codul de test. Îl pui o singură dată pe acest dispozitiv:')||'').trim().toUpperCase();if(!code)throw new Error('Fără cod Adevio');try{localStorage.setItem('adevio.cod',code)}catch(e){}}
  const images=[];for(const f of (o.images||[])){const u=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(f)});const m=/^data:([^;]+);base64,(.*)$/.exec(u);if(m)images.push({media_type:m[1],data:m[2]})}
@@ -2089,6 +2089,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  case'db-calc':{toast('Calculez…');await new Promise(r=>setTimeout(r,30));dbCalc();render.keep=true;render();setTimeout(()=>{const r=$('#db-res');if(r&&innerWidth<900)r.scrollIntoView({behavior:'smooth',block:'start'})},60);break}
  case'db-new':{const D=dbCur();if(!DBR||DBR.err){DBX[DT]=DBDEF[DT]();DBR=null;render.keep=true;render();toast('Calculul a fost șters');break}await calcClear(calcDef('Debitare '+(D.nume||D.mat||'')).replace(/\s+·/,' ·'),dbSnap,()=>{DBX[DT]=DBDEF[DT]();DBR=null});break}
  case'db-note':{const D=dbCur();if(!DBR||DBR.tip!==D.tip)dbCalc();render.keep=true;render();if(!DBR||DBR.err){toast(DBR?.err||'Adaugă întâi piesele și apasă Calculează');break}const ok=await calcNote(D.nume||calcDef('Debitare '+(D.mat||'')).replace(/\s+·/,' ·'),dbSnap());if(ok){D.nume=CNLAST;if(!D.id)D.id=nid('dbt');D.data=today();const c=clone(D);const i=S.dbt.findIndex(x=>x.id===c.id);if(i>=0)S.dbt[i]=c;else S.dbt.push(c);await put(c);render.keep=true;render()}break}
+ case'ac-note':if(!acCalc()||acCalc().err){toast('Scrie întâi lungimea și lățimea casei');break}await calcNote(calcDef('Acoperiș'),calcSnap('#ac-form','#ac-out'));break;
+ case'ac-clr':{if(!acCalc()||acCalc().err){AC.L='';AC.l='';AC.h='';render.keep=true;render();break}await calcClear(calcDef('Acoperiș'),()=>calcSnap('#ac-form','#ac-out'),()=>{AC.L='';AC.l='';AC.h=''});break}
  case'mc-note':await calcNote(calcDef(MCALC[MC.k].t),mcSnap());break;
  case'mc-clr':await calcClear(calcDef(MCALC[MC.k].t),mcSnap,()=>{delete MC.v[MC.k]});break;
  case'el-note':{const E=elCur();await calcNote(calcDef(ELT.find(x=>x[0]===E.t)[1]),elSnap());break}
@@ -2151,13 +2153,13 @@ function acOut(){const R=acCalc();if(!R)return '<p class="empty">Scrie lungimea 
  (R.coama?row('Coamă',f(R.coama)+' m'):'')+(R.much?row('Muchii (coame înclinate)',f(R.much)+' m'):'')+row('Jgheab (lungimea streșinilor de jos)',f(R.jg)+' m')+(R.front?row(R.t==='1'?'Pereți laterali triunghiulari':'Frontoane (cele două capete)',f(R.front)+' m²'):'')+row('Folie anticondens (+10% suprapunere)',f(R.fol)+' m² · '+R.rul+' role')+
  `<p class="hint" style="margin-top:8px">${R.t==='4'&&AC.inv!=='tigla'?'La patru ape foile se taie pe muchii; cere de la furnizor lista exactă de foi după schiță. ':''}Calcul pentru pante egale pe toate laturile. Valorile sunt orientative; verifică datele tehnice ale învelitorii alese.</p>`}
 function calcAcop(){const sel=(k,o)=>`<select data-ac="${k}">${o.map(([v,t])=>`<option value="${v}" ${AC[k]===v?'selected':''}>${t}</option>`).join('')}</select>`;
- return `<div class="split2"><div class="card"><h2>Învelitoarea acoperișului</h2><p class="hint" style="margin-bottom:6px">Pentru tablă sau țiglă: suprafața de acoperit și cantitățile, fără structura de lemn.</p>
+ return `<div class="split2"><div class="card" id="ac-form"><h2>Învelitoarea acoperișului</h2><p class="hint" style="margin-bottom:6px">Pentru tablă sau țiglă: suprafața de acoperit și cantitățile, fără structura de lemn.</p>
  <div class="dbg"><label style="grid-column:1/-1">Forma acoperișului${sel('tip',[['1','O apă'],['2','Două ape'],['4','Patru ape']])}</label>${ACF.map(([k,t,ph])=>`<label>${t}<input data-ac="${k}" inputmode="decimal" value="${esc(AC[k])}" placeholder="${ph}"></label>`).join('')}
  <label style="grid-column:1/-1">Învelitoare${sel('inv',[['tabla','Tablă (țiglă metalică)'],['cutata','Tablă cutată'],['tigla','Țiglă ceramică sau de beton']])}</label>
  ${AC.inv==='tigla'?`<label>Țigle pe m²<input data-ac="buc" inputmode="decimal" value="${esc(AC.buc)}"></label><label>Țigle de coamă pe metru<input data-ac="coma" inputmode="decimal" value="${esc(AC.coma)}"></label>`:`<label>Lățimea utilă a foii (m)<input data-ac="w" inputmode="decimal" value="${esc(AC.w)}"></label>`}
  <label>Pierderi (%)<input data-ac="pier" inputmode="decimal" value="${esc(AC.pier)}"></label><label>Folie: m² într-o rolă<input data-ac="rul" inputmode="decimal" value="${esc(AC.rul)}"></label></div>
  <p class="hint" style="margin-top:8px">Țigle pe m², lățimea utilă a foii și m² dintr-o rolă au valori obișnuite. Le schimbi după produsul tău.</p></div>
- <div class="card elres" style="border-top-color:var(--acc)"><h2>Rezultat</h2><div id="ac-out">${acOut()}</div></div></div>`}
+ <div class="card elres" style="border-top-color:var(--acc)"><h2>Rezultat</h2><div class="bgrid" style="grid-template-columns:1fr 1fr;margin:8px 0"><button class="btn sm" data-a="ac-note">Trimite în notițe</button><button class="btn sm ghost danger" data-a="ac-clr">Șterge</button></div><div id="ac-out">${acOut()}</div></div></div>`}
 
 function calcScara(){const F=[['H','Înălțimea de urcat (de la pardoseala finită jos la cea de sus)','ex. 280'],['L','Lungimea disponibilă pe podea (opțional)','lasă gol dacă nu știi'],['W','Lățimea scării','ex. 90'],['t','Grosimea plăcii de la etaj (cu finisaj)','ex. 20'],['h','Înălțimea dorită a treptei (opțional)','automat']];
  return `<div class="split2"><div class="card"><h2>Scară dreaptă · date</h2><p class="hint" style="margin-bottom:6px">Toate valorile în centimetri.</p>${F.map(([k,t,ph])=>`<label style="margin-top:6px">${t}<input data-cv="${k}" inputmode="decimal" value="${esc(CV[k])}" placeholder="${ph}"></label>`).join('')}${CV.h?'<button class="btn sm ghost" data-a="sc-auto" style="margin-top:6px">Lasă aplicația să aleagă treapta</button>':''}</div>
