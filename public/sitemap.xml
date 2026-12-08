@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://adevio.ro/</loc></url>
-<url><loc>https://adevio.ro/confidentialitate</loc></url>
-<url><loc>https://adevio.ro/termeni</loc></url>
+<url><loc>https://adevio.ro/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://adevio.ro/program-devize</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://adevio.ro/aplicatie-oferte-de-pret</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://adevio.ro/factura-din-deviz</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://adevio.ro/calculator-materiale</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://adevio.ro/calcul-scara</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://adevio.ro/program-debitare</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://adevio.ro/note-de-receptie-si-stoc</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://adevio.ro/ghid/cum-faci-un-deviz</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://adevio.ro/ghid/cum-calculezi-pretul-unei-lucrari</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://adevio.ro/confidentialitate</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://adevio.ro/termeni</loc><lastmod>2026-12-08</lastmod></url>
 </urlset>

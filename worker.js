@@ -14,7 +14,7 @@ export default{
    let cale=url.pathname;
    if(cale==='/index.html')cale='/';
    else if(cale==='/app/index.html')cale='/app/';
-   else if(/^\/(confidentialitate|termeni)\.html$/.test(cale))cale=cale.slice(0,-5);
+   else if(/^\/(?:ghid\/)?[a-z0-9-]+\.html$/.test(cale)&&!/^\/(404|admin)\.html$/.test(cale))cale=cale.slice(0,-5);
    if(!ok||cale!==url.pathname||(gazda==='adevio.ro'&&url.protocol==='http:')){const dest=(ok?url.origin.replace(/^http:/,'https:'):'https://adevio.ro')+cale+url.search;return Response.redirect(dest,301)}
   }
   if(url.pathname==='/api/ai/stare')return J({server:true,cod_test_setat:!!env.COD_TEST,cheie_setata:!!env.ANTHROPIC_API_KEY,model:MODEL});
