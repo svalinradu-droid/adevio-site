@@ -7,6 +7,16 @@ export default{
  async email(message,env){try{await P.emailPrimit(message,env)}catch(e){console.log('email',String(e))}},
  async fetch(req,env){
   const url=new URL(req.url);
+  // o singură adresă pentru Google: https://adevio.ro (fără www, fără workers.dev, fără .html)
+  if(!url.pathname.startsWith('/api/')&&(req.method==='GET'||req.method==='HEAD')){
+   // aplicația (/app/) nu se mută de pe www: datele din browser sunt legate de adresă și s-ar pierde; oricum nu e indexată
+   const gazda=url.hostname,ok=gazda==='adevio.ro'||gazda==='localhost'||gazda==='127.0.0.1'||url.pathname.startsWith('/app/')||url.pathname==='/app';
+   let cale=url.pathname;
+   if(cale==='/index.html')cale='/';
+   else if(cale==='/app/index.html')cale='/app/';
+   else if(/^\/(confidentialitate|termeni)\.html$/.test(cale))cale=cale.slice(0,-5);
+   if(!ok||cale!==url.pathname||(gazda==='adevio.ro'&&url.protocol==='http:')){const dest=(ok?url.origin.replace(/^http:/,'https:'):'https://adevio.ro')+cale+url.search;return Response.redirect(dest,301)}
+  }
   if(url.pathname==='/api/ai/stare')return J({server:true,cod_test_setat:!!env.COD_TEST,cheie_setata:!!env.ANTHROPIC_API_KEY,model:MODEL});
   if(url.pathname==='/api/ai/test'){
    if(!env.COD_TEST||String(url.searchParams.get('cod')||'').trim()!==String(env.COD_TEST).trim())return J({ok:false,pas:'cod',mesaj:'Codul din adresă nu se potrivește cu COD_TEST.'},401);
