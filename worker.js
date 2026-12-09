@@ -2,7 +2,21 @@
 import*as P from './plata.js';
 import*as S from './sync.js';import {oblio} from './oblio.js';
 const J=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'}});
-const MODEL='claude-sonnet-5-5';
+const MODEL='claude-sonnet-5-5',MODEL_IEFTIN='claude-haiku-5-5';
+// preț în dolari pe milion de tokeni (intrare, ieșire), pentru costul afișat la comparare
+const PRET={'claude-sonnet-5-5':[2,10],'claude-haiku-5-5':[0.1,0.5]};
+async function apel(env,model,content){const t0=Date.now();let r;
+ try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'x-api-key':env.ANTHROPIC_API_KEY,'anthropic-version':'2023-06-01','content-type':'application/json'},body:JSON.stringify({model,max_tokens:16000,messages:[{role:'user',content}]})})}catch(e){return{ok:false,status:0,detail:String(e),text:'',ms:Date.now()-t0,cost:0}}
+ let d={};try{d=await r.json()}catch(e){}
+ const u=d.usage||{},p=PRET[model]||[0,0],usd=((u.input_tokens||0)*p[0]+(u.output_tokens||0)*p[1])/1e6;
+ return{ok:r.ok,status:r.status,detail:d?.error?.message||'',text:(d.content||[]).filter(c=>c.type==='text').map(c=>c.text).join(''),ms:Date.now()-t0,cost:{usd:+usd.toFixed(5),intrare:u.input_tokens||0,iesire:u.output_tokens||0}}}
+// verificarea automată a unui bon citit: suma produselor trebuie să iasă cât totalul de pe document
+function verificaBon(text){let o=null;try{const t=String(text||'').replace(/```json|```/g,'');o=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))}catch(e){return{bun:false,motiv:'format'}}
+ const L=Array.isArray(o.linii)?o.linii:[];if(!L.length)return{bun:false,motiv:'fara_produse'};
+ if(L.some(l=>l.pret_unitar==null||l.sigur===false))return{bun:false,motiv:'nesigur',linii:L.length};
+ const tot=Number(o.total);if(!isFinite(tot)||tot<=0)return{bun:false,motiv:'fara_total',linii:L.length};
+ const cu=o.preturi_cu_tva!==false;const suma=L.reduce((s,l)=>{const v=(Number(l.cantitate)||1)*(Number(l.pret_unitar)||0);return s+(cu?v:v*(1+(Number(l.cota_tva)||21)/100))},0);
+ const dif=Math.abs(suma-tot);return{bun:dif<=Math.max(1,tot*0.01),motiv:'total',linii:L.length,suma:+suma.toFixed(2),total:tot,dif:+dif.toFixed(2)}}
 export default{
  async email(message,env){try{await P.emailPrimit(message,env)}catch(e){console.log('email',String(e))}},
  async fetch(req,env){
@@ -17,7 +31,7 @@ export default{
    else if(/^\/(?:ghid\/)?[a-z0-9-]+\.html$/.test(cale)&&!/^\/(404|admin)\.html$/.test(cale))cale=cale.slice(0,-5);
    if(!ok||cale!==url.pathname||(gazda==='adevio.ro'&&url.protocol==='http:')){const dest=(ok?url.origin.replace(/^http:/,'https:'):'https://adevio.ro')+cale+url.search;return Response.redirect(dest,301)}
   }
-  if(url.pathname==='/api/ai/stare')return J({server:true,cod_test_setat:!!env.COD_TEST,cheie_setata:!!env.ANTHROPIC_API_KEY,model:MODEL});
+  if(url.pathname==='/api/ai/stare')return J({server:true,cod_test_setat:!!env.COD_TEST,cheie_setata:!!env.ANTHROPIC_API_KEY,model:MODEL,ieftin:MODEL_IEFTIN,mod:String(env.AI_MOD||'sonnet')});
   if(url.pathname==='/api/ai/test'){
    if(!env.COD_TEST||String(url.searchParams.get('cod')||'').trim()!==String(env.COD_TEST).trim())return J({ok:false,pas:'cod',mesaj:'Codul din adresă nu se potrivește cu COD_TEST.'},401);
    try{const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'x-api-key':env.ANTHROPIC_API_KEY||'','anthropic-version':'2023-06-01','content-type':'application/json'},body:JSON.stringify({model:MODEL,max_tokens:10,messages:[{role:'user',content:'Răspunde doar: OK'}]})});
@@ -84,13 +98,24 @@ export default{
    const size=imgs.reduce((s,i)=>s+String(i.data||'').length,0);
    if(size>9e6)return J({error:'mare'},413);
    const content=[...imgs.map(i=>i.media_type==='application/pdf'?({type:'document',source:{type:'base64',media_type:'application/pdf',data:String(i.data||'')}}):({type:'image',source:{type:'base64',media_type:/^image\/(jpeg|png|webp|gif)$/.test(i.media_type)?i.media_type:'image/jpeg',data:String(i.data||'')}})),{type:'text',text:String(b.prompt||'').slice(0,90000)}];
-   let r;try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'x-api-key':env.ANTHROPIC_API_KEY,'anthropic-version':'2023-06-01','content-type':'application/json'},body:JSON.stringify({model:MODEL,max_tokens:16000,messages:[{role:'user',content}]})})}catch(e){return J({error:'retea',detail:String(e)},502)}
-   console.log('ai',r.status,size);
-   let d={};try{d=await r.json()}catch(e){}
-   if(!r.ok)return J({error:'ai',status:r.status,detail:d?.error?.message||''},502);
-   const text=(d.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('');
+   const bon=b.tip==='bon';
+   // comparare Sonnet / Haiku pe același document: doar cu codul de test (pentru verificarea calității)
+   if(bon&&b.compara&&A.plan==='test'){
+    const[x,y]=await Promise.all([apel(env,MODEL,content),apel(env,MODEL_IEFTIN,content)]);
+    if(!x.ok&&!y.ok)return J({error:'ai',status:x.status,detail:x.detail},502);
+    const vx=verificaBon(x.text),vy=verificaBon(y.text);
+    try{await P.numara(env,A)}catch(e){}
+    return J({text:x.ok?x.text:y.text,model:x.ok?MODEL:MODEL_IEFTIN,comparatie:[{model:MODEL,nume:'Sonnet (acum)',ok:x.ok,text:x.text,ms:x.ms,cost:x.cost,verif:vx},{model:MODEL_IEFTIN,nume:'Haiku (mai ieftin)',ok:y.ok,text:y.text,ms:y.ms,cost:y.cost,verif:vy,arTrimiteLaSonnet:!vy.bun}]});
+   }
+   // AI_MOD: „sonnet” (implicit, ca până acum) sau „auto” = bonurile le citește întâi Haiku; dacă totalul nu se potrivește, recitește automat Sonnet
+   const auto=String(env.AI_MOD||'sonnet')==='auto'&&bon;
+   let r=await apel(env,auto?MODEL_IEFTIN:MODEL,content),folosit=auto?MODEL_IEFTIN:MODEL,recitit=false;
+   if(auto&&(!r.ok||!verificaBon(r.text).bun)){const r2=await apel(env,MODEL,content);if(r2.ok||!r.ok){r=r2;folosit=MODEL;recitit=true}}
+   console.log('ai',folosit,recitit?'recitit':'',r.status,size,r.cost);
+   if(!r.ok)return J({error:'ai',status:r.status,detail:r.detail},502);
+   const text=r.text;
    try{await P.numara(env,A)}catch(e){console.log("numara",String(e))}
-   return J({text,usage:d.usage||null,citiri:A.limita!=null?{...U,folosite:U.folosite+1}:null});
+   return J({text,model:folosit,recitit,citiri:A.limita!=null?{...U,folosite:U.folosite+1}:null});
   }
   return env.ASSETS.fetch(req);
  }

@@ -373,17 +373,27 @@ const byId=(k,id)=>S[k].find(x=>x.id===id);
 
 
 /* ---------- AI prin serverul adevio.ro (cheia stă pe server; până la lansare cere codul de test) ---------- */
-const APPV='6.49';
+const APPV='6.50';
+/* TEST Sonnet / Haiku: pornești cu adevio.ro/app/?compara=1 (doar cu codul de test); oprești cu ?compara=0 */
+let CMP=null;try{const q=new URLSearchParams(location.search).get('compara');if(q==='1'||q==='0'){q==='1'?localStorage.setItem('adevio.compara','1'):localStorage.removeItem('adevio.compara');history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast(q==='1'?'Testul Sonnet / Haiku e pornit: la fiecare bon citit vezi ambele rezultate.':'Testul Sonnet / Haiku e oprit.'),800)}}catch(e){}
+function cmpArata(C){const lei=u=>(u*4.4).toLocaleString('ro-RO',{minimumFractionDigits:3,maximumFractionDigits:3});
+ const col=c=>{let o=null;try{const t=String(c.text||'').replace(/```json|```/g,'');o=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))}catch(e){}
+  const L=Array.isArray(o?.linii)?o.linii:[],v=c.verif||{};
+  const st=v.bun?'<b style="color:#1a8f3c">✓ Totalul se potrivește</b>':v.motiv==='total'?`<b style="color:#c0392b">✗ Diferență ${esc(String(v.dif))} lei</b>`:`<b style="color:#c0392b">✗ ${v.motiv==='nesigur'?'Rânduri nesigure':v.motiv==='fara_total'?'Fără total citit':v.motiv==='fara_produse'?'Fără produse':'Răspuns greșit'}</b>`;
+  return `<div class="card" style="flex:1;min-width:260px"><h3 style="margin:0 0 6px">${esc(c.nume)}</h3>${c.ok?`<p class="hint" style="margin:0 0 6px">${(c.ms/1000).toFixed(1)} s · ${lei(c.cost?.usd||0)} lei acest bon · ~${Math.round((c.cost?.usd||0)*4.4*1000)} lei la 1.000 de bonuri</p><p style="margin:0 0 6px">${st}${v.total!=null?` <span class="hint">(total bon ${esc(String(v.total))}, sumă produse ${esc(String(v.suma))})</span>`:''}</p>${c.arTrimiteLaSonnet?'<p class="hint" style="margin:0 0 6px">În modul automat, bonul acesta ar fi recitit singur de Sonnet.</p>':''}<p class="hint" style="margin:0 0 4px">${esc(o?.furnizor||'')} ${esc(o?.nr||'')} ${esc(o?.data||'')}</p><table><tr><th>Produs</th><th>Cant.</th><th>Preț</th></tr>${L.map(l=>`<tr${l.sigur===false?' style="background:rgba(192,57,43,.12)"':''}><td>${esc(String(l.denumire??''))}</td><td>${esc(String(l.cantitate??''))} ${esc(String(l.um||''))}</td><td>${esc(String(l.pret_unitar??''))}</td></tr>`).join('')}</table>`:'<p>Nu a răspuns.</p>'}</div>`};
+ modal(`<h2>Test: același bon, două modele</h2><p class="hint">Compară produsele rând cu rând. În deviz a intrat varianta Sonnet. Testul se oprește cu adevio.ro/app/?compara=0.</p><div class="row" style="gap:10px;align-items:flex-start;flex-wrap:wrap;margin-top:8px">${C.map(col).join('')}</div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn pri" data-a="modal-x">Închide</button></div>`)}
 const SRVAI={async json(prompt,o={}){try{return await SRVAI._json(prompt,o)}catch(e){if(e.msg)throw e;const x=new Error();x.msg='Eroare la trimitere ['+APPV+']: '+(e.name||'')+' '+String(e.message||e).slice(0,140);throw x}},async _json(prompt,o={}){let code='';try{code=localStorage.getItem('adevio.cod')||''}catch(e){}
  if(!code){code=(window.prompt('Codul Adevio (din e-mailul primit) sau codul de test. Îl pui o singură dată pe acest dispozitiv:')||'').trim().toUpperCase();if(!code)throw new Error('Fără cod Adevio');try{localStorage.setItem('adevio.cod',code)}catch(e){}}
  const images=[];for(const f of (o.images||[])){const u=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(f)});const m=/^data:([^;]+);base64,(.*)$/.exec(u);if(m)images.push({media_type:m[1],data:m[2]})}
- const r=await fetch('/api/ai',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code,prompt,images})});
+ let compara=false;try{compara=localStorage.getItem('adevio.compara')==='1'}catch(e){}
+ const r=await fetch('/api/ai',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code,prompt,images,tip:o.tip||'',compara:compara&&o.tip==='bon'})});
  let d={};try{d=await r.json()}catch(e){}
  const E=(m)=>{const e=new Error(m);e.msg=m;return e};
  if(r.status===401){try{localStorage.removeItem('adevio.cod')}catch(e){}throw E('Cod greșit. La următoarea încercare îl scrii din nou.')}
  if(r.status===402){licSync();throw E('Abonamentul tău a expirat. Îl reînnoiești din Cont → Abonament.')}
  if(r.status===429&&d.error==='limita'){if(LIC&&d.citiri){LIC.citiri=d.citiri;licSave()}throw E('Ai folosit toate cele '+((d.citiri?.limita||0)+(d.citiri?.extra||0))+' citiri automate '+(d.plan==='proba'?'din probă':'din luna aceasta')+'. Poți lua 100 în plus din Cont → Abonament.')}
  if(d.citiri&&LIC){LIC.citiri=d.citiri;licSave()}
+ if(d.comparatie)CMP=d.comparatie;
  if(d.error==='lipsa_cod_server'||d.error==='lipsa_cheie_server')throw E('Serverul nu găsește '+(d.error==='lipsa_cod_server'?'COD_TEST':'ANTHROPIC_API_KEY')+' în Cloudflare (Settings → Variables and Secrets).');
  if(d.error==='ai')throw E('Claude a refuzat cererea ('+d.status+(d.detail?': '+String(d.detail).slice(0,120):'')+').');
  if(!r.ok)throw E('Serverul de citire nu a răspuns ('+(d.error||r.status)+(d.detail?': '+String(d.detail).slice(0,120):'')+') ['+APPV+'].');
@@ -1840,12 +1850,12 @@ async function dvDelDocLine(k){const [did,ii]=k.split(':');const d=byId('doc',di
  if(LD.id)await saveLuc(true);render.keep=true;render()}
 async function readAI(){const d=DD;if(!AI||!d?.file)return;d.busy=true;render();
  const prompt=`Citește acest bon fiscal sau această factură de la un furnizor de materiale din România (poză sau PDF; dacă are mai multe pagini, ia produsele de pe toate paginile). Răspunde DOAR cu JSON valid:
-{"furnizor":"text","cui":"text","nr":"text","data":"YYYY-MM-DD","preturi_cu_tva":true,"linii":[{"denumire":"text","cantitate":număr,"um":"text","pret_unitar":număr,"cota_tva":număr,"sigur":true}]}
-Reguli: "denumire" se copiază EXACT cum e scrisă pe document, literă cu literă, fără corecturi, fără completări, fără unificare. "preturi_cu_tva" = true la bonuri fiscale și când prețurile unitare includ TVA; false dacă factura arată prețul unitar fără TVA. "cota_tva" = cota de pe document (21, 11 etc.); dacă lipsește, 21. Ignoră rândurile de total, TVA, rest, plată. Un discount pe un produs se scade din prețul lui. "sigur" = false dacă nu poți citi clar denumirea, cantitatea sau prețul. Valoare ilizibilă = null.`;
- try{const img=await aiFile(d.file);const r=await AI.json(prompt,{images:[img],modelTier:'default'});if(DD!==d)return;
+{"furnizor":"text","cui":"text","nr":"text","data":"YYYY-MM-DD","preturi_cu_tva":true,"total":număr,"linii":[{"denumire":"text","cantitate":număr,"um":"text","pret_unitar":număr,"cota_tva":număr,"sigur":true}]}
+Reguli: "denumire" se copiază EXACT cum e scrisă pe document, literă cu literă, fără corecturi, fără completări, fără unificare. "preturi_cu_tva" = true la bonuri fiscale și când prețurile unitare includ TVA; false dacă factura arată prețul unitar fără TVA. "cota_tva" = cota de pe document (21, 11 etc.); dacă lipsește, 21. Ignoră rândurile de total, TVA, rest, plată. Un discount pe un produs se scade din prețul lui. "sigur" = false dacă nu poți citi clar denumirea, cantitatea sau prețul. "total" = totalul de plată de pe document, cu TVA (dacă sunt mai multe documente, suma totalurilor). Valoare ilizibilă = null.`;
+ try{const img=await aiFile(d.file);CMP=null;const r=await AI.json(prompt,{images:[img],modelTier:'default',tip:'bon'});if(DD!==d)return;
   d.furnizor=r?.furnizor||'';d.cui=r?.cui||'';d.nr=r?.nr||'';if(/^\d{4}-\d{2}-\d{2}$/.test(r?.data||''))d.data=r.data;d.incl=r?.preturi_cu_tva!==false;
   d.linii=(Array.isArray(r?.linii)?r.linii:[]).map(l=>({den:String(l.denumire??''),cant:l.cantitate??1,um:String(l.um||'buc'),pu:l.pret_unitar??'',tva:l.cota_tva??S.set.tva,sigur:l.sigur!==false&&l.pret_unitar!=null}));
-  toast(d.linii.length?`Am citit ${d.linii.length} produse. Verifică-le.`:'Nu am găsit produse. Încearcă o poză mai clară sau PDF-ul original.')}
+  toast(d.linii.length?`Am citit ${d.linii.length} produse. Verifică-le.`:'Nu am găsit produse. Încearcă o poză mai clară sau PDF-ul original.');if(CMP)setTimeout(()=>cmpArata(CMP),300)}
  catch(e){toast(e.msg?e.msg:e.code==='rate_limited'?'Prea multe cereri. Mai încearcă peste un minut.':e.code==='not_granted'?'Citirea automată nu a fost permisă.':'Nu am putut citi documentul. Încearcă o poză mai clară sau PDF-ul original.');d.manual=true}
  if(DD===d){d.busy=false;render()}}
 const UMC={H87:'buc',C62:'buc',XPP:'buc',MTR:'m',KGM:'kg',LTR:'l',MTK:'mp',SET:'set',HUR:'h',XPK:'pac',XBX:'cutie',MTQ:'mc'};
