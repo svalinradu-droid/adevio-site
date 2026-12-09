@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /yt-tmp/
 
 Sitemap: https://adevio.ro/sitemap.xml
