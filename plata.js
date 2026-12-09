@@ -5,7 +5,7 @@
 //  PLATI_ACTIVE=1            pornește vânzarea (fără ea, site-ul arată „Anunță-mă la lansare”)
 //  STRIPE_SECRET_KEY         sk_live_… (sau sk_test_… pentru probe)
 //  STRIPE_WEBHOOK_SECRET     whsec_… de la webhook-ul https://adevio.ro/api/plata/webhook
-//  STRIPE_COUPON_LANSARE     id-ul cuponului -30% (12 luni, max. 100 folosiri); gol = fără reducere
+//  STRIPE_COUPON_LANSARE     id-ul cuponului -30% (12 luni, max. 100 folosiri), doar la Basic și Pro; gol = fără reducere
 //  STRIPE_TERMENI=1          cere bifarea termenilor în pagina de plată (după ce ai pus linkul la termeni în Stripe)
 //  TVA_PROC                  cota TVA adăugată peste prețuri (ex. 21); gol sau 0 = neplătitor de TVA
 //  OBLIO_EMAIL, OBLIO_SECRET, OBLIO_CIF, OBLIO_SERIE   facturare automată în Oblio
@@ -239,7 +239,7 @@ export async function checkout(req,env){
   custom_fields:{0:{key:'firma',type:'text',optional:true,label:{type:'custom',custom:'Denumirea firmei (pentru factură pe firmă)'}},1:{key:'cui',type:'text',optional:true,label:{type:'custom',custom:'CUI firmă (pentru factură pe firmă)'}}},
   metadata:md,subscription_data:{metadata:md}};
  if(String(env.STRIPE_TERMENI||'')==='1')p.consent_collection={terms_of_service:'required'};
- if(env.STRIPE_COUPON_LANSARE)p.discounts={0:{coupon:env.STRIPE_COUPON_LANSARE}};else p.allow_promotion_codes=true;
+ if(env.STRIPE_COUPON_LANSARE&&plan!=='business')p.discounts={0:{coupon:env.STRIPE_COUPON_LANSARE}};else p.allow_promotion_codes=true; // reducerea de lansare nu se aplică la Business
  let s;
  try{s=await stripe(env,'POST','checkout/sessions',p)}
  catch(e){if(p.discounts&&/coupon|discount|redemption/i.test(String(e.stripe?.message||e.message))){delete p.discounts;p.allow_promotion_codes=true;s=await stripe(env,'POST','checkout/sessions',p)}else throw e}
