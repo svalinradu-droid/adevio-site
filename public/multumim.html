@@ -2,7 +2,7 @@
 <p class="m">Dacă ai închis pagina, nu e nicio problemă: codul îți vine și pe e-mail, împreună cu factura. Nu l-ai primit în 10 minute? Uită-te în Spam sau scrie-ne la <a href="mailto:contact@adevio.ro">contact@adevio.ro</a>.</p></main>
 <script>(function(){var el=document.getElementById('st');var s=new URLSearchParams(location.search).get('s');var n=0;
 function esc(t){return String(t||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var PL={basic:'Basic',pro:'Pro',business:'Business'};
+var PL={deviz:'Deviz',meserias:'Meseriaș',firma:'Firmă',basic:'Meseriaș',pro:'Firmă',business:'Firmă'};
 function show(d){var app='/app/?cod='+encodeURIComponent(d.cod);
  if(d.tip==='citiri'){el.innerHTML='<p><b>Plata a fost primită.</b> Ai 100 de citiri automate în plus, valabile luna aceasta.</p><div class="row"><a class="b" href="/app/#setari">Înapoi în aplicație</a></div>';return}
  el.innerHTML='<p><b>Plata a fost primită.</b> Abonamentul <b>Adevio '+esc(PL[d.plan]||d.plan)+'</b>'+(d.perioada==='y'?' (anual)':' (lunar)')+' este activ'+(d.expira?' până pe '+new Date(d.expira).toLocaleDateString('ro-RO'):'')+'.</p><p>Codul tău de utilizare:</p><div class="cod">'+esc(d.cod)+'</div><div class="row"><a class="b" href="'+app+'">Deschide Adevio cu codul</a><button class="b b2" id="cp" type="button">Copiază codul</button></div><p class="m" style="margin-top:14px">Pe alt telefon sau laptop: deschizi aplicația → Cont → Abonament și scrii codul. '+(d.email?'Ți l-am trimis și pe e-mail ('+esc(d.email)+'), cu factura.':'')+'</p>';

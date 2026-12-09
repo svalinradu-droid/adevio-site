@@ -9,6 +9,8 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 // cine are voie: cod valid + dispozitiv înregistrat pe cod (codul de test COD_TEST are voie oricum, pentru verificări)
 async function cine(env,b){
  const a=await auth(env,b.code);if(!a.ok)return{err:J({error:a.motiv||'cod'},401)};
+ // pachetul Gratuit lucrează pe un singur dispozitiv, fără sincronizare și copie pe server
+ if(a.plan==='gratuit')return{err:J({error:'plan',plan:'gratuit'},403)};
  if(!env.LIC)return{err:J({error:'fara_kv'},503)};
  const ws=String(b.ws||'').replace(/[^a-z0-9]/gi,'').slice(0,24);
  const cod=(a.lic?a.lic.cod:'TEST-'+normCod(b.code).slice(-6))+(ws?'~'+ws:'');

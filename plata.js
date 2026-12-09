@@ -5,7 +5,8 @@
 //  PLATI_ACTIVE=1            pornește vânzarea (fără ea, site-ul arată „Anunță-mă la lansare”)
 //  STRIPE_SECRET_KEY         sk_live_… (sau sk_test_… pentru probe)
 //  STRIPE_WEBHOOK_SECRET     whsec_… de la webhook-ul https://adevio.ro/api/plata/webhook
-//  STRIPE_COUPON_LANSARE     id-ul cuponului -30% (12 luni, max. 100 folosiri), doar la Basic și Pro; gol = fără reducere
+//  STRIPE_COUPON_LANSARE     id-ul cuponului -30% (12 luni, max. 100 folosiri), doar la Deviz și Meseriaș; gol = fără reducere
+//  CONT_GRATUIT=1            permite conturile gratuite din aplicație (implicit urmează PLATI_ACTIVE); fără e-mail configurat, codul se arată pe ecran
 //  STRIPE_TERMENI=1          cere bifarea termenilor în pagina de plată (după ce ai pus linkul la termeni în Stripe)
 //  TVA_PROC                  cota TVA adăugată peste prețuri (ex. 21); gol sau 0 = neplătitor de TVA
 //  OBLIO_EMAIL, OBLIO_SECRET, OBLIO_CIF, OBLIO_SERIE   facturare automată în Oblio
@@ -17,12 +18,21 @@
 
 import*as SY from './sync.js';
 const SITE='https://adevio.ro';
+// Pachetele plătite (decembrie 2026): Deviz, Meseriaș, Firmă. „dev” = câte dispozitive pot folosi același cod.
+// Firmă are citiri „nelimitate” pe site, cu o limită de utilizare corectă de 1.000 pe lună.
 export const PLANS={
- basic:{nume:'Basic',m:39,y:390,citiri:60},
- pro:{nume:'Pro',m:69,y:690,citiri:200},
- business:{nume:'Business',m:119,y:1190,citiri:500},
+ deviz:{nume:'Deviz',m:20,y:200,citiri:50,dev:2},
+ meserias:{nume:'Meseriaș',m:29,y:290,citiri:200,dev:2},
+ firma:{nume:'Firmă',m:59,y:590,citiri:1000,dev:3},
+ // codurile vechi (Basic / Pro / Business) merg mai departe, pe pachetul nou echivalent; nu se mai vând
+ basic:{nume:'Meseriaș',m:29,y:290,citiri:200,dev:2,vechi:'meserias'},
+ pro:{nume:'Firmă',m:59,y:590,citiri:1000,dev:3,vechi:'firma'},
+ business:{nume:'Firmă',m:59,y:590,citiri:1000,dev:3,vechi:'firma'},
 };
-export const PROBA={citiri:100,zile:365,lucrari:20};
+export const planNou=p=>PLANS[p]?.vechi||p;
+// Contul gratuit: se face cu e-mailul; primele 30 de zile are tot ce are Firmă (proba), apoi rămâne pe Gratuit, fără să expire.
+export const GRATUIT={citiri:5,dev:1};
+export const PROBA={citiri:100,zile:30,lucrari:null};
 export const EXTRA={citiri:100,pret:19};
 const GRATIE=3*864e5; // 3 zile după data de reînnoire, ca să nu tăiem accesul dacă plata întârzie câteva ore
 
@@ -32,7 +42,7 @@ const luna=(d=new Date())=>d.toISOString().slice(0,7);
 const tva=env=>Math.max(0,+(env.TVA_PROC||0)||0);
 const cuTva=(env,lei)=>Math.round(lei*(1+tva(env)/100)*100)/100;
 export const platiActive=env=>String(env.PLATI_ACTIVE||'')==='1'&&!!env.STRIPE_SECRET_KEY&&!!env.LIC;
-const probaActiva=env=>!!env.LIC&&!!env.RESEND_API_KEY&&(env.PROBA_ACTIVA!==undefined?String(env.PROBA_ACTIVA)==='1':String(env.PLATI_ACTIVE||'')==='1');
+const probaActiva=env=>!!env.LIC&&(env.CONT_GRATUIT!==undefined?String(env.CONT_GRATUIT)==='1':env.PROBA_ACTIVA!==undefined?String(env.PROBA_ACTIVA)==='1':String(env.PLATI_ACTIVE||'')==='1');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmtLei=v=>Number(v).toLocaleString('ro-RO',{minimumFractionDigits:2,maximumFractionDigits:2})+' lei';
 const fmtData=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('ro-RO',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'Europe/Bucharest'})};
@@ -61,17 +71,22 @@ export async function auth(env,code){
  const l=await getLic(env,c);if(!l||l.stare==='asteapta')return{ok:false,motiv:'cod'};
  if(!(finalAcces(l)>Date.now()))return{ok:false,motiv:'expirat',lic:l};
  if(l.stare==='blocat')return{ok:false,motiv:'cod',lic:l};
- return{ok:true,plan:l.plan,lic:l,limita:limita(l)};
+ const plan=planEfectiv(l);
+ return{ok:true,plan,lic:l,limita:limita(l,plan)};
 }
-const limita=l=>l.nelimitat?null:l.plan==='proba'?PROBA.citiri:(PLANS[l.plan]?.citiri||0);
-const cheieCitiri=l=>'use:'+l.cod+':'+(l.plan==='proba'?'total':luna());
+// gratuit în primele 30 de zile = probă (tot ce are Firmă); codurile vechi Basic/Pro/Business = pachetul nou echivalent
+export function planEfectiv(l){if(l.plan==='gratuit')return l.probaPana&&Date.parse(l.probaPana)>Date.now()?'proba':'gratuit';return planNou(l.plan)}
+const limita=(l,p=planEfectiv(l))=>l.nelimitat?null:p==='proba'?PROBA.citiri:p==='gratuit'?GRATIE_CIT():(PLANS[p]?.citiri||0);
+const GRATIE_CIT=()=>GRATUIT.citiri;
+// proba numără citirile pe toată perioada (cheia „total”), restul pe luna curentă
+const cheieCitiri=(l,p=planEfectiv(l))=>'use:'+l.cod+':'+(p==='proba'?'total':luna());
 export async function citiri(env,a){
  if(!a.lic)return{folosite:0,limita:null,extra:0};
- const u=+(await env.LIC.get(cheieCitiri(a.lic))||0);
- const extra=a.lic.plan==='proba'?0:+(await env.LIC.get('extra:'+a.lic.cod+':'+luna())||0);
+ const u=+(await env.LIC.get(cheieCitiri(a.lic,a.plan))||0);
+ const extra=a.plan==='proba'?0:+(await env.LIC.get('extra:'+a.lic.cod+':'+luna())||0);
  return{folosite:u,limita:a.limita,extra};
 }
-export async function numara(env,a,n=1){if(!a.lic)return;const k=cheieCitiri(a.lic);const u=+(await env.LIC.get(k)||0)+n;await env.LIC.put(k,String(u),{expirationTtl:a.lic.plan==='proba'?400*86400:70*86400})}
+export async function numara(env,a,n=1){if(!a.lic)return;const k=cheieCitiri(a.lic,a.plan);const u=+(await env.LIC.get(k)||0)+n;await env.LIC.put(k,String(u),{expirationTtl:a.plan==='proba'?400*86400:70*86400})}
 
 // ---------- Stripe ----------
 function form(o,pre='',out=[]){for(const [k,v] of Object.entries(o)){if(v===undefined||v===null)continue;const key=pre?pre+'['+k+']':k;if(typeof v==='object')form(v,key,out);else out.push(encodeURIComponent(key)+'='+encodeURIComponent(String(v)))}return out.join('&')}
@@ -140,7 +155,7 @@ export const mail={
  repornit:l=>({subiect:'Abonamentul Adevio continuă',html:cadru('Ne bucurăm că rămâi!',`<p>Abonamentul <b>Adevio ${PLANS[l.plan]?.nume||''}</b> a fost repornit și se reînnoiește normal pe <b>${fmtData(l.expira)}</b>. Codul tău rămâne <b>${esc(l.cod)}</b>.</p>`),text:`Abonamentul Adevio a fost repornit și se reînnoiește pe ${fmtData(l.expira)}.`}),
  pasiOprire:()=>({subiect:'Cum oprești abonamentul Adevio',html:cadru('Cum oprești abonamentul',`<p>Bună,</p><p>Am primit mesajul tău. Abonamentul se oprește din aplicație, în mai puțin de un minut:</p><ol style="padding-left:20px"><li>Deschide aplicația Adevio (adevio.ro/app) pe telefonul sau calculatorul pe care lucrezi.</li><li>Apasă <b>Cont</b> (omulețul din dreapta sus).</li><li>La <b>Abonament</b>, apasă <b>Oprește abonamentul</b>.</li><li>Confirmă cu <b>Da, oprește abonamentul</b>.</li></ol><p>Nu se mai ia niciun ban de pe card. Folosești aplicația până la sfârșitul perioadei deja plătite, iar datele tale rămân pe dispozitiv. Primești imediat un e-mail de confirmare.</p>${btn(SITE+'/app/#setari','Deschide Cont → Abonament')}<p>Nu găsești butonul sau nu ai acces la aplicație? Răspunde la acest e-mail cu codul tău Adevio (începe cu ADV-) sau cu e-mailul folosit la plată și oprim noi abonamentul în cel mult o zi lucrătoare.</p><p style="font-size:13px;color:#7a7268">Pașii sunt și aici: ${SITE}/oprire-abonament.html</p>`),text:`Abonamentul se oprește din aplicație: deschide adevio.ro/app → Cont → Abonament → Oprește abonamentul → Da, oprește abonamentul. Nu se mai ia niciun ban de pe card; folosești aplicația până la sfârșitul perioadei plătite. Nu găsești butonul? Răspunde la acest e-mail cu codul tău Adevio sau e-mailul folosit la plată. Pași: ${SITE}/oprire-abonament.html`}),
  incheiat:l=>({subiect:'Abonamentul Adevio s-a încheiat',html:cadru('Abonament încheiat',`<p>Abonamentul <b>Adevio ${PLANS[l.plan]?.nume||''}</b> nu se mai reînnoiește. Poți folosi aplicația cu toate funcțiile până pe <b>${fmtData(l.expira)}</b>.</p><p>Datele tale rămân pe dispozitiv. Te poți reabona oricând de pe site.</p>${btn(SITE+'/#preturi','Vezi pachetele')}`),text:`Abonamentul Adevio nu se mai reînnoiește. Ai acces până pe ${fmtData(l.expira)}. Te poți reabona de pe ${SITE}/#preturi.`}),
- proba:l=>({subiect:'Codul tău de probă Adevio',html:cadru('Bine ai venit în Adevio!',`<p>Ai ${PROBA.lucrari} de lucrări cu toate funcțiile și ${PROBA.citiri} de citiri automate (bonuri, facturi, PDF), gratuit, timp de cel mult 12 luni.</p><p>Codul tău:</p>${cutieCod(l.cod)}${pasiActivare(l.cod)}`),text:`Codul tău de probă Adevio: ${l.cod}. Îl pui în aplicație la Cont → Abonament sau deschizi ${SITE}/app/?cod=${l.cod}.`}),
+ proba:l=>({subiect:'Codul tău Adevio',html:cadru('Bine ai venit în Adevio!',`<p>Contul tău Adevio e gata. În primele ${PROBA.zile} de zile ai tot ce are pachetul Firmă, cu ${PROBA.citiri} de citiri automate (bonuri, facturi, PDF).</p><p>După ${PROBA.zile} de zile rămâi pe <b>Gratuit</b>, fără să plătești și fără să pierzi nimic: devize și oferte nelimitate, calculatoarele și ${GRATUIT.citiri} citiri pe lună. Când vrei facturi, logo sau stoc, alegi un pachet, cu același cod.</p><p>Codul tău:</p>${cutieCod(l.cod)}${pasiActivare(l.cod)}`),text:`Codul tău Adevio: ${l.cod}. ${PROBA.zile} de zile ai tot ce are Firmă, apoi rămâi pe Gratuit. Îl pui în aplicație la Cont → Abonament sau deschizi ${SITE}/app/?cod=${l.cod}.`}),
 };
 
 // ---------- logica plăților ----------
@@ -224,13 +239,13 @@ export async function checkout(req,env){
  const tip=b.tip==='citiri'?'citiri':'abonament';
  const ret=SITE+'/multumim.html?s={CHECKOUT_SESSION_ID}';
  if(tip==='citiri'){
-  const a=await auth(env,b.code);if(!a.ok||!a.lic||a.lic.plan==='proba')return J({error:'cod'},401);
+  const a=await auth(env,b.code);if(!a.ok||!a.lic||a.plan==='proba'||a.plan==='gratuit')return J({error:'cod'},401);
   const p={mode:'payment',locale:'ro',success_url:ret,cancel_url:SITE+'/app/#setari',customer:a.lic.customer||undefined,customer_email:a.lic.customer?undefined:(a.lic.email||undefined),
    line_items:{0:{quantity:1,price_data:{currency:'ron',unit_amount:Math.round(cuTva(env,EXTRA.pret)*100),product_data:{name:EXTRA.citiri+' citiri automate în plus (luna curentă)'}}}},
    metadata:{cod:a.lic.cod,tip:'citiri'},payment_intent_data:{metadata:{cod:a.lic.cod,tip:'citiri'}}};
   const s=await stripe(env,'POST','checkout/sessions',p);return J({url:s.url});
  }
- const plan=PLANS[b.plan]?b.plan:null;const per=b.perioada==='y'?'y':'m';if(!plan)return J({error:'plan'},400);
+ const plan=PLANS[b.plan]&&!PLANS[b.plan].vechi?b.plan:null;const per=b.perioada==='y'?'y':'m';if(!plan)return J({error:'plan'},400);
  const email=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(b.email||''))?String(b.email).trim():undefined;
  const cod=codNou();const md={cod,plan,perioada:per};
  await env.LIC.put('lic:'+cod,JSON.stringify({cod,plan,perioada:per,stare:'asteapta',creat:nowIso(),plati:[]}),{expirationTtl:3*86400});
@@ -239,7 +254,7 @@ export async function checkout(req,env){
   custom_fields:{0:{key:'firma',type:'text',optional:true,label:{type:'custom',custom:'Denumirea firmei (pentru factură pe firmă)'}},1:{key:'cui',type:'text',optional:true,label:{type:'custom',custom:'CUI firmă (pentru factură pe firmă)'}}},
   metadata:md,subscription_data:{metadata:md}};
  if(String(env.STRIPE_TERMENI||'')==='1')p.consent_collection={terms_of_service:'required'};
- if(env.STRIPE_COUPON_LANSARE&&plan!=='business')p.discounts={0:{coupon:env.STRIPE_COUPON_LANSARE}};else p.allow_promotion_codes=true; // reducerea de lansare nu se aplică la Business
+ if(env.STRIPE_COUPON_LANSARE&&plan!=='firma')p.discounts={0:{coupon:env.STRIPE_COUPON_LANSARE}};else p.allow_promotion_codes=true; // reducerea de lansare: doar Deviz și Meseriaș
  let s;
  try{s=await stripe(env,'POST','checkout/sessions',p)}
  catch(e){if(p.discounts&&/coupon|discount|redemption/i.test(String(e.stripe?.message||e.message))){delete p.discounts;p.allow_promotion_codes=true;s=await stripe(env,'POST','checkout/sessions',p)}else throw e}
@@ -292,34 +307,40 @@ export async function emailPrimit(message,env){
  const ok=await trimiteEmail(env,{to,...m,subiect:subj?('Re: '+subj).slice(0,150):m.subiect});
  console.log('pasi oprire trimisi',to,ok);
 }
+// câte dispozitive: setat manual pe cod > pachet (Gratuit 1, probă 2, Deviz/Meseriaș 2, Firmă 3)
+export const maxDev=(l,p=planEfectiv(l))=>+l.maxDev||(p==='gratuit'?GRATUIT.dev:p==='proba'?2:p==='test'?20:(PLANS[p]?.dev||2));
 export async function licenta(req,env){
  let b={};try{b=await req.json()}catch(e){}
  const a=await auth(env,b.code);
  const plati=platiActive(env);
  if(!a.ok){return J({ok:false,motiv:a.motiv,plati,...(a.lic?{plan:a.lic.plan,expira:a.lic.expira}:{})},a.motiv==='expirat'?402:401)}
  const l=a.lic;
- if(l){const dev=String(b.dev||'').slice(0,40);if(dev){l.dev=Array.isArray(l.dev)?l.dev:[];const max=+l.maxDev||(l.manual?2:3);let d=l.dev.find(x=>x.id===dev);const now=nowIso();
-  if(!d){if(l.dev.length>=max)return J({ok:false,motiv:'dispozitive',max,plati,plan:l.plan},403);d={id:dev,nume:String(b.devNume||'').slice(0,80),prim:now,ultim:now};l.dev.push(d);await putLic(env,l)}
+ if(l){const dev=String(b.dev||'').slice(0,40);if(dev){l.dev=Array.isArray(l.dev)?l.dev:[];const max=maxDev(l,a.plan);let d=l.dev.find(x=>x.id===dev);const now=nowIso();
+  if(d&&l.dev.indexOf(d)>=max)return J({ok:false,motiv:'dispozitive',max,plati,plan:a.plan},403);
+  if(!d){if(l.dev.length>=max)return J({ok:false,motiv:'dispozitive',max,plati,plan:a.plan},403);d={id:dev,nume:String(b.devNume||'').slice(0,80),prim:now,ultim:now};l.dev.push(d);await putLic(env,l)}
   else if(Date.now()-Date.parse(d.ultim||0)>3600e3){d.ultim=now;if(b.devNume)d.nume=String(b.devNume).slice(0,80);await putLic(env,l)}}}
  const u=await citiri(env,a);
- return J({ok:true,plati,oblio:!!l?.oblio,nume:l?.nume||'',bunVenit:!!l?.manual,maxDev:l?(+l.maxDev||(l.manual?2:3)):null,plan:a.plan,perioada:l?.perioada||null,expira:l?.expira||null,ultimaZi:l?.expira?ziRo(l.expira):null,poateOpri:!!(l?.sub&&l.stare==='activ'),stare:l?.stare||'activ',anulareLa:l?.anulareLa||null,poatePortal:!!l?.customer,citiri:u,lucrari:a.plan==='proba'?PROBA.lucrari:null,email:l?.email?l.email.replace(/^(.).*(@.*)$/,'$1…$2'):''});
+ return J({ok:true,plati,oblio:!!l?.oblio,nume:l?.nume||'',bunVenit:!!l?.manual,maxDev:l?maxDev(l,a.plan):null,probaPana:l?.plan==='gratuit'?(l.probaPana||null):null,plan:a.plan,perioada:l?.perioada||null,expira:l?.expira||null,ultimaZi:l?.expira?ziRo(l.expira):null,poateOpri:!!(l?.sub&&l.stare==='activ'),stare:l?.stare||'activ',anulareLa:l?.anulareLa||null,poatePortal:!!l?.customer,citiri:u,lucrari:null,email:l?.email?l.email.replace(/^(.).*(@.*)$/,'$1…$2'):''});
 }
 
+// Contul gratuit (din aplicație, la primul deviz salvat sau trimis): e-mail → cod. Un singur cod pe e-mail.
+// Cu e-mailul configurat (RESEND_API_KEY), codul pleacă doar pe e-mail (așa verificăm adresa); fără, îl arătăm pe ecran (înainte de lansare).
 export async function proba(req,env){
  if(!probaActiva(env))return J({error:'inchis'},403);
  let b={};try{b=await req.json()}catch(e){}
  const email=String(b.email||'').trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)||email.length>120)return J({error:'email'},400);
- const ip=req.headers.get('cf-connecting-ip')||'?';const ki='ipp:'+ip+':'+new Date().toISOString().slice(0,10);const n=+(await env.LIC.get(ki)||0);if(n>=3)return J({error:'prea_multe'},429);
+ const ip=req.headers.get('cf-connecting-ip')||'?';const ki='ipp:'+ip+':'+new Date().toISOString().slice(0,10);const n=+(await env.LIC.get(ki)||0);if(n>=5)return J({error:'prea_multe'},429);
  await env.LIC.put(ki,String(n+1),{expirationTtl:2*86400});
  const ex=await kv.get(env,'prb:'+email);
  let l=ex?await getLic(env,ex):null;
- if(!l){const cod=codNou();l={cod,plan:'proba',perioada:null,stare:'activ',email,nume:String(b.nume||'').slice(0,80),creat:nowIso(),expira:new Date(Date.now()+PROBA.zile*864e5).toISOString(),plati:[]};await putLic(env,l);await kv.put(env,'prb:'+email,cod)}
- const ok=await trimiteEmail(env,{to:email,...mail.proba(l)});
- return J({ok,retrimis:!!ex});
+ if(!l){const cod=codNou();l={cod,plan:'gratuit',perioada:null,stare:'activ',email,nume:String(b.nume||'').slice(0,80),noutati:!!b.noutati,creat:nowIso(),probaPana:new Date(Date.now()+PROBA.zile*864e5).toISOString(),expira:'2099-12-31T21:00:00.000Z',dev:[],plati:[]};await putLic(env,l);await kv.put(env,'prb:'+email,cod)}
+ else if(b.noutati&&!l.noutati){l.noutati=true;await putLic(env,l)}
+ if(env.RESEND_API_KEY){const ok=await trimiteEmail(env,{to:email,...mail.proba(l)});return J({ok,trimis:true,retrimis:!!ex})}
+ return J({ok:true,trimis:false,retrimis:!!ex,cod:l.cod});
 }
 
 export function stare(env){
- return J({activ:platiActive(env),proba:probaActiva(env),lansare:!!env.STRIPE_COUPON_LANSARE,configurat:{stripe:!!env.STRIPE_SECRET_KEY,webhook:!!env.STRIPE_WEBHOOK_SECRET,kv:!!env.LIC,oblio:oblioOk(env),spv:String(env.OBLIO_SPV||'')==='1',email:!!env.RESEND_API_KEY,tva:tva(env)},preturi:Object.fromEntries(Object.entries(PLANS).map(([k,p])=>[k,{m:p.m,y:p.y,citiri:p.citiri}]))});
+ return J({activ:platiActive(env),proba:probaActiva(env),lansare:!!env.STRIPE_COUPON_LANSARE,configurat:{stripe:!!env.STRIPE_SECRET_KEY,webhook:!!env.STRIPE_WEBHOOK_SECRET,kv:!!env.LIC,oblio:oblioOk(env),spv:String(env.OBLIO_SPV||'')==='1',email:!!env.RESEND_API_KEY,tva:tva(env)},preturi:Object.fromEntries(Object.entries(PLANS).filter(([k,p])=>!p.vechi).map(([k,p])=>[k,{m:p.m,y:p.y,citiri:p.citiri}]))});
 }
 
 // Unelte pentru tine (cer COD_TEST): cod manual, verificare cod, cote TVA și serii Oblio, e-mail de probă.
@@ -327,14 +348,14 @@ export async function admin(req,env){
  let b={};try{b=await req.json()}catch(e){}
  if(!env.COD_TEST||normCod(b.code)!==normCod(env.COD_TEST))return J({error:'cod'},401);
  switch(b.actiune){
-  case'cod':{if(!env.LIC)return J({error:'fara_kv'},503);const plan=PLANS[b.plan]||b.plan==='proba'?b.plan:'business';const zile=Math.min(3660,Math.max(1,+b.zile||30));
-   const l={cod:codNou(),plan,perioada:null,stare:'activ',manual:true,tester:!!b.tester,email:String(b.email||''),nume:String(b.nume||''),contact:String(b.contact||'').slice(0,120),nota:String(b.nota||'').slice(0,300),nelimitat:!!b.nelimitat,maxDev:Math.min(20,Math.max(1,+b.maxDev||2)),dev:[],creat:nowIso(),expira:b.faraExpirare?'2099-12-31T21:00:00.000Z':new Date(Date.now()+zile*864e5).toISOString(),plati:[]};await putLic(env,l);
-   let trimis=false;if(b.trimite&&l.email)trimis=await trimiteEmail(env,{to:l.email,...(plan==='proba'?mail.proba(l):{subiect:'Codul tău Adevio',html:cadru('Codul tău Adevio',`<p>Ai acces la Adevio ${esc(PLANS[plan]?.nume||'')} până pe <b>${fmtData(l.expira)}</b>.</p>${cutieCod(l.cod)}${pasiActivare(l.cod)}`),text:'Codul tău Adevio: '+l.cod})});
+  case'cod':{if(!env.LIC)return J({error:'fara_kv'},503);const plan=(PLANS[b.plan]&&!PLANS[b.plan].vechi)||b.plan==='gratuit'?b.plan:'firma';const zile=Math.min(3660,Math.max(1,+b.zile||30));
+   const l={cod:codNou(),plan,perioada:null,stare:'activ',manual:true,tester:!!b.tester,email:String(b.email||''),nume:String(b.nume||''),contact:String(b.contact||'').slice(0,120),nota:String(b.nota||'').slice(0,300),nelimitat:!!b.nelimitat,maxDev:Math.min(20,Math.max(1,+b.maxDev||2)),dev:[],creat:nowIso(),expira:b.faraExpirare||plan==='gratuit'?'2099-12-31T21:00:00.000Z':new Date(Date.now()+zile*864e5).toISOString(),...(plan==='gratuit'?{probaPana:new Date(Date.now()+PROBA.zile*864e5).toISOString()}:{}),plati:[]};await putLic(env,l);
+   let trimis=false;if(b.trimite&&l.email)trimis=await trimiteEmail(env,{to:l.email,...(plan==='gratuit'?mail.proba(l):{subiect:'Codul tău Adevio',html:cadru('Codul tău Adevio',`<p>Ai acces la Adevio ${esc(PLANS[plan]?.nume||'')} până pe <b>${fmtData(l.expira)}</b>.</p>${cutieCod(l.cod)}${pasiActivare(l.cod)}`),text:'Codul tău Adevio: '+l.cod})});
    return J({ok:true,cod:l.cod,plan,expira:l.expira,trimis})}
   case'info':{const l=await getLic(env,b.cod);return J(l?{ok:true,lic:l}:{ok:false})}
   case'lista':{if(!env.LIC)return J({error:'fara_kv'},503);const ks=[];let cur;do{const r=await env.LIC.list({prefix:'lic:',cursor:cur,limit:1000});ks.push(...r.keys);cur=r.list_complete?null:r.cursor}while(cur&&ks.length<3000);
-   const out=[];for(const k of ks){const l=JSON.parse(await env.LIC.get(k.name)||'null');if(!l)continue;if(b.doarManuale&&!l.manual)continue;const u=+(await env.LIC.get('use:'+l.cod+':'+(l.plan==='proba'?'total':luna()))||0);const si=await SY.info(env,l.cod).catch(()=>null);
-    out.push({cod:l.cod,nume:l.nume||'',contact:l.contact||l.email||'',nota:l.nota||'',plan:l.plan,stare:l.stare,manual:!!l.manual,tester:!!l.tester,nelimitat:!!l.nelimitat,oblio:!!l.oblio,expira:l.expira,creat:l.creat,maxDev:+l.maxDev||(l.manual?2:3),dev:l.dev||[],citiri:u,sync:si})}
+   const out=[];for(const k of ks){const l=JSON.parse(await env.LIC.get(k.name)||'null');if(!l)continue;if(b.doarManuale&&!l.manual)continue;const pe=planEfectiv(l);const u=+(await env.LIC.get(cheieCitiri(l,pe))||0);const si=await SY.info(env,l.cod).catch(()=>null);
+    out.push({cod:l.cod,nume:l.nume||'',contact:l.contact||l.email||'',nota:l.nota||'',plan:l.plan,stare:l.stare,manual:!!l.manual,tester:!!l.tester,nelimitat:!!l.nelimitat,oblio:!!l.oblio,expira:l.expira,creat:l.creat,planEf:pe,maxDev:maxDev(l,pe),dev:l.dev||[],citiri:u,sync:si})}
    out.sort((a,b)=>String(b.creat).localeCompare(String(a.creat)));return J({ok:true,coduri:out})}
   case'seteaza':{const l=await getLic(env,b.cod);if(!l)return J({ok:false});if(b.maxDev!=null)l.maxDev=Math.min(20,Math.max(1,+b.maxDev||1));if(b.nume!=null)l.nume=String(b.nume).slice(0,80);if(b.contact!=null)l.contact=String(b.contact).slice(0,120);if(b.nota!=null)l.nota=String(b.nota).slice(0,300);if(b.nelimitat!=null)l.nelimitat=!!b.nelimitat;if(b.oblio!=null)l.oblio=!!b.oblio;await putLic(env,l);return J({ok:true,lic:l})}
   case'scoateDev':{const l=await getLic(env,b.cod);if(!l)return J({ok:false});l.dev=(l.dev||[]).filter(d=>d.id!==b.dev);await putLic(env,l);return J({ok:true,dev:l.dev})}

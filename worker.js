@@ -10,6 +10,7 @@ async function apel(env,model,content){const t0=Date.now();let r;
  let d={};try{d=await r.json()}catch(e){}
  const u=d.usage||{},p=PRET[model]||[0,0],usd=((u.input_tokens||0)*p[0]+(u.output_tokens||0)*p[1])/1e6;
  return{ok:r.ok,status:r.status,detail:d?.error?.message||'',text:(d.content||[]).filter(c=>c.type==='text').map(c=>c.text).join(''),ms:Date.now()-t0,cost:{usd:+usd.toFixed(5),intrare:u.input_tokens||0,iesire:u.output_tokens||0}}}
+function paginiPdf(b64){try{const t=atob(String(b64||''));const m=t.match(/\/Type\s*\/Page(?!s)/g);return m?m.length:1}catch(e){return 1}}
 // verificarea automată a unui bon citit: suma produselor trebuie să iasă cât totalul de pe document
 function verificaBon(text){let o=null;try{const t=String(text||'').replace(/```json|```/g,'');o=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))}catch(e){return{bun:false,motiv:'format'}}
  const L=Array.isArray(o.linii)?o.linii:[];if(!L.length)return{bun:false,motiv:'fara_produse'};
@@ -93,8 +94,10 @@ export default{
    const A=await P.auth(env,b.code);
    if(!A.ok)return J({error:A.motiv==='expirat'?'expirat':'cod'},A.motiv==='expirat'?402:401);
    const U=await P.citiri(env,A);
-   if(A.limita!=null&&U.folosite>=A.limita+U.extra)return J({error:'limita',citiri:U,plan:A.plan},429);
    const imgs=Array.isArray(b.images)?b.images.slice(0,4):[];
+   // o citire = o poză sau un PDF de până la 3 pagini (un PDF mai lung numără câte o citire la fiecare 3 pagini)
+   const nCit=Math.max(1,imgs.reduce((s,i)=>s+(i.media_type==='application/pdf'?Math.max(1,Math.ceil(paginiPdf(i.data)/3)):1),0));
+   if(A.limita!=null&&U.folosite+nCit>A.limita+U.extra)return J({error:'limita',citiri:U,plan:A.plan,necesare:nCit},429);
    const size=imgs.reduce((s,i)=>s+String(i.data||'').length,0);
    if(size>9e6)return J({error:'mare'},413);
    const content=[...imgs.map(i=>i.media_type==='application/pdf'?({type:'document',source:{type:'base64',media_type:'application/pdf',data:String(i.data||'')}}):({type:'image',source:{type:'base64',media_type:/^image\/(jpeg|png|webp|gif)$/.test(i.media_type)?i.media_type:'image/jpeg',data:String(i.data||'')}})),{type:'text',text:String(b.prompt||'').slice(0,90000)}];
@@ -104,7 +107,7 @@ export default{
     const[x,y]=await Promise.all([apel(env,MODEL,content),apel(env,MODEL_IEFTIN,content)]);
     if(!x.ok&&!y.ok)return J({error:'ai',status:x.status,detail:x.detail},502);
     const vx=verificaBon(x.text),vy=verificaBon(y.text);
-    try{await P.numara(env,A)}catch(e){}
+    try{await P.numara(env,A,nCit)}catch(e){}
     return J({text:x.ok?x.text:y.text,model:x.ok?MODEL:MODEL_IEFTIN,comparatie:[{model:MODEL,nume:'Sonnet (acum)',ok:x.ok,text:x.text,ms:x.ms,cost:x.cost,verif:vx},{model:MODEL_IEFTIN,nume:'Haiku (mai ieftin)',ok:y.ok,text:y.text,ms:y.ms,cost:y.cost,verif:vy,arTrimiteLaSonnet:!vy.bun}]});
    }
    // AI_MOD: „sonnet” (implicit, ca până acum) sau „auto” = bonurile le citește întâi Haiku; dacă totalul nu se potrivește, recitește automat Sonnet
@@ -114,8 +117,8 @@ export default{
    console.log('ai',folosit,recitit?'recitit':'',r.status,size,r.cost);
    if(!r.ok)return J({error:'ai',status:r.status,detail:r.detail},502);
    const text=r.text;
-   try{await P.numara(env,A)}catch(e){console.log("numara",String(e))}
-   return J({text,model:folosit,recitit,citiri:A.limita!=null?{...U,folosite:U.folosite+1}:null});
+   try{await P.numara(env,A,nCit)}catch(e){console.log("numara",String(e))}
+   return J({text,model:folosit,recitit,citiri:A.limita!=null?{...U,folosite:U.folosite+nCit}:null});
   }
   return env.ASSETS.fetch(req);
  }
