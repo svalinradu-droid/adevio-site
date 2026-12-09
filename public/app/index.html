@@ -79,6 +79,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);border-colo
 .sum .hl{background:#16181C;color:#F4F4F2;border-color:#16181C}.sum .hl span{color:#B9BCC1}
 .ln{display:grid;grid-template-columns:minmax(0,2.6fr) 80px 70px 100px 70px 100px 44px;gap:6px;align-items:end;padding:8px 0;border-bottom:1px solid var(--line)}
 .ln .tot{text-align:right;font-weight:600;padding-bottom:10px;white-space:nowrap}.ln.unsure{background:var(--warn);border-radius:8px;padding:8px}
+[data-f],[data-db],[data-el],[data-off],[data-iv]{scroll-margin:96px 14px 160px}
+.miss,.rofw .miss{border-color:var(--bad)!important;box-shadow:0 0 0 1px var(--bad)!important}
 .ln .src{grid-column:1/-1;font-size:12px;color:var(--mute);margin-top:-2px}
 .ln.ex{opacity:.45}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{text-align:left;font-size:12px;color:var(--mute);font-weight:500;padding:6px;border-bottom:1px solid var(--line)}td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}td.n,th.n{text-align:right;white-space:nowrap}
@@ -99,7 +101,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{t
 .demobar{background:#E2560B;color:#16181C;font-size:13px;font-weight:600;text-align:center;padding:6px 10px;border-radius:10px;margin-bottom:8px}.demobar a{color:#16181C}.tog{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:4px 12px;min-height:34px;font-size:14px;cursor:pointer;margin:0}.tog.on{background:var(--acc2);border-color:var(--acc)}.tog input{width:auto;min-height:0;margin:0}.pozes{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px;margin-top:8px}.poza{padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;aspect-ratio:1;cursor:pointer;background:none}.poza img{width:100%;height:100%;object-fit:cover;display:block}details.pls summary{cursor:pointer;min-height:32px;display:flex;align-items:center;gap:6px}.plr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}.plr label{margin:0}.plr .d{grid-column:1/6}.plr .px{grid-column:6;align-self:end}.plr .pc{grid-column:1/3}.plr .ps{grid-column:3/5}.plr .pi{grid-column:5/7;align-self:end;min-height:40px}.plr .pd{grid-column:1/4}@media(min-width:700px){.plr{grid-template-columns:2fr .7fr 1fr 1.3fr auto auto;align-items:end}.plr .d,.plr .px,.plr .pc,.plr .ps,.plr .pi,.plr .pd{grid-column:auto}.plr .pd{order:4}.plr .pi{order:5}.plr .px{order:6}}
 [hidden]{display:none!important}#ne-img{display:none!important}.ubtn{min-width:38px;padding-left:8px;padding-right:8px;display:inline-grid;place-items:center}.ubtn:disabled{opacity:.35;cursor:default}
 .shbar label.btn{display:inline-flex;align-items:center;font-weight:600;color:var(--ink)}#sheet{position:fixed;inset:0;z-index:30;background:var(--card);display:none;flex-direction:column}#sheet.on{display:flex}.shbar,.shrow{display:flex;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap;padding-top:max(8px,env(safe-area-inset-top))}.shrow{padding-top:6px}.ned{flex:1;overflow:auto;padding:14px 16px 40px;font-size:17px;line-height:1.5;outline:none;-webkit-user-select:text;user-select:text}.ned:empty:before{content:attr(data-ph);color:var(--mute)}.ned img,.note img{max-width:100%;height:auto;border-radius:8px;display:block;margin:6px 0}.ned table{border-collapse:collapse;width:100%;margin:8px 0}.ned td{border:1px solid var(--mute);padding:6px;min-width:40px;vertical-align:top}.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.note{text-align:left;background:#fff8d6;border:1px solid #eadb8c;border-radius:12px;padding:10px;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:90px;color:#222;font:inherit;overflow:hidden}.note img{max-height:110px;object-fit:cover;width:100%;margin:0}.nt-t{white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}.note .m{color:#776}.dot{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer}.dot.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--card) inset}
-#modal{position:fixed;inset:0;background:rgb(0 0 0/.45);display:none;place-items:center;z-index:40;padding:14px}#modal.on{display:grid}#modal .card{width:100%;max-width:420px;margin:0}
+#modal{position:fixed;inset:0;background:rgb(0 0 0/.45);display:none;place-items:safe center;z-index:40;padding:14px;overflow-y:auto;overscroll-behavior:contain}#modal.on{display:grid}#modal .card{width:100%;max-width:420px;margin:0}
 .calc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}.calc button{min-height:52px;font-size:18px}
 .spin{display:inline-block;width:15px;height:15px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:s .8s linear infinite;vertical-align:-2px;margin-right:6px}@keyframes s{to{transform:rotate(360deg)}}
 nav a.dk{display:none}.dko{display:none}
@@ -373,7 +375,7 @@ const byId=(k,id)=>S[k].find(x=>x.id===id);
 
 
 /* ---------- AI prin serverul adevio.ro (cheia stă pe server; până la lansare cere codul de test) ---------- */
-const APPV='6.51';
+const APPV='6.52';
 /* TEST Sonnet / Haiku: pornești cu adevio.ro/app/?compara=1 (doar cu codul de test); oprești cu ?compara=0 */
 let CMP=null;try{const qt=new URLSearchParams(location.search).get('testcont');if(qt==='1'||qt==='0'){qt==='1'?localStorage.setItem('adevio.testcont','1'):localStorage.removeItem('adevio.testcont');history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast(qt==='1'?'Testul pentru contul gratuit e pornit.':'Testul pentru contul gratuit e oprit.'),900)}}catch(e){}try{const q=new URLSearchParams(location.search).get('compara');if(q==='1'||q==='0'){q==='1'?localStorage.setItem('adevio.compara','1'):localStorage.removeItem('adevio.compara');history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast(q==='1'?'Testul Sonnet / Haiku e pornit: la fiecare bon citit vezi ambele rezultate.':'Testul Sonnet / Haiku e oprit.'),800)}}catch(e){}
 function cmpArata(C){const lei=u=>(u*4.4).toLocaleString('ro-RO',{minimumFractionDigits:3,maximumFractionDigits:3});
@@ -444,7 +446,7 @@ function devLines(L){const dv=L.deviz||{};const ad=num(dv.adaos??S.set.adaos)/10
  return out}
 function dvOpt(L){return {mat:true,man:true,manMod:'dif',depl:false,deplMod:'km',...(S.set.devOpt||{}),...(((L||{}).deviz||{}).opt||{})}}
 function devCalc(L){const dv=L.deviz||{};const O=dvOpt(L);const on=tvaOn();const tm=num(dv.tvaMan??S.set.tvaMan);const k=on?1+tm/100:1;
- const ls=O.mat?devLines(L).filter(l=>l.cant>0):[];
+ const ls=O.mat?devLines(L).filter(l=>l.cant>0&&(l.src!=='man'||String(l.den||'').trim()||l.pu)):[];
  const matF=ls.reduce((s,l)=>s+l.cant*l.pu,0),matT=ls.reduce((s,l)=>s+l.cant*l.pu*l.tva/100,0),matC=matF+matT;
  const tarifOra=num(dv.tarifOra??S.set.tarifOra),ore=num(dv.ore),deplKm=num(dv.deplKm),deplTarif=num(dv.deplTarif??S.set.deplTarif);
  const deplF=O.depl?(O.deplMod==='suma'?num(dv.deplSuma):deplKm*deplTarif):0,deplT=on?deplF*tm/100:0,deplC=deplF+deplT;
@@ -731,6 +733,7 @@ function fiForm(L,f){return new Promise(res=>{const e=L.echip||{};const P=f.pies
  const rd=()=>[...document.querySelectorAll('#fi-ps .firow')].map(r=>({den:r.querySelector('[data-k="den"]').value.trim(),cant:r.querySelector('[data-k="cant"]').value.trim(),um:r.querySelector('[data-k="um"]').value.trim()||'buc'}));
  $('#mbox').onclick=ev=>{const b=ev.target.closest('[data-m]');if(!b)return;const k=b.dataset.m;
   if(k==='add'){const ps=rd();ps.push({den:'',cant:'',um:'buc'});$('#fi-ps').innerHTML=ps.map(pr).join('');return}
+  if(k==='ok'){const bad=rd().findIndex(p=>(rwAny(p.den)||rwAny(p.cant))&&(!rwHas(p.den)||!(num(p.cant)>0)));if(bad>=0){const p=rd()[bad],w=!rwHas(p.den)?'den':'cant';toast('La piese, rândul '+(bad+1)+' e incomplet: lipsește '+(w==='den'?'denumirea':'cantitatea')+'. Completează-l sau golește-l.');const el=document.querySelectorAll('#fi-ps .firow')[bad].querySelector(`[data-k="${w}"]`);el.classList.add('miss');rwFocus(el);return}}
   const v={...f,data:$('#fi-d').value||today(),tip:$('#fi-t').value,o1:$('#fi-o1').value,o2:$('#fi-o2').value,ech:$('#fi-e').value.trim(),pb:$('#fi-p').value.trim(),con:$('#fi-c').value.trim(),luc:$('#fi-l').value.trim(),piese:rd().filter(p=>p.den),rez:$('#fi-r').value,teh:$('#fi-te').value.trim(),rec:$('#fi-rc').value.trim(),toDev:!!$('#fi-dv')?.checked};
   $('#mbox').onclick=null;closeModal();res(k==='ok'?v:k==='del'?'del':null)}})}
 function fiDur(f){if(!f.o1||!f.o2)return'';const[a,b]=f.o1.split(':').map(Number),[c,d]=f.o2.split(':').map(Number);let m=(c*60+d)-(a*60+b);if(m<0)m+=1440;return Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')+' min'}
@@ -1086,7 +1089,7 @@ function vBrEd(){const b=BD,R=b.rows;const nx=num(S.set.next.br)||1;
  <div class="scroll"><table class="tbl brt"><thead><tr><th class="c" style="width:44px">Nr. Crt.</th><th>Nr. Comandă Global</th><th style="width:140px">Data eveniment</th><th>Nr. Poliță</th><th>Nume Client</th><th>Domiciliu Client</th><th class="n" style="width:130px">Valoare facturată<br>- cu TVA -</th><th style="width:34px"></th></tr></thead><tbody>
  ${R.map((r,i)=>`<tr><td class="c">${i+1}</td><td><input data-f="rows.${i}.comanda" value="${esc(r.comanda)}"></td><td><input type="date" data-f="rows.${i}.dataEv" value="${esc(r.dataEv)}"></td><td><input data-f="rows.${i}.polita" value="${esc(r.polita)}"></td><td><input data-f="rows.${i}.nume" value="${esc(r.nume)}"></td><td><input data-f="rows.${i}.domiciliu" value="${esc(r.domiciliu)}"></td><td><input data-f="rows.${i}.val" inputmode="decimal" value="${esc(r.val)}" style="text-align:right"></td><td><button class="ib" data-a="br-rdel" data-i="${i}" aria-label="Șterge rândul" title="Șterge rândul">✕</button></td></tr>`).join('')||`<tr><td colspan="8" class="empty">Niciun rând. Scanează fișa de intervenție sau apasă „+ Adaugă rând”.</td></tr>`}
  </tbody><tfoot><tr><td></td><td colspan="5" class="n"><b>TOTAL RON (cu TVA)</b></td><td class="n"><b id="br-tot">${lei(brTot(b))}</b></td><td></td></tr></tfoot></table></div>
- <p class="hint" style="margin-top:6px">Fișa poate fi poză sau PDF (PDF-ul se citește pe adevio.ro, până la 30 de pagini). Din fișa de intervenție se citesc: nr. comandă global, data evenimentului, nr. poliței, numele și domiciliul clientului și valoarea. Verifică fiecare rând după scanare. „Din lucrările mele” ia valoarea din devizul fiecărei lucrări.</p></div>
+ <p class="hint" style="margin-top:6px">Fișa poate fi poză sau PDF (PDF-ul se citește pe adevio.ro, până la 30 de pagini). Din fișa de intervenție se citesc: nr. comandă global, data evenimentului, nr. poliței, numele și domiciliul clientului și valoarea. Verifică fiecare rând după scanare. La scris de mână, Enter trece la căsuța următoare, iar din ultima adaugă un rând nou. „Din lucrările mele” ia valoarea din devizul fiecărei lucrări.</p></div>
  ${b.id?`<div class="card"><div class="row" style="justify-content:space-between"><div><b>Debit note nr. ${esc(b.nr)}</b><div class="m">Preia numărul, data, perioada, polițele și totalul din acest borderou.</div></div><button class="btn dark" data-a="dn-doc" data-i="${esc(b.id)}">Debit note</button></div></div>`:''}
  </div>${savebar('save-br','Salvează și previzualizează')}`}
 async function brAddRow(r){const v=num(r.valoare??r.val);const dEv=/^\d{4}-\d{2}-\d{2}$/.test(r.data||r.dataEv||'')?(r.data||r.dataEv):'';const row={comanda:String(r.comanda||'').trim(),dataEv:dEv,polita:String(r.polita||'').trim(),nume:String(r.nume||'').trim(),domiciliu:String(r.domiciliu||'').trim(),val:v?r2(v):''};
@@ -2080,7 +2083,7 @@ window.addEventListener('resize',()=>{fitLive();setHdrH()});
 function setHdrH(){const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hdrH',h.offsetHeight+'px')}
 setTimeout(setHdrH,0);
 function startImgs(fs){const d=DD;const[f,...rest]=fs;d.file=f;d.pdf=isPdf(f)?{name:f.name||'document.pdf',kb:Math.max(1,Math.round(f.size/1024))}:null;d.img=d.pdf?null:URL.createObjectURL(f);d.queue=rest;d.tip=d.pdf?'factura':'bon';if(d.pdf&&AI!==SRVAI){toast('PDF-urile se citesc în aplicația de pe adevio.ro. Completează manual sau fă o poză.');d.manual=true;d.linii=[{den:'',cant:1,um:'buc',pu:'',tva:S.set.tva}];render();return}if(AI&&AIimg)readAI();else{d.manual=true;d.linii=[{den:'',cant:1,um:'buc',pu:'',tva:S.set.tva}];render()}}
-async function leaveOk(){if(!dirty)return true;const r=await ask('Ai modificări nesalvate.','Salvează','Renunță','Rămân aici');if(r===2)return false;if(r===1){if(cur?.t==='luc')await saveLuc();else if(DD)return await saveDoc()}dirty=false;return true}
+async function leaveOk(){if(!dirty)return true;const r=await ask('Ai modificări nesalvate.','Salvează','Renunță','Rămân aici');if(r===2)return false;if(r===1){if(BD)return !!(await brSave());if(FD){if(contNecesar()||!await rwCheck('dof'))return false;if(!FD.linii.some(l=>String(l.den).trim())){toast('Adaugă cel puțin un rând');return false}await dofSave();return true}if(CR||CRM){$('.savebar [data-a^="save"]')?.click();return false}if(cur?.t==='luc'){if(!await rwLuc())return false;await saveLuc()}else if(DD)return await rwCheck('doc')&&await saveDoc()}dirty=false;return true}
 async function route(){const h=location.hash.slice(1);const nv=V[h]?h:'acasa';if(nv!==view&&dirty){if(!await leaveOk()){history.replaceState(null,'','#'+view);return}}if(nv!==view){NAVS=[];PV=null;cur=null;LD=null;SV=null;INV=null;FD=null;DD=null;MD=null;CD=null;BD=null;RD=null;CR=null;CRM=null;if(nv!=='setari')SD=null}view=nv;render();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 async function go(v,push=true){if(!await leaveOk())return;if(v==='acasa')NAVS=[];else if(push&&v!==view&&view!=='acasa'){NAVS.push(view);if(NAVS.length>20)NAVS.shift()}cur=null;LD=null;SV=null;INV=null;FD=null;DD=null;MD=null;CD=null;BD=null;RD=null;CR=null;CRM=null;SD=null;dirty=false;view=v;if(location.hash!=='#'+v)location.hash=v;render();window.scrollTo(0,0)}
@@ -2099,7 +2102,7 @@ document.addEventListener('input',e=>{const el=e.target;if(el.dataset.q!==undefi
  if(el.dataset.br){const id=el.dataset.br;if(el.checked&&!T.ins[id]){const L0=byId('luc',id);T.ins[id]={comanda:L0?.ins?.comanda||'',polita:L0?.ins?.polita||'',dataEv:L0?.ins?.dataEv||''}}T.lucIds=el.checked?[...T.lucIds,id]:T.lucIds.filter(x=>x!==id);render.keep=true;render();return}
  const f=el.dataset.f;if(!f)return;const val=el.type==='checkbox'?el.checked:el.value;
  if(ctx==='doc'&&f==='dest'){T.stoc=val==='stoc';T.lucId=val==='stoc'?'':val;dirty=true;return}
- setPath(T,f,val);if(ctx==='luc'||ctx==='doc'||ctx==='dof')dirty=true;
+ setPath(T,f,val);if(ctx==='luc'||ctx==='doc'||ctx==='dof'||ctx==='br')dirty=true;
  if(ctx==='ctr'&&f.startsWith('vals.')){T.vals=T.vals||{};T.vals[f.slice(5)]=val;dirty=true;const pv=$('#ct-prev');if(pv)pv.innerHTML=ctHtml(T);return}
  if(ctx==='ctr'&&f==='lucId'){T.lucId=val;const L=val&&byId('luc',val);if(L){const cl={...(L.client||{}),...(byId('cli',L.clientId)||{})};const{kind,id,creat,arhivat,...clean}=cl;T.client=clean}dirty=true;render.keep=true;render();return}
  if(ctx==='ctr'&&f==='client.tip'){setPath(T,f,val);dirty=true;render.keep=true;render();return}
@@ -2191,11 +2194,11 @@ case'ms-drum':case'ms-mem':case'ms-rev':{if(!planOk('mesaje')){upsell('mesaje');
  case'dof-coldef':await put({...S.set,dofCols:{...FD.cols}});toast('Coloanele se păstrează pentru documentele noi');break;
  case'dof-stoc':{const M=S.mat.filter(m=>!m.arhivat);if(!M.length){toast('Nu ai nimic în stoc');break}modal(`<h2>Din stoc</h2><p class="hint" style="margin-bottom:8px">Ia denumirea și prețul. Stocul nu se modifică.</p><label>Material<select id="ds-m">${M.map(m=>`<option value="${esc(m.id)}">${esc(m.den)} · ${qt(m.cant)} ${esc(m.um)}</option>`).join('')}</select></label><label style="margin-top:8px">Cantitate<input id="ds-q" inputmode="decimal" value="1"></label><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn sm ghost" data-m="0">Anulează</button><button class="btn sm pri" data-m="1">+ Adaugă</button></div>`);
   $('#mbox').onclick=ev=>{const k=ev.target.closest('[data-m]');if(!k)return;$('#mbox').onclick=null;closeModal();if(k.dataset.m!=='1')return;const m=byId('mat',$('#ds-m').value);if(!m)return;const ls=FD.linii.filter(l=>String(l.den).trim()||num(l.pu));ls.push({cod:'',den:m.den,carac:'',um:m.um,cant:r2(num($('#ds-q').value)||1),pu:r2(num(m.puFara)*(1+num(S.set.adaos)/100)),tva:num(m.tva??S.set.tva),obs:''});FD.linii=ls;dirty=true;render.keep=true;render()};break}
- case'dof-save':if(contNecesar())break;if(await dofSave()){toast((DOFT[FD.tip]||'Deviz ofertă')+' nr. '+FD.nr+' salvat');render.keep=true;render()}break;
- case'dof-fin':{if(!FD.linii.some(l=>String(l.den).trim())){toast('Adaugă cel puțin un rând');break}await dofSave();const d=byId('dof',FD.id);const nm=({dof:'Deviz-oferta',of:'Oferta',dv:'Deviz'}[d.tip]||'Deviz-oferta')+'-nr-'+d.nr;preview(shell(nm,docDofBody(d)),nm,false,(DOFT[d.tip]||'Deviz ofertă')+' nr. '+d.nr+(d.client?.nume?' · '+d.client.nume:''),()=>[xDof(d)]);break}
+ case'dof-save':if(contNecesar())break;if(!await rwCheck('dof'))break;if(await dofSave()){toast((DOFT[FD.tip]||'Deviz ofertă')+' nr. '+FD.nr+' salvat');render.keep=true;render()}break;
+ case'dof-fin':{if(!await rwCheck('dof'))break;if(!FD.linii.some(l=>String(l.den).trim())){toast('Adaugă cel puțin un rând');break}await dofSave();const d=byId('dof',FD.id);const nm=({dof:'Deviz-oferta',of:'Oferta',dv:'Deviz'}[d.tip]||'Deviz-oferta')+'-nr-'+d.nr;preview(shell(nm,docDofBody(d)),nm,false,(DOFT[d.tip]||'Deviz ofertă')+' nr. '+d.nr+(d.client?.nume?' · '+d.client.nume:''),()=>[xDof(d)]);break}
  case'dof-pv':{const d=byId('dof',id);if(!d)break;const nm=({dof:'Deviz-oferta',of:'Oferta',dv:'Deviz'}[d.tip]||'Deviz-oferta')+'-nr-'+d.nr;preview(shell(nm,docDofBody(d)),nm,false,(DOFT[d.tip]||'Deviz ofertă')+' nr. '+d.nr+(d.client?.nume?' · '+d.client.nume:''),()=>[xDof(d)]);break}
  case'dof-del':if(await ask('Ștergi acest deviz ofertă?','Șterge','Nu')){await del(FD.id);FD=null;dirty=false;toast('Șters');render()}break;
- case'dof-luc':{if(!FD.linii.some(l=>String(l.den).trim())){toast('Adaugă cel puțin un rând');break}await dofSave();const d=clone(byId('dof',FD.id));const L=newLuc();L.client={...L.client,...d.client};L.adresa=d.client.adresa||'';
+ case'dof-luc':{if(!await rwCheck('dof'))break;if(!FD.linii.some(l=>String(l.den).trim())){toast('Adaugă cel puțin un rând');break}await dofSave();const d=clone(byId('dof',FD.id));const L=newLuc();L.client={...L.client,...d.client};L.adresa=d.client.adresa||'';
   L.titlu=(d.linii.find(l=>String(l.den).trim())?.den||'Lucrare')+(d.client.nume?' · '+d.client.nume:'');L.dofIds=[d.id];L.clientId=await upsertClient(L.client);L.id=nid('luc');await put({...L,client:{nume:L.client.nume}});await put({...d,lucId:L.id});FD=null;dirty=false;toast('Lucrare creată · devizul ofertă e în tabul Date');openLuc(L.id,'date');break}
  case'dof-of':{const d=byId('dof',id);if(!d)break;FD=clone(d);dirty=false;view='oferte';location.hash='oferte';cur=null;LD=null;render();window.scrollTo(0,0);break}
  case'new-of':await go('lucrari');LD=newLuc();LD.status='oferta';cur={t:'luc',id:null};LRet='oferte';LT='oferta';OFF=newOFF();OFE=null;dirty=false;render();setTimeout(()=>$('[data-f="client.nume"]')?.focus(),50);break;
@@ -2237,8 +2240,8 @@ case'ms-drum':case'ms-mem':case'ms-rev':{if(!planOk('mesaje')){upsell('mesaje');
  case'theme':setTheme(thmDark()?'light':'dark');if(view==='setari'){render.keep=true;render()}break;
  case'logo-del':SD.logo='';dirty=true;render.keep=true;render();break;
  case'theme-set':setTheme(id);render.keep=true;render();break;
- case'fc-new':case'fc-edit':{if(!planOk('facturi')){upsell('facturi');break}if(dirty||!LD.id)await saveLuc(true);const L=clone(byId('luc',LD.id));await fcEmit(L,a==='fc-edit'?(id||L.factura?.id):null);break}
- case'fc-av':case'fc-fin':{if(!planOk('facturi')){upsell('facturi');break}if(dirty||!LD.id)await saveLuc(true);const L=clone(byId('luc',LD.id));await fcEmit(L,null,a==='fc-av'?'avans':'finala');break}
+ case'fc-new':case'fc-edit':{if(!planOk('facturi')){upsell('facturi');break}if(!await rwLuc())break;if(dirty||!LD.id)await saveLuc(true);const L=clone(byId('luc',LD.id));await fcEmit(L,a==='fc-edit'?(id||L.factura?.id):null);break}
+ case'fc-av':case'fc-fin':{if(!planOk('facturi')){upsell('facturi');break}if(!await rwLuc())break;if(dirty||!LD.id)await saveLuc(true);const L=clone(byId('luc',LD.id));await fcEmit(L,null,a==='fc-av'?'avans':'finala');break}
  case'fc-open':fcOpen(id);break;
  case'fc-xml':{const f=byId('fct',PV?.fct);if(!f)break;await dl('Factura-'+fname(fcId(f))+'.xml',new Blob([fcXml(f)],{type:'application/xml'}));if(f.cli.tip==='pj')toast('Fișier salvat. Îl încarci în SPV în cel mult 5 zile lucrătoare de la emitere.');break}
  case'fc-val':{const f=byId('fct',PV?.fct);if(f)await fcVal(f);break}
@@ -2277,13 +2280,13 @@ case'ms-drum':case'ms-mem':case'ms-rev':{if(!planOk('mesaje')){upsell('mesaje');
  case'of-pdf':{const L=byId('luc',id);await pdf(docOferta(L),'Oferta-nr-'+L.oferta.nr,false,'Oferta nr. '+L.oferta.nr+' · '+cliName(L),()=>[xOferta(L)]);break}
  case'open-luc':if(await leaveOk())openLuc(id,b.dataset.t);break;
  case'lt':LT=b.dataset.k;render();window.scrollTo(0,0);break;
- case'save-luc':if(contNecesar())break;await saveLuc();if(LD?.id)delete SESSD[LD.id];render.keep=true;render();break;
- case'of-put':{const F=OFF;if(!String(F.den).trim()){toast('Scrie echipamentul sau execuția');$('#of-den')?.focus();break}const l={den:F.den.trim(),carac:String(F.carac||'').trim(),um:F.um||'buc',cant:String(F.cant).trim()===''?1:F.cant,val:num(F.pu)>0?r2(num(String(F.cant).trim()===''?1:F.cant)*num(F.pu)):F.val,cod:String(F.cod||'').trim(),pu:F.pu||'',obs:String(F.obs||'').trim()};if(OFE!=null)LD.oferta.linii[OFE]=l;else LD.oferta.linii.push(l);OFE=null;OFF=newOFF();dirty=true;render.keep=true;render();$('#of-den')?.focus();break}
+ case'save-luc':if(contNecesar())break;if(!await rwLuc())break;await saveLuc();if(LD?.id)delete SESSD[LD.id];render.keep=true;render();break;
+ case'of-put':if(await ofPut())rwFocus($('#of-den'));break;
  case'of-edit':{OFE=+id;const l=LD.oferta.linii[OFE];if(!l)break;OFF={den:l.den||'',carac:l.carac||'',um:l.um||'buc',cant:String(l.cant??1),val:String(l.val??''),cod:l.cod||'',pu:String(l.pu??''),obs:l.obs||''};render.keep=true;render();const d0=$('#of-den');if(d0){d0.focus();d0.scrollIntoView({block:'center'})}break}
  case'of-ed-x':OFE=null;OFF=newOFF();render.keep=true;render();break;
  case'of-rm':LD.oferta.linii.splice(+id,1);if(OFE===+id){OFE=null;OFF=newOFF()}else if(OFE!=null&&OFE>+id)OFE--;dirty=true;render.keep=true;render();break;
- case'of-doc':{if(!LD.oferta.linii.length&&!ofTotal(LD)){toast('Adaugă cel puțin un rând în ofertă');break}{const oc=ofCalc(LD);if(oc.neg&&!await ask('Manopera iese negativă. Continui?','Continui','Corectez'))break;if(oc.mism&&!await ask('Valoarea totală trecută ('+leiL(oc.inT)+') nu se potrivește cu suma din ofertă ('+leiL(oc.tot)+'). În ofertă apare '+leiL(oc.tot)+'. Continui?','Continui','Corectez'))break}await takeNr('of',LD.oferta);await saveLuc(true);const L=clone(byId('luc',LD.id));await pdf(docOferta(L),'Oferta-nr-'+L.oferta.nr,false,'Oferta nr. '+L.oferta.nr+' · '+cliName(L),()=>[xOferta(L)]);break}
- case'of-acc':if(!ofTotal(LD)){toast('Completează valoarea ofertei');break}LD.deviz.val=ofTotal(LD);LD.status='lucru';await saveLuc(true);toast('Valoarea ofertei a trecut în deviz.');render();break;
+ case'of-doc':{if(!await rwLuc())break;if(!LD.oferta.linii.length&&!ofTotal(LD)){toast('Adaugă cel puțin un rând în ofertă');break}{const oc=ofCalc(LD);if(oc.neg&&!await ask('Manopera iese negativă. Continui?','Continui','Corectez'))break;if(oc.mism&&!await ask('Valoarea totală trecută ('+leiL(oc.inT)+') nu se potrivește cu suma din ofertă ('+leiL(oc.tot)+'). În ofertă apare '+leiL(oc.tot)+'. Continui?','Continui','Corectez'))break}await takeNr('of',LD.oferta);await saveLuc(true);const L=clone(byId('luc',LD.id));await pdf(docOferta(L),'Oferta-nr-'+L.oferta.nr,false,'Oferta nr. '+L.oferta.nr+' · '+cliName(L),()=>[xOferta(L)]);break}
+ case'of-acc':if(!await rwLuc())break;if(!ofTotal(LD)){toast('Completează valoarea ofertei');break}LD.deviz.val=ofTotal(LD);LD.status='lucru';await saveLuc(true);toast('Valoarea ofertei a trecut în deviz.');render();break;
  case'add-doc-luc':if(!LD.id)await saveLuc(true);{const lid=LD.id;if(!await leaveOk())break;cur=null;LD=null;view='documente';DD=newDoc(lid);DD.ret=lid;location.hash='documente';render();window.scrollTo(0,0)}break;
  case'dv-move':{const k=b.dataset.k;const l=devLines(LD).find(x=>x.k===k);if(!l)break;modal(`<h2>Mută în stoc ce a rămas</h2><p class="hint" style="margin-bottom:8px">${esc(l.den)} · în deviz: ${qt(l.cant)} ${esc(l.um)}</p><label>Cantitate mutată în stoc<input id="mv-q" inputmode="decimal" value="${qt(l.cant)}"></label><div class="row" style="justify-content:flex-end;margin-top:12px;gap:6px"><button class="btn ghost" data-m="0">Anulează</button><button class="btn danger" data-m="2">Șterge</button><button class="btn pri" data-m="1">Mută în stoc</button></div><p class="hint" style="margin-top:8px">„Șterge” scoate de tot rândul sau documentul pus greșit, fără să rămână în stoc.</p>`);
   $('#mbox').onclick=async ev=>{const m=ev.target.closest('[data-m]');if(!m)return;const v=Math.min(num($('#mv-q').value),l.cantInit);$('#mbox').onclick=null;closeModal();if(m.dataset.m==='2'){await dvDelDocLine(k);return}if(m.dataset.m==='1'&&v>=0){LD.deviz.mutat={...(LD.deviz.mutat||{}),[k]:r2(v)};dirty=true;toast('Se aplică la salvarea lucrării');render.keep=true;render()}};break}
@@ -2294,7 +2297,7 @@ case'ms-drum':case'ms-mem':case'ms-rev':{if(!planOk('mesaje')){upsell('mesaje');
  case'dv-addman':LD.deviz.manual.push({den:'',um:'buc',cant:1,pu:'',tva:S.set.tva});dirty=true;render.keep=true;render();break;
  case'dv-stoc-t':DVS=!DVS;render.keep=true;render();if(DVS)$('#dv-stoc')?.focus();break;
  case'dv-rm':if(b.dataset.src==='stoc')LD.deviz.stoc.splice(+id,1);else LD.deviz.manual.splice(+id,1);dirty=true;render.keep=true;render();break;
- case'dv-fin':{const c=devCalc(LD);if(!c.val){toast('Completează valoarea finală a lucrării');break}if(c.neg&&!await ask('Manopera iese negativă. Continui?','Continui','Corectez'))break;if(c.mism&&!await ask('Valoarea totală trecută ('+leiL(c.valIn)+') nu se potrivește cu suma din deviz ('+leiL(c.val)+'). În deviz apare '+leiL(c.val)+'. Continui?','Continui','Corectez'))break;
+ case'dv-fin':{if(!await rwLuc())break;const c=devCalc(LD);if(!c.val){toast('Completează valoarea finală a lucrării');break}if(c.neg&&!await ask('Manopera iese negativă. Continui?','Continui','Corectez'))break;if(c.mism&&!await ask('Valoarea totală trecută ('+leiL(c.valIn)+') nu se potrivește cu suma din deviz ('+leiL(c.val)+'). În deviz apare '+leiL(c.val)+'. Continui?','Continui','Corectez'))break;
   if(modBr()){const h=await askHash(LD);LD.deviz.hash=h;if(h&&!String(LD.ins?.comanda||'').trim())LD.ins={...(LD.ins||{}),comanda:h}}await takeNr('dv',LD.deviz);if(['oferta','lucru'].includes(LD.status))LD.status='finalizata';await saveLuc(true);delete SESSD[LD.id];{const L=clone(byId('luc',LD.id));preview(shell('Deviz '+L.deviz.nr,docDeviz(L)),'Deviz-nr-'+L.deviz.nr,false,'Deviz nr. '+L.deviz.nr+' · '+cliName(L),()=>[xDeviz(L)])}break}
  case'dv-anul':if(await ask(`Anulezi devizul nr. ${LD.deviz.nr}? Rămâne în listă ca anulat, iar materialele din stoc revin.`,'Anulează devizul','Nu')){LD.status='anulata';LD.deviz.stoc=[];LD.deviz.mutat={};await saveLuc(true);toast('Deviz anulat');render()}break;
  case'note-new':noteOpen(b.dataset.s||'luc',null);break;
@@ -2332,7 +2335,7 @@ case'ms-drum':case'ms-mem':case'ms-rev':{if(!planOk('mesaje')){upsell('mesaje');
  case'doc-add':DD.linii.push({den:'',cant:1,um:'buc',pu:'',tva:S.set.tva});dirty=true;render.keep=true;render();break;
  case'doc-rm':DD.linii.splice(+id,1);dirty=true;render.keep=true;render();break;
  case'doc-ai':readAI();break;
- case'save-doc':{const did=await saveDoc();if(did){dirty=false;const nx=DD.queue;const lid=DD.lucId,st=DD.stoc,ret=DD.ret,fr=DD.from;if(DD.img)URL.revokeObjectURL(DD.img);if(nx.length){DD=newDoc(lid);DD.stoc=st;DD.ret=ret;DD.from=fr;startImgs(nx)}else{DD=null;if(ret&&byId('luc',ret))openLuc(ret,'deviz');else{if(fr){if(NAVS.at(-1)===fr)NAVS.pop();await go(fr,false)}else render();recOpen(did)}}}break}
+ case'save-doc':{if(!await rwCheck('doc'))break;const did=await saveDoc();if(did){dirty=false;const nx=DD.queue;const lid=DD.lucId,st=DD.stoc,ret=DD.ret,fr=DD.from;if(DD.img)URL.revokeObjectURL(DD.img);if(nx.length){DD=newDoc(lid);DD.stoc=st;DD.ret=ret;DD.from=fr;startImgs(nx)}else{DD=null;if(ret&&byId('luc',ret))openLuc(ret,'deviz');else{if(fr){if(NAVS.at(-1)===fr)NAVS.pop();await go(fr,false)}else render();recOpen(did)}}}break}
  case'del-doc':if(await ask('Ștergi documentul? Materialele lui ies din deviz și manopera se recalculează.','Șterge','Nu')){await del(DD.id);DD=null;dirty=false;toast('Document șters');render()}break;
  /* stoc */
  case'new-mat':MD={kind:'mat',id:null,den:'',um:'buc',cant:0,puFara:'',tva:S.set.tva,min:0,mis:[]};render();break;
@@ -2351,13 +2354,10 @@ case'ms-drum':case'ms-mem':case'ms-rev':{if(!planOk('mesaje')){upsell('mesaje');
  case'del-cli':{const L=S.luc.filter(x=>x.clientId===CD.id);if(L.length){if(await ask('Clientul are lucrări, așa că îl arhivez.','Arhivează','Nu')){await put({...byId('cli',CD.id),arhivat:true});CD=null;render()}}else if(await ask('Ștergi clientul?','Șterge','Nu')){await del(CD.id);CD=null;render()}break}
  case'luc-for':{const c=byId('cli',CD.id);CD=null;await go('lucrari');LRet='clienti';LRetCli=c.id;LD=newLuc();LD.clientId=c.id;LD.client={...LD.client,...c};cur={t:'luc',id:null};LT='date';render();break}
  /* rapoarte */
- case'new-br':if(view!=='borderou'){await go('borderou')}BD=newBD();render();window.scrollTo(0,0);break;
+ case'new-br':if(view!=='borderou'){await go('borderou')}BD=newBD();dirty=false;render();window.scrollTo(0,0);break;
  case'br-edit':{const b2=byId('br',id);if(!b2)break;BD={...clone(b2),tipServ:b2.tipServ||S.set.tipServ||'Asistență locativă',rows:clone(brRows(b2))};if(!BD.rows.length)BD.rows=[newBrRow()];render();window.scrollTo(0,0);break}
  
- case'save-br':{const R=BD.rows.filter(r=>Object.values(r).some(v=>String(v).trim()));if(!R.length){toast('Adaugă cel puțin o intervenție');break}
-  const isNew=!BD.id;let nr=String(BD.nr??'').trim();if(!nr)nr=String(num(S.set.next.br)||1);if(S.br.some(x=>x.id!==BD.id&&String(x.nr)===nr)&&!await ask('Există deja borderoul nr. '+nr+'. Salvezi tot cu acest număr?','Salvez','Schimb numărul'))break;
-  const b2={kind:'br',id:BD.id||nid('br'),nr,data:BD.data,de:BD.de,pana:BD.pana,tipServ:BD.tipServ,rows:R.map(r=>({...r,val:r2(num(r.val))})),total:0};b2.total=brTot(b2);
-  if(num(nr)>=(num(S.set.next.br)||1))await put({...S.set,next:{...S.set.next,br:num(nr)+1}});await put(b2);const d=S.dn.find(x=>x.brId===b2.id);if(d&&String(d.nr)!==nr)await put({...d,nr});BD=null;dirty=false;toast('Borderoul nr. '+nr+' a fost salvat');preview(docBorderou(b2),'Borderou-nr-'+b2.nr,true,'Borderou nr. '+b2.nr,()=>[xBorderou(b2)]);break}
+ case'save-br':{const b2=await brSave();if(!b2)break;preview(docBorderou(b2),'Borderou-nr-'+b2.nr,true,'Borderou nr. '+b2.nr,()=>[xBorderou(b2)]);break}
  case'br-add':BD.rows.push(newBrRow());dirty=true;render.keep=true;render();setTimeout(()=>{const i=$(`[data-f="rows.${BD.rows.length-1}.comanda"]`);i&&i.focus()},30);break;
  case'br-rdel':BD.rows.splice(+id,1);dirty=true;render.keep=true;render();break;
  case'br-luc':brLucPick();break;
@@ -2411,9 +2411,9 @@ case'ms-drum':case'ms-mem':case'ms-rev':{if(!planOk('mesaje')){upsell('mesaje');
  case'db-tab':DT=b.dataset.k;render();break;
  case'db-add':{const D=dbCur();const l=D.piese.at(-1)||{};D.piese.push(D.tip==='placa'?{n:'',w:'',h:'',q:1,rot:l.rot!==false,cL:l.cL||0,cl:l.cl||0}:{n:'',w:'',q:1});render.keep=true;render();setTimeout(()=>{const x=document.querySelectorAll('[data-db$=".n"]');x[x.length-1]?.focus()},30);break}
  case'db-del':{const D=dbCur();D.piese.splice(+b.dataset.i,1);if(!D.piese.length)D.piese.push(D.tip==='placa'?{n:'',w:'',h:'',q:1,rot:true,cL:0,cl:0}:{n:'',w:'',q:1});render.keep=true;render();break}
- case'db-calc':{toast('Calculez…');await new Promise(r=>setTimeout(r,30));dbCalc();render.keep=true;render();setTimeout(()=>{const r=$('#db-res');if(r&&innerWidth<900)r.scrollIntoView({behavior:'smooth',block:'start'})},60);break}
+ case'db-calc':{if(!await rwCheck('db'))break;toast('Calculez…');await new Promise(r=>setTimeout(r,30));dbCalc();render.keep=true;render();setTimeout(()=>{const r=$('#db-res');if(r&&innerWidth<900)r.scrollIntoView({behavior:'smooth',block:'start'})},60);break}
  case'db-new':{const D=dbCur();if(!DBR||DBR.err){DBX[DT]=DBDEF[DT]();DBR=null;render.keep=true;render();toast('Calculul a fost șters');break}await calcClear(calcDef('Debitare '+(D.nume||D.mat||'')).replace(/\s+·/,' ·'),dbSnap,()=>{DBX[DT]=DBDEF[DT]();DBR=null});break}
- case'db-note':{const D=dbCur();if(!DBR||DBR.tip!==D.tip)dbCalc();render.keep=true;render();if(!DBR||DBR.err){toast(DBR?.err||'Adaugă întâi piesele și apasă Calculează');break}const ok=await calcNote(D.nume||calcDef('Debitare '+(D.mat||'')).replace(/\s+·/,' ·'),dbSnap());if(ok){D.nume=CNLAST;if(!D.id)D.id=nid('dbt');D.data=today();const c=clone(D);const i=S.dbt.findIndex(x=>x.id===c.id);if(i>=0)S.dbt[i]=c;else S.dbt.push(c);await put(c);render.keep=true;render()}break}
+ case'db-note':{if(!await rwCheck('db'))break;const D=dbCur();if(!DBR||DBR.tip!==D.tip)dbCalc();render.keep=true;render();if(!DBR||DBR.err){toast(DBR?.err||'Adaugă întâi piesele și apasă Calculează');break}const ok=await calcNote(D.nume||calcDef('Debitare '+(D.mat||'')).replace(/\s+·/,' ·'),dbSnap());if(ok){D.nume=CNLAST;if(!D.id)D.id=nid('dbt');D.data=today();const c=clone(D);const i=S.dbt.findIndex(x=>x.id===c.id);if(i>=0)S.dbt[i]=c;else S.dbt.push(c);await put(c);render.keep=true;render()}break}
  case'ac-note':if(!acCalc()||acCalc().err){toast('Scrie întâi lungimea și lățimea casei');break}await calcNote(calcDef('Acoperiș'),calcSnap('#ac-form','#ac-out'));break;
  case'ac-clr':{if(!acCalc()||acCalc().err){AC.L='';AC.l='';AC.h='';render.keep=true;render();break}await calcClear(calcDef('Acoperiș'),()=>calcSnap('#ac-form','#ac-out'),()=>{AC.L='';AC.l='';AC.h=''});break}
  case'mc-note':await calcNote(calcDef(MCALC[MC.k].t),mcSnap());break;
@@ -2541,9 +2541,82 @@ async function demo(){if(S.luc.length&&!await ask('Adaug datele de exemplu peste
  await exExtra(true);
  await put({...S.set,exv:2,next:{...S.set.next,of:Math.max(3,num(S.set.next?.of))}});SD=null;toast('Date de exemplu încărcate (fictive)');render()}
 
+
+/* ---------- RÂNDURI: Enter trece din căsuță în căsuță, rând nou la final, verificare la salvare ---------- */
+const rwHas=v=>/[\p{L}\p{N}]/u.test(String(v??'')),rwAny=v=>String(v??'').trim()!=='',rwNr=v=>/\d/.test(String(v??''));
+const rwMat=l=>!['den','cod','carac','obs','pu'].some(k=>rwAny(l[k]))&&(!rwAny(l.cant)||num(l.cant)===1)&&!(l.doc&&(rwAny(l.doc.furnizor)||rwAny(l.doc.nr)));
+const rwMatM=(l,pret)=>[...(rwHas(l.den)?[]:[['den','Denumire']]),...(num(l.cant)>0?[]:[['cant','Cantitate']]),...(!pret||rwNr(l.pu)?[]:[['pu','Preț']])];
+const RWK={br:['comanda','dataEv','polita','nume','domiciliu','val'],mat:['den','cod','carac','obs','cant','um','pu'],plati:['den','proc','suma','scad'],db:['n','w','h','q']};
+/* rows = lista, at = atributul și prefixul căsuțelor, gol = rând neatins, lips = căsuțe lipsă, asa = se poate salva și incomplet */
+const RWD={
+ br:{rows:()=>BD?.rows,at:['f','rows'],k:RWK.br,gol:r=>!RWK.br.some(k=>rwAny(r[k])),lips:r=>[['comanda','Nr. Comandă Global'],['dataEv','Data eveniment'],['polita','Nr. Poliță'],['nume','Nume Client'],['domiciliu','Domiciliu Client'],['val','Valoare facturată']].filter(([k])=>k==='val'?!num(r.val):!rwHas(r[k])),asa:m=>m.length<=3},
+ dof:{rows:()=>FD?.linii,at:['f','linii'],k:RWK.mat,gol:rwMat,lips:l=>rwMatM(l,!num(FD.valTot)),asa:m=>m.every(x=>x[0]==='pu')},
+ doc:{rows:()=>DD?.linii,at:['f','linii'],k:RWK.mat,gol:rwMat,lips:l=>rwMatM(l,true),asa:m=>m.every(x=>x[0]==='pu')},
+ man:{rows:()=>LD&&dvOpt(LD).mat?LD.deviz?.manual:null,at:['f','deviz.manual'],k:RWK.mat,gol:rwMat,lips:l=>rwMatM(l,true),asa:m=>m.every(x=>x[0]==='pu'),tab:'deviz',nume:'la rânduri manuale'},
+ plati:{rows:()=>LD?.plati,at:['f','plati'],k:RWK.plati,gol:p=>(!rwAny(p.den)||/^Tranșa \d+$/.test(String(p.den).trim()))&&!rwAny(p.proc)&&!rwAny(p.suma)&&!rwAny(p.scad)&&!p.inc,lips:p=>[...(rwHas(p.den)?[]:[['den','Tranșa']]),...(num(p.proc)||num(p.suma)?[]:[['suma','Suma sau %']])],asa:()=>true,tab:'oferta',nume:'la tranșele de plată'},
+ db:{rows:()=>dbCur().piese,at:['db','piese'],k:RWK.db,gol:p=>!rwAny(p.n)&&!rwAny(p.w)&&!rwAny(p.h)&&(!rwAny(p.q)||num(p.q)===1),lips:p=>[['w','Lungime'],...(dbCur().tip==='placa'?[['h','Lățime']]:[]),['q','Bucăți']].filter(([k])=>!num(p[k])),asa:()=>false}};
+const RWOK=new Set();
+const rwSig=(k,r)=>k+'|'+RWD[k].k.map(x=>{const v=String(r[x]??'').trim();return /^-?[\d\s.,]+$/.test(v)&&num(v)?r2(num(v)):v}).join('|');
+/* Întoarce true dacă se poate salva. Rândurile goale se scot; la cele începute întreabă. */
+async function rwCheck(k){const D=RWD[k],A=D.rows();if(!Array.isArray(A)||!A.length)return true;let ch=false;
+ for(let i=0;i<A.length;i++){const r=A[i];if(D.gol(r))continue;const m=D.lips(r);if(!m.length||RWOK.has(rwSig(k,r)))continue;
+  document.activeElement?.blur?.();const t=m.map(x=>x[1]);const an=ask('Rândul '+(i+1)+(D.nume?' '+D.nume:'')+' e incomplet: '+(t.length===1?'lipsește ':'lipsesc ')+(t.length>1?t.slice(0,-1).join(', ')+' și '+t.at(-1):t[0])+'.','Completez','Șterg rândul',D.asa(m)?'Salvez așa':undefined);
+  $('#mbox [data-m="1"]')?.focus();const x=await an;
+  if(x===2){RWOK.add(rwSig(k,r));continue}
+  if(x===0){A.splice(i,1);i--;ch=true;if(k!=='db')dirty=true;continue}
+  if(D.tab&&LT!==D.tab)LT=D.tab;render.keep=true;render();const f=q=>document.querySelector(`[data-${D.at[0]}="${D.at[1]}.${i}.${q}"]`);m.forEach(q=>f(q[0])?.classList.add('miss'));const el=f(m[0][0]);if(el){el.closest('details')?.setAttribute('open','');rwFocus(el)}return false}
+ const keep=A.filter(r=>!D.gol(r));if(keep.length!==A.length&&(keep.length||k==='man'||k==='plati')){A.splice(0,A.length,...keep);ch=true}
+ if(ch){render.keep=true;render()}return true}
+/* rândul din formularul „Adaugă în ofertă”, scris și neadăugat */
+async function rwOff(){const F=OFF;const K=['den','carac','cod','pu','val','obs'];
+ if(OFE!=null){const l=LD.oferta.linii[OFE];if(l&&[...K,'cant','um'].every(k=>String(F[k]??'').trim()===String(l[k]??(k==='cant'?1:k==='um'?'buc':'')).trim()||(['cant','val','pu'].includes(k)&&num(F[k])===num(l[k]))))return true}
+ else if(!K.some(k=>rwAny(F[k])))return true;
+ document.activeElement?.blur?.();const ok=rwHas(F.den);const an=ask(OFE!=null?'Ai modificat rândul '+(OFE+1)+' din ofertă, dar nu l-ai salvat.':ok?'Ai un rând scris și neadăugat în ofertă: „'+String(F.den).trim().slice(0,60)+'”.':'Ai un rând început în ofertă, fără denumire.',ok?(OFE!=null?'Salvează rândul':'Adaugă-l'):'Completez','Renunț la el',ok?'Mă întorc la el':undefined);
+ $('#mbox [data-m="1"]')?.focus();const x=await an;
+ if(x===0){OFE=null;OFF=newOFF();render.keep=true;render();return true}
+ if(x===1&&ok){if(await ofPut())return true}
+ LT='oferta';render.keep=true;render();const el=ok&&x!==1?$('#of-den'):!ok?$('#of-den'):null;if(el){if(!ok)el.classList.add('miss');rwFocus(el)}return false}
+async function ofPut(){const F=OFF;if(!rwHas(F.den)){toast('Scrie echipamentul sau execuția');const d=$('#of-den');if(d){d.classList.add('miss');d.focus()}return false}
+ if(LD.oferta.model!=='total'&&!rwNr(F.val)&&!rwNr(F.pu)){document.activeElement?.blur?.();const an=ask('Rândul „'+String(F.den).trim().slice(0,60)+'” nu are valoare.','Completez','Adaugă așa');$('#mbox [data-m="1"]')?.focus();if(await an!==0){const v=document.querySelector('[data-off="val"]');if(v){v.classList.add('miss');rwFocus(v)}return false}}
+ const l={den:F.den.trim(),carac:String(F.carac||'').trim(),um:F.um||'buc',cant:String(F.cant).trim()===''?1:F.cant,val:num(F.pu)>0?r2(num(String(F.cant).trim()===''?1:F.cant)*num(F.pu)):F.val,cod:String(F.cod||'').trim(),pu:F.pu||'',obs:String(F.obs||'').trim()};if(OFE!=null)LD.oferta.linii[OFE]=l;else LD.oferta.linii.push(l);OFE=null;OFF=newOFF();dirty=true;render.keep=true;render();return true}
+async function rwLuc(){return await rwOff()&&await rwCheck('man')&&await rwCheck('plati')}
+async function brSave(){if(!await rwCheck('br'))return null;const R=BD.rows.filter(r=>!RWD.br.gol(r));if(!R.length){toast('Adaugă cel puțin o intervenție');return null}
+  const isNew=!BD.id;let nr=String(BD.nr??'').trim();if(!nr)nr=String(num(S.set.next.br)||1);if(S.br.some(x=>x.id!==BD.id&&String(x.nr)===nr)&&!await ask('Există deja borderoul nr. '+nr+'. Salvezi tot cu acest număr?','Salvez','Schimb numărul'))return null;
+  const b2={kind:'br',id:BD.id||nid('br'),nr,data:BD.data,de:BD.de,pana:BD.pana,tipServ:BD.tipServ,rows:R.map(r=>({...r,val:r2(num(r.val))})),total:0};b2.total=brTot(b2);
+  if(num(nr)>=(num(S.set.next.br)||1))await put({...S.set,next:{...S.set.next,br:num(nr)+1}});await put(b2);const d=S.dn.find(x=>x.brId===b2.id);if(d&&String(d.nr)!==nr)await put({...d,nr});BD=null;dirty=false;toast('Borderoul nr. '+nr+' a fost salvat');return b2}
+/* Enter */
+const RWADD={rows:'br-add','deviz.manual':'dv-addman',plati:'pl-add',piese:'db-add',cons:'el-add-x'};
+const RWRE=/^(rows|linii|deviz\.manual|plati|piese|cons)\.(\d+)\./;
+const rwOkF=e=>!e.disabled&&!e.readOnly&&e.tabIndex!==-1&&!['checkbox','radio','file','hidden','button'].includes(e.type)&&(e.checkVisibility?e.checkVisibility({contentVisibilityAuto:true,visibilityProperty:true}):e.offsetParent!==null);
+const rwSort=A=>{const P=new Map(A.map(e=>[e,e.getBoundingClientRect()]));return A.sort((a,b)=>{const x=P.get(a),y=P.get(b);return Math.abs(x.bottom-y.bottom)>14?x.bottom-y.bottom:x.left-y.left})};
+const rwRow=(at,g,i)=>rwSort([...document.querySelectorAll(`[data-${at}^="${g}.${i}."]`)].filter(rwOkF));
+function rwFocus(e){if(!e)return;e.focus();if(e.tagName==='INPUT'&&!['date','time','month'].includes(e.type)){try{e.select()}catch(_){}}e.scrollIntoView({block:'nearest',inline:'nearest'})}
+function rwEnter(t){if(!rwOkF(t))return false;
+ if(t.dataset.fp!==undefined){const L=[...document.querySelectorAll('#fi-ps input')];const i=L.indexOf(t);if(L[i+1]){rwFocus(L[i+1]);return true}
+  const r=[...t.closest('.firow').querySelectorAll('input')];if(!rwAny(r[0].value)&&!rwAny(r[1].value)){toast('Completează rândul înainte să adaugi altul');return true}
+  $('#mbox [data-m="add"]')?.click();rwFocus(document.querySelector('#fi-ps .firow:last-child input'));return true}
+ if(t.dataset.iv!==undefined){const n=document.querySelector(`[data-iv="${+t.dataset.iv+1}"]`);if(n)rwFocus(n);else t.blur();return true}
+ const at=['f','db','el','off'].find(a=>t.dataset[a]!==undefined);if(!at)return false;
+ if(at==='f'&&!t.closest('[data-ctx]'))return false;
+ const m=RWRE.exec(t.dataset[at]);
+ if(m){const g=m[1],i=+m[2];const row=rwRow(at,g,i),nx=row[row.indexOf(t)+1];if(nx){rwFocus(nx);return true}
+  const jos=rwRow(at,g,i+1);if(jos.length){rwFocus(jos[0]);return true}
+  const ctx=t.closest('[data-ctx]')?.dataset.ctx;const k=g==='rows'?'br':g==='linii'?ctx:g==='deviz.manual'?'man':g==='plati'?'plati':g==='piese'?'db':null;
+  const r=k?RWD[k]?.rows()?.[i]:elCur().v.putere.cons[i];if(r&&(k?RWD[k].gol(r):!rwAny(r.n)&&!rwAny(r.p))){toast('Completează rândul înainte să adaugi altul');return true}
+  const act=g==='linii'?(ctx==='dof'?'dof-add':'doc-add'):RWADD[g];const b=document.querySelector(`[data-a="${act}"]`);if(!b)return false;
+  b.click();const go=()=>rwFocus(rwRow(at,g,i+1)[0]);go();setTimeout(()=>{if(!RWRE.test(document.activeElement?.dataset?.[at]||''))go()},60);return true}
+ const sc=t.closest('[data-ctx]')||$('#view');const L=[...sc.querySelectorAll(at==='f'||at==='off'?'[data-f],[data-off]':`[data-${at}]`)].filter(rwOkF);
+ if(at==='off'&&!L[L.indexOf(t)+1]?.dataset.off){$('[data-a="of-put"]')?.click();return true}
+ const n=L[L.indexOf(t)+1];if(n){const q=RWRE.exec(n.dataset[at]||'');rwFocus(q?rwRow(at,q[1],+q[2])[0]||n:n)}else t.blur();return true}
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.shiftKey||e.ctrlKey||e.metaKey||e.altKey||e.isComposing||e.defaultPrevented)return;const t=e.target;if(!t||!t.dataset||!['INPUT','SELECT'].includes(t.tagName))return;
+ if($('#modal').classList.contains('on')&&!t.closest('#mbox')){e.preventDefault();return}
+ if(e.repeat){if(['f','db','el','off','iv','fp'].some(a=>t.dataset[a]!==undefined))e.preventDefault();return}
+ if(rwEnter(t))e.preventDefault()});
+document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.tagName==='INPUT'&&t.dataset&&['f','db','el','off','iv','fp'].some(a=>t.dataset[a]!==undefined))t.enterKeyHint='next'});
+document.addEventListener('input',e=>{e.target?.classList?.remove('miss')},true);
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();if(NE){$('[data-a="ne-done"]')?.click();return}const b=document.querySelector('.savebar [data-a^="save"]');if(b)b.click();return}
  if(e.key==='Escape'&&$('#modal').classList.contains('on')&&$('#mbox [data-a="modal-x"]')){closeModal();return}
- if(e.key==='Enter'&&!e.shiftKey){const t=e.target;if(t.dataset&&t.dataset.off!==undefined){e.preventDefault();$('[data-a="of-put"]')?.click()}else if(t.id==='cx'){e.preventDefault();const v=evalc(t.value);if(v!==null){t.value=String(r2(v)).replace('.',',');calcUp()}}else if(t.id==='dv-sq'||t.id==='dv-stoc'){e.preventDefault();$('[data-a="dv-addstoc"]')?.click()}}});
+ if(e.key==='Enter'&&!e.shiftKey){const t=e.target;if(t.id==='cx'){e.preventDefault();const v=evalc(t.value);if(v!==null){t.value=String(r2(v)).replace('.',',');calcUp()}}else if(t.id==='dv-sq'||t.id==='dv-stoc'){e.preventDefault();$('[data-a="dv-addstoc"]')?.click()}}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)return;const x=$('#cx');if(!x)return;const k=b.dataset.ck;if(k==='C')x.value='';else if(k==='⌫')x.value=x.value.slice(0,-1);else if(k==='='){const v=evalc(x.value);if(v!==null)x.value=String(r2(v)).replace('.',',')}else x.value+=k;calcUp()});
 /* DATA ZZ.LL.AAAA: câmpurile de dată/oră/lună arată mereu formatul românesc (zi.lună.an, ora 24h), oricare ar fi limba telefonului sau a browserului. Valoarea internă rămâne AAAA-LL-ZZ. */
 (function(){const LN=['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie'];const PH={date:'zz.ll.aaaa',time:'--:--',month:'luna anul'};
