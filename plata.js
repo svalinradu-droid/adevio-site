@@ -340,7 +340,7 @@ export async function proba(req,env){
  await env.LIC.put(ki,String(n+1),{expirationTtl:2*86400});
  const ex=await kv.get(env,'prb:'+email);
  let l=ex?await getLic(env,ex):null;
- if(!l){const cod=codNou();l={cod,plan:'gratuit',perioada:null,stare:'activ',email,nume:String(b.nume||'').slice(0,80),noutati:!!b.noutati,creat:nowIso(),probaPana:new Date(Date.now()+PROBA.zile*864e5).toISOString(),expira:'2099-12-31T21:00:00.000Z',dev:[],plati:[]};await putLic(env,l);await kv.put(env,'prb:'+email,cod)}
+ if(!l){const cod=codNou();l={cod,plan:'gratuit',perioada:null,stare:'activ',email,nume:String(b.nume||'').slice(0,80),noutati:!!b.noutati,creat:nowIso(),probaPana:platiActive(env)?new Date(Date.now()+PROBA.zile*864e5).toISOString():null,expira:'2099-12-31T21:00:00.000Z',dev:[],plati:[]};await putLic(env,l);await kv.put(env,'prb:'+email,cod)}
  else if(b.noutati&&!l.noutati){l.noutati=true;await putLic(env,l)}
  if(emailOn(env)){const ok=await trimiteEmail(env,{to:email,...mail.proba(l)});return J({ok,trimis:true,retrimis:!!ex})}
  if(ex)return J({error:'exista'},409);
