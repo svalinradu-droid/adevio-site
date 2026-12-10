@@ -272,6 +272,24 @@ a.btn{text-decoration:none;color:inherit}.dbrow{display:grid;grid-template-colum
 .pink button:active{background:#E2560B}.pink .pinu{font-size:13px;background:transparent;color:#B9BCC2}
 #pinlock input{background:#2B2E35;color:#fff;border:1px solid #444;border-radius:10px;padding:10px}
 .tgs.t4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.clibar{display:flex;flex-wrap:wrap;gap:8px;margin:-2px 0 8px}.clibar .btn{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:inherit}.cnt.dk{background:#16181C;color:#fff}
+.clisum{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute);margin:0 2px 10px;cursor:pointer}.clisum b{color:var(--ink)}.clisum .bad b{color:var(--bad)}
+.cliextra{margin-top:4px;border-top:1px dashed var(--line);padding-top:8px}.cliextra h3{font-size:15px;margin:0 0 6px}.cliextra summary{cursor:pointer;font-weight:600;font-size:14px;padding:4px 0;color:var(--accT)}.cliextra .g2{margin-top:6px}
+label.chk{display:flex;align-items:center;gap:8px;flex-direction:row}label.chk input{width:auto;min-height:0}
+#locdd{position:fixed;z-index:60;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgb(0 0 0/.18);max-height:320px;overflow-y:auto;padding:4px}
+#locdd button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}#locdd button:hover,#locdd button:focus{background:var(--acc2)}#locdd span{color:var(--mute)}#locdd em{display:block;font-style:normal;font-size:12px;color:var(--mute)}
+#histov{position:fixed;inset:0;z-index:45;background:rgb(0 0 0/.45);display:none;overflow-y:auto;overscroll-behavior:contain;padding:12px}#histov.on{display:block}
+#histov .hbox{background:var(--bg);max-width:820px;margin:0 auto;border-radius:14px;padding:14px;min-height:calc(100% - 4px)}
+.hhead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px}.hhead h2{margin:0}
+.hsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hsum div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.hsum span{display:block;font-size:12px;color:var(--mute)}.hsum b{font-size:16px}
+.hnext{margin-top:10px;background:var(--acc2);border-radius:10px;padding:10px 12px;font-size:14px;cursor:pointer}
+.hfil{display:flex;gap:6px;overflow-x:auto;margin:12px 0 4px;padding-bottom:4px}.hfil .btn{white-space:nowrap;flex:0 0 auto}
+.hmon{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:14px 2px 4px}
+.hrow{display:grid;grid-template-columns:82px 1fr auto;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-bottom:6px;cursor:pointer}.hrow:hover{border-color:var(--acc)}
+.hrow .hd{font-size:13px;color:var(--mute);padding-top:1px}.hrow .hw{display:flex;flex-direction:column;gap:2px;min-width:0}.hrow .hw b{font-size:14px}.hrow .hs{font-weight:700;font-size:14px;white-space:nowrap;text-align:right}
+.hst{align-self:flex-start;font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;background:var(--line);color:var(--ink);margin-top:2px}.hst.ok{background:#DDF3E5;color:#137A3E}.hst.bad{background:#FDE2DF;color:#B42318}.hst.warn{background:var(--warn);color:#7A5A00}.hst.acc{background:var(--acc2);color:var(--accT)}
+.hfoot{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;position:sticky;bottom:0;background:var(--bg);padding:8px 0 2px}.hfoot .btn{flex:1}
+@media (max-width:520px){.hrow{grid-template-columns:64px 1fr auto;gap:8px}.hrow .hd{font-size:12px}.hsum b{font-size:14px}}
 </style>
 </head>
 <body><div id="hb"></div><button id="totop" data-a="totop" aria-label="Înapoi sus" title="Înapoi sus"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
@@ -375,7 +393,7 @@ const byId=(k,id)=>S[k].find(x=>x.id===id);
 
 
 /* ---------- AI prin serverul adevio.ro (cheia stă pe server; până la lansare cere codul de test) ---------- */
-const APPV='6.52';
+const APPV='6.53';
 /* TEST Sonnet / Haiku: pornești cu adevio.ro/app/?compara=1 (doar cu codul de test); oprești cu ?compara=0 */
 let CMP=null;try{const qt=new URLSearchParams(location.search).get('testcont');if(qt==='1'||qt==='0'){qt==='1'?localStorage.setItem('adevio.testcont','1'):localStorage.removeItem('adevio.testcont');history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast(qt==='1'?'Testul pentru contul gratuit e pornit.':'Testul pentru contul gratuit e oprit.'),900)}}catch(e){}try{const q=new URLSearchParams(location.search).get('compara');if(q==='1'||q==='0'){q==='1'?localStorage.setItem('adevio.compara','1'):localStorage.removeItem('adevio.compara');history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast(q==='1'?'Testul Sonnet / Haiku e pornit: la fiecare bon citit vezi ambele rezultate.':'Testul Sonnet / Haiku e oprit.'),800)}}catch(e){}
 function cmpArata(C){const lei=u=>(u*4.4).toLocaleString('ro-RO',{minimumFractionDigits:3,maximumFractionDigits:3});
@@ -482,7 +500,6 @@ function vAcasa(){if(!S.set.onb||onbEdit){if(!SD)SD=clone(S.set);return vOnb()}
 
 /* ---------- CALENDAR: programări și mementouri ---------- */
 let CAL=null;
-const LUNI=['Ianuarie','Februarie','Martie','Aprilie','Mai','Iunie','Iulie','August','Septembrie','Octombrie','Noiembrie','Decembrie'];
 function calEv(d){const out=[];S.prg.filter(p=>p.d===d).forEach(p=>out.push({k:'prg',p,ora:p.ora||'',t:p.t,sub:[p.cli,p.adr].filter(Boolean).join(' · '),done:p.done}));
  S.luc.forEach(L=>(L.mem||[]).forEach((m,i)=>{if(m.d===d)out.push({k:'mem',L,m,i,ora:'',t:m.t,sub:'Memento · '+(cliName(L)||L.titlu||'lucrare'),done:m.done})}));
  genDoc().mem.forEach((m,i)=>{if(m.d===d)out.push({k:'gmem',m,i,ora:'',t:m.t,sub:'Memento general',done:m.done})});
@@ -975,7 +992,7 @@ function vDofEd(){const d=FD,C=dofCols(d),on=tvaOn(),c=dofCalc(d);const has=k=>C
  </div><aside class="side"><p class="hint" style="margin-bottom:4px">Așa arată documentul</p><div class="pvw live" id="dof-live">${livePage(docDofBody(d))}</div></aside></div></div>${savebar('dof-save')}`}
 async function dofSave(){const d=FD;d.linii=d.linii.filter(l=>String(l.den).trim()||num(l.pu));if(!d.linii.length)d.linii=[{cod:'',den:'',carac:'',um:'buc',cant:1,pu:'',tva:S.set.tva,obs:''}];
  if(!d.id)d.id=nid('dof');await takeNr('dof',d);
- if(String(d.client.nume).trim())await upsertClient({tip:'pf',cnp:'',ci:'',cui:'',regcom:'',email:'',...d.client});
+ if(String(d.client.nume).trim()){const cid=await upsertClient({...d.client},{id:d.clientId});if(cid)d.clientId=cid}
  await put(d);dirty=false;FD=clone(byId('dof',d.id));return true}
 
 
@@ -1038,11 +1055,14 @@ document.addEventListener('drop',async e=>{if(!isFiles(e))return;e.preventDefaul
  if(rest)toast('Am sărit '+rest+' fișier(e) care nu sunt poze, PDF sau SPV.')});
 
 /* ---------- CLIENȚI ---------- */
-function vClienti(){if(CD)return vCli();const f=norm(q.c);const C=S.cli.filter(c=>!c.arhivat&&(!f||norm(c.nume+' '+c.tel+' '+c.adresa).includes(f)));
- return `<div class="head"><h1>Clienți</h1><button class="btn pri" data-a="new-cli">+ Client nou</button></div><div class="card scroll">${C.length?`<table class="tbl"><thead><tr><th>Nr.</th><th>Nume</th><th>Telefon</th><th class="hm">Adresă</th><th class="n hm">Lucrări</th><th class="n">Valoare</th></tr></thead><tbody>${C.map((c,i)=>{const L=S.luc.filter(x=>x.clientId===c.id);return `<tr data-a="open-cli" data-i="${esc(c.id)}"><td>${i+1}</td><td><b>${esc(c.nume)}</b></td><td>${esc(c.tel||'')}</td><td class="hm">${esc(c.adresa||'')}</td><td class="n hm">${L.length}</td><td class="n">${lei(L.reduce((s,x)=>s+devCalc(x).val,0))}</td></tr>`}).join('')}</tbody></table>`:'<p class="empty">Niciun client. Se adaugă automat din lucrări.</p>'}</div>`}
-function vCli(){const c=CD;const L=c.id?S.luc.filter(x=>x.clientId===c.id):[];return `<div data-ctx="cli"><div class="head"><h1>${c.id?esc(c.nume):'Client nou'}</h1></div><div class="card">${cliForm(c,'','anaf-cd',false)}</div>
- ${c.id?`<div class="card"><h2>Lucrări</h2>${L.map(x=>`<div class="it click" data-a="open-luc" data-i="${esc(x.id)}"><div><div class="t">${esc(x.titlu)}</div><div class="m">${pill(x.status)}</div></div><span class="v">${leiL(devCalc(x).val||ofTotal(x))}</span></div>`).join('')||'<p class="empty">Nicio lucrare.</p>'}<button class="btn sm dark" data-a="luc-for" style="margin-top:8px">+ Lucrare nouă</button></div>`:''}</div>
- ${savebar('save-cli')}${c.id?`<div><button class="btn danger" data-a="del-cli">${L.length?'Arhivează clientul':'Șterge clientul'}</button></div>`:''}`}
+function vClienti(){if(CD)return vCli();const f=norm(q.c);const C=S.cli.filter(c=>!c.arhivat&&(!f||norm(c.nume+' '+c.tel+' '+c.adresa+' '+(c.localitate||'')+' '+(c.cui||'')+' '+(c.note||'')).includes(f)));
+ return `<div class="head"><h1>Clienți</h1><button class="btn pri" data-a="new-cli">+ Client nou</button></div><div class="card scroll">${C.length?`<table class="tbl"><thead><tr><th>Nr.</th><th>Nume</th><th>Telefon</th><th class="hm">Adresă</th><th class="n hm">Lucrări</th><th class="n">Valoare</th><th class="n">Istoric</th></tr></thead><tbody>${C.map((c,i)=>{const H=cliHist(c);return `<tr data-a="open-cli" data-i="${esc(c.id)}"><td>${i+1}</td><td><b>${esc(c.nume)}</b>${c.localitate?`<div class="m">${esc(c.localitate)}</div>`:''}</td><td>${esc(c.tel||'')}</td><td class="hm">${esc(c.adresa||'')}</td><td class="n hm">${H.nLuc}</td><td class="n">${lei(H.val)}</td><td class="n"><span class="m">${H.items.length} doc.</span>${H.rest>0.004?`<div class="bad" style="font-size:12px">${esc(lei(H.rest))} de plată</div>`:''}</td></tr>`}).join('')}</tbody></table>`:'<p class="empty">Niciun client. Se adaugă automat din lucrări.</p>'}</div>`}
+function vCli(){const c=CD;const H=c.id&&byId('cli',c.id)?cliHist(byId('cli',c.id)):null;const tel=String(c.tel||'').replace(/[^\d+]/g,'');
+ return `<div data-ctx="cli"><div class="head"><h1>${c.id?esc(c.nume):'Client nou'}</h1></div>
+ ${H?`<div class="clibar"><button class="btn pri" data-a="cli-ist">📋 Istoric${H.items.length?` <span class="cnt dk">${H.items.length}</span>`:''}</button>${tel?`<a class="btn" href="tel:${esc(tel)}">📞 Sună</a><button class="btn" data-a="cli-wa">💬 WhatsApp</button>`:''}<button class="btn" data-a="cli-nou">＋ Nou</button></div>
+ <div class="clisum" data-a="cli-ist">${H.rest>0.004?`<span class="bad">De plată: <b>${esc(leiL(H.rest))}</b></span>`:`<span>Facturat: <b>${esc(leiL(H.fac))}</b></span>`}<span>${H.nLuc} ${H.nLuc===1?'lucrare':'lucrări'}</span>${H.nxt?`<span>📅 ${esc(fd(H.nxt.d))}${H.nxt.ora?' '+esc(H.nxt.ora):''}</span>`:''}</div>`:''}
+ <div class="card">${cliForm(c,'','anaf-cd',false)}</div></div>
+ ${savebar('save-cli')}${c.id?`<div><button class="btn danger" data-a="del-cli">${H&&H.nLuc?'Arhivează clientul':'Șterge clientul'}</button></div>`:''}`}
 
 /* ---------- RAPOARTE ---------- */
 const COLS={lucrari:{Nr_deviz:L=>L.deviz?.nr||'',Data_deviz:L=>fd(L.deviz?.data),Lucrare:L=>L.titlu,Client:L=>cliName(L),Adresa:L=>L.adresa||'',Echipament:L=>L.echip?.den||'',Valoare_oferta:L=>ofTotal(L),Valoare_finala:L=>devCalc(L).val,Materiale:L=>tvaOn()?devCalc(L).matC:devCalc(L).matF,Manopera:L=>devCalc(L).manF},
@@ -1153,7 +1173,11 @@ function cliForm(c,p,act,nameList){c=c||{};const v=k=>esc(c[k]||'');const pj=c.t
  return `<div class="g2 kk cliform"><label class="span">Nume / firmă<input data-f="${p}nume" ${nameList?'list="dl-cli" autocomplete="off"':''} value="${v('nume')}"></label>
  <label>Tip<select data-f="${p}tip"><option value="pf" ${pj?'':'selected'}>Persoană fizică</option><option value="pj" ${pj?'selected':''}>Firmă</option></select></label>
  ${pj?`<label>CUI<span class="row inb"><input data-f="${p}cui" value="${v('cui')}" placeholder="ex. 12345678"><button class="btn anafb" data-a="${act}" type="button">ANAF</button></span></label><label class="span">Nr. Reg. Com.<input data-f="${p}regcom" value="${v('regcom')}"></label><p class="hint span" style="margin:-2px 0 0">Scrii CUI-ul și apeși ANAF: denumirea, Nr. Reg. Com., adresa, localitatea și județul se completează singure.</p>`:`<label>CNP (opțional)<input data-f="${p}cnp" inputmode="numeric" value="${v('cnp')}"></label><label class="span">CI serie, nr. (opțional)<input data-f="${p}ci" value="${v('ci')}"></label>`}
- <label class="span">Adresa (stradă, număr)<input data-f="${p}adresa" value="${v('adresa')}"></label><label>Localitatea<input data-f="${p}localitate" value="${v('localitate')}"></label><label>Județul<input data-f="${p}judet" list="dl-jud" value="${v('judet')}"></label><label>Telefon<input data-f="${p}tel" inputmode="tel" value="${v('tel')}"></label><label>E-mail<input data-f="${p}email" type="email" value="${v('email')}"></label></div>`}
+ <label class="span">Adresa (stradă, număr)<input data-f="${p}adresa" value="${v('adresa')}"></label><label>Localitatea<input data-f="${p}localitate" data-loc="${p}" autocomplete="off" value="${v('localitate')}" placeholder="scrie primele litere"></label><label>Județul<input data-f="${p}judet" list="dl-jud" value="${v('judet')}"></label><label>Cod poștal<input data-f="${p}codPostal" inputmode="numeric" value="${v('codPostal')}"></label><label>Telefon<input data-f="${p}tel" inputmode="tel" value="${v('tel')}"></label><label class="span">E-mail<input data-f="${p}email" type="email" value="${v('email')}"></label>${cliMore(c,p,pj)}</div>`}
+function cliMore(c,p,pj){const v=k=>esc(c[k]||'');const n=['reprez','contact','iban','note'].filter(k=>String(c[k]||'').trim()).length;
+ const f=(pj?`<label>Reprezentant (administrator)<input data-f="${p}reprez" value="${v('reprez')}" placeholder="ex. Ion Popescu"></label><label>Funcția<input data-f="${p}reprezCal" value="${v('reprezCal')}" placeholder="ex. administrator"></label><label>Persoană de contact<input data-f="${p}contact" value="${v('contact')}" placeholder="cu cine vorbești"></label><label>Telefon contact<input data-f="${p}contactTel" inputmode="tel" value="${v('contactTel')}"></label><label>IBAN<input data-f="${p}iban" value="${v('iban')}"></label><label>Banca<input data-f="${p}banca" value="${v('banca')}"></label><label class="span chk"><input type="checkbox" data-f="${p}tva" ${c.tva?'checked':''}> Plătitor de TVA <span class="m">(se completează din ANAF)</span></label>`:'')
+  +`<label class="span">Notițe despre client<textarea data-f="${p}note" rows="3" placeholder="ex. sună după ora 17, are câine, plătește la timp">${esc(c.note||'')}</textarea></label>`;
+ return p===''?`<div class="span cliextra"><h3>${pj?'Alte date și notițe':'Notițe'}</h3><div class="g2 kk">${f}</div></div>`:`<details class="span cliextra" data-more ${window.__cliMore?'open':''}><summary>${pj?'Reprezentant, persoană de contact, IBAN, notițe':'Notițe despre client'}${n?` <span class="cnt">${n}</span>`:''}</summary><div class="g2 kk">${f}</div></details>`}
 function anafPut(o,d){return Object.assign(o,{tip:'pj',nume:d.nume||o.nume,adresa:d.strada||d.adresa||o.adresa,localitate:d.localitate||o.localitate||'',judet:d.judet||o.judet||'',regcom:d.regcom||o.regcom||'',cui:d.cui,tva:d.tva,tel:o.tel||d.tel||''})}
 function cliBox(L){const c=byId('cli',L.clientId)||L.client||{};return `Cumpărător: <b>${esc(c.nume)}</b><br>${c.tip==='pj'?`CUI: ${esc(c.cui)}<br>${c.regcom?'Nr. Reg. Com: '+esc(c.regcom)+'<br>':''}`:''}Adresa: ${esc([c.adresa||L.adresa,c.localitate,c.judet?'jud. '+c.judet:''].filter(x=>String(x||'').trim()).join(', '))}${c.ci?'<br>CI '+esc(c.ci):''}${c.cnp?'<br>CNP: '+esc(c.cnp):''}`}
 function devSv(c){const O=c.O,sv=[];if(O.man)sv.push(O.manMod==='ore'?['Manoperă','ore',c.ore,c.tarifOra,c.manF,c.manT]:['Manoperă',O.manMod==='dif'?'h':'serv.',1,c.manF,c.manF,c.manT]);if(O.depl)sv.push(O.deplMod==='suma'?['Deplasare','serv.',1,c.deplF,c.deplF,c.deplT]:['Deplasare','km',c.deplKm,c.deplTarif,c.deplF,c.deplT]);return sv}
@@ -1474,7 +1498,7 @@ CAP. I. PĂRȚILE CONTRACTANTE
 
 și
 
-1.2. [[Nume client]], cu domiciliul / sediul în [[Adresa client]], CUI / CNP [[CUI/CNP client]], telefon [[Telefon client]], e-mail [[E-mail client]], în calitate de BENEFICIAR,
+1.2. [[Nume client]], cu domiciliul / sediul în [[Adresa client]], CUI / CNP [[CUI/CNP client]], telefon [[Telefon client]], e-mail [[E-mail client]][[Reprezentare client]], în calitate de BENEFICIAR,
 
 au convenit încheierea prezentului contract, în următoarele condiții:
 
@@ -1525,7 +1549,7 @@ PĂRȚILE CONTRACTANTE
 
 și
 
-[[Nume client]], cu domiciliul / sediul în [[Adresa client]], CUI / CNP [[CUI/CNP client]], în calitate de BENEFICIAR,
+[[Nume client]], cu domiciliul / sediul în [[Adresa client]], CUI / CNP [[CUI/CNP client]][[Reprezentare client]], în calitate de BENEFICIAR,
 
 de comun acord, au convenit modificarea și completarea contractului, după cum urmează:
 
@@ -1542,13 +1566,13 @@ Art. 3. Termenul
 Art. 4. Dispoziții finale
 4.1. Celelalte prevederi ale contractului rămân neschimbate.
 4.2. Prezentul act adițional face parte integrantă din contract și s-a încheiat astăzi, [[Data actului adițional]], în două exemplare, câte unul pentru fiecare parte.`;
-const CTAUTO=['Număr contract','Data contractului','Număr act adițional','Data actului adițional','Contractul','Firma mea','CUI firma mea','Nr. Reg. Com. firma mea','Sediul firmei mele','IBAN firma mea','Banca firmei mele','Telefon firma mea','E-mail firma mea','Nume client','CUI/CNP client','Nr. Reg. Com. client','Adresa client','Telefon client','E-mail client','CI client','Lucrarea','Adresa lucrării','Valoare totală','Valoare fără TVA','Echipament'];
+const CTAUTO=['Număr contract','Data contractului','Număr act adițional','Data actului adițional','Contractul','Firma mea','CUI firma mea','Nr. Reg. Com. firma mea','Sediul firmei mele','IBAN firma mea','Banca firmei mele','Telefon firma mea','E-mail firma mea','Nume client','CUI/CNP client','Nr. Reg. Com. client','Adresa client','Telefon client','E-mail client','CI client','Reprezentare client','Lucrarea','Adresa lucrării','Valoare totală','Valoare fără TVA','Echipament'];
 const ctKeys=t=>[...new Set([...String(t||'').matchAll(/\[\[([^\[\]]{1,60})\]\]/g)].map(m=>m[1].trim()))];
 function ctLucVal(L){if(!L)return{tot:'',fara:''};let tot=0;if(L.deviz?.nr||devCalc(L).val>0)tot=devCalc(L).val;if(!tot&&L.oferta)try{tot=ofCalc(L).tot}catch(e){}tot=r2(tot);const k=tvaOn()?1+num(S.set.tva)/100:1;return{tot:tot?lei(tot):'',fara:tot?lei(tot/k):''}}
 function ctAuto(c){const P=c.tip==='aa'&&c.ctrId?byId('ctr',c.ctrId):null;const s=S.set,L=c.lucId?byId('luc',c.lucId):null,cl=c.client||{},v=ctLucVal(L);const adr=(a,l,j)=>[a,l,j?'jud. '+j:''].filter(x=>String(x||'').trim()).join(', ');
  const nrOf=x=>(String(x.serie||'').trim()?x.serie+' ':'')+(x.nr||'');
  return{'Număr contract':P?nrOf(P):nrOf(c),'Data contractului':fd(P?P.data:c.data),'Număr act adițional':P?nrOf(c):'','Data actului adițional':P?fd(c.data):'','Contractul':String(P?(P.titlu||'Contractul'):(c.titlu||'Contractul')).replace(/^Contract\b/,'Contractul'),'Firma mea':s.nume||'','CUI firma mea':s.cif||'','Nr. Reg. Com. firma mea':s.regcom||'','Sediul firmei mele':adr(s.sediu,s.localitate,s.judet),'IBAN firma mea':s.iban||'','Banca firmei mele':s.banca||'','Telefon firma mea':s.tel||'','E-mail firma mea':s.email||'',
-  'Nume client':cl.nume||'','CUI/CNP client':cl.tip==='pj'?(cl.cui||''):(cl.cnp||''),'Nr. Reg. Com. client':cl.regcom||'','Adresa client':adr(cl.adresa,cl.localitate,cl.judet),'Telefon client':cl.tel||'','E-mail client':cl.email||'','CI client':cl.ci||'',
+  'Nume client':cl.nume||'','CUI/CNP client':cl.tip==='pj'?(cl.cui||''):(cl.cnp||''),'Nr. Reg. Com. client':cl.regcom||'','Adresa client':adr(cl.adresa,cl.localitate,cl.judet),'Telefon client':cl.tel||'','E-mail client':cl.email||'','CI client':cl.ci||'','Reprezentare client':cl.tip==='pj'&&String(cl.reprez||'').trim()?`, reprezentată prin ${String(cl.reprez).trim()}${String(cl.reprezCal||'').trim()?', în calitate de '+String(cl.reprezCal).trim():''}`:'',
   'Lucrarea':L?.titlu||'','Adresa lucrării':L?(L.adresa||cl.adresa||''):'','Valoare totală':v.tot,'Valoare fără TVA':v.fara,'Echipament':L?.echip?.den||''}}
 const ctVal=(c,k)=>{const v=(c.vals||{})[k];if(v!=null&&String(v)!=='')return String(v);const a=ctAuto(c)[k];return a==null?'':String(a)};
 function ctModels(){return S.ctm.slice().sort((a,b)=>String(a.titlu).localeCompare(String(b.titlu)))}
@@ -1557,7 +1581,7 @@ function newCT(L,m){const tpl=m?m.text:CTDEF;const cl=L?{...(L.client||{}),...(b
 function newAA(P){const n=S.ctr.filter(x=>x.tip==='aa'&&x.ctrId===P.id).length+1;return{kind:'ctr',tip:'aa',ctrId:P.id,id:null,serie:(S.set.serie||{}).aa||'',nr:'',data:today(),titlu:'Act adițional',modelId:'',lucId:P.lucId||'',client:clone(P.client||{}),vals:{'Reprezentant firma mea':(P.vals||{})['Reprezentant firma mea']||''},text:AADEF,aaN:n}}
 async function pickCtr(){const C=S.ctr.filter(x=>x.tip!=='aa').sort((a,b)=>(b.data||'').localeCompare(a.data||''));if(!C.length){toast('Nu ai încă niciun contract. Actul adițional se face la un contract.');return null}
  return await new Promise(res=>{modal(`<h2>La ce contract?</h2><p class="hint" style="margin-bottom:8px">Actul adițional ia din contract părțile, numărul, data și lucrarea.</p>${C.slice(0,30).map(x=>`<button class="btn" data-m="${esc(x.id)}" style="width:100%;margin-bottom:6px;text-align:left">${esc(ctLbl(x))} · ${fd(x.data)}<br><span class="m">${esc(x.client?.nume||'fără client')}</span></button>`).join('')}<div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn ghost" data-m="x">Renunță</button></div>`);$('#mbox').onclick=ev=>{const b=ev.target.closest('[data-m]');if(!b)return;$('#mbox').onclick=null;closeModal();res(b.dataset.m==='x'?null:byId('ctr',b.dataset.m))}})}
-function ctHtml(c,tx){const t=tx??c.text;const val=k=>{const v=ctVal(c,k);return v?`<b>${esc(v)}</b>`:'<span style="color:#999">..........</span>'};
+function ctHtml(c,tx){const t=tx??c.text;const val=k=>{const v=ctVal(c,k);if(k==='Reprezentare client')return esc(v);return v?`<b>${esc(v)}</b>`:'<span style="color:#999">..........</span>'};
  return String(t||'').split(/\n/).map(line=>{const raw=line.trim();if(!raw)return '<div style="height:6px"></div>';const isH=/^(CAP\.|CAPITOLUL|ART\.|ARTICOLUL)/i.test(raw)||(raw.length<90&&raw===raw.toUpperCase()&&/[A-ZĂÂÎȘȚ]/.test(raw));
   const h=esc(raw).replace(/\[\[([^\[\]]{1,60})\]\]/g,(m,k)=>val(k.trim().replace(/&amp;/g,'&')));return isH?`<p style="margin:10px 0 4px;font-weight:bold${/^(CONTRACT|ACT ADI)/i.test(raw)?';text-align:center;font-size:15px':''}">${h}</p>`:`<p style="margin:0 0 4px;text-align:justify">${h}</p>`}).join('')}
 function docContract(c){const cl=c.client||{};return `${ctHtml(c)}<table class="nb" style="margin-top:34px"><tr><td style="width:50%"><b>PRESTATOR</b><br>${esc(S.set.nume||'')}<br><br>Semnătura ........................</td><td><b>BENEFICIAR</b><br>${esc(cl.nume||'')}<br><br>Semnătura ........................</td></tr></table>`}
@@ -1578,7 +1602,7 @@ function vCtEd(){const c=CR;const AA=c.tip==='aa';const P=AA&&byId('ctr',c.ctrId
  ${AA?'':`<label>Din lucrarea<select data-f="lucId"><option value="">— fără lucrare (contract separat) —</option>${S.luc.filter(x=>x.status!=='anulata'||x.id===c.lucId).slice().sort((a,b)=>String(b.creat||'').localeCompare(String(a.creat||''))).map(x=>`<option value="${esc(x.id)}" ${x.id===c.lucId?'selected':''}>${esc(x.titlu||'Lucrare')} · ${esc(cliName(x))}</option>`).join('')}</select></label>`}</div>
  ${L?`<p class="hint" style="margin-top:6px">Clientul, lucrarea, adresa și valoarea (${esc(ctLucVal(L).tot||'—')} lei) sunt preluate din lucrare.</p>`:''}</div>
  <div class="card"><h2>Beneficiar (client)</h2>${cliForm(c.client,'client.','anaf-ctr',true)}</div>
- <div class="card"><h2>Date din contract</h2><p class="hint" style="margin-bottom:6px">Cele completate automat le poți schimba. Cele goale le completezi tu.</p><div class="g2 kk">${keys.map(k=>{const a=auto[k];const has=a!=null;return `<label>${esc(k)}${has?' <span class="m">· automat</span>':''}<input data-f="vals.${esc(k)}" value="${esc((c.vals||{})[k]??'')}" placeholder="${esc(has?(String(a)||'(lipsește în date)'):'de completat')}"></label>`}).join('')||'<p class="empty">Contractul nu are rubrici [[...]].</p>'}</div></div>
+ <div class="card"><h2>Date din contract</h2><p class="hint" style="margin-bottom:6px">Cele completate automat le poți schimba. Cele goale le completezi tu.</p><div class="g2 kk">${keys.filter(k=>k!=='Reprezentare client'||c.client?.tip==='pj').map(k=>{const a=auto[k];const has=a!=null;return `<label>${esc(k)}${has?' <span class="m">· automat</span>':''}<input data-f="vals.${esc(k)}" value="${esc((c.vals||{})[k]??'')}" placeholder="${esc(has?(String(a)||'(lipsește în date)'):'de completat')}"></label>`}).join('')||'<p class="empty">Contractul nu are rubrici [[...]].</p>'}</div></div>
  <div class="card"><h2>Textul contractului</h2><p class="hint" style="margin-bottom:6px">Modifici orice paragraf direct aici. Rubricile [[...]] se înlocuiesc cu datele de mai sus. Ce adaugi aici rămâne doar în acest contract, nu în model.</p>
  <textarea data-f="text" id="ct-text" rows="16" style="width:100%;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace">${esc(c.text)}</textarea>${ctChips('ct-text')}</div>
  <div class="card"><h2>Previzualizare</h2><div class="ctprev" id="ct-prev">${ctHtml(c)}</div></div>
@@ -1722,8 +1746,8 @@ async function pdfBlob(){const el=$('#pv');if(!window.html2pdf){toast('Modulul P
  try{const blob=await html2pdf().set({margin:[6,6,6,6],filename:PV.name+'.pdf',image:{type:'jpeg',quality:.96},html2canvas:{scale:2,backgroundColor:'#ffffff',scrollX:0,scrollY:0,windowWidth:el.scrollWidth+40},jsPDF:{unit:'mm',format:'a4',orientation:PV.land?'landscape':'portrait'},pagebreak:{mode:['css'],after:'.pg'}}).from(el).outputPdf('blob');
   if(!blob||blob.size<1500)throw new Error('gol');return blob}catch(e){toast('Nu am putut face PDF-ul ('+(e.message||'eroare')+').');return null}}
 const ANAF_URL='https://webservicesp.anaf.ro/api/PlatitorTvaRest/v9/tva';
-const JUD={AB:'Alba',AR:'Arad',AG:'Argeș',BC:'Bacău',BH:'Bihor',BN:'Bistrița-Năsăud',BT:'Botoșani',BV:'Brașov',BR:'Brăila',B:'București',BZ:'Buzău',CS:'Caraș-Severin',CL:'Călărași',CJ:'Cluj',CR:'Constanța',CV:'Covasna',DB:'Dâmbovița',DJ:'Dolj',GL:'Galați',GR:'Giurgiu',GJ:'Gorj',HR:'Harghita',HD:'Hunedoara',IL:'Ialomița',IS:'Iași',IF:'Ilfov',MM:'Maramureș',MH:'Mehedinți',MS:'Mureș',NT:'Neamț',OT:'Olt',PH:'Prahova',SM:'Satu Mare',SJ:'Sălaj',SB:'Sibiu',SV:'Suceava',TR:'Teleorman',TM:'Timiș',TL:'Tulcea',VS:'Vaslui',VL:'Vâlcea',VN:'Vrancea'};
-function judCod(x){const t=norm(String(x||'').replace(/^jud(e[tț]ul)?\.?\s*/i,'').replace(/^municipiul\s*/i,''));if(!t)return '';const up=String(x||'').trim().toUpperCase();if(JUD[up])return up;if(/bucure/.test(t))return 'B';for(const [k,v] of Object.entries(JUD))if(norm(v)===t)return k;return ''}
+const JUD={AB:'Alba',AR:'Arad',AG:'Argeș',BC:'Bacău',BH:'Bihor',BN:'Bistrița-Năsăud',BT:'Botoșani',BV:'Brașov',BR:'Brăila',B:'București',BZ:'Buzău',CS:'Caraș-Severin',CL:'Călărași',CJ:'Cluj',CT:'Constanța',CV:'Covasna',DB:'Dâmbovița',DJ:'Dolj',GL:'Galați',GR:'Giurgiu',GJ:'Gorj',HR:'Harghita',HD:'Hunedoara',IL:'Ialomița',IS:'Iași',IF:'Ilfov',MM:'Maramureș',MH:'Mehedinți',MS:'Mureș',NT:'Neamț',OT:'Olt',PH:'Prahova',SM:'Satu Mare',SJ:'Sălaj',SB:'Sibiu',SV:'Suceava',TR:'Teleorman',TM:'Timiș',TL:'Tulcea',VS:'Vaslui',VL:'Vâlcea',VN:'Vrancea'};
+function judCod(x){const t=norm(String(x||'').replace(/^jud(e[tț]ul)?\.?\s*/i,'').replace(/^municipiul\s*/i,''));if(!t)return '';const up=String(x||'').trim().toUpperCase();if(up==='CR')return 'CT';if(JUD[up])return up;if(/bucure/.test(t))return 'B';for(const [k,v] of Object.entries(JUD))if(norm(v)===t)return k;return ''}
 // ---- Instalare pe ecran (PWA): Android/Samsung/Windows prin fereastra browserului, iPhone cu pașii din Safari ----
 let INSTP=null;
 const instOn=()=>SA&&/^https:$/.test(location.protocol)&&location.pathname.startsWith('/app');
@@ -1881,10 +1905,110 @@ async function readSPV(f){try{let xml;if(/\.zip$/i.test(f.name)){if(!window.JSZi
  const r=parseUBL(xml);Object.assign(DD,r,{tip:'spv',incl:false,manual:true});if(!r.linii.length)toast('Nu am găsit produse în fișier.');else toast(`Am citit ${r.linii.length} produse din SPV.`);render()}catch(e){toast('Fișierul nu pare o factură e-Factura validă.')}}
 
 /* ---------- salvări ---------- */
-async function upsertClient(cl){const name=String(cl.nume||'').trim();if(!name)return null;let c=(LD&&LD.clientId&&byId('cli',LD.clientId))||S.cli.find(x=>norm(x.nume)===norm(name));
- const n={kind:'cli',...(c||{}),...cl,id:c?c.id:nid('cli'),creat:c?.creat||today(),nume:name};delete n.arhivat;if(!c||JSON.stringify(c)!==JSON.stringify({...c,...n}))await put(n);return n.id}
+let CALPRE=null;
+/* ---------- Localități: sugestii cu județ și cod poștal (date INS + Poșta Română, licență MIT) ---------- */
+let LOCD=null,LOCP=null,LOCEL=null,LOCR=[];
+function locLoad(){if(LOCD)return Promise.resolve(LOCD);if(!LOCP)LOCP=fetch('/app/loc.json').then(r=>r.json()).then(a=>{a.forEach(x=>{x.n=norm(x[0])});LOCD=a;return a}).catch(()=>{LOCP=null;return null});return LOCP}
+function locFind(q){const t=norm(q);if(!t||!LOCD)return[];const A=[],B=[],C=[];for(const x of LOCD){if(x.n===t)A.push(x);else if(x.n.startsWith(t))B.push(x);else if(t.length>=3&&x.n.includes(' '+t))C.push(x)}
+ const o=(a,b)=>(a[1]?1:0)-(b[1]?1:0)||a[0].localeCompare(b[0],'ro');return [...A.sort(o),...B.sort(o),...C.sort(o)].slice(0,8)}
+const locTxt=x=>x[0]+(x[1]?', '+x[1]:'');
+function locHide(){const d=$('#locdd');if(d)d.remove();LOCEL=null;LOCR=[]}
+function locShow(el){if(!LOCD){locLoad().then(()=>{if(document.activeElement===el)locShow(el)});return}LOCR=locFind(el.value);if(!LOCR.length||norm(el.value).length<2){locHide();return}LOCEL=el;
+ let d=$('#locdd');if(!d){d=document.createElement('div');d.id='locdd';document.body.appendChild(d)}const r=el.getBoundingClientRect();d.style.left=r.left+'px';d.style.top=(r.bottom+2)+'px';d.style.width=Math.max(r.width,260)+'px';
+ d.innerHTML=LOCR.map((x,i)=>`<button type="button" data-li="${i}"><b>${esc(x[0])}</b>${x[1]?`<span> · ${esc(x[1])}</span>`:''}<em>jud. ${esc(JUD[x[2]]||x[2])}${x[3]?' · '+esc(x[3]):''}</em></button>`).join('')}
+function locPick(i){const x=LOCR[i],el=LOCEL;if(!x||!el)return;const p=el.dataset.loc||'';const box=el.closest('[data-ctx]')||document;
+ const setv=(f,v)=>{const t=box.querySelector(`[data-f="${f}"]`);if(!t||v==null)return;t.value=v;t.dispatchEvent(new Event('input',{bubbles:true}))};
+ locHide();el.value=locTxt(x);el.dispatchEvent(new Event('input',{bubbles:true}));setv(p+'judet',JUD[x[2]]||'');if(x[3])setv(p+'codPostal',x[3]);locHide()}
+document.addEventListener('focusin',e=>{if(e.target.dataset&&e.target.dataset.loc!==undefined)locLoad()});
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset&&el.dataset.loc!==undefined&&e.isTrusted)locShow(el)});
+document.addEventListener('mousedown',e=>{const b=e.target.closest('#locdd [data-li]');if(b){e.preventDefault();locPick(+b.dataset.li)}else if(!e.target.closest('#locdd'))locHide()},true);
+document.addEventListener('touchstart',e=>{const b=e.target.closest('#locdd [data-li]');if(b){e.preventDefault();locPick(+b.dataset.li)}},{capture:true,passive:false});
+document.addEventListener('keydown',e=>{if(!LOCEL||!$('#locdd'))return;if(e.key==='Escape')locHide();else if(e.key==='Enter'&&LOCR.length){e.preventDefault();locPick(0)}});
+document.addEventListener('focusout',e=>{if(e.target===LOCEL)setTimeout(()=>{if(document.activeElement!==LOCEL)locHide()},180)});
+window.addEventListener('scroll',()=>{if(LOCEL)locHide()},{passive:true});
+document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('details[data-more]'))window.__cliMore=e.target.open},true);
+
+/* ---------- Istoricul clientului ---------- */
+let HIST=null;
+function cliMatch(c,o){if(!o)return false;if(norm(o.nume)&&norm(o.nume)===norm(c.nume))return true;const a=cliKey(c),b=cliKey(o);return a.some((v,i)=>v&&v.length>4&&v===b[i])}
+function cliHist(c){const T=today(),I=[];const Ls=S.luc.filter(L=>L.clientId===c.id||(!L.clientId&&cliMatch(c,L.client)));const LI=new Set(Ls.map(L=>L.id));
+ Ls.forEach(L=>{const v=r2(devCalc(L).val||ofTotal(L));I.push({d:L.creat||L.data||'',k:'luc',ic:'🧰',t:'Lucrare',x:L.titlu||'Lucrare',s:v,st:ST[L.status]||'',c:L.status==='anulata'?'bad':'',a:'open-luc',id:L.id});
+  if(L.deviz?.nr)I.push({d:L.deviz.data||L.creat||'',k:'dv',ic:'📄',t:'Deviz nr. '+(L.deviz.serie?L.deviz.serie+' ':'')+L.deviz.nr,x:L.titlu||'',s:r2(devCalc(L).val),st:'',a:'open-luc',id:L.id,tab:'deviz'});
+  (L.plati||[]).forEach(p=>{if(p.inc&&!S.fct.some(f=>f.lucId===L.id))I.push({d:p.data||p.scad||'',k:'inc',ic:'💰',t:'Încasare',x:(p.den||'Tranșă')+' · '+(L.titlu||''),s:r2(plSum(p,ofTotal(L)||devCalc(L).val)),st:'✓',c:'ok',a:'open-luc',id:L.id})})});
+ S.dof.filter(d=>d.clientId===c.id||(!d.clientId&&cliMatch(c,d.client))).forEach(d=>I.push({d:d.data||'',k:'dv',ic:'📄',t:(DOFT[d.tip]||'Deviz ofertă')+' nr. '+(d.nr||'—'),x:(d.linii||[]).find(l=>String(l.den).trim())?.den||'',s:r2(dofCalc(d).tot),st:'',a:'h-dof',id:d.id}));
+ let fac=0,inc=0,rest=0;
+ S.fct.filter(f=>(f.lucId&&LI.has(f.lucId))||cliMatch(c,f.cli)).forEach(f=>{const t=fcTot(f).tot,r=fcRest(f);fac+=t;inc+=fcInc(f);rest+=Math.max(0,r);const late=r>0.004&&(f.scad||f.data)<T;
+  I.push({d:f.data||'',k:'fc',ic:'🧾',t:fcTip(f)+' '+fcNr(f),x:byId('luc',f.lucId)?.titlu||'',s:t,st:r>0.004?(late?'Restantă':'Neîncasată'):'Încasată',c:r>0.004?(late?'bad':'warn'):'ok',a:'fc-open',id:f.id});
+  (f.inc||[]).forEach(p=>I.push({d:p.data||f.data||'',k:'inc',ic:'💰',t:'Încasare',x:'pentru '+fcTip(f).toLowerCase()+' '+fcNr(f)+(p.mod?' · '+p.mod:''),s:r2(num(p.suma)),st:'✓',c:'ok',a:'fc-open',id:f.id}))});
+ S.ctr.filter(x=>x.clientId===c.id||(x.lucId&&LI.has(x.lucId))||(!x.clientId&&!x.lucId&&cliMatch(c,x.client))).forEach(x=>I.push({d:x.data||'',k:'ct',ic:'✍️',t:ctLbl(x),x:byId('luc',x.lucId)?.titlu||'',s:num(String(ctVal(x,'Valoare totală')).replace(/\./g,'').replace(',','.'))||0,st:'',a:'ct-pv',id:x.id}));
+ const P=S.prg.filter(p=>p.clientId===c.id||(p.lucId&&LI.has(p.lucId))||(!p.clientId&&!p.lucId&&norm(p.cli)&&norm(p.cli)===norm(c.nume)));
+ P.forEach(p=>I.push({d:p.d||'',ora:p.ora||'',k:'prg',ic:'📅',t:'Programare'+(p.ora?' · ora '+p.ora:''),x:p.t||'',s:null,st:p.done?'Făcută':p.d>=T?'Programată':'Trecută',c:p.done?'ok':p.d>=T?'acc':'',a:'cal-edit',id:p.id}));
+ const nxt=P.filter(p=>!p.done&&p.d>=T).sort((a,b)=>(a.d+(a.ora||'')).localeCompare(b.d+(b.ora||'')))[0]||null;
+ const ord={prg:0,inc:1,fc:2,ct:3,dv:4,luc:5};I.sort((a,b)=>String(b.d).localeCompare(String(a.d))||ord[a.k]-ord[b.k]);
+ const val=r2(Ls.filter(L=>L.status!=='anulata').reduce((s,L)=>s+(devCalc(L).val||ofTotal(L)),0));
+ return{items:I,fac:r2(fac),inc:r2(inc),rest:r2(rest),val,nxt,nLuc:Ls.length}}
+const HLUNI=['Ianuarie','Februarie','Martie','Aprilie','Mai','Iunie','Iulie','August','Septembrie','Octombrie','Noiembrie','Decembrie'];
+const HF=[['all','Toate'],['luc','Lucrări'],['dv','Devize/Oferte'],['fc','Facturi'],['inc','Încasări'],['ct','Contracte'],['prg','Programări']];
+const LUNI=['Ianuarie','Februarie','Martie','Aprilie','Mai','Iunie','Iulie','August','Septembrie','Octombrie','Noiembrie','Decembrie'];
+function histHtml(){const c=byId('cli',HIST.id);if(!c)return '';const H=cliHist(c);const f=HIST.f||'all';const R=H.items.filter(x=>f==='all'||x.k===f);const cnt=k=>k==='all'?H.items.length:H.items.filter(x=>x.k===k).length;
+ let last='',rows='';R.forEach(x=>{const m=String(x.d).slice(0,7);if(m!==last){last=m;const [y,mm]=m.split('-');rows+=`<div class="hmon">${m&&mm?HLUNI[+mm-1]+' '+y:'Fără dată'}</div>`}
+  rows+=`<div class="hrow" data-a="hist-go" data-k="${x.a}" data-i="${esc(x.id)}"${x.tab?` data-t="${x.tab}"`:''}><span class="hd">${esc(fd(x.d))}</span><span class="hw"><b>${x.ic} ${esc(x.t)}</b>${x.x?`<span class="m">${esc(x.x)}</span>`:''}${x.st?`<span class="hst ${x.c||''}">${esc(x.st)}</span>`:''}</span><span class="hs">${x.s!=null&&x.s!==''?esc(lei(x.s)):'—'}</span></div>`});
+ return `<div class="hhead"><div><h2>Istoricul clientului</h2><div class="m">${esc(c.nume)}${c.tel?' · '+esc(c.tel):''}</div></div><button class="btn" data-a="hist-x" aria-label="Închide">✕</button></div>
+ <div class="hsum"><div><span>Facturat</span><b>${esc(leiL(H.fac))}</b></div><div><span>Încasat</span><b class="ok">${esc(leiL(H.inc))}</b></div><div><span>De plată</span><b class="${H.rest>0.004?'bad':''}">${esc(leiL(H.rest))}</b></div></div>
+ ${H.val?`<p class="m" style="margin:6px 2px 0">Valoarea lucrărilor: <b>${esc(leiL(H.val))}</b> · ${H.nLuc} ${H.nLuc===1?'lucrare':'lucrări'}</p>`:''}
+ ${H.nxt?`<div class="hnext" data-a="hist-go" data-k="cal-edit" data-i="${esc(H.nxt.id)}">📅 <b>Urmează:</b> ${esc(fd(H.nxt.d))}${H.nxt.ora?' ora '+esc(H.nxt.ora):''} · ${esc(H.nxt.t||'')}</div>`:''}
+ <div class="hfil">${HF.map(([k,t])=>{const n=cnt(k);return n||k==='all'?`<button class="btn sm ${f===k?'dark':''}" data-a="hist-f" data-k="${k}">${t} <span class="m">${n}</span></button>`:''}).join('')}</div>
+ <div class="hlist">${rows||'<p class="empty">Nimic aici încă. Documentele făcute pentru acest client apar singure în istoric.</p>'}</div>
+ <div class="hfoot"><button class="btn" data-a="hist-pdf">PDF · Fișa clientului</button><button class="btn" data-a="hist-xls">Excel</button></div>`}
+function histOpen(id,f){HIST={id,f:f||'all'};let o=$('#histov');if(!o){o=document.createElement('div');o.id='histov';document.body.appendChild(o)}o.innerHTML=`<div class="hbox">${histHtml()}</div>`;o.classList.add('on');document.body.style.overflow='hidden'}
+function histClose(){const o=$('#histov');if(o){o.classList.remove('on');o.innerHTML=''}HIST=null;document.body.style.overflow=''}
+function histDoc(c){const H=cliHist(c);const adr=[c.adresa,c.localitate,c.judet?'jud. '+c.judet:''].filter(x=>String(x||'').trim()).join(', ');
+ const h=`<h1 style="font-size:18px;margin:0 0 4px">Fișa clientului</h1><p style="margin:0 0 10px">${esc(S.set.nume||'')} · ${esc(fd(today()))}</p>
+ <table style="width:100%;margin-bottom:10px"><tr><td style="vertical-align:top"><b>${esc(c.nume)}</b>${c.tip==='pj'&&c.cui?'<br>CUI: '+esc(c.cui):''}${c.regcom?'<br>Nr. Reg. Com.: '+esc(c.regcom):''}${adr?'<br>'+esc(adr):''}${c.tel?'<br>Tel.: '+esc(c.tel):''}${c.email?'<br>'+esc(c.email):''}</td>
+ <td style="vertical-align:top;text-align:right">Facturat: <b>${esc(leiL(H.fac))}</b><br>Încasat: <b>${esc(leiL(H.inc))}</b><br>De plată: <b>${esc(leiL(H.rest))}</b></td></tr></table>
+ <table class="t" style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left">Data</th><th style="text-align:left">Document</th><th style="text-align:left">Detalii</th><th style="text-align:right">Sumă (lei)</th><th style="text-align:left">Stare</th></tr></thead><tbody>
+ ${H.items.map(x=>`<tr><td>${esc(fd(x.d))}</td><td>${esc(x.t)}</td><td>${esc(x.x||'')}</td><td style="text-align:right">${x.s!=null?esc(lei(x.s)):''}</td><td>${esc(x.st||'')}</td></tr>`).join('')}</tbody></table>`;
+ const R=[['FIȘA CLIENTULUI','','','',fd(today())],['Client:',c.nume,c.tip==='pj'?'CUI:':'',c.tip==='pj'?(c.cui||''):''],['Adresa:',adr],['Telefon:',c.tel||'','E-mail:',c.email||''],[],['Facturat',H.fac,'Încasat',H.inc,'De plată',H.rest],[],['Data','Document','Detalii','Sumă (lei)','Stare']];
+ H.items.forEach(x=>R.push([fd(x.d),x.t,x.x||'',x.s!=null?x.s:'',x.st||'']));return{h,R}}
+function histExport(xls){const c=byId('cli',HIST?.id);if(!c)return;const {h,R}=histDoc(c);const nm='Fisa-client-'+fname(c.nume);histClose();
+ preview(shell(nm,h),nm,false,'Fișa clientului '+c.nume,()=>[['Fisa client',R,[12,30,36,14,14]]]);if(xls)setTimeout(()=>{const b=$('[data-a="pv-xls"]');b&&b.click()},60)}
+document.addEventListener('click',async e=>{const b=e.target.closest('#histov [data-a]');if(!b)return;e.preventDefault();e.stopPropagation();const a=b.dataset.a,id=b.dataset.i;
+ if(a==='hist-x'){histClose();return}
+ if(a==='hist-f'){HIST.f=b.dataset.k;$('#histov .hbox').innerHTML=histHtml();return}
+ if(a==='hist-pdf'||a==='hist-xls'){histExport(a==='hist-xls');return}
+ if(a==='hist-go'){const k=b.dataset.k,t=b.dataset.t,cid=HIST.id;histClose();
+  if(k==='open-luc'){CD=null;await go('lucrari');LRet='clienti';LRetCli=cid;openLuc(id,t);render();window.scrollTo(0,0)}
+  else if(k==='h-dof'){CD=null;await go('oferte');FD=clone(byId('dof',id));dirty=false;render();window.scrollTo(0,0)}
+  else if(k==='fc-open')fcOpen(id);else if(k==='ct-pv')ctOpen(id);
+  else{const fb=document.createElement('button');fb.hidden=true;fb.dataset.a=k;fb.dataset.i=id;document.body.appendChild(fb);fb.click();fb.remove()}}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&HIST)histClose()});
+function cliNou(){const c=byId('cli',CD?.id);if(!c)return;modal(`<h2>Nou pentru ${esc(c.nume)}</h2><p class="m" style="margin:-4px 0 10px">Datele clientului se completează singure.</p><div class="g2 kk">
+ <button class="btn" data-m="dof">📄 Deviz / Ofertă</button><button class="btn" data-m="luc">🧰 Lucrare</button><button class="btn" data-m="prg">📅 Programare</button><button class="btn" data-m="ct">✍️ Contract</button></div><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn ghost" data-m="x">Renunță</button></div>`);
+ $('#mbox').onclick=async ev=>{const b=ev.target.closest('[data-m]');if(!b)return;const k=b.dataset.m;$('#mbox').onclick=null;closeModal();if(k==='x')return;const{kind,id,creat,arhivat,...cl}=c;
+  if(k==='luc'){const fb=document.createElement('button');fb.hidden=true;fb.dataset.a='luc-for';document.body.appendChild(fb);fb.click();fb.remove();return}
+  if(k==='dof'){CD=null;await go('oferte');FD=newDof();FD.client={...FD.client,...cl};FD.clientId=c.id;dirty=false;render();window.scrollTo(0,0);return}
+  if(k==='prg'){CALPRE={cli:c.nume,tel:c.tel||'',adr:[c.adresa,c.localitate].filter(x=>String(x||'').trim()).join(', '),clientId:c.id};const fb=document.createElement('button');fb.hidden=true;fb.dataset.a='cal-new';document.body.appendChild(fb);fb.click();fb.remove();return}
+  if(k==='ct'){CTPRE={client:{...cl},clientId:c.id};CD=null;await go('contracte');const fb=document.createElement('button');fb.hidden=true;fb.dataset.a='ct-new';document.body.appendChild(fb);fb.click();fb.remove()}}}
+let CTPRE=null;
+
+const CLIK=['tip','cui','regcom','cnp','ci','adresa','localitate','judet','codPostal','tel','email','reprez','reprezCal','contact','contactTel','iban','banca','tva','note'];
+const dig=x=>String(x||'').replace(/\D/g,'');
+const cliKey=x=>[dig(x.tel).slice(-9),dig(x.cui),dig(x.cnp)];
+async function upsertClient(cl,opt={}){const name=String(cl.nume||'').trim();if(!name)return null;
+ let c=opt.id?byId('cli',opt.id):null;
+ if(!c){const same=S.cli.filter(x=>norm(x.nume)===norm(name));const k2=cliKey(cl);
+  c=same.find(x=>cliKey(x).some((v,i)=>v&&v===k2[i]))||null;
+  if(!c&&same.length){const x=same.find(y=>!y.arhivat)||same[0];const k1=cliKey(x);
+   if(!k1.some((v,i)=>v&&k2[i]&&v!==k2[i]))c=x;
+   else{const det=[x.tel&&'tel. '+x.tel,x.cui&&'CUI '+x.cui,x.localitate].filter(Boolean).join(', ');const nou=[cl.tel&&'tel. '+cl.tel,cl.cui&&'CUI '+cl.cui].filter(Boolean).join(', ');
+    c=(await ask(`Ai deja clientul „${x.nume}”${det?' ('+det+')':''}. Datele de acum sunt altele${nou?' ('+nou+')':''}. Este același client?`,'Da, același client','Nu, e alt client'))===1?x:null}}}
+ const n={...(c||{}),kind:'cli',id:c?c.id:nid('cli'),creat:c?.creat||today(),nume:c&&opt.fill?c.nume:name};
+ for(const k of CLIK){if(!(k in cl))continue;const val=cl[k];
+  if(k==='tva'){if(typeof val==='boolean'&&!(opt.fill&&n.tva!=null))n.tva=val;continue}
+  if(!String(val??'').trim())continue;if(opt.fill&&String(n[k]??'').trim())continue;n[k]=typeof val==='string'?val.trim():val}
+ delete n.arhivat;if(!c||JSON.stringify(c)!==JSON.stringify(n))await put(n);return n.id}
 async function saveLuc(quiet){const L=LD;if(!L.titlu.trim())L.titlu=(L.oferta.denumire||L.echip.den||'Lucrare')+(L.client.nume?' · '+L.client.nume:'');
- L.clientId=await upsertClient(L.client);const old=L.id&&byId('luc',L.id);const LID=L.id||(L.id=nid('luc'));await manToDocs(L);
+ L.clientId=await upsertClient(L.client,{id:L.clientId});const old=L.id&&byId('luc',L.id);const LID=L.id||(L.id=nid('luc'));await manToDocs(L);
  const oS={},nS={};(old?.deviz?.stoc||[]).forEach(s=>oS[s.matId]=(oS[s.matId]||0)+num(s.cant));(L.deviz.stoc||[]).forEach(s=>nS[s.matId]=(nS[s.matId]||0)+num(s.cant));
  let BC=null;for(const id of new Set([...Object.keys(oS),...Object.keys(nS)])){const dq=(nS[id]||0)-(oS[id]||0);if(!r2(dq))continue;const mm=byId('mat',id);if(dq>0&&mm){if(!BC)BC={kind:'bc',id:nid('bc'),nr:num(S.set.next.bc)||1,data:today(),lucId:L.id||LID,linii:[]};BC.linii.push({matId:id,den:mm.den,um:mm.um,cant:r2(dq),pu:num(mm.puFara)})}await stocMove(id,-dq,dq>0?'folosit în '+L.titlu:'returnat din '+L.titlu,{lucId:L.id||LID,...(dq>0&&BC?{bc:BC.nr}:{})})}
  if(BC){await put(BC);await put({...S.set,next:{...S.set.next,bc:BC.nr+1}});toast('Bon de consum nr. '+BC.nr)}
@@ -2199,20 +2323,20 @@ case'ms-drum':case'ms-mem':case'ms-rev':{if(!planOk('mesaje')){upsell('mesaje');
  case'dof-pv':{const d=byId('dof',id);if(!d)break;const nm=({dof:'Deviz-oferta',of:'Oferta',dv:'Deviz'}[d.tip]||'Deviz-oferta')+'-nr-'+d.nr;preview(shell(nm,docDofBody(d)),nm,false,(DOFT[d.tip]||'Deviz ofertă')+' nr. '+d.nr+(d.client?.nume?' · '+d.client.nume:''),()=>[xDof(d)]);break}
  case'dof-del':if(await ask('Ștergi acest deviz ofertă?','Șterge','Nu')){await del(FD.id);FD=null;dirty=false;toast('Șters');render()}break;
  case'dof-luc':{if(!await rwCheck('dof'))break;if(!FD.linii.some(l=>String(l.den).trim())){toast('Adaugă cel puțin un rând');break}await dofSave();const d=clone(byId('dof',FD.id));const L=newLuc();L.client={...L.client,...d.client};L.adresa=d.client.adresa||'';
-  L.titlu=(d.linii.find(l=>String(l.den).trim())?.den||'Lucrare')+(d.client.nume?' · '+d.client.nume:'');L.dofIds=[d.id];L.clientId=await upsertClient(L.client);L.id=nid('luc');await put({...L,client:{nume:L.client.nume}});await put({...d,lucId:L.id});FD=null;dirty=false;toast('Lucrare creată · devizul ofertă e în tabul Date');openLuc(L.id,'date');break}
+  L.titlu=(d.linii.find(l=>String(l.den).trim())?.den||'Lucrare')+(d.client.nume?' · '+d.client.nume:'');L.dofIds=[d.id];L.clientId=await upsertClient(L.client,{id:d.clientId});L.id=nid('luc');await put({...L,client:{nume:L.client.nume}});await put({...d,lucId:L.id});FD=null;dirty=false;toast('Lucrare creată · devizul ofertă e în tabul Date');openLuc(L.id,'date');break}
  case'dof-of':{const d=byId('dof',id);if(!d)break;FD=clone(d);dirty=false;view='oferte';location.hash='oferte';cur=null;LD=null;render();window.scrollTo(0,0);break}
  case'new-of':await go('lucrari');LD=newLuc();LD.status='oferta';cur={t:'luc',id:null};LRet='oferte';LT='oferta';OFF=newOFF();OFE=null;dirty=false;render();setTimeout(()=>$('[data-f="client.nume"]')?.focus(),50);break;
  case'vf':vf=b.dataset.k;render();break;
  case'pv-pdf':if(contNecesar())break;await pvSave();break;
  case'ct-new':case'act-ct':{if(!planOk('contracte')){upsell('contracte');break}let L=null;if(a==='act-ct'){if(!LD.titlu.trim()&&!LD.client.nume.trim()){toast('Completează întâi lucrarea și clientul');break}await saveLuc(true);L=clone(byId('luc',LD.id));const ex=S.ctr.find(x=>x.lucId===L.id);if(ex&&!await ask('Lucrarea are deja '+ctLbl(ex)+'. Îl deschizi pe acesta sau faci unul nou?','Deschid contractul','Fac unul nou')){}else if(ex){const lid=L.id;cur=null;LD=null;view='contracte';location.hash='contracte';CR={...clone(ex),ret:lid};render();window.scrollTo(0,0);break}}
   const M=ctModels();let m=null;if(M.length){m=await new Promise(res=>{modal(`<h2>Din ce model?</h2><button class="btn" data-m="def" style="width:100%;margin-bottom:6px">Contract de prestări servicii (model Adevio)</button>${M.map(x=>`<button class="btn" data-m="${esc(x.id)}" style="width:100%;margin-bottom:6px">${esc(x.titlu)}</button>`).join('')}<div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn ghost" data-m="x">Renunță</button></div>`);$('#mbox').onclick=ev=>{const b=ev.target.closest('[data-m]');if(!b)return;$('#mbox').onclick=null;closeModal();res(b.dataset.m)}});if(m==='x'||m==null)break;m=m==='def'?null:byId('ctm',m)}
-  const c=newCT(L,m);if(L){const lid=L.id;cur=null;LD=null;view='contracte';location.hash='contracte';c.ret=lid}else if(view!=='contracte')await go('contracte');CR=c;dirty=true;render();window.scrollTo(0,0);break}
+  const c=newCT(L,m);if(!L&&CTPRE){c.client={...(c.client||{}),...CTPRE.client};c.clientId=CTPRE.clientId}CTPRE=null;if(L){const lid=L.id;cur=null;LD=null;view='contracte';location.hash='contracte';c.ret=lid}else if(view!=='contracte')await go('contracte');CR=c;dirty=true;render();window.scrollTo(0,0);break}
  case'aa-new':{if(!planOk('contracte')){upsell('contracte');break}const P=id?byId('ctr',id):await pickCtr();if(!P)break;if(view!=='contracte')await go('contracte');CR=newAA(P);dirty=true;render();window.scrollTo(0,0);break}
  case'ct-edit':{const c=byId('ctr',id);if(c){CR=clone(c);render();window.scrollTo(0,0)}break}
  case'ct-pv':ctOpen(id);break;
  case'ct-del':{const c=byId('ctr',id);if(c&&await ask('Ștergi '+ctLbl(c)+'?','Șterge','Nu')){await del(id);render()}break}
  case'save-ct':{const c=CR;const ret=c.ret;const o={serie:c.serie,nr:c.nr};if(!c.id){await takeNr(c.tip==='aa'?'aa':'ct',o)}else if(!String(c.nr).trim())o.nr=byId('ctr',c.id)?.nr;const{ret:_r,...rest}=c;const rec={...rest,serie:o.serie,nr:o.nr,id:c.id||nid('ctr'),kind:'ctr'};
-  if(rec.client?.nume&&!rec.lucId){try{await upsertClient(rec.client)}catch(e){}}await put(rec);CR=null;dirty=false;toast(ctLbl(rec)+' a fost salvat');ctOpen(rec.id);if(ret&&byId('luc',ret)){PV&&(PV.retLuc=ret)}break}
+  if(rec.client?.nume&&!rec.lucId){try{const cid=await upsertClient(rec.client,{id:rec.clientId});if(cid)rec.clientId=cid}catch(e){}}else if(rec.lucId){const L0=byId('luc',rec.lucId);if(L0?.clientId)rec.clientId=L0.clientId}await put(rec);CR=null;dirty=false;toast(ctLbl(rec)+' a fost salvat');ctOpen(rec.id);if(ret&&byId('luc',ret)){PV&&(PV.retLuc=ret)}break}
  case'ctm-new':CRM={kind:'ctm',id:null,titlu:'Model nou',text:''};CR=null;dirty=true;render();window.scrollTo(0,0);break;
  case'ctm-copy':CRM={kind:'ctm',id:null,titlu:'Contractul meu de prestări servicii',text:CTDEF};CR=null;dirty=true;render();window.scrollTo(0,0);break;
  case'ctm-edit':{const m=byId('ctm',id);if(m){CRM=clone(m);render();window.scrollTo(0,0)}break}
@@ -2348,8 +2472,11 @@ case'ms-drum':case'ms-mem':case'ms-rev':{if(!planOk('mesaje')){upsell('mesaje');
  case'mat-cor':{const m=byId('mat',MD.id);const nq=num($('#cor-q').value);const mot=$('#cor-m').value.trim();if(!mot){toast('Scrie motivul corecției');break}await stocMove(m.id,nq-num(m.cant),'corecție: '+mot);MD=clone(byId('mat',m.id));toast('Corecție aplicată');render();break}
  case'del-mat':{const m=byId('mat',MD.id);if((m.mis||[]).length>1||num(m.cant)){if(await ask('Materialul are mișcări, așa că îl arhivez (dispare din listă, istoricul rămâne).','Arhivează','Nu')){await put({...m,arhivat:true});MD=null;render()}}else if(await ask('Ștergi materialul?','Șterge','Nu')){await del(m.id);MD=null;render()}break}
  /* clienți */
- case'new-cli':CD={kind:'cli',id:null,nume:'',tip:'pf',cnp:'',ci:'',cui:'',regcom:'',adresa:'',tel:'',email:''};render();break;
- case'open-cli':CD=clone(byId('cli',id));render();break;
+ case'new-cli':CD={kind:'cli',id:null,nume:'',tip:'pf',cnp:'',ci:'',cui:'',regcom:'',adresa:'',localitate:'',judet:'',codPostal:'',tel:'',email:'',note:''};render();break;
+ case'open-cli':CD=clone(byId('cli',id));render();window.scrollTo(0,0);break;
+ case'cli-ist':if(CD?.id){histOpen(CD.id)}break;
+ case'cli-wa':if(CD?.tel)waOpen(CD.tel,'Bună ziua'+(CD.nume?', '+CD.nume:'')+'! ');break;
+ case'cli-nou':cliNou();break;
  case'save-cli':if(!String(CD.nume).trim()){toast('Scrie numele');break}await put({...CD,id:CD.id||nid('cli'),nume:CD.nume.trim(),creat:CD.creat||today()});CD=null;toast('Client salvat');render();break;
  case'del-cli':{const L=S.luc.filter(x=>x.clientId===CD.id);if(L.length){if(await ask('Clientul are lucrări, așa că îl arhivez.','Arhivează','Nu')){await put({...byId('cli',CD.id),arhivat:true});CD=null;render()}}else if(await ask('Ștergi clientul?','Șterge','Nu')){await del(CD.id);CD=null;render()}break}
  case'luc-for':{const c=byId('cli',CD.id);CD=null;await go('lucrari');LRet='clienti';LRetCli=c.id;LD=newLuc();LD.clientId=c.id;LD.client={...LD.client,...c};cur={t:'luc',id:null};LT='date';render();break}
@@ -2401,9 +2528,9 @@ case'ms-drum':case'ms-mem':case'ms-rev':{if(!planOk('mesaje')){upsell('mesaje');
  case'cal-day':CAL.sel=id;render.keep=true;render();break;
  case'cal-azi':{const t=new Date();CAL={y:t.getFullYear(),m:t.getMonth(),sel:today()};render.keep=true;render();break}
  case'cal-open':{const [y,m]=id.split('-').map(Number);CAL={y,m:m-1,sel:id};await go('calendar');break}
- case'cal-new':case'cal-edit':{if(!planOk('calendar')){upsell('calendar');break}const p0=a==='cal-edit'?byId('prg',id):{kind:'prg',id:null,t:'',d:(id&&/^\d{4}-/.test(id))?id:(CAL?.sel||today()),ora:'',done:false,al:'60'};if(!p0)break;const v=await calForm(clone(p0));if(!v)break;
+ case'cal-new':case'cal-edit':{if(!planOk('calendar')){upsell('calendar');break}const p0=a==='cal-edit'?byId('prg',id):{kind:'prg',id:null,t:'',d:(id&&/^\d{4}-/.test(id))?id:(CAL?.sel||today()),ora:'',done:false,al:'60',...(a==='cal-new'&&CALPRE?CALPRE:{})};CALPRE=null;if(!p0)break;const v=await calForm(clone(p0));if(!v)break;
   if(v==='del'){if(await ask('Ștergi programarea „'+p0.t+'”?','Șterge','Nu')){await del(p0.id);render.keep=true;render()}break}
-  const isNew=!v.id;if(isNew)v.id=nid('prg');await put(v);if(CAL){const [y,m]=v.d.split('-').map(Number);CAL={y,m:m-1,sel:v.d}}render.keep=true;render();
+  const isNew=!v.id;if(isNew)v.id=nid('prg');if(v.lucId){const L0=byId('luc',v.lucId);if(L0?.clientId)v.clientId=L0.clientId}else if(String(v.cli||'').trim()){try{const cid=await upsertClient({nume:v.cli,tel:v.tel||'',adresa:v.adr||''},{fill:true,id:v.clientId});if(cid)v.clientId=cid}catch(e){}}await put(v);if(CAL){const [y,m]=v.d.split('-').map(Number);CAL={y,m:m-1,sel:v.d}}render.keep=true;render();
   if(isNew&&await ask('Programarea e salvată. O pui și în calendarul telefonului, cu alarmă?','Da, pune-o','Nu acum'))calIcs(v);break}
  case'cal-done':{const p=byId('prg',id);if(!p)break;await put({...p,done:!p.done});render.keep=true;render();break}
  case'cal-ics':{const p=byId('prg',id);if(p)calIcs(p);break}
