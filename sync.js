@@ -1,6 +1,6 @@
 // Adevio: sincronizare între dispozitive (pe codul de acces), copii zilnice, raportare probleme.
 // Datele stau în KV „LIC”: sync:<COD> = {t, recs:{id:înregistrare}, dels:{id:{t,s}}}; copii zilnice snap:<COD>:<ZI> (păstrate 8 zile).
-import {auth,getLic,putLic,normCod,trimiteEmail} from './plata.js';
+import {auth,getLic,putLic,normCod,trimiteEmail,emailOn} from './plata.js';
 const J=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'}});
 const zi=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Bucharest'});
 const MAX=24*1024*1024;
@@ -89,7 +89,7 @@ export async function problema(req,env){
  const id='pb:'+Date.now()+':'+Math.random().toString(36).slice(2,6);
  if(env.LIC)await env.LIC.put(id,JSON.stringify(rec),{expirationTtl:730*86400});
  let trimis=false;
- if(env.RESEND_API_KEY)trimis=await trimiteEmail(env,{to:env.FEEDBACK_TO||'contact@adevio.ro',subiect:'Problemă raportată'+(nume?' – '+nume:'')+' ('+rec.ecran+')',html:`<p><b>${esc(nume||'Fără cod')}</b>${cod?' · '+esc(cod):''}</p><p>Ecran: ${esc(rec.ecran)} · versiunea ${esc(rec.versiune)}</p><p>Dispozitiv: ${esc(rec.disp)}</p>${rec.contact?`<p>Contact: ${esc(rec.contact)}</p>`:''}<div style="white-space:pre-wrap;background:#f4f1ec;border-radius:10px;padding:10px">${esc(text)}</div>`,text:text}).catch(()=>false);
+ if(emailOn(env))trimis=await trimiteEmail(env,{to:env.FEEDBACK_TO||'contact@adevio.ro',subiect:'Problemă raportată'+(nume?' – '+nume:'')+' ('+rec.ecran+')',html:`<p><b>${esc(nume||'Fără cod')}</b>${cod?' · '+esc(cod):''}</p><p>Ecran: ${esc(rec.ecran)} · versiunea ${esc(rec.versiune)}</p><p>Dispozitiv: ${esc(rec.disp)}</p>${rec.contact?`<p>Contact: ${esc(rec.contact)}</p>`:''}<div style="white-space:pre-wrap;background:#f4f1ec;border-radius:10px;padding:10px">${esc(text)}</div>`,text:text}).catch(()=>false);
  if(!env.LIC&&!trimis)return J({error:'neconfigurat'},503);
  return J({ok:true});
 }

@@ -12,7 +12,7 @@
 //  OBLIO_EMAIL, OBLIO_SECRET, OBLIO_CIF, OBLIO_SERIE   facturare automată în Oblio
 //  OBLIO_TVA_NUME            numele cotei din Oblio (ex. „Normala”, sau cea pentru neplătitori); vezi /api/plata/admin „tva”
 //  OBLIO_SPV=1               trimite automat fiecare factură în e-Factura (SPV)
-//  RESEND_API_KEY            trimiterea e-mailurilor
+//  BREVO_API_KEY sau RESEND_API_KEY   trimiterea e-mailurilor (Brevo e firmă din UE)
 //  EMAIL_FROM                ex. „Adevio <contact@adevio.ro>”
 //  PROBA_ACTIVA=1            permite coduri de probă gratuite din site (implicit urmează PLATI_ACTIVE)
 
@@ -131,9 +131,16 @@ export async function factura(env,lic,{suma,denumire,um,cheie}){
 }
 
 // ---------- e-mail ----------
-export async function trimiteEmail(env,{to,subiect,html,text,atasament}){
- if(!env.RESEND_API_KEY||!to){console.log('email sarit',!!env.RESEND_API_KEY,!!to);return false}
- const body={from:env.EMAIL_FROM||'Adevio <contact@adevio.ro>',to:[to],reply_to:'contact@adevio.ro',subject:subiect,html,text};
+// trimiterea e-mailurilor: Brevo (BREVO_API_KEY, firmă din UE) sau Resend (RESEND_API_KEY)
+export const emailOn=env=>!!(env.BREVO_API_KEY||env.RESEND_API_KEY);
+export async function trimiteEmail(env,{to,subiect,html,text,atasament,replyTo}){
+ if(!emailOn(env)||!to){console.log('email sarit',emailOn(env),!!to);return false}
+ const from=env.EMAIL_FROM||'Adevio <contact@adevio.ro>';const rt=replyTo||'contact@adevio.ro';
+ if(env.BREVO_API_KEY){const m=/^(.*?)\s*<([^>]+)>$/.exec(from);const body={sender:m?{name:m[1]||'Adevio',email:m[2]}:{name:'Adevio',email:from},to:[{email:to}],replyTo:{email:rt},subject:subiect,htmlContent:html,textContent:text||undefined};
+  if(atasament)body.attachment=[{name:atasament.filename,content:atasament.content}];
+  const go=b=>fetch('https://api.brevo.com/v3/smtp/email',{method:'POST',headers:{'api-key':env.BREVO_API_KEY,'content-type':'application/json',accept:'application/json'},body:JSON.stringify(b)});
+  let r=await go(body);if(!r.ok){console.log('brevo',r.status,(await r.text()).slice(0,200));if(atasament){delete body.attachment;r=await go(body)}}return r.ok}
+ const body={from,to:[to],reply_to:rt,subject:subiect,html,text};
  if(atasament)body.attachments=[atasament];
  const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{authorization:'Bearer '+env.RESEND_API_KEY,'content-type':'application/json'},body:JSON.stringify(body)});
  if(!r.ok){console.log('email',r.status,(await r.text()).slice(0,200));if(atasament){delete body.attachments;const r2=await fetch('https://api.resend.com/emails',{method:'POST',headers:{authorization:'Bearer '+env.RESEND_API_KEY,'content-type':'application/json'},body:JSON.stringify(body)});return r2.ok}return false}
@@ -324,7 +331,7 @@ export async function licenta(req,env){
 }
 
 // Contul gratuit (din aplicație, la primul deviz salvat sau trimis): e-mail → cod. Un singur cod pe e-mail.
-// Cu e-mailul configurat (RESEND_API_KEY), codul pleacă doar pe e-mail (așa verificăm adresa); fără, îl arătăm pe ecran (înainte de lansare).
+// Cu e-mailul configurat (BREVO_API_KEY sau RESEND_API_KEY), codul pleacă doar pe e-mail (așa verificăm adresa); fără, îl arătăm pe ecran (înainte de lansare).
 export async function proba(req,env){
  if(!probaActiva(env))return J({error:'inchis'},403);
  let b={};try{b=await req.json()}catch(e){}
@@ -335,12 +342,13 @@ export async function proba(req,env){
  let l=ex?await getLic(env,ex):null;
  if(!l){const cod=codNou();l={cod,plan:'gratuit',perioada:null,stare:'activ',email,nume:String(b.nume||'').slice(0,80),noutati:!!b.noutati,creat:nowIso(),probaPana:new Date(Date.now()+PROBA.zile*864e5).toISOString(),expira:'2099-12-31T21:00:00.000Z',dev:[],plati:[]};await putLic(env,l);await kv.put(env,'prb:'+email,cod)}
  else if(b.noutati&&!l.noutati){l.noutati=true;await putLic(env,l)}
- if(env.RESEND_API_KEY){const ok=await trimiteEmail(env,{to:email,...mail.proba(l)});return J({ok,trimis:true,retrimis:!!ex})}
- return J({ok:true,trimis:false,retrimis:!!ex,cod:l.cod});
+ if(emailOn(env)){const ok=await trimiteEmail(env,{to:email,...mail.proba(l)});return J({ok,trimis:true,retrimis:!!ex})}
+ if(ex)return J({error:'exista'},409);
+ return J({ok:true,trimis:false,retrimis:false,cod:l.cod});
 }
 
 export function stare(env){
- return J({activ:platiActive(env),proba:probaActiva(env),lansare:!!env.STRIPE_COUPON_LANSARE,configurat:{stripe:!!env.STRIPE_SECRET_KEY,webhook:!!env.STRIPE_WEBHOOK_SECRET,kv:!!env.LIC,oblio:oblioOk(env),spv:String(env.OBLIO_SPV||'')==='1',email:!!env.RESEND_API_KEY,tva:tva(env)},preturi:Object.fromEntries(Object.entries(PLANS).filter(([k,p])=>!p.vechi).map(([k,p])=>[k,{m:p.m,y:p.y,citiri:p.citiri}]))});
+ return J({activ:platiActive(env),proba:probaActiva(env),lansare:!!env.STRIPE_COUPON_LANSARE,configurat:{stripe:!!env.STRIPE_SECRET_KEY,webhook:!!env.STRIPE_WEBHOOK_SECRET,kv:!!env.LIC,oblio:oblioOk(env),spv:String(env.OBLIO_SPV||'')==='1',email:emailOn(env),tva:tva(env)},preturi:Object.fromEntries(Object.entries(PLANS).filter(([k,p])=>!p.vechi).map(([k,p])=>[k,{m:p.m,y:p.y,citiri:p.citiri}]))});
 }
 
 // Unelte pentru tine (cer COD_TEST): cod manual, verificare cod, cote TVA și serii Oblio, e-mail de probă.
@@ -391,7 +399,7 @@ export async function feedback(req,env){
  const html=cadru('Feedback nou: '+st,`<p style="font-size:26px;color:#f26b1d;margin:0">${st}</p><p class="m">${stele} din 5 · din ${sursa}${ver?' (v'+esc(ver)+')':''}${plan?' · pachet '+esc(PLANS[plan]?.nume||plan):''}</p>${bloc('Ce îi place',pro)}${bloc('Ce nu îi place',contra)}${bloc('Ce ar vrea să adăugăm',idei)}<p style="margin-top:16px">${email?'De la: '+esc(nume?nume+' · ':'')+'<a href="mailto:'+esc(email)+'">'+esc(email)+'</a>. Apasă „Răspunde” ca să-i scrii direct.':'Fără e-mail (nu se poate răspunde).'}</p>`);
  const to=env.FEEDBACK_TO||'contact@adevio.ro';
  let ok=false;
- if(env.RESEND_API_KEY){const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{authorization:'Bearer '+env.RESEND_API_KEY,'content-type':'application/json'},body:JSON.stringify({from:env.EMAIL_FROM||'Adevio <contact@adevio.ro>',to:[to],reply_to:email||undefined,subject:'Feedback '+st+' ('+sursa+')'+(nume?' – '+nume:''),html,text:`${stele}/5 din ${sursa}\nPlace: ${pro}\nNu place: ${contra}\nIdei: ${idei}\nE-mail: ${email||'-'}`})});ok=r.ok;if(!ok)console.log('feedback email',r.status)}
+ if(emailOn(env)){ok=await trimiteEmail(env,{to,replyTo:email||undefined,subiect:'Feedback '+st+' ('+sursa+')'+(nume?' – '+nume:''),html,text:`${stele}/5 din ${sursa}\nPlace: ${pro}\nNu place: ${contra}\nIdei: ${idei}\nE-mail: ${email||'-'}`});if(!ok)console.log('feedback email')}
  console.log('feedback',stele,sursa,ok?'trimis':'salvat');
  if(!ok&&!env.LIC)return J({error:'neconfigurat'},503);
  return J({ok:true});
