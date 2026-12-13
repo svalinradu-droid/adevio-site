@@ -32,6 +32,8 @@ label{display:block;font-size:13px;color:var(--mut);margin:8px 0 4px}
 .hide{display:none}#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:9px;opacity:0;transition:.2s;pointer-events:none}
 #toast.on{opacity:1}pre{white-space:pre-wrap;margin:6px 0 0;font:inherit}
 @media(max-width:600px){.row,.row3{grid-template-columns:1fr}.tabs{gap:4px}.tabs button{font-size:12.5px;padding:9px 2px}}
+.sumc{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:8px 0 12px}.sumc div{background:var(--bg);border-radius:10px;padding:10px;text-align:center}.sumc b{display:block;font-size:22px}.sumc span{font-size:12px;color:var(--mut,#777)}
+table.tc{width:100%;border-collapse:collapse;font-size:13.5px}table.tc th{text-align:left;font-size:12px;color:#777;padding:6px;border-bottom:1px solid #ddd;white-space:nowrap}table.tc td.cod{white-space:nowrap;font-size:12px;padding:7px 6px}table.tc td{padding:7px 6px;border-bottom:1px solid #eee;vertical-align:top}
 </style>
 </head>
 <body>
@@ -45,7 +47,16 @@ label{display:block;font-size:13px;color:var(--mut);margin:8px 0 4px}
 </div>
 <div id="app" class="hide">
  <div class="tabs">
-  <button data-t="nou" class="on">Cod nou</button><button data-t="coduri">Coduri</button><button data-t="probleme">Probleme</button><button data-t="feedback">Păreri</button><button data-t="copii">Copii</button>
+  <button data-t="conturi">Conturi</button><button data-t="nou" class="on">Cod nou</button><button data-t="coduri">Coduri</button><button data-t="probleme">Probleme</button><button data-t="feedback">Păreri</button><button data-t="copii">Copii</button>
+ </div>
+
+ <div id="t-conturi" class="card hide">
+  <h2>Conturi</h2>
+  <p class="mut">Oamenii care și-au făcut singuri cont gratuit cu e-mailul (din aplicație sau de pe site). Codurile create de tine pentru testeri sunt la „Coduri”.</p>
+  <div id="a-sum" class="sumc"></div>
+  <div class="row"><input id="a-q" placeholder="Caută după e-mail, nume, cod"><select id="a-f"><option value="">Toate</option><option value="7">Făcute în ultimele 7 zile</option><option value="n">Vor noutăți pe e-mail</option><option value="p">Cu pachet plătit</option></select></div>
+  <div class="acts"><button class="g sm" id="a-reload">Reîncarcă</button><button class="sm" id="a-xls">Descarcă pentru Excel</button></div>
+  <div id="a-list" style="margin-top:8px"></div>
  </div>
 
  <div id="t-nou" class="card">
@@ -92,11 +103,11 @@ async function api(actiune,o={},raw){const r=await fetch('/api/plata/admin',{met
  if(r.status===401){sessionStorage.removeItem('adv.adm');PW='';arata(false);toast('Cod de administrare greșit');throw new Error('cod')}
  if(raw)return r;return r.json()}
 function arata(on){$('#login').classList.toggle('hide',on);$('#app').classList.toggle('hide',!on);$('#iesi').classList.toggle('hide',!on)}
-$('#intra').onclick=async()=>{PW=$('#pw').value.trim();if(!PW)return;try{const r=await api('lista',{doarManuale:true});if(r.ok){sessionStorage.setItem('adv.adm',PW);arata(true);COD=r.coduri;}}catch(e){}};
+$('#intra').onclick=async()=>{PW=$('#pw').value.trim();if(!PW)return;try{const r=await api('lista',{doarManuale:true});if(r.ok){sessionStorage.setItem('adv.adm',PW);arata(true);COD=r.coduri;document.querySelector('.tabs [data-t="conturi"]').click()}}catch(e){}};
 $('#pw').onkeydown=e=>{if(e.key==='Enter')$('#intra').click()};
 $('#iesi').onclick=()=>{sessionStorage.removeItem('adv.adm');PW='';arata(false)};
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['nou','coduri','probleme','feedback','copii'].forEach(t=>$('#t-'+t).classList.toggle('hide',t!==b.dataset.t));
- if(b.dataset.t==='coduri')incarcaCoduri();if(b.dataset.t==='probleme')incarcaPb();if(b.dataset.t==='feedback')incarcaFb()});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['conturi','nou','coduri','probleme','feedback','copii'].forEach(t=>$('#t-'+t).classList.toggle('hide',t!==b.dataset.t));
+ if(b.dataset.t==='conturi')incarcaConturi();if(b.dataset.t==='coduri')incarcaCoduri();if(b.dataset.t==='probleme')incarcaPb();if(b.dataset.t==='feedback')incarcaFb()});
 document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>b.dataset.r==='probleme'?incarcaPb():incarcaFb());
 
 $('#creeaza').onclick=async()=>{const nume=$('#n-nume').value.trim();if(!nume){toast('Scrie numele');return}
@@ -110,6 +121,22 @@ $('#creeaza').onclick=async()=>{const nume=$('#n-nume').value.trim();if(!nume){t
  $('#n-copy').onclick=()=>{navigator.clipboard.writeText(msg).then(()=>toast('Mesaj copiat'))};
  ['#n-nume','#n-contact','#n-nota'].forEach(s=>$(s).value='')};
 
+
+let CON=[];const PLN={gratuit:'Gratuit',deviz:'Deviz',meserias:'Meseriaș',firma:'Firmă',proba:'Probă',test:'Test'};
+const zi=s=>{if(!s)return'—';const d=new Date(s);return isNaN(d)?'—':d.toLocaleDateString('ro-RO',{day:'2-digit',month:'2-digit',year:'numeric'})};
+const luni=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d};
+async function incarcaConturi(){$('#a-list').innerHTML='<p class="mut">Se încarcă…</p>';const r=await api('conturi');CON=r.conturi||[];randConturi()}
+function filtrate(){const q=$('#a-q').value.trim().toLowerCase(),f=$('#a-f').value,t7=Date.now()-7*864e5;
+ return CON.filter(c=>(!q||(c.email+' '+c.nume+' '+c.cod).toLowerCase().includes(q))&&(f!=='7'||new Date(c.creat)>=t7)&&(f!=='n'||c.noutati)&&(f!=='p'||(c.plan!=='gratuit'&&c.plan!=='proba')))}
+function randConturi(){const L=filtrate();const sapt=luni(),azi=new Date();azi.setHours(0,0,0,0);
+ const nr=fn=>CON.filter(fn).length;
+ $('#a-sum').innerHTML=[['Total conturi',CON.length],['Săptămâna asta',nr(c=>new Date(c.creat)>=sapt)],['Azi',nr(c=>new Date(c.creat)>=azi)],['Vor noutăți',nr(c=>c.noutati)],['Au folosit aplicația',nr(c=>c.ultim)]].map(([t,v])=>`<div><b>${v}</b><span>${t}</span></div>`).join('');
+ if(!L.length){$('#a-list').innerHTML='<p class="mut">Niciun cont.</p>';return}
+ $('#a-list').innerHTML=`<div style="overflow:auto"><table class="tc"><thead><tr><th>E-mail</th><th>Pachet</th><th>Făcut</th><th>Ultima folosire</th><th>Noutăți</th><th>Cod</th></tr></thead><tbody>${L.map(c=>`<tr><td><b>${esc(c.email)}</b>${c.nume?'<br><span class="mut">'+esc(c.nume)+'</span>':''}</td><td>${esc(PLN[c.planEf]||c.planEf)}${c.stare==='blocat'?' <span class="pill bad">blocat</span>':''}</td><td>${zi(c.creat)}</td><td>${c.ultim?zi(c.ultim):'<span class="mut">încă nu</span>'}</td><td>${c.noutati?'da':'—'}</td><td class="cod">${esc(c.cod)}</td></tr>`).join('')}</tbody></table></div><p class="mut">${L.length} afișate</p>`}
+$('#a-reload').onclick=incarcaConturi;$('#a-q').oninput=randConturi;$('#a-f').onchange=randConturi;
+$('#a-xls').onclick=()=>{const L=filtrate();if(!L.length){toast('Nimic de descărcat');return}const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+ const rows=[['E-mail','Nume','Pachet','Făcut','Ultima folosire','Vrea noutăți','Dispozitive','Cod'],...L.map(c=>[c.email,c.nume,PLN[c.planEf]||c.planEf,zi(c.creat),c.ultim?zi(c.ultim):'',c.noutati?'da':'nu',c.dev,c.cod])];
+ const b=new Blob(['﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='conturi-adevio-'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 async function incarcaCoduri(){$('#c-list').innerHTML='<p class="mut">Se încarcă…</p>';const r=await api('lista',{doarManuale:$('#c-man').checked});COD=r.coduri||[];randCoduri()}
 $('#c-reload').onclick=incarcaCoduri;$('#c-man').onchange=incarcaCoduri;$('#c-q').oninput=randCoduri;
 function randCoduri(){const q=$('#c-q').value.trim().toLowerCase();const L=COD.filter(c=>!q||(c.cod+' '+c.nume+' '+c.contact+' '+c.nota).toLowerCase().includes(q));
