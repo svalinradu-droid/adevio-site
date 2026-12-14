@@ -629,7 +629,7 @@ const byId=(k,id)=>S[k].find(x=>x.id===id);
 
 
 /* ---------- AI prin serverul adevio.ro (cheia stă pe server; până la lansare cere codul de test) ---------- */
-const APPV='6.66';
+const APPV='6.67';
 /* TEST Sonnet / Haiku: pornești cu adevio.ro/app/?compara=1 (doar cu codul de test); oprești cu ?compara=0 */
 let CMP=null;try{const qt=new URLSearchParams(location.search).get('testcont');if(qt==='1'||qt==='0'){qt==='1'?localStorage.setItem('adevio.testcont','1'):localStorage.removeItem('adevio.testcont');history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast(qt==='1'?'Testul pentru codul gratuit e pornit.':'Testul pentru codul gratuit e oprit.'),900)}}catch(e){}try{const q=new URLSearchParams(location.search).get('compara');if(q==='1'||q==='0'){q==='1'?localStorage.setItem('adevio.compara','1'):localStorage.removeItem('adevio.compara');history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast(q==='1'?'Testul Sonnet / Haiku e pornit: la fiecare bon citit vezi ambele rezultate.':'Testul Sonnet / Haiku e oprit.'),800)}}catch(e){}
 function cmpArata(C){const lei=u=>(u*4.4).toLocaleString('ro-RO',{minimumFractionDigits:3,maximumFractionDigits:3});
@@ -3553,7 +3553,7 @@ case'ms-drum':case'ms-mem':case'ms-rev':{if(!planOk('mesaje')){upsell('mesaje');
  case'demo':await demo();break;
  case'wipe':if(await ask('Ștergi definitiv toate datele? Descarcă întâi un backup.','Șterge tot','Anulează')){for(const d of all())await del(d.id);SD=null;toast('Toate datele au fost șterse');render()}break;
  }}catch(err){if(err===LOCKERR)return;console.error(err);toast('A apărut o eroare: '+(err.message||err))}});
-async function restore(f){try{const j=JSON.parse(await f.text());if(j.app!=='devio'||!Array.isArray(j.data))throw 0;if(!await ask(`Încarc backup-ul (${j.data.length} înregistrări)? Datele cu același nume se înlocuiesc.`,'Încarcă','Anulează'))return;PUTOK=true;try{for(const d of j.data)await put(d)}finally{PUTOK=false}SD=null;toast('Backup încărcat');render()}catch(e){toast('Fișierul nu e un backup Adevio valid.')}}
+async function restore(f){try{const j=JSON.parse(await f.text());if(j.app!=='devio'||!Array.isArray(j.data))throw 0;if(!await ask(`Încarc backup-ul (${j.data.length} înregistrări)? Datele cu același nume se înlocuiesc. Numerele următoare (facturi, chitanțe, devize) nu se dau înapoi.`,'Încarcă','Anulează'))return;PUTOK=true;try{await exClear();const nx=S.set.next||{};for(const d of j.data){if(d&&d.kind==='set'&&d.next){d.next={...d.next};for(const[k,v]of Object.entries(nx))if(num(v)>num(d.next[k]))d.next[k]=v}await put(d)}}finally{PUTOK=false}SD=null;toast('Backup încărcat');render()}catch(e){toast('Fișierul nu e un backup Adevio valid.')}}
 
 /* ---------- calculator ---------- */
 const SH={drept:['Suprafață dreptunghi',[['a','Lungime'],['b','Lățime']]],camera:['Cameră: pardoseală și pereți',[['a','Lungime'],['b','Lățime'],['c','Înălțime'],['d','Uși + ferestre de scăzut (m²)']]],cerc:['Suprafață cerc',[['a','Diametru']]],tri:['Suprafață triunghi',[['a','Bază'],['b','Înălțime']]],paral:['Volum (placă, săpătură, cutie)',[['a','Lungime'],['b','Lățime'],['c','Înălțime / grosime']]],cil:['Volum cilindru (rezervor, boiler, țeavă)',[['a','Diametru'],['b','Înălțime / lungime']]]};

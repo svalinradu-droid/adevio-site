@@ -14,7 +14,20 @@ async function cine(env,b){
  return {l};
 }
 const cheie=l=>'oblio:'+l.cod;
-async function cfg(env,l){const t=await env.LIC.get(cheie(l));return t?JSON.parse(t):null}
+// Cheia secretă Oblio a clientului se păstrează criptată (AES-GCM) cu secretul OBLIO_ENC_KEY din Cloudflare (32 de octeți, în base64).
+// Fără OBLIO_ENC_KEY totul merge ca înainte (necriptat); cheile vechi, necriptate, se criptează singure la prima folosire după ce pui secretul.
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),din64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let KC=null;
+async function ckey(env){const r=String(env.OBLIO_ENC_KEY||'').trim();if(!r)return null;if(KC&&KC.r===r)return KC.k;
+ const raw=din64(r);if(raw.length!==32)throw new Error('OBLIO_ENC_KEY trebuie să aibă 32 de octeți în base64');
+ const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);KC={r,k};return k}
+async function cripteaza(env,t){const k=await ckey(env);if(!k)return t;const iv=crypto.getRandomValues(new Uint8Array(12));
+ return 'v1:'+b64(iv)+':'+b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(t)))}
+async function decripteaza(env,s){if(!String(s).startsWith('v1:'))return s;const k=await ckey(env);if(!k)throw new Error('lipsește OBLIO_ENC_KEY');
+ const[,iv,ct]=String(s).split(':');return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:din64(iv)},k,din64(ct)))}
+async function salveaza(env,l,c){await env.LIC.put(cheie(l),JSON.stringify({...c,secret:await cripteaza(env,c.secret)}))}
+async function cfg(env,l){const t=await env.LIC.get(cheie(l));if(!t)return null;const c=JSON.parse(t);const vechi=c.secret&&!String(c.secret).startsWith('v1:');
+ c.secret=await decripteaza(env,c.secret);if(vechi&&await ckey(env))await salveaza(env,l,c);return c}
 
 async function token(env,c,nou){
  const kt='oblio_t:'+c.email;
@@ -53,9 +66,9 @@ export async function oblio(req,env){
    const v=await cere(env,c,'GET','/nomenclature/vat_rates?cif='+encodeURIComponent(c.cif));
    c.tva=(v.ok?(v.d.data||[]):[]).map(x=>({nume:curat(x.name,40),p:+x.percent||0,implicit:!!x.default}));
    c.serii=serii;c.serie=serii[0]?.nume||'';c.spvAuto=false;
-   await env.LIC.put(cheie(l),JSON.stringify(c));
+   await salveaza(env,l,c);
    return J({ok:true,serii,serie:c.serie})}
-  case'seteaza':{const c=await cfg(env,l);if(!c)return J({ok:false},400);if(b.serie!=null)c.serie=curat(b.serie,20);if(b.spvAuto!=null)c.spvAuto=!!b.spvAuto;await env.LIC.put(cheie(l),JSON.stringify(c));return J({ok:true})}
+  case'seteaza':{const c=await cfg(env,l);if(!c)return J({ok:false},400);if(b.serie!=null)c.serie=curat(b.serie,20);if(b.spvAuto!=null)c.spvAuto=!!b.spvAuto;await salveaza(env,l,c);return J({ok:true})}
   case'deconecteaza':{await env.LIC.delete(cheie(l));return J({ok:true})}
   case'trimite':{
    const c=await cfg(env,l);if(!c)return J({ok:false,mesaj:'Oblio nu e conectat.'},400);

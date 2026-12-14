@@ -48,7 +48,7 @@ Pași:
 
 ## 5. Securitate și limite
 
-- [ ] **Cheia Oblio a clienților** (doar dacă dai cuiva funcția „Oblio propriu” din administrare): datele de acces Oblio ale clientului stau acum necriptate în KV (`oblio:<COD>`). Înainte de a o da la clienți reali: un secret nou `OBLIO_ENC_KEY` în Cloudflare și criptarea cheii în cod (AES-GCM).
+- [ ] **Cheia Oblio a clienților:** codul de criptare e gata și publicat (AES-GCM, `oblio.js`). Rămâne de pus secretul `OBLIO_ENC_KEY` în Cloudflare (32 de octeți aleatori, în base64). Fără el, cheile rămân necriptate ca înainte; după ce îl pui, cele vechi se criptează singure la prima folosire. Secretul nu se mai schimbă după aceea: dacă se pierde, clienții trebuie să-și reconecteze Oblio.
 - [ ] Planul Cloudflare: pe Free, KV are 1.000 de scrieri și 100.000 de citiri pe zi, iar Worker-ul 100.000 de cereri pe zi. La primii clienți plătitori, trecerea pe **Workers Paid (5 $/lună)** e recomandată. Durable Objects (sincronizarea) merg și pe Free, în limitele planului.
 - [ ] Pagina de administrare, „Coduri” / „Conturi”: citește toate codurile din KV la fiecare deschidere. Merge pentru zeci–câteva sute de coduri; peste asta trebuie un index (de refăcut când ajungi acolo).
 
@@ -71,8 +71,6 @@ Pași:
 - [ ] **Raport Taste Skill pe adevio.ro** (doar raport, fără modificări), ca să compari cu Hallmark. Se instalează din nou la începutul sesiunii: `npx skills add Leonxlnx/taste-skill -g`. Nu se folosește pe site până la start: se poate porni singur la „restyle / polish / review”. Orice schimbare propusă, doar pe o pagină de test.
 - [ ] **Critică Impeccable pe adevio.ro** (doar raport, fără modificări), a treia părere lângă Hallmark și Taste Skill. Se instalează din nou la începutul sesiunii: `npx impeccable install --global --providers=claude --no-hooks -y` (mediul `adevio-site` are voie la impeccable.style), apoi `/impeccable critique public/index.html`. Verificarea automată la fiecare editare (hook-ul) n-am pornit-o; o pornim la start, dacă vrei.
 - [ ] **Notă Jury pe adevio.ro** (doar notare și listă de corecturi, fără modificări): notează site-ul live ca un juriu Awwwards (design, utilizare, conținut, viteză, accesibilitate, SEO). Se instalează din nou: `npx skills add juliobsz/skills -g`, apoi `/jury https://adevio.ro`.
-- [ ] **Test complet al aplicației după schimbarea stocării (v6.65)**: deviz → factură → PDF → încasare; backup descărcat și restaurat pe alt dispozitiv; ștergerea unei firme când ai mai multe; resetarea cu PIN.
-- [ ] **Cheia Oblio criptată** (`OBLIO_ENC_KEY`): memento programat pentru 16 decembrie 2026; detalii la punctul 5.
 
 ## Făcut deja
 
@@ -84,3 +82,4 @@ Pași:
 - [x] Fonturi și biblioteci găzduite pe adevio.ro (fără Google Fonts / CDN).
 - [x] Texte: „cod gratuit pe e-mail” în loc de „cont gratuit”.
 - [x] Calculatoarele verificate (14 decembrie 2026): curenții admisibili IEC 60364-5-52 (tabelele B.52.2 și B.52.4), căderea de tensiune, scara (Blondel), acoperișul, rețetele de beton (fișa Romcim), caloriferele (catalog Purmo, EN 442), debitarea (600 de cazuri aleatoare fără suprapuneri). Corectate: 3% cădere la iluminat, aluminiu doar de la 16 mm², 1,5 mm² doar cu 10 A, gradele IP pentru baie, nota pentru încălzirea în pardoseală.
+- [x] Test complet al aplicației (14 decembrie 2026): factură din deviz (totaluri și PDF corecte), încasare parțială cu chitanță, încasare peste rest refuzată, backup și restaurare pe același dispozitiv și pe unul nou, firme multiple (date separate, ștergere completă), PIN (blocare, PIN greșit, „Am uitat PIN-ul”). Corectat: restaurarea unui backup vechi nu mai dă înapoi numerele de facturi/chitanțe și nu mai dublează datele de exemplu (v6.67).
