@@ -67,7 +67,7 @@ Pași:
 
 ## În așteptare: le pornesc când spui „start”
 
-Nimic în așteptare acum.
+- [ ] **Pagina de test https://adevio.ro/proba-design** (corecturile 1–5 din `rapoarte/design-2026-12-14.md`): o compari cu pagina principală. Dacă e bună, mut schimbările pe pagina principală și șterg pagina de test. Meta description pe termeni, confidențialitate și oprire-abonament nu se poate arăta pe pagina de test; o adaug direct când spui.
 
 ## Făcut deja
 
