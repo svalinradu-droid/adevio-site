@@ -80,13 +80,23 @@ const limita=(l,p=planEfectiv(l))=>l.nelimitat?null:p==='proba'?PROBA.citiri:p==
 const GRATIE_CIT=()=>GRATUIT.citiri;
 // proba numără citirile pe toată perioada (cheia „total”), restul pe luna curentă
 const cheieCitiri=(l,p=planEfectiv(l))=>'use:'+l.cod+':'+(p==='proba'?'total':luna());
+// citiri cumpărate: pachete de câte 100, valabile 12 luni de la plată; se folosesc după cele din abonament, întâi cele care expiră mai devreme
+const azi=()=>new Date().toISOString().slice(0,10);
+async function pool(env,cod){let P=[];try{P=JSON.parse(await env.LIC.get('pool:'+cod)||'[]')}catch(e){}return P.filter(x=>x&&x.n>0&&x.exp>=azi()).sort((a,b)=>a.exp.localeCompare(b.exp))}
+const poolSave=(env,cod,P)=>env.LIC.put('pool:'+cod,JSON.stringify(P),{expirationTtl:400*86400});
+export async function adaugaCitiri(env,cod,n){const P=await pool(env,cod);const d=new Date();d.setFullYear(d.getFullYear()+1);P.push({n,exp:d.toISOString().slice(0,10),cump:azi()});await poolSave(env,cod,P)}
+const cheiePool=(l,p)=>'pooluse:'+l.cod+':'+(p==='proba'?'total':luna());
 export async function citiri(env,a){
  if(!a.lic)return{folosite:0,limita:null,extra:0};
  const u=+(await env.LIC.get(cheieCitiri(a.lic,a.plan))||0);
- const extra=a.plan==='proba'?0:+(await env.LIC.get('extra:'+a.lic.cod+':'+luna())||0);
- return{folosite:u,limita:a.limita,extra};
+ const vechi=a.plan==='proba'?0:+(await env.LIC.get('extra:'+a.lic.cod+':'+luna())||0);
+ const P=await pool(env,a.lic.cod);const rest=P.reduce((s,x)=>s+x.n,0);const folPool=+(await env.LIC.get(cheiePool(a.lic,a.plan))||0);
+ return{folosite:u,limita:a.limita,extra:vechi+rest+folPool,cumparate:rest,expiraCumparate:P[0]?.exp||null};
 }
-export async function numara(env,a,n=1){if(!a.lic)return;const k=cheieCitiri(a.lic,a.plan);const u=+(await env.LIC.get(k)||0)+n;await env.LIC.put(k,String(u),{expirationTtl:a.plan==='proba'?400*86400:70*86400})}
+export async function numara(env,a,n=1){if(!a.lic)return;const k=cheieCitiri(a.lic,a.plan);const u0=+(await env.LIC.get(k)||0),u=u0+n;await env.LIC.put(k,String(u),{expirationTtl:a.plan==='proba'?400*86400:70*86400});
+ if(a.limita==null)return;const vechi=a.plan==='proba'?0:+(await env.LIC.get('extra:'+a.lic.cod+':'+luna())||0);const prag=a.limita+vechi;let dinPool=Math.max(0,u-prag)-Math.max(0,u0-prag);if(dinPool<=0)return;
+ const P=await pool(env,a.lic.cod);let luat=0;for(const x of P){if(dinPool<=0)break;const t=Math.min(x.n,dinPool);x.n-=t;dinPool-=t;luat+=t}await poolSave(env,a.lic.cod,P.filter(x=>x.n>0));
+ if(luat){const kp=cheiePool(a.lic,a.plan);await env.LIC.put(kp,String(+(await env.LIC.get(kp)||0)+luat),{expirationTtl:a.plan==='proba'?400*86400:70*86400})}}
 
 // ---------- Stripe ----------
 function form(o,pre='',out=[]){for(const [k,v] of Object.entries(o)){if(v===undefined||v===null)continue;const key=pre?pre+'['+k+']':k;if(typeof v==='object')form(v,key,out);else out.push(encodeURIComponent(key)+'='+encodeURIComponent(String(v)))}return out.join('&')}
@@ -156,7 +166,7 @@ const atasFact=f=>f?.link?{filename:'Factura-'+(f.serie||'')+'-'+(f.nr||'')+'.pd
 export const mail={
  bunVenit:(l,suma,f)=>({subiect:'Mulțumim! Codul tău Adevio '+PLANS[l.plan].nume,html:cadru('Mulțumim pentru abonament!',`<p>Bună${l.nume?', '+esc(l.nume.split(' ')[0]):''},</p><p>Plata de <b>${fmtLei(suma)}</b> pentru <b>Adevio ${PLANS[l.plan].nume}</b> (${l.perioada==='y'?'anual':'lunar'}) a fost primită. Abonamentul e activ până pe <b>${fmtData(l.expira)}</b> și se reînnoiește automat.</p><p>Codul tău de utilizare:</p>${cutieCod(l.cod)}${pasiActivare(l.cod)}${linieFactura(f)}<p>Ai inclus <b>${PLANS[l.plan].citiri}</b> de citiri automate pe lună (bonuri, facturi, PDF).</p>`),text:`Mulțumim! Plata de ${fmtLei(suma)} pentru Adevio ${PLANS[l.plan].nume} a fost primită. Codul tău: ${l.cod}. Îl pui în aplicație la Cont → Abonament sau deschizi ${SITE}/app/?cod=${l.cod}. Activ până pe ${fmtData(l.expira)}.${f?.link?' Factura: '+f.link:''}`,atasament:atasFact(f)}),
  reinnoire:(l,suma,f)=>({subiect:'Abonamentul Adevio a fost reînnoit',html:cadru('Abonament reînnoit',`<p>Am primit plata de <b>${fmtLei(suma)}</b> pentru <b>Adevio ${PLANS[l.plan].nume}</b>. Abonamentul e activ până pe <b>${fmtData(l.expira)}</b>.</p><p>Codul tău rămâne același: <b>${esc(l.cod)}</b>.</p>${linieFactura(f)}`),text:`Am primit plata de ${fmtLei(suma)} pentru Adevio ${PLANS[l.plan].nume}. Activ până pe ${fmtData(l.expira)}. Codul rămâne ${l.cod}.${f?.link?' Factura: '+f.link:''}`,atasament:atasFact(f)}),
- extra:(l,suma,f)=>({subiect:'Ai primit 100 de citiri în plus',html:cadru('100 de citiri în plus',`<p>Am primit plata de <b>${fmtLei(suma)}</b>. Pe codul <b>${esc(l.cod)}</b> ai acum <b>${EXTRA.citiri}</b> de citiri automate în plus, valabile luna aceasta.</p>${linieFactura(f)}`),text:`Am primit plata de ${fmtLei(suma)}. Ai 100 de citiri în plus pe codul ${l.cod}, luna aceasta.${f?.link?' Factura: '+f.link:''}`,atasament:atasFact(f)}),
+ extra:(l,suma,f)=>({subiect:'Ai primit 100 de citiri în plus',html:cadru('100 de citiri în plus',`<p>Am primit plata de <b>${fmtLei(suma)}</b>. Pe codul <b>${esc(l.cod)}</b> ai acum <b>${EXTRA.citiri}</b> de citiri automate în plus, valabile 12 luni. Se folosesc după ce termini citirile din pachetul tău.</p>${linieFactura(f)}`),text:`Am primit plata de ${fmtLei(suma)}. Ai 100 de citiri în plus pe codul ${l.cod}, valabile 12 luni.${f?.link?' Factura: '+f.link:''}`,atasament:atasFact(f)}),
  esuat:l=>({subiect:'Plata pentru Adevio nu a trecut',html:cadru('Plata nu a trecut',`<p>Nu am putut încasa reînnoirea abonamentului <b>Adevio ${PLANS[l.plan]?.nume||''}</b>. Banca mai încearcă automat în zilele următoare.</p><p>Ca să nu rămâi fără acces, verifică sau schimbă cardul din aplicație: <b>Cont → Abonament → Cardul și facturile</b>.</p>${btn(SITE+'/app/#setari','Deschide contul')}<p style="font-size:13px;color:#7a7268">Datele tale nu se pierd. Abonamentul rămâne activ până pe ${fmtData(l.expira)}.</p>`),text:`Plata pentru reînnoirea Adevio nu a trecut. Verifică cardul în aplicație: Cont → Abonament. Activ până pe ${fmtData(l.expira)}.`}),
  oprit:l=>({subiect:'Abonamentul Adevio a fost oprit',html:cadru('Ne pare rău că pleci',`<p>Bună${l.nume?', '+esc(l.nume.split(' ')[0]):''},</p><p>Am oprit abonamentul <b>Adevio ${PLANS[l.plan]?.nume||''}</b>, așa cum ai cerut. <b>Nu se mai ia niciun ban de pe card.</b></p><p>Poți folosi toate funcțiile aplicației până pe <b>${fmtData(l.expira)} inclusiv</b>. Începând cu <b>${fmtData(ziDupa(l.expira))}</b> nu mai poți folosi funcțiile aplicației (lucrări noi, devize, citiri automate). Lucrările și documentele făcute rămân pe dispozitivul tău.</p><p><b>Ne ajuți cu o părere?</b> Ce nu a mers, ce ți-a lipsit, ce te-ar face să revii? Răspunde direct la acest e-mail sau scrie în 2 minute aici. Citim tot și îmbunătățim aplicația după părerile voastre.</p>${btn(SITE+'/?feedback=1','Spune-ne ce să îmbunătățim')}<p style="font-size:13px;color:#7a7268">Te-ai răzgândit? Până pe ${fmtData(l.expira)} repornești abonamentul din aplicație: Cont → Abonament → Repornește abonamentul. După această dată te poți reabona oricând de pe adevio.ro.</p>`),text:`Am oprit abonamentul Adevio. Nu se mai ia niciun ban de pe card. Ai acces la toate funcțiile până pe ${fmtData(l.expira)} inclusiv; din ${fmtData(ziDupa(l.expira))} nu mai poți folosi funcțiile aplicației. Datele rămân pe dispozitivul tău. Ne spui ce să îmbunătățim? Răspunde la acest e-mail sau intră pe ${SITE}/?feedback=1`}),
  repornit:l=>({subiect:'Abonamentul Adevio continuă',html:cadru('Ne bucurăm că rămâi!',`<p>Abonamentul <b>Adevio ${PLANS[l.plan]?.nume||''}</b> a fost repornit și se reînnoiește normal pe <b>${fmtData(l.expira)}</b>. Codul tău rămâne <b>${esc(l.cod)}</b>.</p>`),text:`Abonamentul Adevio a fost repornit și se reînnoiește pe ${fmtData(l.expira)}.`}),
@@ -188,7 +198,8 @@ async function onCheckoutGata(env,ses){
  }
  if(ses.mode==='payment'&&md.tip==='citiri'&&ses.payment_status==='paid'){
   const l=await getLic(env,cod);if(!l)return;
-  const k='extra:'+cod+':'+luna();await env.LIC.put(k,String(+(await env.LIC.get(k)||0)+EXTRA.citiri),{expirationTtl:70*86400});
+  if(await env.LIC.get('plcit:'+ses.id))return;await env.LIC.put('plcit:'+ses.id,'1',{expirationTtl:90*86400});
+  await adaugaCitiri(env,cod,EXTRA.citiri);
   const suma=(ses.amount_total||0)/100;let f=null;
   try{f=await factura(env,{...l,client:l.client||client},{suma,denumire:'Pachet '+EXTRA.citiri+' citiri automate Adevio',um:'buc',cheie:ses.id})}catch(e){console.log('factura extra',String(e))}
   l.plati=[...(l.plati||[]),{data:nowIso(),suma,tip:'citiri',factura:f,ref:ses.id}].slice(-60);await putLic(env,l);
@@ -246,9 +257,9 @@ export async function checkout(req,env){
  const tip=b.tip==='citiri'?'citiri':'abonament';
  const ret=SITE+'/multumim.html?s={CHECKOUT_SESSION_ID}';
  if(tip==='citiri'){
-  const a=await auth(env,b.code);if(!a.ok||!a.lic||a.plan==='proba'||a.plan==='gratuit')return J({error:'cod'},401);
+  const a=await auth(env,b.code);if(!a.ok||!a.lic)return J({error:'cod'},401);
   const p={mode:'payment',locale:'ro',success_url:ret,cancel_url:SITE+'/app/#setari',customer:a.lic.customer||undefined,customer_email:a.lic.customer?undefined:(a.lic.email||undefined),
-   line_items:{0:{quantity:1,price_data:{currency:'ron',unit_amount:Math.round(cuTva(env,EXTRA.pret)*100),product_data:{name:EXTRA.citiri+' citiri automate în plus (luna curentă)'}}}},
+   line_items:{0:{quantity:1,price_data:{currency:'ron',unit_amount:Math.round(cuTva(env,EXTRA.pret)*100),product_data:{name:EXTRA.citiri+' citiri automate în plus (valabile 12 luni)'}}}},
    metadata:{cod:a.lic.cod,tip:'citiri'},payment_intent_data:{metadata:{cod:a.lic.cod,tip:'citiri'}}};
   const s=await stripe(env,'POST','checkout/sessions',p);return J({url:s.url});
  }
