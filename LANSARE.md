@@ -63,6 +63,12 @@ Pași:
 - [ ] Scoate din `worker.js` drumul vechi pentru AI (`prompt` trimis de aplicație), păstrat doar pentru telefoanele care încă au versiunea veche în cache.
 - [ ] Șterge din KV copiile vechi `sync:<cod>` (au termen de 30 de zile și dispar singure).
 
+## În așteptare: le pornesc când spui „start”
+
+- [ ] **Audit Hallmark pe adevio.ro** (doar raport, fără modificări). Skill-ul se instalează din nou la începutul sesiunii: `npx skills add nutlope/hallmark -g`, apoi `/hallmark audit public/index.html` (și celelalte pagini). Un eventual `redesign` doar pe o pagină de test, nu direct pe site.
+- [ ] **Test complet al aplicației după schimbarea stocării (v6.65)**: deviz → factură → PDF → încasare; backup descărcat și restaurat pe alt dispozitiv; ștergerea unei firme când ai mai multe; resetarea cu PIN.
+- [ ] **Cheia Oblio criptată** (`OBLIO_ENC_KEY`): memento programat pentru 16 decembrie 2026; detalii la punctul 5.
+
 ## Făcut deja
 
 - [x] Stocarea în aplicație: IndexedDB, cu mesaj clar dacă nu mai e loc (v6.65).
