@@ -72,3 +72,5 @@ Pași:
 - [x] Facturi: numărul se ia doar cu sincronizarea confirmată; fără internet apare mesaj și factura nu se emite (fără numere duble pe două dispozitive).
 - [x] Fonturi și biblioteci găzduite pe adevio.ro (fără Google Fonts / CDN).
 - [x] Texte: „cod gratuit pe e-mail” în loc de „cont gratuit”.
+- [x] Calculatoarele verificate (14 decembrie 2026): curenții admisibili IEC 60364-5-52 (tabelele B.52.2 și B.52.4), căderea de tensiune, scara (Blondel), acoperișul, rețetele de beton (fișa Romcim), caloriferele (catalog Purmo, EN 442), debitarea (600 de cazuri aleatoare fără suprapuneri). Corectate: 3% cădere la iluminat, aluminiu doar de la 16 mm², 1,5 mm² doar cu 10 A, gradele IP pentru baie, nota pentru încălzirea în pardoseală.
+- [ ] Cu un electrician autorizat ANRE: confirmarea pragurilor din calculatorul electric față de normativul I7 (textul normativului nu e public, așa că am comparat cu IEC 60364-5-52).
