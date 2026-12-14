@@ -67,13 +67,11 @@ Pași:
 
 ## În așteptare: le pornesc când spui „start”
 
-- [ ] **Audit Hallmark pe adevio.ro** (doar raport, fără modificări). Skill-ul se instalează din nou la începutul sesiunii: `npx skills add nutlope/hallmark -g`, apoi `/hallmark audit public/index.html` (și celelalte pagini). Un eventual `redesign` doar pe o pagină de test, nu direct pe site.
-- [ ] **Raport Taste Skill pe adevio.ro** (doar raport, fără modificări), ca să compari cu Hallmark. Se instalează din nou la începutul sesiunii: `npx skills add Leonxlnx/taste-skill -g`. Nu se folosește pe site până la start: se poate porni singur la „restyle / polish / review”. Orice schimbare propusă, doar pe o pagină de test.
-- [ ] **Critică Impeccable pe adevio.ro** (doar raport, fără modificări), a treia părere lângă Hallmark și Taste Skill. Se instalează din nou la începutul sesiunii: `npx impeccable install --global --providers=claude --no-hooks -y` (mediul `adevio-site` are voie la impeccable.style), apoi `/impeccable critique public/index.html`. Verificarea automată la fiecare editare (hook-ul) n-am pornit-o; o pornim la start, dacă vrei.
-- [ ] **Notă Jury pe adevio.ro** (doar notare și listă de corecturi, fără modificări): notează site-ul live ca un juriu Awwwards (design, utilizare, conținut, viteză, accesibilitate, SEO). Se instalează din nou: `npx skills add juliobsz/skills -g`, apoi `/jury https://adevio.ro`.
+Nimic în așteptare acum.
 
 ## Făcut deja
 
+- [x] Rapoarte de design Hallmark, Taste Skill, Impeccable și Jury (14 dec. 2026): `rapoarte/design-2026-12-14.md`. Nimic schimbat pe site; corecturile propuse se fac doar la cerere, întâi pe o pagină de test.
 - [x] Stocarea în aplicație: IndexedDB, cu mesaj clar dacă nu mai e loc (v6.65).
 - [x] Sincronizare fără pierderi la salvări simultane (Durable Object).
 - [x] Limitele de citiri AI respectate și la cereri simultane; textul pentru AI îl alege serverul.
