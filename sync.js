@@ -18,11 +18,14 @@ async function cine(env,b){
  return{a,cod};
 }
 const cheie=c=>'sync:'+c;
+// cu legătura SYNC (Durable Object, vezi cont-do.js) datele unui cont se scriu pe rând, fără să se suprascrie; fără ea rămâne vechiul mod, direct în KV
+const obiect=(env,c)=>env.SYNC.get(env.SYNC.idFromName(c));
 async function citeste(env,c){const t=await env.LIC.get(cheie(c));return t?JSON.parse(t):{t:0,recs:{},dels:{}}}
 
 export async function sync(req,env){
  let b={};try{b=await req.json()}catch(e){return J({error:'json'},400)}
  const w=await cine(env,b);if(w.err)return w.err;
+ if(env.SYNC){const r=await obiect(env,w.cod).sync(w.cod,{recs:b.recs,del:b.del,since:b.since});const st=r._status||200;delete r._status;return J(r,st)}
  const now=Date.now(),raw=await env.LIC.get(cheie(w.cod)),D=raw?JSON.parse(raw):{t:0,recs:{},dels:{}};let schimbat=false;
  for(const r of Array.isArray(b.recs)?b.recs:[]){if(!r||!r.id||typeof r.id!=='string')continue;const cur=D.recs[r.id],t=+r._t||0;
   const dl=D.dels[r.id];if(dl&&dl.t>=t)continue;
@@ -44,17 +47,22 @@ export async function sync(req,env){
 export async function sterge(req,env){
  let b={};try{b=await req.json()}catch(e){}
  const w=await cine(env,b);if(w.err)return w.err;
+ if(env.SYNC)return J(await obiect(env,w.cod).sterge(w.cod));
  await env.LIC.delete(cheie(w.cod));await env.LIC.delete('snapd:'+w.cod);
  const l=await env.LIC.list({prefix:'snap:'+w.cod+':'});for(const k of l.keys)await env.LIC.delete(k.name);
  return J({ok:true});
 }
 
 // pentru pagina de administrare
-export async function info(env,cod){const l=await env.LIC.list({prefix:'sync:'+cod});let m=0,n=0,u=0;for(const k of l.keys){const t=await env.LIC.get(k.name);if(!t)continue;const D=JSON.parse(t);m+=t.length;n+=Object.keys(D.recs).length;u=Math.max(u,D.t||0)}return l.keys.length?{marime:m,inregistrari:n,ultima:u,firme:l.keys.length}:null}
+export async function info(env,cod){
+ if(env.SYNC){const l=await env.LIC.list({prefix:'synci:'+cod});let m=0,n=0,u=0,f=0;for(const k of l.keys){const o=JSON.parse(await env.LIC.get(k.name)||'null');if(!o)continue;f++;m+=o.marime||0;n+=o.inregistrari||0;u=Math.max(u,o.ultima||0)}if(f)return{marime:m,inregistrari:n,ultima:u,firme:f}}
+ const l=await env.LIC.list({prefix:'sync:'+cod});let m=0,n=0,u=0;for(const k of l.keys){const t=await env.LIC.get(k.name);if(!t)continue;const D=JSON.parse(t);m+=t.length;n+=Object.keys(D.recs).length;u=Math.max(u,D.t||0)}return l.keys.length?{marime:m,inregistrari:n,ultima:u,firme:l.keys.length}:null}
 export async function info0(env,cod){const t=await env.LIC.get(cheie(cod));if(!t)return null;const D=JSON.parse(t);return{marime:t.length,inregistrari:Object.keys(D.recs).length,ultima:D.t}}
 export async function copii(env,cod){const l=await env.LIC.list({prefix:'snap:'+cod+':'});return l.keys.map(k=>k.name.split(':').pop()).filter(z=>/^\d{4}-/.test(z)).sort().reverse()}
 export async function copie(env,cod,z){return await env.LIC.get('snap:'+cod+':'+z)}
-export async function restaureaza(env,cod,z){const t=await env.LIC.get('snap:'+cod+':'+z);if(!t)return false;const D=JSON.parse(t),now=Date.now();
+export async function restaureaza(env,cod,z,pastreaza=false){if(env.SYNC)return (await obiect(env,cod).restaureaza(cod,z,pastreaza)).ok;
+ if(pastreaza){const cur=await env.LIC.get(cheie(cod));if(cur)await env.LIC.put('snap:'+cod+':inainte',cur,{expirationTtl:8*86400})}
+const t=await env.LIC.get('snap:'+cod+':'+z);if(!t)return false;const D=JSON.parse(t),now=Date.now();
  // ce era atunci revine ca modificare nouă, ca dispozitivele să o primească
  for(const r of Object.values(D.recs)){r._s=now;r._t=Math.max(+r._t||0,now)}
  const cur=await citeste(env,cod);for(const id of Object.keys(cur.recs))if(!D.recs[id])D.dels[id]={t:now,s:now};
@@ -71,8 +79,7 @@ export async function cont(req,env){
   case'copii':return J({ok:true,copii:await copii(env,w.cod)});
   case'restaureaza':{const z=String(b.zi||'');if(!/^\d{4}-\d{2}-\d{2}$/.test(z))return J({ok:false},400);
    // înainte de readucere păstrăm starea de acum, ca să se poată reveni
-   const cur=await env.LIC.get(cheie(w.cod));if(cur)await env.LIC.put('snap:'+w.cod+':inainte',cur,{expirationTtl:8*86400});
-   return J({ok:await restaureaza(env,w.cod,z)})}
+   return J({ok:await restaureaza(env,w.cod,z,true)})}
   case'anuleaza':{const ok=await restaureaza(env,w.cod,'inainte');return J({ok})}
  }
  return J({error:'actiune'},400);
