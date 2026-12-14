@@ -487,6 +487,9 @@ body:has(.sat-home) #nav svg{stroke-linecap:round;stroke-linejoin:round;stroke-w
 .pvlock{position:relative}.pvlock:after{content:attr(data-wm);position:absolute;left:50%;top:180px;transform:translateX(-50%) rotate(-18deg);font:700 30px Inter,system-ui,sans-serif;color:#b42318;opacity:.22;white-space:nowrap;pointer-events:none;z-index:2}
 @media print{body:has(.pvlock)>*{display:none!important}body:has(.pvlock):before{content:'Tipărirea e disponibilă în pachetul care conține această funcție.';display:block;font:16px Arial,sans-serif;padding:20mm}}
 .cmpcit{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.cmpcit .btn[disabled]{opacity:.55;cursor:not-allowed}
+.ctbcard label:has(>[data-f$=".ci"]),.ctbcard:not(.cnpon) label:has(>[data-f$=".cnp"]){display:none}
+.ctpick{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin-bottom:6px;text-align:left;height:auto;padding:8px 12px;white-space:normal}.ctpick span{font-size:12.5px;color:var(--mute);font-weight:400}
+.ctobj{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));align-items:end}.ctlin{display:grid;gap:4px}.ctli{display:flex;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 10px}.ctli select{width:auto;flex:none}
 .mci td{background:color-mix(in srgb,var(--line) 35%,transparent)}.mcok td{background:color-mix(in srgb,var(--ok) 13%,transparent)}.mcok td b{color:var(--ok)}.mcko td{background:color-mix(in srgb,var(--bad) 12%,transparent)}.mcko td b{color:var(--bad)}
 .elap{display:grid;gap:4px;margin-top:10px}.elapr{display:grid;grid-template-columns:34px minmax(0,1fr) 78px 18px;align-items:center;gap:8px;padding:4px 6px;border:1px solid var(--line);border-radius:10px}.elapr.on{border-color:#F5B700;background:rgba(245,183,0,.10)}.elapr span{font-size:14px;line-height:1.25}.elapr small{display:block;font-size:11.5px;color:var(--mut,#6b7280)}.elapr input{min-height:36px;text-align:right}.elapr em{font-style:normal;font-size:12px;color:var(--mut,#6b7280)}.elapc{width:30px;height:30px;border-radius:8px;border:2px solid #C9CDD3;background:transparent;color:#16181C;font-weight:800;cursor:pointer}.elapr.on .elapc{background:#F5B700;border-color:#F5B700}
 .schg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-bottom:12px}.schb{min-height:44px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;padding:6px 10px;text-align:left}.schb.on{background:#F5B700;border-color:#F5B700;color:#16181C}.schsvg{width:100%;max-width:640px;height:auto;display:block;margin:6px auto 10px;background:#fff;border:1px solid var(--line);border-radius:12px}.schsvg text{font:600 11px Inter,system-ui,sans-serif;fill:#16181C}.schleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;margin:0 0 10px}.schleg i{display:inline-block;width:22px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}.ghid{display:grid;gap:10px}.ghid .card{margin:0}.ghid h3{margin:0 0 4px;font-size:16px}.ghid p{margin:4px 0}.ghid ul{margin:4px 0 0;padding-left:18px}
@@ -1662,11 +1665,11 @@ function vSetari(){if(!SD)SD=clone(S.set);const s=SD;const tp=thmPref();return `
  <div class="row"><button class="btn" data-a="backup">Descarcă backup</button><label class="btn" for="f-rest" style="display:inline-flex;align-items:center">Încarcă backup<input id="f-rest" type="file" accept=".json" style="display:none"></label><button class="btn" data-a="xls-all">Export Excel</button><button class="btn" data-a="demo">Date de exemplu</button><button class="btn" data-a="ex-clr">Șterge exemplele</button><button class="btn danger" data-a="wipe">Șterge tot</button></div></div></div>${savebar('save-set','Salvează setările')}`}
 
 /* ---------- documente tipăribile ---------- */
-const DOCCSS=`body{font:12px/1.35 Arial,sans-serif;color:#000;margin:20px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #000;padding:3px 5px;vertical-align:top}th{background:#eee;font-weight:bold;text-align:center}.n{text-align:right;white-space:nowrap}.c{text-align:center}.nb td{border:0}.pg{page-break-after:always}h1{font-size:16px;text-align:center;margin:6px 0;letter-spacing:.1em}.box{width:38%}@page{size:A4;margin:15mm 15mm 15mm 20mm}@media print{body{margin:0}}tr,.nb{page-break-inside:avoid}h1{page-break-after:avoid}`;
+const DOCCSS=`body{font:12px/1.35 Arial,sans-serif;color:#000;margin:20px;hyphens:manual;-webkit-hyphens:manual;word-break:normal;overflow-wrap:break-word}.nw{white-space:nowrap}table{border-collapse:collapse;width:100%}td,th{border:1px solid #000;padding:3px 5px;vertical-align:top}th{background:#eee;font-weight:bold;text-align:center}.n{text-align:right;white-space:nowrap}.c{text-align:center}.nb td{border:0}.pg{page-break-after:always}h1{font-size:16px;text-align:center;margin:6px 0;letter-spacing:.1em}.box{width:38%}@page{size:A4;margin:15mm 15mm 15mm 20mm}@media print{body{margin:0}}tr,.nb{page-break-inside:avoid}h1{page-break-after:avoid}`;
 const logoOn=t=>!!S.set.logo&&planOk('logo')&&!/^(Borderou|Debit|Calcul)/i.test(String(t||''));
 const advfOn=()=>{const p=typeof planEf==='function'?planEf():'liber';return p==='liber'||p==='fara'||p==='gratuit'};
 const logoHtml=()=>`<div class="doclogo"><img src="${S.set.logo}" alt=""></div>`;
-const ADVF='<div class="adevf" style="margin-top:22px;padding-top:6px;border-top:0.5px solid #e2e2e2;text-align:center;font-size:7.5pt;line-height:1.3;color:#9a9a9a;font-family:Arial,Helvetica,sans-serif">Document creat cu Adevio · adevio.ro</div>';
+const ADVF='<div class="adevf" style="margin-top:14px;padding-top:6px;border-top:0.5px solid #e2e2e2;text-align:center;font-size:7.5pt;line-height:1.3;color:#9a9a9a;font-family:Arial,Helvetica,sans-serif">Document creat cu Adevio · adevio.ro</div>';
 const shell=(t,b)=>`<!DOCTYPE html><html lang="ro"><head><meta charset="utf-8"><title>${esc(t)}</title><style>${DOCCSS}.doclogo{margin:0 0 8px}.doclogo img{max-height:60px;max-width:200px;object-fit:contain;display:block}</style></head><body>${logoOn(t)?logoHtml():''}${b}${advfOn()?ADVF:''}</body></html>`;
 function furnBox(){const s=S.set;return `Furnizor: <b>${esc(s.nume)}</b><br>Nr. Reg. Com: ${esc(s.regcom)}<br>CIF: ${esc(s.cif)}<br>Sediul: ${esc([s.sediu,s.localitate].filter(x=>String(x||'').trim()).join(', '))}<br>Județul: ${esc(s.judet)}<br>Contul: ${esc(s.iban)}<br>Banca: ${esc(s.banca)}`}
 function cliForm(c,p,act,nameList){c=c||{};const v=k=>esc(c[k]||'');const pj=c.tip==='pj';
@@ -2042,56 +2045,250 @@ function vLista(k){const F=LF[k],D=k==='ldev',FC=k==='facturi';
  <div class="card" id="lres">${lfRes(k)}</div><div class="totop-sp" aria-hidden="true"></div>`}
 
 /* ---------- CONTRACTE ---------- */
+const CTSIMPLU=`CONTRACT DE PRESTĂRI SERVICII
+
+Nr. [[Număr contract]] din [[Data contractului]]
+
+1. PĂRȚILE
+
+1.1. [[Firma mea]], cu sediul în [[Sediul firmei mele]], înregistrată la Registrul Comerțului sub nr. [[Nr. Reg. Com. firma mea]], CUI [[CUI firma mea]], cont IBAN [[IBAN firma mea]], deschis la [[Banca firmei mele]], telefon [[Telefon firma mea]], e-mail [[E-mail firma mea]], reprezentată prin [[Reprezentant firma mea]], în calitate de PRESTATOR, și
+1.2. [[Nume client]], cu domiciliul / sediul în [[Adresa client]][[Identificare client]], telefon [[Telefon client]], e-mail [[E-mail client]][[Reprezentare client]], în calitate de BENEFICIAR,
+
+2. OBIECTUL CONTRACTULUI
+
+2.1. Prestatorul execută pentru Beneficiar lucrarea [[Lucrarea]], la adresa [[Adresa lucrării]], conform ofertei / devizului acceptat de Beneficiar, care face parte din prezentul contract.
+[[Obiectul contractului]]
+
+3. PREȚUL ȘI PLATA
+
+3.1. Valoarea totală a lucrării este de [[Valoare totală]] lei, TVA inclus (dacă este cazul). La semnare, Beneficiarul plătește un avans de [[Avans]] lei, iar restul la recepția lucrării, în cel mult [[Termen de plată (zile)]] zile de la emiterea facturii, în numerar sau prin transfer bancar.
+
+4. TERMENE, OBLIGAȚII ȘI GARANȚIE
+
+4.1. Lucrarea începe la [[Data începerii]] și se termină în [[Termen de execuție]], termen care se prelungește dacă lucrarea nu se poate face din cauze care nu țin de Prestator.
+4.2. Prestatorul execută lucrarea după normele tehnice în vigoare și o predă pe bază de proces-verbal de recepție. Beneficiarul asigură accesul, utilitățile și plata la termen.
+4.3. Garanția pentru lucrare este de [[Garanție (luni)]] luni de la recepție; pentru echipamente se aplică și garanția producătorului.
+
+5. PROTECȚIA DATELOR PERSONALE
+
+5.1. Prestatorul folosește datele Beneficiarului (nume, adresă, telefon, e-mail, adresa lucrării) doar pentru acest contract, pentru facturare și pentru obligațiile legale (contabilitate, ANAF și e-Factura), potrivit GDPR, art. 6 alin. (1) lit. b) și c). Datele se transmit doar contabilului, ANAF, băncii și furnizorilor programelor de facturare, se păstrează cât cere legea (în prezent, în general 5 ani) și apoi se șterg.
+5.2. Beneficiarul poate cere accesul, rectificarea sau ștergerea datelor la [[E-mail firma mea]] și se poate plânge la ANSPDCP (www.dataprotection.ro). Detaliile sunt în Nota de informare.
+
+6. DISPOZIȚII FINALE
+
+6.1. Modificările se fac prin act adițional. Neînțelegerile se rezolvă amiabil sau de instanțele competente.
+6.2. Contractul s-a încheiat la data de [[Data contractului]], în două exemplare, câte unul pentru fiecare parte.
+[[Acorduri opționale]]`;
+const CTTRANSE=`CONTRACT DE PRESTĂRI SERVICII CU PLATA ÎN TRANȘE
+
+Nr. [[Număr contract]] din [[Data contractului]]
+
+CAP. I. PĂRȚILE CONTRACTANTE
+
+1.1. [[Firma mea]], cu sediul în [[Sediul firmei mele]], înregistrată la Registrul Comerțului sub nr. [[Nr. Reg. Com. firma mea]], CUI [[CUI firma mea]], cont IBAN [[IBAN firma mea]], deschis la [[Banca firmei mele]], telefon [[Telefon firma mea]], e-mail [[E-mail firma mea]], reprezentată prin [[Reprezentant firma mea]], în calitate de PRESTATOR,
+
+și
+
+1.2. [[Nume client]], cu domiciliul / sediul în [[Adresa client]][[Identificare client]], telefon [[Telefon client]], e-mail [[E-mail client]][[Reprezentare client]], în calitate de BENEFICIAR,
+
+au convenit încheierea prezentului contract, în următoarele condiții:
+
+CAP. II. OBIECTUL CONTRACTULUI
+
+2.1. Prestatorul execută pentru Beneficiar lucrarea [[Lucrarea]], la adresa [[Adresa lucrării]], conform ofertei / devizului acceptat de Beneficiar, care face parte integrantă din prezentul contract.
+[[Obiectul contractului]]
+
+CAP. III. PREȚUL ȘI TRANȘELE DE PLATĂ
+
+3.1. Valoarea totală a lucrării este de [[Valoare totală]] lei, TVA inclus (dacă este cazul).
+3.2. Prețul se plătește în tranșe, după cum urmează:
+[[Tabel tranșe]]
+3.3. Pentru fiecare tranșă, Prestatorul emite factură. Plata se face în numerar sau prin transfer bancar, în cel mult [[Termen de plată (zile)]] zile de la emiterea facturii.
+3.4. Dacă o tranșă nu se plătește la termen, Prestatorul poate opri lucrările până la plată, după ce îl anunță în scris pe Beneficiar; termenul de execuție se prelungește corespunzător.
+
+CAP. IV. DURATA CONTRACTULUI
+
+4.1. Lucrarea începe la data de [[Data începerii]] și se finalizează în termen de [[Termen de execuție]].
+4.2. Termenul se prelungește cu perioadele în care lucrarea nu poate fi executată din cauze care nu țin de Prestator (lipsa accesului, modificări cerute de Beneficiar, condiții meteo, forță majoră).
+
+CAP. V. OBLIGAȚIILE PĂRȚILOR
+
+5.1. Prestatorul execută lucrarea la timp, de calitate, cu respectarea normelor tehnice în vigoare, și o predă pe bază de proces-verbal de recepție.
+5.2. Beneficiarul asigură accesul la locul lucrării și utilitățile necesare (energie electrică, apă) și plătește tranșele la termenele stabilite.
+
+CAP. VI. GARANȚIA
+
+6.1. Prestatorul acordă pentru lucrarea executată o garanție de [[Garanție (luni)]] luni de la data recepției. Pentru echipamente se aplică și garanția producătorului.
+
+CAP. VII. PROTECȚIA DATELOR PERSONALE
+
+7.1. Prestatorul prelucrează datele personale ale Beneficiarului și ale persoanelor lui de contact (nume, adresă, telefon, e-mail, adresa lucrării și, pentru firme, datele de identificare ale firmei și ale reprezentantului), ca operator, potrivit Regulamentului (UE) 2016/679 (GDPR).
+7.2. Datele se folosesc pentru încheierea și executarea contractului (art. 6 alin. (1) lit. b) GDPR), pentru facturare, contabilitate și raportările către ANAF, inclusiv e-Factura (art. 6 alin. (1) lit. c) GDPR) și, la nevoie, pentru apărarea drepturilor părților (art. 6 alin. (1) lit. f) GDPR). Pentru acestea nu este nevoie de acordul Beneficiarului.
+7.3. Datele se transmit doar celor care au nevoie de ele pentru aceste scopuri: contabilului, ANAF (prin sistemul e-Factura), băncii, furnizorilor programelor de facturare și de păstrare a datelor și, la nevoie, instanțelor și autorităților, potrivit legii. Datele nu se vând și nu se folosesc pentru reclamă fără acord.
+7.4. Documentele contabile se păstrează cât cere legea (în prezent, în general 5 ani de la sfârșitul anului financiar), iar celelalte date cel mult până la sfârșitul garanției și al termenului de prescripție; apoi se șterg.
+7.5. Beneficiarul are dreptul de acces, rectificare, ștergere, restricționare, portabilitate și opoziție, în condițiile legii, printr-o cerere la [[E-mail firma mea]] sau la sediul Prestatorului, precum și dreptul de a se plânge la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP, www.dataprotection.ro). Detaliile sunt în Nota de informare, primită odată cu contractul.
+7.6. Acordurile opționale de la sfârșitul contractului se dau doar dacă Beneficiarul vrea, nu influențează contractul și se pot retrage oricând.
+
+CAP. VIII. DISPOZIȚII FINALE
+
+8.1. Forța majoră, constatată în condițiile legii, exonerează de răspundere partea care o invocă, pe durata acesteia.
+8.2. Neînțelegerile se rezolvă pe cale amiabilă. În caz contrar, sunt de competența instanțelor judecătorești competente.
+8.3. Orice modificare a contractului se face prin act adițional semnat de ambele părți.
+8.4. Prezentul contract s-a încheiat astăzi, [[Data contractului]], în două exemplare, câte unul pentru fiecare parte.
+[[Acorduri opționale]]`;
 const CTDEF=`CONTRACT DE PRESTĂRI SERVICII
 
 Nr. [[Număr contract]] din [[Data contractului]]
 
 CAP. I. PĂRȚILE CONTRACTANTE
 
-1.1. [[Firma mea]], cu sediul în [[Sediul firmei mele]], înregistrată la Registrul Comerțului sub nr. [[Nr. Reg. Com. firma mea]], CUI [[CUI firma mea]], cont IBAN [[IBAN firma mea]], deschis la [[Banca firmei mele]], telefon [[Telefon firma mea]], reprezentată prin [[Reprezentant firma mea]], în calitate de PRESTATOR,
+1.1. [[Firma mea]], cu sediul în [[Sediul firmei mele]], înregistrată la Registrul Comerțului sub nr. [[Nr. Reg. Com. firma mea]], CUI [[CUI firma mea]], cont IBAN [[IBAN firma mea]], deschis la [[Banca firmei mele]], telefon [[Telefon firma mea]], e-mail [[E-mail firma mea]], reprezentată prin [[Reprezentant firma mea]], în calitate de PRESTATOR,
 
 și
 
-1.2. [[Nume client]], cu domiciliul / sediul în [[Adresa client]], CUI / CNP [[CUI/CNP client]], telefon [[Telefon client]], e-mail [[E-mail client]][[Reprezentare client]], în calitate de BENEFICIAR,
+1.2. [[Nume client]], cu domiciliul / sediul în [[Adresa client]][[Identificare client]], telefon [[Telefon client]], e-mail [[E-mail client]][[Reprezentare client]], în calitate de BENEFICIAR,
 
 au convenit încheierea prezentului contract, în următoarele condiții:
 
 CAP. II. OBIECTUL CONTRACTULUI
 
-2.1. Prestatorul execută pentru Beneficiar lucrarea: [[Lucrarea]], la adresa [[Adresa lucrării]], conform ofertei / devizului acceptat de Beneficiar, care face parte integrantă din prezentul contract.
+2.1. Prestatorul execută pentru Beneficiar lucrarea [[Lucrarea]], la adresa [[Adresa lucrării]], conform ofertei / devizului acceptat de Beneficiar, care face parte integrantă din prezentul contract.
+[[Obiectul contractului]]
 
 CAP. III. PREȚUL ȘI MODALITATEA DE PLATĂ
 
 3.1. Valoarea totală a lucrării este de [[Valoare totală]] lei, TVA inclus (dacă este cazul).
-3.2. La semnarea contractului, Beneficiarul achită un avans de [[Avans]] lei. Restul sumei se achită la finalizarea și recepția lucrării, în termen de [[Termen de plată (zile)]] zile de la emiterea facturii.
-3.3. Plata se face în numerar sau prin transfer bancar în contul Prestatorului.
+3.2. La semnarea contractului, Beneficiarul achită un avans de [[Avans]] lei. Restul sumei se achită la recepția lucrării, în termen de [[Termen de plată (zile)]] zile de la emiterea facturii, în numerar sau prin transfer bancar în contul Prestatorului.
+3.3. Prețul nu se modifică fără acordul ambelor părți. Lucrările suplimentare se plătesc separat, potrivit Cap. VII.
 
 CAP. IV. DURATA CONTRACTULUI
 
 4.1. Lucrarea începe la data de [[Data începerii]] și se finalizează în termen de [[Termen de execuție]].
-4.2. Termenul se prelungește corespunzător cu perioadele în care lucrarea nu poate fi executată din cauze care nu țin de Prestator (lipsa accesului, modificări cerute de Beneficiar, condiții meteo, forță majoră).
+4.2. Termenul se prelungește cu perioadele în care lucrarea nu poate fi executată din cauze care nu țin de Prestator (lipsa accesului, lipsa materialelor puse la dispoziție de Beneficiar, modificări cerute de Beneficiar, condiții meteo, forță majoră).
+
+CAP. V. MATERIALE ȘI ECHIPAMENTE
+
+5.1. Cine furnizează echipamentele și materialele este arătat la Cap. II.
+5.2. Materialele și echipamentele aduse de Prestator sunt noi, potrivite lucrării și însoțite, unde e cazul, de certificatul de garanție și de documentele de calitate.
+5.3. Pentru materialele și echipamentele puse la dispoziție de Beneficiar, Prestatorul răspunde doar de montaj. Dacă acestea nu sunt potrivite lucrării, Prestatorul îl anunță în scris pe Beneficiar înainte de montaj.
+
+CAP. VI. OBLIGAȚIILE PĂRȚILOR
+
+6.1. Prestatorul se obligă: să execute lucrarea la timp și de calitate, cu respectarea normelor tehnice și de securitate în vigoare; să păstreze ordinea pe șantier și să predea locul curat; să anunțe Beneficiarul despre orice problemă care afectează lucrarea; să predea lucrarea pe bază de proces-verbal de recepție, cu documentele echipamentelor.
+6.2. Beneficiarul se obligă: să asigure accesul la locul lucrării și utilitățile necesare (energie electrică, apă); să pună la timp la dispoziție materialele pe care le furnizează; să participe la recepție; să plătească prețul la termenele stabilite.
+
+CAP. VII. LUCRĂRI SUPLIMENTARE
+
+7.1. Lucrările care nu sunt în oferta / devizul acceptat se fac doar după ce Beneficiarul le aprobă în scris (inclusiv prin e-mail sau mesaj), pe baza unui deviz separat.
+7.2. Lucrările suplimentare aprobate se trec într-un act adițional, care stabilește valoarea și, dacă e cazul, noul termen.
+
+CAP. VIII. RECEPȚIA LUCRĂRII
+
+8.1. Prestatorul anunță Beneficiarul când lucrarea este gata. Recepția se face în cel mult [[Termen recepție (zile)]] zile de la anunț și se consemnează într-un proces-verbal semnat de ambele părți.
+8.2. Defectele constatate la recepție se trec în procesul-verbal și se remediază de Prestator, pe cheltuiala lui, în termenul stabilit acolo.
+8.3. Dacă Beneficiarul începe să folosească lucrarea fără să semneze procesul-verbal, lucrarea se consideră recepționată la data începerii folosirii.
+
+CAP. IX. GARANȚIA
+
+9.1. Prestatorul acordă pentru lucrarea executată o garanție de [[Garanție (luni)]] luni de la data recepției și remediază gratuit defectele care țin de execuție. Pentru echipamente se aplică și garanția producătorului.
+9.2. Garanția nu acoperă defectele produse de folosirea greșită, de intervenția altor persoane sau de lipsa întreținerii recomandate de producător.
+
+CAP. X. PENALITĂȚI
+
+10.1. Pentru întârzierea lucrării din vina Prestatorului, acesta datorează penalități de [[Penalități (% pe zi)]]% pe zi din valoarea lucrărilor rămase de executat.
+10.2. Pentru întârzierea plății, Beneficiarul datorează penalități de [[Penalități (% pe zi)]]% pe zi din suma neplătită la termen.
+10.3. Penalitățile nu pot depăși suma la care se calculează.
+
+CAP. XI. ÎNCETAREA CONTRACTULUI
+
+11.1. Contractul încetează prin executarea lui, prin acordul scris al părților sau prin reziliere.
+11.2. Dacă o parte nu își îndeplinește obligațiile, cealaltă parte o anunță în scris; dacă situația nu se rezolvă în 15 zile de la anunț, contractul poate fi reziliat.
+11.3. La încetarea înainte de termen, Beneficiarul plătește lucrările executate până atunci și materialele comandate pentru lucrare, iar Prestatorul restituie partea din avans care nu acoperă aceste sume.
+
+CAP. XII. FORȚA MAJORĂ
+
+12.1. Forța majoră, constatată în condițiile legii, exonerează de răspundere partea care o invocă, dacă o anunță celeilalte părți în cel mult 5 zile de la apariție.
+
+CAP. XIII. PROTECȚIA DATELOR PERSONALE
+
+13.1. Prestatorul prelucrează datele personale ale Beneficiarului și ale persoanelor lui de contact (nume, adresă, telefon, e-mail, adresa lucrării și, pentru firme, datele de identificare ale firmei și ale reprezentantului), ca operator, potrivit Regulamentului (UE) 2016/679 (GDPR).
+13.2. Datele se folosesc pentru încheierea și executarea contractului (art. 6 alin. (1) lit. b) GDPR), pentru facturare, contabilitate și raportările către ANAF, inclusiv e-Factura (art. 6 alin. (1) lit. c) GDPR) și, la nevoie, pentru apărarea drepturilor părților (art. 6 alin. (1) lit. f) GDPR). Pentru acestea nu este nevoie de acordul Beneficiarului.
+13.3. Datele se transmit doar celor care au nevoie de ele pentru aceste scopuri: contabilului, ANAF (prin sistemul e-Factura), băncii, furnizorilor programelor de facturare și de păstrare a datelor și, la nevoie, instanțelor și autorităților, potrivit legii. Datele nu se vând și nu se folosesc pentru reclamă fără acord.
+13.4. Documentele contabile se păstrează cât cere legea (în prezent, în general 5 ani de la sfârșitul anului financiar), iar celelalte date cel mult până la sfârșitul garanției și al termenului de prescripție; apoi se șterg.
+13.5. Beneficiarul are dreptul de acces, rectificare, ștergere, restricționare, portabilitate și opoziție, în condițiile legii, printr-o cerere la [[E-mail firma mea]] sau la sediul Prestatorului, precum și dreptul de a se plânge la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP, www.dataprotection.ro). Detaliile sunt în Nota de informare, primită odată cu contractul.
+13.6. Acordurile opționale de la sfârșitul contractului se dau doar dacă Beneficiarul vrea, nu influențează contractul și se pot retrage oricând.
+
+CAP. XIV. LITIGII ȘI DISPOZIȚII FINALE
+
+14.1. Neînțelegerile se rezolvă pe cale amiabilă. În caz contrar, sunt de competența instanțelor judecătorești competente.
+14.2. Orice modificare a contractului se face prin act adițional semnat de ambele părți. Comunicările între părți se fac în scris, inclusiv prin e-mail sau mesaj, la datele de contact din contract.
+14.3. Prezentul contract s-a încheiat astăzi, [[Data contractului]], în două exemplare, câte unul pentru fiecare parte.
+[[Acorduri opționale]]`;
+const CTINTRET=`CONTRACT DE ÎNTREȚINERE ȘI REVIZII PERIODICE
+
+Nr. [[Număr contract]] din [[Data contractului]]
+
+CAP. I. PĂRȚILE CONTRACTANTE
+
+1.1. [[Firma mea]], cu sediul în [[Sediul firmei mele]], înregistrată la Registrul Comerțului sub nr. [[Nr. Reg. Com. firma mea]], CUI [[CUI firma mea]], cont IBAN [[IBAN firma mea]], deschis la [[Banca firmei mele]], telefon [[Telefon firma mea]], e-mail [[E-mail firma mea]], reprezentată prin [[Reprezentant firma mea]], în calitate de PRESTATOR,
+
+și
+
+1.2. [[Nume client]], cu domiciliul / sediul în [[Adresa client]][[Identificare client]], telefon [[Telefon client]], e-mail [[E-mail client]][[Reprezentare client]], în calitate de BENEFICIAR,
+
+au convenit încheierea prezentului contract, în următoarele condiții:
+
+CAP. II. OBIECTUL CONTRACTULUI
+
+2.1. Prestatorul asigură întreținerea și reviziile periodice pentru: [[Echipamentul sau instalația]], aflat la adresa [[Adresa lucrării]].
+2.2. O revizie cuprinde: [[Ce cuprinde revizia]]. După fiecare revizie, Prestatorul completează o fișă de revizie, semnată de Beneficiar.
+2.3. Reviziile se fac cu frecvența: [[Frecvența reviziilor]].
+
+CAP. III. PREȚUL ȘI PLATA
+
+3.1. Prețul unei revizii este de [[Preț pe revizie]] lei, TVA inclus (dacă este cazul), și se plătește la efectuarea reviziei, pe bază de factură, în cel mult [[Termen de plată (zile)]] zile.
+3.2. Piesele de schimb și consumabilele care nu sunt cuprinse în revizie se plătesc separat, doar după ce Beneficiarul le aprobă.
+3.3. Intervențiile în afara reviziilor (avarii) se fac la cererea Beneficiarului, în cel mult [[Termen de intervenție]], la tariful de [[Tarif intervenție]] lei, la care se adaugă piesele.
+
+CAP. IV. DURATA CONTRACTULUI
+
+4.1. Contractul se încheie pe [[Durata contractului (luni)]] luni, începând cu [[Data începerii]].
+4.2. Contractul se prelungește automat cu aceeași perioadă dacă niciuna dintre părți nu anunță în scris, cu cel puțin 30 de zile înainte de expirare, că nu dorește prelungirea.
 
 CAP. V. OBLIGAȚIILE PĂRȚILOR
 
-5.1. Prestatorul se obligă să execute lucrarea la timp, de calitate, cu respectarea normelor tehnice în vigoare, și să predea lucrarea pe bază de proces-verbal de recepție.
-5.2. Beneficiarul se obligă să asigure accesul la locul lucrării, utilitățile necesare (energie electrică, apă) și să achite prețul la termenele stabilite.
+5.1. Prestatorul se obligă: să programeze reviziile și să anunțe Beneficiarul cu cel puțin 2 zile înainte; să lucreze după instrucțiunile producătorului și normele în vigoare; să anunțe în scris defectele sau riscurile constatate; să folosească piese potrivite echipamentului.
+5.2. Beneficiarul se obligă: să asigure accesul la echipament la datele programate; să anunțe la timp defectele; să nu permită intervenții ale altor persoane neautorizate pe durata contractului; să plătească la termen.
 
-CAP. VI. GARANȚIA
+CAP. VI. RĂSPUNDEREA
 
-6.1. Prestatorul acordă pentru lucrarea executată o garanție de [[Garanție (luni)]] luni de la data recepției. Pentru echipamente se aplică și garanția producătorului.
+6.1. Prestatorul răspunde pentru lucrările făcute la revizii și intervenții și le remediază gratuit dacă au fost executate greșit.
+6.2. Prestatorul nu răspunde pentru defectele produse de uzura normală, de folosirea greșită, de intervenția altor persoane, de lipsa utilităților sau de nerespectarea recomandărilor din fișa de revizie.
 
-CAP. VII. FORȚA MAJORĂ
+CAP. VII. ÎNCETAREA CONTRACTULUI
 
-7.1. Forța majoră, constatată în condițiile legii, exonerează de răspundere partea care o invocă, pe durata acesteia.
+7.1. Oricare parte poate denunța contractul printr-un anunț scris făcut cu cel puțin 30 de zile înainte. Reviziile și intervențiile făcute până atunci se plătesc.
+7.2. Dacă o parte nu își îndeplinește obligațiile și nu remediază situația în 15 zile de la anunțul scris al celeilalte, contractul poate fi reziliat.
 
-CAP. VIII. LITIGII
+CAP. VIII. PROTECȚIA DATELOR PERSONALE
 
-8.1. Neînțelegerile se rezolvă pe cale amiabilă. În caz contrar, sunt de competența instanțelor judecătorești competente.
+8.1. Prestatorul prelucrează datele personale ale Beneficiarului și ale persoanelor lui de contact (nume, adresă, telefon, e-mail, adresa lucrării și, pentru firme, datele de identificare ale firmei și ale reprezentantului), ca operator, potrivit Regulamentului (UE) 2016/679 (GDPR).
+8.2. Datele se folosesc pentru încheierea și executarea contractului (art. 6 alin. (1) lit. b) GDPR), pentru facturare, contabilitate și raportările către ANAF, inclusiv e-Factura (art. 6 alin. (1) lit. c) GDPR) și, la nevoie, pentru apărarea drepturilor părților (art. 6 alin. (1) lit. f) GDPR). Pentru acestea nu este nevoie de acordul Beneficiarului.
+8.3. Datele se transmit doar celor care au nevoie de ele pentru aceste scopuri: contabilului, ANAF (prin sistemul e-Factura), băncii, furnizorilor programelor de facturare și de păstrare a datelor și, la nevoie, instanțelor și autorităților, potrivit legii. Datele nu se vând și nu se folosesc pentru reclamă fără acord.
+8.4. Documentele contabile se păstrează cât cere legea (în prezent, în general 5 ani de la sfârșitul anului financiar), iar celelalte date cel mult până la sfârșitul garanției și al termenului de prescripție; apoi se șterg.
+8.5. Beneficiarul are dreptul de acces, rectificare, ștergere, restricționare, portabilitate și opoziție, în condițiile legii, printr-o cerere la [[E-mail firma mea]] sau la sediul Prestatorului, precum și dreptul de a se plânge la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP, www.dataprotection.ro). Detaliile sunt în Nota de informare, primită odată cu contractul.
+8.6. Acordurile opționale de la sfârșitul contractului se dau doar dacă Beneficiarul vrea, nu influențează contractul și se pot retrage oricând.
 
 CAP. IX. DISPOZIȚII FINALE
 
-9.1. Orice modificare a contractului se face prin act adițional semnat de ambele părți.
-9.2. Prezentul contract s-a încheiat astăzi, [[Data contractului]], în două exemplare, câte unul pentru fiecare parte.`;
+9.1. Forța majoră, constatată în condițiile legii, exonerează de răspundere partea care o invocă, pe durata acesteia.
+9.2. Neînțelegerile se rezolvă pe cale amiabilă. În caz contrar, sunt de competența instanțelor judecătorești competente.
+9.3. Orice modificare se face prin act adițional semnat de ambele părți.
+9.4. Prezentul contract s-a încheiat astăzi, [[Data contractului]], în două exemplare, câte unul pentru fiecare parte.
+[[Acorduri opționale]]`;
+/* modelele Adevio (orientative, de văzut de un jurist) */
+const CTMOD=[{id:'adv-simplu',titlu:'Contract simplu',sub:'O pagină: părțile, obiectul, prețul, termenul, garanția și protecția datelor.',text:CTSIMPLU},{id:'adv-transe',titlu:'Contract cu plata în tranșe',sub:'Ca cel simplu, plus un tabel cu tranșele de plată, luate din lucrare.',text:CTTRANSE},{id:'adv-detaliat',titlu:'Contract detaliat',sub:'Cu recepție, lucrări suplimentare, penalități pentru ambele părți, cine aduce materialele, încetare și protecția datelor.',text:CTDEF,vals:{'Penalități (% pe zi)':'0,1','Termen recepție (zile)':'5'}},{id:'adv-intretinere',titlu:'Contract de întreținere și revizii periodice',sub:'Pentru centrale, pompe de căldură, aer condiționat și alte instalații: revizii programate, intervenții, prelungire automată.',text:CTINTRET,vals:{'Ce cuprinde revizia':'verificarea funcționării, curățarea, reglajele și verificările recomandate de producător','Frecvența reviziilor':'o revizie pe an','Durata contractului (luni)':'12','Termen de intervenție':'48 de ore','Garanție (luni)':''}}];
+const ctModAll=()=>[...CTMOD,...ctModels()];const ctModBy=id=>CTMOD.find(x=>x.id===id)||byId('ctm',id);
 const AADEF=`ACT ADIȚIONAL
 
 Nr. [[Număr act adițional]] din [[Data actului adițional]]
@@ -2120,48 +2317,92 @@ Art. 3. Termenul
 Art. 4. Dispoziții finale
 4.1. Celelalte prevederi ale contractului rămân neschimbate.
 4.2. Prezentul act adițional face parte integrantă din contract și s-a încheiat astăzi, [[Data actului adițional]], în două exemplare, câte unul pentru fiecare parte.`;
-const CTAUTO=['Număr contract','Data contractului','Număr act adițional','Data actului adițional','Contractul','Firma mea','CUI firma mea','Nr. Reg. Com. firma mea','Sediul firmei mele','IBAN firma mea','Banca firmei mele','Telefon firma mea','E-mail firma mea','Nume client','CUI/CNP client','Nr. Reg. Com. client','Adresa client','Telefon client','E-mail client','CI client','Reprezentare client','Lucrarea','Adresa lucrării','Valoare totală','Valoare fără TVA','Echipament'];
+const CTAUTO=['Număr contract','Data contractului','Număr act adițional','Data actului adițional','Contractul','Firma mea','CUI firma mea','Nr. Reg. Com. firma mea','Sediul firmei mele','IBAN firma mea','Banca firmei mele','Telefon firma mea','E-mail firma mea','Nume client','CUI/CNP client','Nr. Reg. Com. client','Adresa client','Telefon client','E-mail client','Identificare client','Reprezentare client','Lucrarea','Adresa lucrării','Valoare totală','Valoare fără TVA','Echipament','Echipamentul sau instalația','Obiectul contractului','Tabel tranșe','Acorduri opționale'];
+const CTHTML=new Set(['Obiectul contractului','Tabel tranșe','Acorduri opționale']);
 const ctKeys=t=>[...new Set([...String(t||'').matchAll(/\[\[([^\[\]]{1,60})\]\]/g)].map(m=>m[1].trim()))];
 function ctLucVal(L){if(!L)return{tot:'',fara:''};let tot=0;if(L.deviz?.nr||devCalc(L).val>0)tot=devCalc(L).val;if(!tot&&L.oferta)try{tot=ofCalc(L).tot}catch(e){}tot=r2(tot);const k=tvaOn()?1+num(S.set.tva)/100:1;return{tot:tot?lei(tot):'',fara:tot?lei(tot/k):''}}
+
+const CTECH=/(pomp[ăa] de c[ăa]ldur|central[ăa]|boiler|cazan|aer condi|climatiz|split|unitate (interioar|exterioar)|calorifer|radiator|panou(ri)? (fotovolt|solar)|invertor|acumulator|baterie de stocare|vas de expansiune|hot[ăa]|aparat|echipament|ventiloconvector|recuperator)/i;
+function ctLines(L){if(!L)return[];let ls=[];try{ls=devCalc(L).ls||[]}catch(e){}if(!ls.length&&L.oferta?.linii)ls=L.oferta.linii.filter(l=>String(l.den||'').trim()).map(l=>({den:l.den,cant:num(l.cant)||1,um:l.um||'buc',pu:num(l.pu)}));
+ const R=ls.filter(l=>String(l.den||'').trim()&&!/manoper|deplasare|transport/i.test(l.den)).map((l,i)=>({k:String(i),den:String(l.den).trim(),cant:num(l.cant),um:l.um||'',e:CTECH.test(l.den)||num(l.pu)>=1500}));
+ if(L.echip?.den&&!R.some(x=>x.e||x.den===L.echip.den))R.unshift({k:'eq',den:L.echip.den,cant:1,um:'buc',e:true});return R}
+function ctObjInit(c){const L=c.lucId&&byId('luc',c.lucId);const R=ctLines(L);c.obj=c.obj||{ex:true,ec:R.some(x=>x.e),mt:R.some(x=>!x.e),ecDe:'p',mtDe:'p'};c.obj.cls=c.obj.cls||{};return R}
+const ctCls=(c,x)=>(c.obj?.cls||{})[x.k]||(x.e?'e':'m');
+function ctObjHtml(c){const L=c.lucId&&byId('luc',c.lucId);const R=ctLines(L);const o=c.obj||{ex:true,ec:R.some(x=>x.e),mt:R.some(x=>!x.e),ecDe:'p',mtDe:'p'};
+ const lim=c.modelId==='adv-simplu'?5:10;const lst=A=>{const t=A.slice(0,lim).map(x=>esc(x.den)+(x.cant?' ('+qt(x.cant)+' '+esc(x.um||'')+')':'')).join('; ');return A.length>lim?t+' și celelalte '+(A.length-lim)+' poziții din deviz':t};
+ const E=R.filter(x=>ctCls(c,x)==='e'),M=R.filter(x=>ctCls(c,x)==='m');const de=(v,ec)=>v==='b'?'puse la dispoziție de Beneficiar; Prestatorul le montează':(ec?'furnizate și montate de Prestator':'furnizate de Prestator');
+ const it=[];if(o.ex)it.push('execuția lucrărilor (manopera), cu sculele și utilajele Prestatorului');if(o.ec)it.push('echipamentele'+(E.length?': '+lst(E):'')+', '+de(o.ecDe,1));if(o.mt)it.push('materialele'+(M.length?': '+lst(M):' necesare lucrării')+', '+de(o.mtDe,0));
+ if(!it.length)return '';const lit='abcdefgh';return `<p style="margin:0 0 5px;text-align:justify">2.2. Contractul cuprinde:</p>`+it.map((t,i)=>`<p style="margin:0 0 5px 14px;text-align:justify">${lit[i]}) ${t}${i<it.length-1?';':'.'}</p>`).join('')}
+function ctTranse(c){const L=c.lucId&&byId('luc',c.lucId);if(Array.isArray(c.transe)&&c.transe.length)return c.transe;const P=(L?.plati||[]).filter(p=>String(p.den||'').trim());return P.length?P.map(p=>({den:p.den,proc:p.proc??'',suma:p.suma??'',scad:p.scad||''})):[{den:'Avans la semnare',proc:30,suma:'',scad:''},{den:'La livrarea materialelor',proc:40,suma:'',scad:''},{den:'La recepție',proc:30,suma:'',scad:''}]}
+function ctTrHtml(c){const L=c.lucId&&byId('luc',c.lucId);let tot=0;try{tot=L?(ofTotal(L)||devCalc(L).val):0}catch(e){}if(!tot){const v=num(String(ctVal(c,'Valoare totală')).replace(/\./g,'').replace(',','.'));if(v)tot=v}
+ const T=ctTranse(c);let sum=0;const rows=T.map((p,i)=>{const s=num(p.suma)||(num(p.proc)&&tot?tot*num(p.proc)/100:0);sum+=s;return `<tr><td class="c">${i+1}</td><td>${esc(p.den||'')}</td><td class="n">${p.proc!==''&&p.proc!=null?esc(String(p.proc))+'%':''}</td><td class="n">${s?lei(s):'..........'}</td><td>${p.scad?fd(p.scad):'..........'}</td></tr>`}).join('');
+ return `<table style="margin:4px 0 8px"><tr><th style="width:7%">Nr.</th><th>Tranșa</th><th style="width:12%">Procent</th><th style="width:20%">Suma (lei)</th><th style="width:20%">Termen</th></tr>${rows}${sum?`<tr><td></td><td><b>Total</b></td><td></td><td class="n"><b>${lei(sum)}</b></td><td></td></tr>`:''}</table>`}
+const CTACORD=[['rev','să primesc mesaje (SMS, WhatsApp sau e-mail) pentru revizii și mementouri legate de lucrare'],['rec','să fiu rugat să las o recenzie despre lucrare'],['poze','ca Prestatorul să folosească poze cu lucrarea, fără date personale (fără nume, adresă sau persoane), pentru prezentarea activității']];
+const CTACS={rev:'mesaje pentru revizii și mementouri',rec:'cererea unei recenzii',poze:'poze cu lucrarea, fără date personale'};
+function ctAcHtml(c){const a=c.acord||{};if(c.modelId==='adv-simplu'){const bx=on=>`<span style="display:inline-block;width:10px;height:10px;border:1px solid #000;margin:0 4px 0 10px;vertical-align:-1px;text-align:center;line-height:9px;font-size:9px;font-weight:bold">${on?'X':''}</span>`;return `<p class="avd" style="margin:8px 0 0;border:1px solid #999;padding:4px 8px"><b>Acorduri opționale</b> (bifează doar ce dorești; se pot retrage oricând): sunt de acord cu${Object.entries(CTACS).map(([k,t])=>`<span class="nw" style="white-space:nowrap">${bx(a[k])}${t}</span>`).join('')}.</p>`}const bx=on=>`<span style="display:inline-block;width:11px;height:11px;border:1px solid #000;margin-right:6px;vertical-align:-1px;text-align:center;line-height:10px;font-size:10px;font-weight:bold">${on?'X':''}</span>`;
+ return `<div class="avd" style="margin-top:12px;border:1px solid #999;padding:5px 8px;page-break-inside:avoid"><p style="margin:0 0 2px;font-weight:bold">Acorduri opționale ale Beneficiarului</p><p style="margin:0 0 3px;font-size:.92em">Se bifează doar ce dorește Beneficiarul; acordul se poate retrage oricând, printr-un mesaj către Prestator.</p>${CTACORD.map(([k,t])=>`<p style="margin:0 0 2px">${bx(a[k])}Sunt de acord ${t}.</p>`).join('')}</div>`}
+function ctIdent(c){const cl=c.client||{};if(cl.tip==='pj')return (cl.cui?', CUI '+cl.cui:'')+(cl.regcom?', nr. Reg. Com. '+cl.regcom:'');return c.cnpOn&&String(cl.cnp||'').trim()?', CNP '+String(cl.cnp).trim():''}
 function ctAuto(c){const P=c.tip==='aa'&&c.ctrId?byId('ctr',c.ctrId):null;const s=S.set,L=c.lucId?byId('luc',c.lucId):null,cl=c.client||{},v=ctLucVal(L);const adr=(a,l,j)=>[a,l,j?'jud. '+j:''].filter(x=>String(x||'').trim()).join(', ');
  const nrOf=x=>(String(x.serie||'').trim()?x.serie+' ':'')+(x.nr||'');
  return{'Număr contract':P?nrOf(P):nrOf(c),'Data contractului':fd(P?P.data:c.data),'Număr act adițional':P?nrOf(c):'','Data actului adițional':P?fd(c.data):'','Contractul':String(P?(P.titlu||'Contractul'):(c.titlu||'Contractul')).replace(/^Contract\b/,'Contractul'),'Firma mea':s.nume||'','CUI firma mea':s.cif||'','Nr. Reg. Com. firma mea':s.regcom||'','Sediul firmei mele':adr(s.sediu,s.localitate,s.judet),'IBAN firma mea':s.iban||'','Banca firmei mele':s.banca||'','Telefon firma mea':s.tel||'','E-mail firma mea':s.email||'',
-  'Nume client':cl.nume||'','CUI/CNP client':cl.tip==='pj'?(cl.cui||''):(cl.cnp||''),'Nr. Reg. Com. client':cl.regcom||'','Adresa client':adr(cl.adresa,cl.localitate,cl.judet),'Telefon client':cl.tel||'','E-mail client':cl.email||'','CI client':cl.ci||'','Reprezentare client':cl.tip==='pj'&&String(cl.reprez||'').trim()?`, reprezentată prin ${String(cl.reprez).trim()}${String(cl.reprezCal||'').trim()?', în calitate de '+String(cl.reprezCal).trim():''}`:'',
-  'Lucrarea':L?.titlu||'','Adresa lucrării':L?(L.adresa||cl.adresa||''):'','Valoare totală':v.tot,'Valoare fără TVA':v.fara,'Echipament':L?.echip?.den||''}}
+  'Nume client':cl.nume||'','CUI/CNP client':cl.tip==='pj'?(cl.cui||''):(c.cnpOn||c.tip==='aa'||!c.modelId||!/^adv-/.test(c.modelId)?(cl.cnp||''):''),'Nr. Reg. Com. client':cl.regcom||'','Adresa client':adr(cl.adresa,cl.localitate,cl.judet),'Telefon client':cl.tel||'','E-mail client':cl.email||'','CI client':cl.ci||'','Reprezentare client':cl.tip==='pj'&&String(cl.reprez||'').trim()?`, reprezentată prin ${String(cl.reprez).trim()}${String(cl.reprezCal||'').trim()?', în calitate de '+String(cl.reprezCal).trim():''}`:'',
+  'Identificare client':ctIdent(c),'Lucrarea':L?.titlu||'','Adresa lucrării':L?(L.adresa||cl.adresa||''):'','Valoare totală':v.tot,'Valoare fără TVA':v.fara,'Echipament':L?.echip?.den||'','Echipamentul sau instalația':L?.echip?.den?L.echip.den+(L.echip.model?' '+L.echip.model:'')+(L.echip.serie?', seria '+L.echip.serie:''):'','Obiectul contractului':'','Tabel tranșe':'','Acorduri opționale':''}}
 const ctVal=(c,k)=>{const v=(c.vals||{})[k];if(v!=null&&String(v)!=='')return String(v);const a=ctAuto(c)[k];return a==null?'':String(a)};
 function ctModels(){return S.ctm.slice().sort((a,b)=>String(a.titlu).localeCompare(String(b.titlu)))}
 function newCT(L,m){const tpl=m?m.text:CTDEF;const cl=L?{...(L.client||{}),...(byId('cli',L.clientId)||{})}:{tip:'pf',nume:'',adresa:'',localitate:'',judet:'',tel:'',email:'',cui:'',regcom:'',cnp:'',ci:''};const{kind,id,creat,arhivat,...clean}=cl;
- return{kind:'ctr',id:null,serie:(S.set.serie||{}).ct||'',nr:'',data:today(),titlu:m?m.titlu:'Contract de prestări servicii',modelId:m?.id||'',lucId:L?.id||'',client:clean,vals:{'Garanție (luni)':String(L?.echip?.garantie||24),'Termen de plată (zile)':String(S.set.fcZile||15)},text:tpl}}
+ const c={kind:'ctr',id:null,serie:(S.set.serie||{}).ct||'',nr:'',data:today(),titlu:m?(/^adv-/.test(m.id)&&m.id!=='adv-simplu'&&m.id!=='adv-detaliat'?m.titlu:'Contract de prestări servicii'):'Contract de prestări servicii',modelId:m?.id||'adv-detaliat',lucId:L?.id||'',client:clean,vals:{'Garanție (luni)':String(L?.echip?.garantie||24),'Termen de plată (zile)':String(S.set.fcZile||15),...(m?.vals||CTMOD[2].vals)},text:tpl,acord:{},cnpOn:false};ctObjInit(c);return c}
 function newAA(P){const n=S.ctr.filter(x=>x.tip==='aa'&&x.ctrId===P.id).length+1;return{kind:'ctr',tip:'aa',ctrId:P.id,id:null,serie:(S.set.serie||{}).aa||'',nr:'',data:today(),titlu:'Act adițional',modelId:'',lucId:P.lucId||'',client:clone(P.client||{}),vals:{'Reprezentant firma mea':(P.vals||{})['Reprezentant firma mea']||''},text:AADEF,aaN:n}}
 async function pickCtr(){const C=S.ctr.filter(x=>x.tip!=='aa').sort((a,b)=>(b.data||'').localeCompare(a.data||''));if(!C.length){toast('Nu ai încă niciun contract. Actul adițional se face la un contract.');return null}
  return await new Promise(res=>{modal(`<h2>La ce contract?</h2><p class="hint" style="margin-bottom:8px">Actul adițional ia din contract părțile, numărul, data și lucrarea.</p>${C.slice(0,30).map(x=>`<button class="btn" data-m="${esc(x.id)}" style="width:100%;margin-bottom:6px;text-align:left">${esc(ctLbl(x))} · ${fd(x.data)}<br><span class="m">${esc(x.client?.nume||'fără client')}</span></button>`).join('')}<div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn ghost" data-m="x">Anulează</button></div>`);$('#mbox').onclick=ev=>{const b=ev.target.closest('[data-m]');if(!b)return;$('#mbox').onclick=null;closeModal();res(b.dataset.m==='x'?null:byId('ctr',b.dataset.m))}})}
-function ctHtml(c,tx){const t=tx??c.text;const val=k=>{const v=ctVal(c,k);if(k==='Reprezentare client')return esc(v);return v?`<b>${esc(v)}</b>`:'<span style="color:#999">..........</span>'};
- let first=true,afterT=false;const out=String(t||'').split(/\n/).map(line=>{const raw=line.trim();if(!raw)return '<div style="height:6px"></div>';const bare=raw.replace(/\[\[[^\[\]]{1,60}\]\]/g,'').trim();
+function ctJoin(t){return String(t||'').replace(/\u00AD/g,'').replace(/([a-zăâîșțşţ])-[ \t]*\r?\n[ \t]*([a-zăâîșțşţ])/g,'$1$2').replace(/([^\n.:;!?])[ \t]*\r?\n(?![a-zăâîșțşţ]{1,2}[).])(?=[ \t]*[a-zăâîșțşţ])/g,'$1 ')}
+const ctHB=(c,k)=>k==='Obiectul contractului'?ctObjHtml(c):k==='Tabel tranșe'?ctTrHtml(c):ctAcHtml(c);
+function ctHtml(c,tx){const t=ctJoin(tx??c.text);const val=k=>{if(CTHTML.has(k))return ctHB(c,k);const v=ctVal(c,k);if(k==='Reprezentare client'||k==='Identificare client')return esc(v);return v?`<b>${esc(v)}</b>`:'<span style="color:#999">..........</span>'};
+ let first=true,afterT=false;const out=String(t||'').split(/\n/).map(line=>{const raw=line.trim();if(!raw)return '<div style="height:6px"></div>';{const m=/^\[\[([^\[\]]{1,60})\]\]$/.exec(raw);if(m&&CTHTML.has(m[1].trim())){first=false;return ctHB(c,m[1].trim())}}const bare=raw.replace(/\[\[[^\[\]]{1,60}\]\]/g,'').trim();
   const isT=first||(/^(CONTRACT|ACT ADI|ANEXA|PROCES|CERTIFICAT|DECLARA|ACORD)/i.test(bare)&&bare.length<90&&bare===bare.toUpperCase());const isNr=afterT&&/^(nr\.?|număr)\s/i.test(raw);const isH=!isT&&(/^(CAP\.|CAPITOLUL|ART\.|ARTICOLUL)/i.test(raw)||(bare.length<90&&bare===bare.toUpperCase()&&/[A-ZĂÂÎȘȚ]/.test(bare)));first=false;afterT=isT;
   const h=esc(raw).replace(/\[\[([^\[\]]{1,60})\]\]/g,(m,k)=>val(k.trim().replace(/&amp;/g,'&')));
   if(isT)return `<p style="margin:0 0 4px;font-weight:bold;text-align:center;font-size:16px;letter-spacing:.04em">${h}</p>`;if(isNr)return `<p style="margin:0 0 14px;text-align:center">${h}</p>`;
-  return isH?'\u0001'+`<p style="margin:14px 0 6px;font-weight:bold;text-align:center;page-break-after:avoid">${h}</p>`:`<p style="margin:0 0 5px;text-align:justify">${h}</p>`});
+  return isH?'\u0001'+`<p style="margin:${c.modelId==='adv-simplu'?'9px 0 4px':'14px 0 6px'};font-weight:bold;text-align:center;page-break-after:avoid">${h}</p>`:`<p style="margin:0 0 5px;text-align:justify">${h}</p>`});
  /* titlul de capitol rămâne pe aceeași pagină cu primul lui paragraf */
  const R=[];for(let i=0;i<out.length;i++){const x=out[i];if(x.startsWith('\u0001')){let j=i+1;while(j<out.length&&out[j].startsWith('<div style="height'))j++;R.push('<div class="kp" style="page-break-inside:avoid">'+x.slice(1)+(j<out.length&&!out[j].startsWith('\u0001')?out[j]:'')+'</div>');if(j<out.length&&!out[j].startsWith('\u0001'))i=j}else R.push(x)}return R.join('')}
-function docContract(c){const cl=c.client||{};let body=ctHtml(c),last='';const m=body.match(/(<p style="margin:0 0 5px[^>]*>(?:(?!<p ).)*<\/p>)$/s);if(m){last=m[1];body=body.slice(0,-last.length)}return `${body}<div class="kp" style="page-break-inside:avoid">${last}<table class="nb" style="margin-top:34px"><tr><td style="width:50%"><b>PRESTATOR</b><br>${esc(S.set.nume||'')}<br><br>Semnătura ........................</td><td><b>BENEFICIAR</b><br>${esc(cl.nume||'')}<br><br>Semnătura ........................</td></tr></table></div>`}
+function docContract(c){const cl=c.client||{};let body=ctHtml(c),last='';const m=body.match(/(<p style="margin:0 0 5px[^>]*>(?:(?!<p ).)*<\/p>)$/s);if(m){last=m[1];body=body.slice(0,-last.length)}return `${body}<div class="kp" style="page-break-inside:avoid">${last}<table class="nb" style="margin-top:${c.modelId==='adv-simplu'?16:34}px"><tr><td style="width:50%"><b>PRESTATOR</b><br>${esc(S.set.nume||'')}<br><br>Semnătura ........................</td><td><b>BENEFICIAR</b><br>${esc(cl.nume||'')}<br><br>Semnătura ........................</td></tr></table></div>`}
+
+function docInfo(){const s=S.set;const adr=[s.sediu,s.localitate,s.judet?'jud. '+s.judet:''].filter(x=>String(x||'').trim()).join(', ');const B=x=>x?`<b>${esc(x)}</b>`:'..........';const P=t=>`<p style="margin:0 0 6px;text-align:justify">${t}</p>`;const H=t=>`<p style="margin:12px 0 5px;font-weight:bold">${t}</p>`;
+ return `<p style="margin:0 0 4px;font-weight:bold;text-align:center;font-size:16px;letter-spacing:.04em">NOTĂ DE INFORMARE</p><p style="margin:0 0 14px;text-align:center">privind prelucrarea datelor personale ale clienților</p>
+ ${H('1. Cine prelucrează datele')}${P(`${B(s.nume)}, cu sediul în ${B(adr)}, CUI ${B(s.cif)}, telefon ${B(s.tel)}, e-mail ${B(s.email)}, este operatorul datelor tale personale, potrivit Regulamentului (UE) 2016/679 (GDPR).`)}
+ ${H('2. Ce date folosim')}${P('Numele, adresa, telefonul, e-mailul, adresa lucrării, datele din oferte, devize, contracte și facturi; pentru firme, datele de identificare ale firmei și ale persoanei de contact. CNP-ul îl cerem doar dacă e nevoie pe factură sau în contract.')}
+ ${H('3. De ce și pe ce temei')}${P('Pentru oferte, devize și contract, înainte și în timpul lucrării (art. 6 alin. (1) lit. b) GDPR); pentru facturare, contabilitate și raportările către ANAF, inclusiv e-Factura (art. 6 alin. (1) lit. c) GDPR); pentru garanție și apărarea drepturilor noastre (art. 6 alin. (1) lit. f) GDPR). Pentru mesajele despre revizii, cererea de recenzie sau pozele cu lucrarea îți cerem acordul separat (art. 6 alin. (1) lit. a) GDPR), iar refuzul nu are nicio urmare.')}
+ ${H('4. Cui transmitem datele')}${P('Contabilului, ANAF (prin sistemul e-Factura), băncii, furnizorilor programelor de facturare și de păstrare a datelor (care lucrează doar după instrucțiunile noastre) și, la nevoie, instanțelor și autorităților, potrivit legii. Nu vindem datele și nu le folosim pentru reclamă fără acordul tău.')}
+ ${H('5. Cât timp le păstrăm')}${P('Documentele contabile (facturi, contracte) cât cere legea, în prezent în general 5 ani de la sfârșitul anului financiar; celelalte date cel mult până la sfârșitul garanției și al termenului de prescripție; datele date cu acord, până îl retragi.')}
+ ${H('6. Drepturile tale')}${P(`Ai dreptul de acces, rectificare, ștergere, restricționare, portabilitate și opoziție, în condițiile legii, și poți retrage oricând un acord dat. Ne scrii la ${B(s.email)} sau vii la sediu; răspundem în cel mult o lună. Ai dreptul să te plângi la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP), www.dataprotection.ro.`)}
+ <table class="nb" style="margin-top:26px"><tr><td style="width:50%">Data: ..........................</td><td>Am primit un exemplar,<br>${esc(CR?.client?.nume||'')}<br><br>Semnătura ........................</td></tr></table>
+ <p style="margin:18px 0 0;font-size:.85em;color:#555">Text orientativ. Înainte să-l folosești, e bine să-l vadă un jurist.</p>`}
 function ctLbl(c){const n=(String(c.serie||'').trim()?c.serie+' ':'')+c.nr;if(c.tip==='aa'){const P=byId('ctr',c.ctrId);return 'Act adițional nr. '+n+(P?' la contractul nr. '+(String(P.serie||'').trim()?P.serie+' ':'')+P.nr:'')}return (c.titlu||'Contract')+' nr. '+n}
-function ctOpen(id){const c=byId('ctr',id);if(!c)return;const h=docContract(c);const nm=(c.tip==='aa'?'Act-aditional-':'Contract-')+fname((String(c.serie||'').trim()?c.serie+'-':'')+c.nr);preview(shell(nm,h),nm,false,ctLbl(c)+' · '+(c.client?.nume||''),()=>[xHtml('Contract',h)])}
+function ctOpen(id){const c=byId('ctr',id);if(!c)return;const h=docContract(c);const nm=(c.tip==='aa'?'Act-aditional-':'Contract-')+fname((String(c.serie||'').trim()?c.serie+'-':'')+c.nr);preview(shell(nm,h),nm,false,ctLbl(c)+' · '+(c.client?.nume||''),()=>[xText(c.tip==='aa'?'Act aditional':'Contract',h)])}
 let CR=null,CRM=null;
 function vContracte(){if(CR)return vCtEd();if(CRM)return vCtmEd();const C0=S.ctr.filter(x=>x.tip!=='aa'||!byId('ctr',x.ctrId)).sort((a,b)=>(b.data||'').localeCompare(a.data||'')||num(b.nr)-num(a.nr));const C=C0.flatMap(c=>[c,...S.ctr.filter(x=>x.tip==='aa'&&x.ctrId===c.id).sort((a,b)=>num(a.nr)-num(b.nr))]);const M=ctModels();
  return `<div class="head"><h1>Contracte</h1><div class="row" style="gap:6px"><button class="btn sm" data-a="aa-new">+ Act adițional</button><button class="btn sm pri" data-a="ct-new">+ Contract nou</button></div></div>
  <div class="card">${C.map(c=>{const L=c.lucId&&byId('luc',c.lucId);return `<div class="it"${c.tip==='aa'?' style="margin-left:18px;border-left:2px solid var(--line);padding-left:10px"':''}><div class="click" data-a="ct-edit" data-i="${esc(c.id)}"><div class="t">${c.tip==='aa'?'↳ ':''}${esc(ctLbl(c))} · ${fd(c.data)}</div><div class="m">${esc(c.client?.nume||'fără client')}${L?' · lucrarea '+esc(L.titlu):''}</div></div><div class="row"><button class="btn sm" data-a="ct-pv" data-i="${esc(c.id)}">PDF</button><button class="btn sm ghost" data-a="ct-edit" data-i="${esc(c.id)}">Modifică</button>${c.tip!=='aa'?`<button class="btn sm ghost" data-a="aa-new" data-i="${esc(c.id)}">+ Act adițional</button>`:''}<button class="btn sm ghost danger" data-a="ct-del" data-i="${esc(c.id)}">Șterge</button></div></div>`}).join('')||'<p class="empty">Niciun contract încă. Apasă „+ Contract nou” sau, dintr-o lucrare, tabul Date → „Contract”: datele clientului și valoarea se completează singure.</p>'}</div>
  <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h2 style="margin:0">Modele de contract</h2><div class="row eqb" style="gap:6px"><button class="btn sm" data-a="ctm-new">+ Model</button><label class="btn sm" style="margin:0;cursor:pointer">Încarcă contractul tău<span class="bzb">Firmă</span><input type="file" id="ctm-in" accept=".docx,.txt,.pdf,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden></label></div></div>
- <div class="it"><div><div class="t">Contract de prestări servicii (model Adevio)</div><div class="m">Model general, orientativ. Verifică-l cu un jurist înainte să-l folosești.</div></div><button class="btn sm ghost" data-a="ctm-copy">Fă o copie și modific-o</button></div>
+ ${CTMOD.map(x=>`<div class="it"><div><div class="t">${esc(x.titlu)} <span class="m">· model Adevio</span></div><div class="m">${esc(x.sub)}</div></div><button class="btn sm ghost" data-a="ctm-copy" data-i="${x.id}">Fă o copie și modific-o</button></div>`).join('')}<div class="it"><div><div class="t">Notă de informare privind datele personale</div><div class="m">O pagină pe care o dai clientului odată cu contractul, devizul sau oferta.</div></div><button class="btn sm" data-a="ct-info">Deschide</button></div><p class="hint" style="margin:4px 0 8px">Modelele Adevio sunt orientative. Înainte să le folosești, e bine să le vadă un jurist.</p>
  ${M.map(m=>`<div class="it"><div><div class="t">${esc(m.titlu)}</div><div class="m">${ctKeys(m.text).length} rubrici de completat</div></div><div class="row"><button class="btn sm ghost" data-a="ctm-edit" data-i="${esc(m.id)}">Modifică</button><button class="btn sm ghost danger" data-a="ctm-del" data-i="${esc(m.id)}">Șterge</button></div></div>`).join('')}
  <p class="hint" style="margin-top:6px">Încarci contractul tău (Word .docx, text sau PDF), iar rubricile care se schimbă de la un client la altul se marchează între paranteze, ca [[Nume client]]. Pe adevio.ro, AI-ul le poate găsi singur.</p></div>`}
 function ctChips(target){return `<div class="ctchips">${CTAUTO.map(k=>`<button type="button" class="chipb" data-a="ct-ins" data-i="${esc(k)}" data-t="${target}">${esc(k)}</button>`).join('')}<button type="button" class="chipb" data-a="ct-ins" data-i="?" data-t="${target}">+ Rubrică nouă</button></div>`}
+function ctEdCards(c,keys){let h='';const L=c.lucId&&byId('luc',c.lucId);
+ if(keys.includes('Obiectul contractului')){const R=ctObjInit(c);const o=c.obj;const sel=(f,v)=>`<select data-f="${f}"><option value="p" ${v!=='b'?'selected':''}>le aduce firma mea</option><option value="b" ${v==='b'?'selected':''}>le dă clientul</option></select>`;
+  h+=`<div class="card"><h2>Ce cuprinde contractul</h2><p class="hint" style="margin-bottom:6px">Bifezi ce intră în contract. Textul de la „Obiectul contractului” se scrie singur, cu lista din deviz.</p><div class="ctobj"><label class="chk"><input type="checkbox" data-f="obj.ex" ${o.ex?'checked':''}> Execuție (manopera)</label><label class="chk"><input type="checkbox" data-f="obj.ec" ${o.ec?'checked':''}> Echipamente</label>${o.ec?`<label>Echipamentele ${sel('obj.ecDe',o.ecDe)}</label>`:''}<label class="chk"><input type="checkbox" data-f="obj.mt" ${o.mt?'checked':''}> Materiale</label>${o.mt?`<label>Materialele ${sel('obj.mtDe',o.mtDe)}</label>`:''}</div>
+  ${R.length?`<h3 style="margin:10px 0 4px">Pozițiile din deviz</h3><div class="ctlin">${R.map(x=>`<label class="ctli"><span>${esc(x.den)}${x.cant?` <span class="m">· ${qt(x.cant)} ${esc(x.um)}</span>`:''}</span><select data-f="obj.cls.${x.k}"><option value="e" ${ctCls(c,x)==='e'?'selected':''}>Echipament</option><option value="m" ${ctCls(c,x)==='m'?'selected':''}>Material</option><option value="x" ${ctCls(c,x)==='x'?'selected':''}>Nu apare</option></select></label>`).join('')}</div>`:`<p class="hint">${L?'Lucrarea nu are încă poziții în deviz.':'Alege lucrarea de mai sus ca să apară pozițiile din deviz.'}</p>`}</div>`}
+ if(keys.includes('Tabel tranșe')){if(!Array.isArray(c.transe)||!c.transe.length)c.transe=clone(ctTranse(c));
+  h+=`<div class="card"><h2>Tranșele de plată</h2><p class="hint" style="margin-bottom:6px">${L?.plati?.length?'Preluate din lucrare (tabul Plăți). Le poți schimba aici, doar pentru acest contract.':'Scrii procentul sau suma; termenul e opțional.'}</p>${c.transe.map((p,i)=>`<div class="plr"><label class="d">Tranșa<input data-f="transe.${i}.den" value="${esc(p.den||'')}"></label><label class="pc">%<input data-f="transe.${i}.proc" inputmode="decimal" value="${esc(p.proc??'')}"></label><label class="ps">Suma (lei)<input data-f="transe.${i}.suma" inputmode="decimal" value="${esc(p.suma??'')}"></label><label class="pd">Termen<input type="date" data-f="transe.${i}.scad" value="${esc(p.scad||'')}"></label><button class="ib px" type="button" data-a="ct-tr-del" data-i="${i}" aria-label="Șterge tranșa">✕</button></div>`).join('')}<button class="btn sm" type="button" data-a="ct-tr-add" style="margin-top:6px">+ Tranșă</button></div>`}
+ const pf=c.client?.tip!=='pj';const ac=keys.includes('Acorduri opționale');c.acord=c.acord||{};
+ if(pf||ac)h+=`<div class="card"><h2>Datele personale ale clientului</h2>${pf?`<label class="chk"><input type="checkbox" data-f="cnpOn" ${c.cnpOn?'checked':''}> Trec CNP-ul clientului în contract</label><p class="hint" style="margin:2px 0 8px">De obicei nu e nevoie: numele, adresa și telefonul ajung. Seria buletinului nu se cere.</p>`:''}${ac?`<p class="hint" style="margin:0 0 4px">Acordurile opționale apar la sfârșitul contractului. Ce bifezi aici apare bifat; restul rămân căsuțe goale, pe care clientul le bifează de mână dacă vrea.</p>${CTACORD.map(([k,t])=>`<label class="chk"><input type="checkbox" data-f="acord.${k}" ${c.acord[k]?'checked':''}> ${esc(t.charAt(0).toUpperCase()+t.slice(1))}</label>`).join('')}`:''}<div class="row" style="margin-top:8px"><button class="btn sm" type="button" data-a="ct-info">Notă de informare pentru client</button></div></div>`;
+ return h}
 function vCtEd(){const c=CR;const AA=c.tip==='aa';const P=AA&&byId('ctr',c.ctrId);const keys=ctKeys(c.text);const auto=ctAuto(c);const L=c.lucId&&byId('luc',c.lucId);const nx=num(S.set.next[AA?'aa':'ct'])||1;
  return `<div data-ctx="ctr"><div class="head"><h1>${c.id?esc(ctLbl(c)):AA?'Act adițional nou':'Contract nou'}</h1></div>${AA?`<div class="card" style="padding:10px 14px"><span class="m">La</span> <b>${P?esc(ctLbl(P))+' din '+fd(P.data):'contractul a fost șters'}</b>${P?` · ${esc(P.client?.nume||'')}`:''}</div>`:''}
  <div class="card"><div class="g2 kk"><label class="span">${AA?'Titlul actului':'Titlul contractului'}<input data-f="titlu" value="${esc(c.titlu)}"></label><label>Serie<input data-f="serie" value="${esc(c.serie)}" placeholder="opțional"></label><label>Număr<input data-f="nr" inputmode="numeric" value="${esc(c.nr)}" placeholder="automat: ${nx}"></label><label>Data<input type="date" data-f="data" value="${esc(c.data)}"></label>
  ${AA?'':`<label>Din lucrarea<select data-f="lucId"><option value="">— fără lucrare (contract separat) —</option>${S.luc.filter(x=>x.status!=='anulata'||x.id===c.lucId).slice().sort((a,b)=>String(b.creat||'').localeCompare(String(a.creat||''))).map(x=>`<option value="${esc(x.id)}" ${x.id===c.lucId?'selected':''}>${esc(x.titlu||'Lucrare')} · ${esc(cliName(x))}</option>`).join('')}</select></label>`}</div>
  ${L?`<p class="hint" style="margin-top:6px">Clientul, lucrarea, adresa și valoarea (${esc(ctLucVal(L).tot||'—')} lei) sunt preluate din lucrare.</p>`:''}</div>
- <div class="card ctbcard"><h2>BENEFICIAR · clientul</h2>${cliForm(c.client,'client.','anaf-ctr',true)}</div>
- <div class="card"><h2>Date din contract</h2><p class="hint" style="margin-bottom:6px">Cele completate automat le poți schimba. Cele goale le completezi tu.</p>${(()=>{const K=keys.filter(k=>k!=='Reprezentare client'||c.client?.tip==='pj');if(!K.length)return '<p class="empty">Contractul nu are rubrici [[...]].</p>';
+ <div class="card ctbcard${c.cnpOn?' cnpon':''}"><h2>BENEFICIAR · clientul</h2>${cliForm(c.client,'client.','anaf-ctr',true)}</div>
+ ${ctEdCards(c,keys)}<div class="card"><h2>Date din contract</h2><p class="hint" style="margin-bottom:6px">Cele completate automat le poți schimba. Cele goale le completezi tu.</p>${(()=>{const K=keys.filter(k=>(k!=='Reprezentare client'||c.client?.tip==='pj')&&!CTHTML.has(k)&&k!=='Identificare client');if(!K.length)return '<p class="empty">Contractul nu are rubrici [[...]].</p>';
  const grp=k=>/firma mea|firmei mele|prestator/i.test(k)?'p':/client|beneficiar/i.test(k)?'b':/^(Număr contract|Data contractului|Număr act adițional|Data actului adițional|Contractul)$/.test(k)?'c':/lucr|valoare|echipament/i.test(k)?'l':'a';
  const fld=k=>{const a=auto[k];const has=a!=null;return `<label>${esc(k)}${has?' <span class="m">· automat</span>':''}<input data-f="vals.${esc(k)}" value="${esc((c.vals||{})[k]??'')}" placeholder="${esc(has?(String(a)||'(lipsește în date)'):'de completat')}"></label>`};
  const G=[['c','Contractul',''],['p','PRESTATOR · firma mea','ctp'],['b','BENEFICIAR · clientul','ctb'],['l','Lucrarea și valoarea',''],['a','Alte rubrici','']];
@@ -2180,8 +2421,9 @@ function vCtmEd(){const m=CRM;return `<div data-ctx="ctm"><div class="head"><h1>
 async function ctImport(f){const E=m=>{const e=new Error(m);e.msg=m;return e};let text='';
  try{if(/\.docx$/i.test(f.name)){if(!window.JSZip)throw E('Nu pot deschide fișiere Word aici.');const z=await JSZip.loadAsync(f);const x=await z.file('word/document.xml')?.async('string');if(!x)throw E('Fișierul Word nu are text.');
    text=x.replace(/<w:tab\/>/g,'\t').replace(/<w:br[^>]*\/>/g,'\n').replace(/<\/w:p>/g,'\n').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/\n{3,}/g,'\n\n').trim()}
-  else if(isPdf(f)){if(AI!==SRVAI)throw E('PDF-urile se citesc în aplicația de pe adevio.ro. Aici încarcă varianta Word (.docx) sau text.');toast('Citesc contractul din PDF…');const r=await AI.json('Transcrie integral textul acestui contract, exact cum e scris, păstrând titlurile, capitolele, articolele și paragrafele pe rânduri separate. Răspunde DOAR cu JSON valid: {"text":"textul complet"}',{images:[await aiFile(f)],modelTier:'default'});text=String(r?.text||'').trim()}
+  else if(isPdf(f)){if(AI!==SRVAI)throw E('PDF-urile se citesc în aplicația de pe adevio.ro. Aici încarcă varianta Word (.docx) sau text.');toast('Citesc contractul din PDF…');const r=await AI.json('Transcrie integral textul acestui contract, exact cum e scris, păstrând titlurile, capitolele, articolele și paragrafele pe rânduri separate. Un paragraf rămâne pe un singur rând. Cuvintele despărțite în silabe la capăt de rând le scrii întregi (ex. „răs-puns” devine „răspuns”); cratimele adevărate (ex. „e-mail”, „într-o”) rămân. Răspunde DOAR cu JSON valid: {"text":"textul complet"}',{images:[await aiFile(f)],modelTier:'default'});text=String(r?.text||'').trim()}
   else text=(await f.text()).trim();
+  text=text.replace(/\u00AD/g,'').replace(/([a-zăâîșțşţ])-[ \t]*\r?\n[ \t]*([a-zăâîșțşţ])/g,'$1$2');
   if(!text)throw E('Nu am găsit text în fișier.');
   CRM={kind:'ctm',id:null,titlu:f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' '),text};CR=null;render();window.scrollTo(0,0);toast(AI===SRVAI?'Contract încărcat. Apasă „Găsește rubricile cu AI” sau marchează-le tu.':'Contract încărcat. Marchează rubricile care se schimbă, ca [[Nume client]].')}
  catch(e){toast(e.msg||'Nu am putut citi fișierul.')}}
@@ -2224,6 +2466,13 @@ function docCG(L){const s=S.set,a=L.acte.cg,e=L.echip||{},c=byId('cli',L.clientI
  <table><tr><td style="width:34%">Lucrarea / echipamentul</td><td><b>${esc(e.den||L.titlu)}</b></td></tr>${e.serie?`<tr><td>Seria</td><td>${esc(e.serie)}</td></tr>`:''}<tr><td>Adresa</td><td>${esc(L.adresa||c.adresa||'')}</td></tr><tr><td>Data montajului / punerii în funcțiune</td><td>${fd(st)}</td></tr><tr><td>Perioada de garanție</td><td><b>${m} luni</b>${m?`, până la <b>${fd(addMonths(st,m))}</b>`:''}</td></tr></table>
  <p style="margin-top:10px"><b>Condiții de garanție</b></p>${String(s.garText||'').split('\n').filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('')}
  <table class="nb" style="margin-top:30px"><tr><td>Executant,<br><b>${esc(s.nume)}</b><br><br>Semnătura și ștampila ...........................</td><td style="text-align:right">Beneficiar,<br><b>${esc(c.nume)}</b><br><br>Semnătura ...............................</td></tr></table>`}
+/* Excel pentru documente cu text (contracte, note): un rând pe fiecare rând de text, cuvinte întregi, o coloană cât lățimea unei pagini A4 */
+function xText(name,html){const el=document.createElement('div');el.innerHTML=html;const R=[];const W=86;
+ const wrap=t=>{const out=[];let ln='';t.split(' ').forEach(w=>{if(!w)return;if(ln&&(ln+' '+w).length>W){out.push(ln);ln=w}else ln=ln?ln+' '+w:w});if(ln)out.push(ln);return out};
+ const txt=n=>n.textContent.replace(/\s+/g,' ').trim();
+ const walk=n=>{[...n.children].forEach(c=>{if(c.tagName==='STYLE')return;if(c.tagName==='TABLE'){c.querySelectorAll('tr').forEach(tr=>{const cells=[...tr.children].map(txt).filter(Boolean);if(cells.length)wrap(cells.join(' · ')).forEach(l=>R.push([l]))});R.push([]);return}
+  if(c.tagName==='P'||/^H\d$/.test(c.tagName)||(c.tagName==='DIV'&&!c.querySelector('p,table,div'))){const t=txt(c);if(t){wrap(t).forEach(l=>R.push([l]))}else if(c.tagName==='DIV')R.push([]);if(/margin:1[0-9]px 0/.test(c.getAttribute('style')||''))R.splice(R.length-wrap(t).length,0,[]);return}
+  walk(c)})};walk(el);while(R.length&&!R[0].length)R.shift();return [name,R,[W]]}
 function xHtml(name,html){const el=document.createElement('div');el.innerHTML=html;const R=[];el.querySelectorAll(':scope > *').forEach(n=>{if(n.tagName==='TABLE'){n.querySelectorAll('tr').forEach(tr=>R.push([...tr.children].map(td=>{const t=td.innerText!==undefined?td.textContent.replace(/\s+/g,' ').trim():'';const v=/^-?[\d.]+,\d{2}$/.test(t)?num(t.replace(/\./g,'').replace(',','.')):t;return v})));R.push([])}else{const t=n.textContent.replace(/\s+/g,' ').trim();if(t)R.push([t])}});return [name,R,[22,40,14,14,14,14,14,14,14]]}
 const OFC=[['nr','Nr. crt.'],['cod','Cod produs'],['den','Echipament / materiale'],['carac','Operațiuni / caracteristici'],['um','UM'],['cant','Cantitate'],['pu','Preț unitar'],['val','Valoare'],['obs','Observații']];
 function ofCols(o){const tot=o.model==='total';const c=o.cols||(tot?{nr:true,carac:true,um:true,cant:true}:{nr:true,carac:true,val:true});return OFC.filter(([k])=>k==='den'||(c[k]&&!(tot&&(k==='val'||k==='pu'))))}
@@ -2274,10 +2523,15 @@ function xOferta(L){const o=L.oferta,tot=o.model==='total';const C=ofCols(o),c=o
  if(!tot){if(c.O.man)R.push(row('Manoperă',c.manC));if(c.O.depl)R.push(row('Deplasare',c.deplC))}R.push(row(tot?'VALOARE TOTALĂ (lei)':'Total (lei)',c.tot));
  if(tvaOn())R.push(['','TVA inclus']);return ['Oferta '+(o.nr||''),R,C.map(([k])=>k==='den'||k==='carac'?40:k==='obs'?28:12)]}
 function docOferta(L){return shell('Oferta '+(L.oferta.nr||''),docOfertaBody(L,false))}
-const PCSS=`.P{background:#fff;color:#111;font:10.5px/1.4 Inter,'Helvetica Neue',Arial,sans-serif;padding:0}.P *{color:#111}.P table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.P td,.P th{border:1px solid #9a9a9a;padding:4px 6px;vertical-align:top;font-size:10.5px}.P th{background:#f1f1f1;font-weight:600;text-align:center}.P b{font-weight:600}.P .n{text-align:right;white-space:nowrap}.P .c{text-align:center}.P .nb td{border:0}.P h1{font-family:Inter,Arial,sans-serif;font-size:15px;font-weight:700;text-align:center;margin:6px 0;letter-spacing:.08em}.P .box{width:38%}.P p{margin:0 0 6px}.P tr[data-a]{cursor:pointer}.P tr[data-a]:hover td{background:#fff3e8}.P tr.sel td{background:#fde3cf}.P .ib.xs{min-width:24px;height:24px;border:0;background:none;color:#c0392b!important;cursor:pointer;font-size:13px}`;
-function preview(html,name,land,subj,xf){const raw=html;try{if(sgnOk(name))html=sgnApply(html,name)}catch(e){}const body=(html.match(/<body>([\s\S]*)<\/body>/)||[,html])[1];PV={body,name,land:!!land,subj:subj||name,html,raw,xf:xf||null};render();window.scrollTo(0,0)}
+const PCSS=`.P{hyphens:manual;-webkit-hyphens:manual;word-break:normal}.P .nw{white-space:nowrap}.P{background:#fff;color:#111;font:10.5px/1.4 Inter,'Helvetica Neue',Arial,sans-serif;padding:0}.P *{color:#111}.P table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.P td,.P th{border:1px solid #9a9a9a;padding:4px 6px;vertical-align:top;font-size:10.5px}.P th{background:#f1f1f1;font-weight:600;text-align:center}.P b{font-weight:600}.P .n{text-align:right;white-space:nowrap}.P .c{text-align:center}.P .nb td{border:0}.P h1{font-family:Inter,Arial,sans-serif;font-size:15px;font-weight:700;text-align:center;margin:6px 0;letter-spacing:.08em}.P .box{width:38%}.P p{margin:0 0 6px}.P tr[data-a]{cursor:pointer}.P tr[data-a]:hover td{background:#fff3e8}.P tr.sel td{background:#fde3cf}.P .ib.xs{min-width:24px;height:24px;border:0;background:none;color:#c0392b!important;cursor:pointer;font-size:13px}`;
+/* niciun cuvânt despărțit la capăt de rând: scoatem cratimele moi (U+00AD) și ținem pe un rând cuvintele cu cratimă (e-mail, aer-apă, într-o) */
+function keepWords(h){try{const t=document.createElement('template');t.innerHTML=h;const W=document.createTreeWalker(t.content,NodeFilter.SHOW_TEXT);const L=[];while(W.nextNode())L.push(W.currentNode);
+ L.forEach(n=>{if(n.parentElement&&/^(STYLE|SCRIPT|TEXTAREA)$/.test(n.parentElement.tagName))return;let v=n.nodeValue;if(v.includes('\u00AD')){v=v.replace(/\u00AD/g,'');n.nodeValue=v}
+  if(!/[\p{L}\d][-‐][\p{L}\d]/u.test(v))return;const f=document.createDocumentFragment();let last=0;v.replace(/[^\s]*[\p{L}\d][-‐][\p{L}\d][^\s]*/gu,(m,i)=>{if(i>last)f.appendChild(document.createTextNode(v.slice(last,i)));const sp=document.createElement('span');sp.className='nw';sp.style.whiteSpace='nowrap';sp.textContent=m;f.appendChild(sp);last=i+m.length;return m});if(last<v.length)f.appendChild(document.createTextNode(v.slice(last)));n.replaceWith(f)});
+ return t.innerHTML}catch(e){return h}}
+function preview(html,name,land,subj,xf){const raw=html;try{if(sgnOk(name))html=sgnApply(html,name)}catch(e){}const body=keepWords((html.match(/<body>([\s\S]*)<\/body>/)||[,html])[1]);PV={body,name,land:!!land,subj:subj||name,html,raw,xf:xf||null};render();window.scrollTo(0,0)}
 // ---- Semnătură pe ecran (opțională): clientul semnează pe telefon; se pune pe documentul previzualizat ----
-const SGNNO=/^(Export|Facturi-\d|Borderou|Debit|Nota|Note|Bon|Inventar|Raport|Fisa-magazie|Fisa magazie|Fișa de magazie|Debitare|Situatia|Situația|Calcul|Stoc)/i;
+const SGNNO=/^(Nota-de-informare|Export|Facturi-\d|Borderou|Debit|Nota|Note|Bon|Inventar|Raport|Fisa-magazie|Fisa magazie|Fișa de magazie|Debitare|Situatia|Situația|Calcul|Stoc)/i;
 const sgnOk=nm=>!!nm&&!SGNNO.test(String(nm));
 const sgnRec=nm=>S.sgn.find(x=>x.nm===nm);
 function sgnImg(d){return `<img src="${d}" alt="semnătură" style="height:48px;max-width:180px;vertical-align:bottom;display:inline-block">`}
@@ -2303,14 +2557,16 @@ function sigPad(titlu,sub,euOpt){return new Promise(res=>{modal(`<h2>${titlu}</h
    const pad=8,x0=Math.max(0,minx-pad),y0=Math.max(0,miny-pad),w=Math.min(W,maxx+pad)-x0,h=Math.min(H,maxy+pad)-y0;const sc=Math.min(1,400/w,140/h)*1.6;const o=document.createElement('canvas');o.width=Math.round(w*sc);o.height=Math.round(h*sc);o.getContext('2d').drawImage(c,x0*dpr,y0*dpr,w*dpr,h*dpr,0,0,o.width,o.height);
    closeModal();res({img:o.toDataURL('image/png'),eu})}})}
 
-function vPreview(){return `<div class="head"><h1>Previzualizare</h1></div><div class="bgrid"><button class="btn sm pri" data-a="pv-pdf">Salvează PDF</button>${PV.xf?'<button class="btn sm" data-a="pv-xls">Excel</button>':''}${PV.fct&&obOn()&&obCon()?'<button class="btn sm" data-a="fc-oblio" data-i="'+esc(PV.fct)+'">Oblio</button>':''}${PV.fct?'<button class="btn sm" data-a="fc-inc" data-i="'+esc(PV.fct)+'">Încasare</button><button class="btn sm" data-a="fc-xml">XML e-Factura</button><button class="btn sm" data-a="fc-val">Verifică la ANAF</button>':''}<button class="btn sm" data-a="pv-wa">WhatsApp</button><button class="btn sm" data-a="pv-mail">E-mail</button>${sgnOk(PV.name)?(sgnRec(PV.name)?'<button class="btn sm" data-a="pv-sign">✍ Semnat · refă</button><button class="btn sm ghost" data-a="pv-unsign">Scoate semnătura</button>':'<button class="btn sm" data-a="pv-sign">✍ Semnătură client</button>'):''}<button class="btn sm ghost" data-a="back">Închide</button></div>
+function vPreview(){return `<div class="head"><h1>Previzualizare</h1></div><div class="bgrid"><button class="btn sm pri" data-a="pv-pdf">Salvează PDF</button>${PV.xf?'<button class="btn sm" data-a="pv-xls">Excel</button>':''}${PV.fct&&obOn()&&obCon()?'<button class="btn sm" data-a="fc-oblio" data-i="'+esc(PV.fct)+'">Oblio</button>':''}${PV.fct?'<button class="btn sm" data-a="fc-inc" data-i="'+esc(PV.fct)+'">Încasare</button><button class="btn sm" data-a="fc-xml">XML e-Factura</button><button class="btn sm" data-a="fc-val">Verifică la ANAF</button>':''}${/^(Deviz|Oferta|Contract|Act-aditional)/i.test(PV.name)?'<button class="btn sm" data-a="pv-info">Notă de informare</button>':''}<button class="btn sm" data-a="pv-wa">WhatsApp</button><button class="btn sm" data-a="pv-mail">E-mail</button>${sgnOk(PV.name)?(sgnRec(PV.name)?'<button class="btn sm" data-a="pv-sign">✍ Semnat · refă</button><button class="btn sm ghost" data-a="pv-unsign">Scoate semnătura</button>':'<button class="btn sm" data-a="pv-sign">✍ Semnătură client</button>'):''}<button class="btn sm ghost" data-a="back">Închide</button></div>
  <div class="pvw${lockView()?' pvlock':''}" data-wm="Doar vizualizare – pachetul ${lockView()?PLN[FEAT[VFEAT[view]]||'firma']:''}"><div id="pv" class="P" style="width:${PV.land?1060:740}px;padding:12px"><style>${PCSS}</style>${PV.body}</div></div><p class="hint" style="margin-top:8px">Pe telefon, glisează stânga-dreapta ca să vezi tot documentul.</p>`}
 async function pvSave(){const blob=await pdfBlob();if(!blob)return false;await dl(PV.name+'.pdf',blob);return true}
 async function pdfBlob(){const el=$('#pv');if(!el)return null;if(!window.html2pdf){toast('Modulul PDF nu s-a încărcat. Reîncarcă pagina și încearcă din nou.');return null}toast('Pregătesc PDF-ul…');
  const land=!!PV.land;const box=document.createElement('div');box.className='P';box.style.cssText='background:#fff;padding:0;margin:0';
  box.innerHTML=`<style>${PCSS}.P{font-size:12px}.P td,.P th{font-size:11.5px}.P p{orphans:3;widows:3}</style>`+el.innerHTML.replace(/<style>[\s\S]*?<\/style>/,'');box.querySelectorAll('[data-a]').forEach(x=>x.removeAttribute('data-a'));
+ /* html2canvas lasă un gol după cratimă („aer- apă”, „răs- puns”): în PDF folosim cratima care nu desparte (U+2011) */
+ {const W=document.createTreeWalker(box,NodeFilter.SHOW_TEXT);let n;while((n=W.nextNode())){if(/[-\u00AD]/.test(n.nodeValue)&&!/^(STYLE|SCRIPT)$/.test(n.parentElement?.tagName||''))n.nodeValue=n.nodeValue.replace(/\u00AD/g,'').replace(/([\p{L}\d])-(?=[\p{L}\d])/gu,'$1\u2011')}}
  const sx=window.scrollX,sy=window.scrollY;window.scrollTo(0,0);
- try{const blob=await html2pdf().set({margin:land?[12,12,12,12]:[15,20,15,15],filename:PV.name+'.pdf',image:{type:'jpeg',quality:.96},html2canvas:{scale:2.5,backgroundColor:'#ffffff',scrollX:0,scrollY:0},jsPDF:{unit:'mm',format:'a4',orientation:land?'landscape':'portrait'},pagebreak:{mode:['css','legacy'],after:'.pg',avoid:['tr','h1','.nb','.kp']}}).from(box).outputPdf('blob');
+ try{const blob=await html2pdf().set({margin:land?[12,12,12,12]:[15,20,15,15],filename:PV.name+'.pdf',image:{type:'jpeg',quality:.96},html2canvas:{scale:2.5,backgroundColor:'#ffffff',scrollX:0,scrollY:0},jsPDF:{unit:'mm',format:'a4',orientation:land?'landscape':'portrait'},pagebreak:{mode:['css','legacy'],after:'.pg',avoid:['tr','h1','p','.nb','.kp','.avd','.adevf']}}).from(box).outputPdf('blob');
   if(!blob||blob.size<1500)throw new Error('gol');return blob}catch(e){toast('Nu am putut face PDF-ul ('+(e.message||'eroare')+').');return null}finally{window.scrollTo(sx,sy)}}
 const ANAF_URL='https://webservicesp.anaf.ro/api/PlatitorTvaRest/v9/tva';
 const JUD={AB:'Alba',AR:'Arad',AG:'Argeș',BC:'Bacău',BH:'Bihor',BN:'Bistrița-Năsăud',BT:'Botoșani',BV:'Brașov',BR:'Brăila',B:'București',BZ:'Buzău',CS:'Caraș-Severin',CL:'Călărași',CJ:'Cluj',CT:'Constanța',CV:'Covasna',DB:'Dâmbovița',DJ:'Dolj',GL:'Galați',GR:'Giurgiu',GJ:'Gorj',HR:'Harghita',HD:'Hunedoara',IL:'Ialomița',IS:'Iași',IF:'Ilfov',MM:'Maramureș',MH:'Mehedinți',MS:'Mureș',NT:'Neamț',OT:'Olt',PH:'Prahova',SM:'Satu Mare',SJ:'Sălaj',SB:'Sibiu',SV:'Suceava',TR:'Teleorman',TM:'Timiș',TL:'Tulcea',VS:'Vaslui',VL:'Vâlcea',VN:'Vrancea'};
@@ -2821,7 +3077,8 @@ document.addEventListener('input',e=>{const el=e.target;if(el.dataset.q!==undefi
  if(ctx==='doc'&&f==='dest'){T.stoc=val==='stoc';T.lucId=val==='stoc'?'':val;dirty=true;return}
  setPath(T,f,val);if(ctx==='luc'||ctx==='doc'||ctx==='dof'||ctx==='br')dirty=true;
  if(ctx==='ctr'&&f.startsWith('vals.')){T.vals=T.vals||{};T.vals[f.slice(5)]=val;dirty=true;const pv=$('#ct-prev');if(pv)pv.innerHTML=ctHtml(T);return}
- if(ctx==='ctr'&&f==='lucId'){T.lucId=val;const L=val&&byId('luc',val);if(L){const cl={...(L.client||{}),...(byId('cli',L.clientId)||{})};const{kind,id,creat,arhivat,...clean}=cl;T.client=clean}dirty=true;render.keep=true;render();return}
+ if(ctx==='ctr'&&/^(obj|transe|acord|cnpOn)/.test(f)){dirty=true;if(el.type==='checkbox'||el.tagName==='SELECT'){render.keep=true;render()}else{const pv=$('#ct-prev');if(pv)pv.innerHTML=ctHtml(T)}return}
+ if(ctx==='ctr'&&f==='lucId'){T.lucId=val;T.obj=null;T.transe=null;const L=val&&byId('luc',val);if(L){const cl={...(L.client||{}),...(byId('cli',L.clientId)||{})};const{kind,id,creat,arhivat,...clean}=cl;T.client=clean}dirty=true;render.keep=true;render();return}
  if(ctx==='ctr'&&f==='client.tip'){setPath(T,f,val);dirty=true;render.keep=true;render();return}
  if(ctx==='ctr'&&f==='text'){T.text=val;dirty=true;const pv=$('#ct-prev');if(pv)pv.innerHTML=ctHtml(T);clearTimeout(window.__ctT);window.__ctT=setTimeout(()=>{if(CR&&ctKeys(CR.text).join('|')!==(window.__ctK||'')){window.__ctK=ctKeys(CR.text).join('|');render.keep=true;render();const t=$('#ct-text');if(t){t.focus()}}},900);return}
  if(ctx==='br'&&/^rows\.\d+\.val$/.test(f)){const t=$('#br-tot');if(t)t.textContent=lei(brTot(BD))}
@@ -2927,7 +3184,7 @@ case'ms-drum':case'ms-mem':case'ms-rev':{if(!planOk('mesaje')){upsell('mesaje');
  case'vf':vf=b.dataset.k;render();break;
  case'pv-pdf':if(lockView()&&onSrv()){lockHit(VFEAT[view]);break}if(contNecesar())break;await pvSave();break;
  case'ct-new':case'act-ct':{let L=null;if(a==='act-ct'){if(!LD.titlu.trim()&&!LD.client.nume.trim()){toast('Completează întâi lucrarea și clientul');break}await saveLuc(true);L=clone(byId('luc',LD.id));const ex=b.dataset.k==='nou'?null:S.ctr.find(x=>x.lucId===L.id);if(ex&&!await ask('Lucrarea are deja '+ctLbl(ex)+'. Îl deschizi pe acesta sau faci unul nou?','Deschide contractul','Fă unul nou')){}else if(ex){const lid=L.id;cur=null;LD=null;view='contracte';location.hash='contracte';CR={...clone(ex),ret:lid};render();window.scrollTo(0,0);break}}
-  const M=ctModels();let m=null;if(M.length){m=await new Promise(res=>{modal(`<h2>Din ce model?</h2><button class="btn" data-m="def" style="width:100%;margin-bottom:6px">Contract de prestări servicii (model Adevio)</button>${M.map(x=>`<button class="btn" data-m="${esc(x.id)}" style="width:100%;margin-bottom:6px">${esc(x.titlu)}</button>`).join('')}<div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn ghost" data-m="x">Anulează</button></div>`);$('#mbox').onclick=ev=>{const b=ev.target.closest('[data-m]');if(!b)return;$('#mbox').onclick=null;closeModal();res(b.dataset.m)}});if(m==='x'||m==null)break;m=m==='def'?null:byId('ctm',m)}
+  const M=ctModels();let m=await new Promise(res=>{modal(`<h2>Din ce model?</h2>${CTMOD.map(x=>`<button class="btn ctpick" data-m="${x.id}"><b>${esc(x.titlu)}</b><span>${esc(x.sub)}</span></button>`).join('')}${M.length?`<h3 style="margin:10px 0 6px">Modelele mele</h3>${M.map(x=>`<button class="btn ctpick" data-m="${esc(x.id)}"><b>${esc(x.titlu)}</b></button>`).join('')}`:''}<p class="hint" style="margin:6px 0 0">Modelele sunt orientative; e bine să le vadă un jurist înainte să le folosești.</p><div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn ghost" data-m="x">Anulează</button></div>`);$('#mbox').onclick=ev=>{const b=ev.target.closest('[data-m]');if(!b)return;$('#mbox').onclick=null;closeModal();res(b.dataset.m)}});if(m==='x'||m==null)break;m=ctModBy(m);
   const c=newCT(L,m);if(!L&&CTPRE){c.client={...(c.client||{}),...CTPRE.client};c.clientId=CTPRE.clientId}CTPRE=null;if(L){const lid=L.id;cur=null;LD=null;view='contracte';location.hash='contracte';c.ret=lid}else if(view!=='contracte')await go('contracte');CR=c;dirty=true;render();window.scrollTo(0,0);break}
  case'aa-new':{const P=id?byId('ctr',id):await pickCtr();if(!P)break;const lid=view==='lucrari'&&LD?.id;if(lid){if(!await leaveOk())break;cur=null;LD=null;view='contracte';location.hash='contracte'}else if(view!=='contracte')await go('contracte');CR={...newAA(P),...(lid?{ret:lid}:{})};dirty=true;render();window.scrollTo(0,0);break}
  case'ct-edit':{const c=byId('ctr',id);if(!c)break;const lid=view==='lucrari'&&LD?.id;if(lid){if(!await leaveOk())break;cur=null;LD=null;view='contracte';location.hash='contracte'}CR={...clone(c),...(lid?{ret:lid}:{})};render();window.scrollTo(0,0);break}
@@ -2935,8 +3192,12 @@ case'ms-drum':case'ms-mem':case'ms-rev':{if(!planOk('mesaje')){upsell('mesaje');
  case'ct-del':{const c=byId('ctr',id);if(c&&await ask('Ștergi '+ctLbl(c)+'?','Șterge','Anulează')){await del(id);render()}break}
  case'save-ct':{const c=CR;const ret=c.ret;const o={serie:c.serie,nr:c.nr};if(!c.id){await takeNr(c.tip==='aa'?'aa':'ct',o)}else if(!String(c.nr).trim())o.nr=byId('ctr',c.id)?.nr;const{ret:_r,...rest}=c;const rec={...rest,serie:o.serie,nr:o.nr,id:c.id||nid('ctr'),kind:'ctr'};
   if(rec.client?.nume&&!rec.lucId){try{const cid=await upsertClient(rec.client,{id:rec.clientId});if(cid)rec.clientId=cid}catch(e){}}else if(rec.lucId){const L0=byId('luc',rec.lucId);if(L0?.clientId)rec.clientId=L0.clientId}await put(rec);CR=null;dirty=false;toast(ctLbl(rec)+' a fost salvat');ctOpen(rec.id);if(ret&&byId('luc',ret)){PV&&(PV.retLuc=ret,PV.retTab='ct')}break}
+ case'ct-tr-add':{const c=CR;if(!c)break;c.transe=c.transe||[];c.transe.push({den:'Tranșa '+(c.transe.length+1),proc:'',suma:'',scad:''});dirty=true;render.keep=true;render();break}
+ case'ct-tr-del':{const c=CR;if(!c?.transe)break;c.transe.splice(+b.dataset.i,1);dirty=true;render.keep=true;render();break}
+ case'ct-info':case'pv-info':{if(a==='ct-info'&&CR&&dirty){/* rămâne în editor: nota se deschide ca previzualizare */}const h=docInfo();const nm='Nota-de-informare-date-personale';preview(shell(nm,h),nm,false,'Notă de informare privind datele personale',()=>[xText('Nota de informare',h)]);break}
  case'ctm-new':CRM={kind:'ctm',id:null,titlu:'Model nou',text:''};CR=null;dirty=true;render();window.scrollTo(0,0);break;
- case'ctm-copy':CRM={kind:'ctm',id:null,titlu:'Contractul meu de prestări servicii',text:CTDEF};CR=null;dirty=true;render();window.scrollTo(0,0);break;
+ case'ctm-copy':{const x=CTMOD.find(m=>m.id===b.dataset.i)||CTMOD[2];CRM={kind:'ctm',id:null,titlu:x.titlu+' (al meu)',text:x.text,vals:x.vals};CR=null;dirty=true;render();window.scrollTo(0,0);break}
+ case'ctm-copy-old':CRM={kind:'ctm',id:null,titlu:'Contractul meu de prestări servicii',text:CTDEF};CR=null;dirty=true;render();window.scrollTo(0,0);break;
  case'ctm-edit':{const m=byId('ctm',id);if(m){CRM=clone(m);render();window.scrollTo(0,0)}break}
  case'ctm-del':{const m=byId('ctm',id);if(m&&await ask('Ștergi modelul „'+m.titlu+'”? Contractele făcute din el rămân.','Șterge','Anulează')){await del(id);render()}break}
  case'save-ctm':{const m=CRM;if(!String(m.text||'').trim()){toast('Modelul nu are text');break}await put({...m,id:m.id||nid('ctm'),kind:'ctm',titlu:String(m.titlu||'').trim()||'Model de contract'});CRM=null;dirty=false;toast('Model salvat');render();break}
