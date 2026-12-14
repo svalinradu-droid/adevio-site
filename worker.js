@@ -26,7 +26,7 @@ export default{
   // o singură adresă pentru Google: https://adevio.ro (fără www, fără workers.dev, fără .html)
   if(!url.pathname.startsWith('/api/')&&(req.method==='GET'||req.method==='HEAD')){
    // aplicația (/app/) nu se mută de pe www: datele din browser sunt legate de adresă și s-ar pierde; oricum nu e indexată
-   const gazda=url.hostname,ok=gazda==='adevio.ro'||gazda==='localhost'||gazda==='127.0.0.1'||url.pathname.startsWith('/app/')||url.pathname==='/app';
+   const gazda=url.hostname,ok=gazda==='adevio.ro'||gazda==='localhost'||gazda==='127.0.0.1'||url.pathname.startsWith('/app/')||url.pathname==='/app'||url.pathname.startsWith('/fonts/')||url.pathname==='/feedback.js'; // fonturile și feedback.js le folosește și aplicația de pe www (fonturile nu se încarcă după o redirecționare pe alt domeniu)
    let cale=url.pathname;
    if(cale==='/index.html')cale='/';
    else if(cale==='/app/index.html')cale='/app/';
