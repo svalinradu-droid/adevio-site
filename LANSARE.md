@@ -66,6 +66,7 @@ Pași:
 ## În așteptare: le pornesc când spui „start”
 
 - [ ] **Audit Hallmark pe adevio.ro** (doar raport, fără modificări). Skill-ul se instalează din nou la începutul sesiunii: `npx skills add nutlope/hallmark -g`, apoi `/hallmark audit public/index.html` (și celelalte pagini). Un eventual `redesign` doar pe o pagină de test, nu direct pe site.
+- [ ] **Raport Taste Skill pe adevio.ro** (doar raport, fără modificări), ca să compari cu Hallmark. Se instalează din nou la începutul sesiunii: `npx skills add Leonxlnx/taste-skill -g`. Nu se folosește pe site până la start: se poate porni singur la „restyle / polish / review”. Orice schimbare propusă, doar pe o pagină de test.
 - [ ] **Test complet al aplicației după schimbarea stocării (v6.65)**: deviz → factură → PDF → încasare; backup descărcat și restaurat pe alt dispozitiv; ștergerea unei firme când ai mai multe; resetarea cu PIN.
 - [ ] **Cheia Oblio criptată** (`OBLIO_ENC_KEY`): memento programat pentru 16 decembrie 2026; detalii la punctul 5.
 
