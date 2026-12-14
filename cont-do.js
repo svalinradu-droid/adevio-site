@@ -74,5 +74,14 @@ export class ContSync extends DurableObject{
   for(const id of Object.keys(D0.recs))if(!D.recs[id])D.dels[id]={t:now,s:now};
   D.t=now;this.D=D;const txt=JSON.stringify(D);await this.scrieTxt(txt);await this.rezumat(txt,true);return{ok:true}})}
 
+ // numărătoarea citirilor AI (instanța „lim:<COD>”): verificare și adunare într-un singur pas
+ rezerva(k,n,prag,init,ttl){return this.rand(async()=>{
+  const now=Date.now(),vechi=await this.ctx.storage.list({prefix:'c:'});const sterse=[...vechi].filter(([,o])=>o&&o.exp<now).map(([kk])=>kk);if(sterse.length)await this.ctx.storage.delete(sterse);
+  const o=await this.ctx.storage.get('c:'+k);let v=o&&o.exp>=now?o.v:(+init||0);if(v+n>prag)return{ok:false,cur:v};
+  v+=n;await this.ctx.storage.put('c:'+k,{v,exp:now+ttl*1000});try{await this.env.LIC.put(k,String(v),{expirationTtl:ttl})}catch(e){console.log('kv citiri',String(e))}
+  return{ok:true,cur:v}})}
+ elibereaza(k,n){return this.rand(async()=>{const o=await this.ctx.storage.get('c:'+k);if(!o)return;o.v=Math.max(0,o.v-n);await this.ctx.storage.put('c:'+k,o);
+  try{await this.env.LIC.put(k,String(o.v),{expirationTtl:Math.max(60,Math.round((o.exp-Date.now())/1000))})}catch(e){}})}
+
  info(cod){return this.rand(async()=>{const D=await this.incarca(cod);return{marime:JSON.stringify(D).length,inregistrari:Object.keys(D.recs).length,ultima:D.t}})}
 }

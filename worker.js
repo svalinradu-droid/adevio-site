@@ -1,16 +1,17 @@
 // Adevio: site static + /api/plata, /api/licenta, /api/proba (abonamente, vezi plata.js) + /api/ai (citire bonuri cu Claude) + /api/anaf (date firmă după CUI, validare XML e-Factura). Cheia stă doar în secretul ANTHROPIC_API_KEY.
 import*as P from './plata.js';
-import*as S from './sync.js';export {ContSync} from './cont-do.js';import {oblio} from './oblio.js';
+import*as S from './sync.js';export {ContSync} from './cont-do.js';import {oblio} from './oblio.js';import {SARCINI} from './prompts.js';
 const J=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'}});
 const MODEL='claude-sonnet-5-5',MODEL_IEFTIN='claude-haiku-5-5';
 // preț în dolari pe milion de tokeni (intrare, ieșire), pentru costul afișat la comparare
 const PRET={'claude-sonnet-5-5':[2,10],'claude-haiku-5-5':[0.1,0.5]};
-async function apel(env,model,content){const t0=Date.now();let r;
- try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'x-api-key':env.ANTHROPIC_API_KEY,'anthropic-version':'2023-06-01','content-type':'application/json'},body:JSON.stringify({model,max_tokens:16000,messages:[{role:'user',content}]})})}catch(e){return{ok:false,status:0,detail:String(e),text:'',ms:Date.now()-t0,cost:0}}
+async function apel(env,model,content,maxT=8000){const t0=Date.now();let r;
+ try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'x-api-key':env.ANTHROPIC_API_KEY,'anthropic-version':'2023-06-01','content-type':'application/json'},body:JSON.stringify({model,max_tokens:maxT,messages:[{role:'user',content}]})})}catch(e){return{ok:false,status:0,detail:String(e),text:'',ms:Date.now()-t0,cost:0}}
  let d={};try{d=await r.json()}catch(e){}
  const u=d.usage||{},p=PRET[model]||[0,0],usd=((u.input_tokens||0)*p[0]+(u.output_tokens||0)*p[1])/1e6;
  return{ok:r.ok,status:r.status,detail:d?.error?.message||'',text:(d.content||[]).filter(c=>c.type==='text').map(c=>c.text).join(''),ms:Date.now()-t0,cost:{usd:+usd.toFixed(5),intrare:u.input_tokens||0,iesire:u.output_tokens||0}}}
-function paginiPdf(b64){try{const t=atob(String(b64||''));const m=t.match(/\/Type\s*\/Page(?!s)/g);return m?m.length:1}catch(e){return 1}}
+// paginile unui PDF: obiectele /Page sau /Count din arborele de pagini, care e mai mare (PDF-urile comprimate le pot ascunde pe amândouă; atunci numărăm 1)
+function paginiPdf(b64){try{const t=atob(String(b64||''));const m=t.match(/\/Type\s*\/Page(?!s)/g);const c=[...t.matchAll(/\/Type\s*\/Pages\b[^>]*?\/Count\s+(\d+)|\/Count\s+(\d+)[^>]*?\/Type\s*\/Pages\b/g)].map(x=>+(x[1]||x[2])||0);return Math.max(1,m?m.length:0,...c)}catch(e){return 1}}
 // verificarea automată a unui bon citit: suma produselor trebuie să iasă cât totalul de pe document
 function verificaBon(text){let o=null;try{const t=String(text||'').replace(/```json|```/g,'');o=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))}catch(e){return{bun:false,motiv:'format'}}
  const L=Array.isArray(o.linii)?o.linii:[];if(!L.length)return{bun:false,motiv:'fara_produse'};
@@ -48,7 +49,7 @@ export default{
    const r=url.pathname;
    try{
     if(r==='/api/plata/stare')return P.stare(env);
-    if(r==='/api/feedback/lista'){let b={};try{b=await req.json()}catch(e){}if(!env.COD_TEST||String(b.code||'').trim()!==String(env.COD_TEST).trim()||!env.LIC)return J({error:'cod'},401);const l=await env.LIC.list({prefix:'fb:',limit:200});const out=[];for(const k of l.keys.slice(-100))out.push(JSON.parse(await env.LIC.get(k.name)||'{}'));return J({feedback:out.reverse()})}
+    if(r==='/api/feedback/lista'){let b={};try{b=await req.json()}catch(e){}if(!env.COD_TEST||String(b.code||'').trim()!==String(env.COD_TEST).trim()||!env.LIC)return J({error:'cod'},401);const out=[];for(const k of await P.ultimele(env,'fb',100))out.push(JSON.parse(await env.LIC.get(k.name)||'{}'));return J({feedback:out})}
     if(req.method!=='POST'&&r!=='/api/plata/sesiune')return J({error:'metoda'},405);
     if(r==='/api/plata/webhook')return await P.webhook(req,env);
     if(r==='/api/plata/checkout')return await P.checkout(req,env);
@@ -97,28 +98,33 @@ export default{
    const imgs=Array.isArray(b.images)?b.images.slice(0,4):[];
    // o citire = o poză sau un PDF de până la 3 pagini (un PDF mai lung numără câte o citire la fiecare 3 pagini)
    const nCit=Math.max(1,imgs.reduce((s,i)=>s+(i.media_type==='application/pdf'?Math.max(1,Math.ceil(paginiPdf(i.data)/3)):1),0));
-   if(A.limita!=null&&U.folosite+nCit>A.limita+U.extra)return J({error:'limita',citiri:U,plan:A.plan,necesare:nCit},429);
    const size=imgs.reduce((s,i)=>s+String(i.data||'').length,0);
    if(size>9e6)return J({error:'mare'},413);
-   const content=[...imgs.map(i=>i.media_type==='application/pdf'?({type:'document',source:{type:'base64',media_type:'application/pdf',data:String(i.data||'')}}):({type:'image',source:{type:'base64',media_type:/^image\/(jpeg|png|webp|gif)$/.test(i.media_type)?i.media_type:'image/jpeg',data:String(i.data||'')}})),{type:'text',text:String(b.prompt||'').slice(0,90000)}];
-   const bon=b.tip==='bon';
+   // textul pentru AI îl alege serverul după „sarcina” (prompts.js); aplicația nu mai poate trimite orice text
+   const SC=SARCINI[b.sarcina];let prompt,maxT;
+   if(SC){prompt=SC.prompt(b);maxT=SC.max;if(!prompt||(SC.img&&!imgs.length))return J({error:'cerere'},400)}
+   else{prompt=String(b.prompt||'');maxT=8000;if(!imgs.length||prompt.length>3000)return J({error:'versiune'},400)} // versiunile vechi ale aplicației, până se reîncarcă: doar cu fișier și text scurt
+   const content=[...imgs.map(i=>i.media_type==='application/pdf'?({type:'document',source:{type:'base64',media_type:'application/pdf',data:String(i.data||'')}}):({type:'image',source:{type:'base64',media_type:/^image\/(jpeg|png|webp|gif)$/.test(i.media_type)?i.media_type:'image/jpeg',data:String(i.data||'')}})),{type:'text',text:prompt}];
+   const bon=b.sarcina==='bon'||(!SC&&b.tip==='bon');
+   const R=await P.rezerva(env,A,U,nCit);
+   if(!R.ok)return J({error:'limita',citiri:{...U,folosite:R.cur},plan:A.plan,necesare:nCit},429);
    // comparare Sonnet / Haiku pe același document: doar cu codul de test (pentru verificarea calității)
    if(bon&&b.compara&&A.plan==='test'){
-    const[x,y]=await Promise.all([apel(env,MODEL,content),apel(env,MODEL_IEFTIN,content)]);
-    if(!x.ok&&!y.ok)return J({error:'ai',status:x.status,detail:x.detail},502);
+    const[x,y]=await Promise.all([apel(env,MODEL,content,maxT),apel(env,MODEL_IEFTIN,content,maxT)]);
+    if(!x.ok&&!y.ok){await P.elibereaza(R,nCit);return J({error:'ai',status:x.status,detail:x.detail},502)}
     const vx=verificaBon(x.text),vy=verificaBon(y.text);
-    try{await P.numara(env,A,nCit)}catch(e){}
+    try{await P.dupaApel(env,A,R,nCit)}catch(e){}
     return J({text:x.ok?x.text:y.text,model:x.ok?MODEL:MODEL_IEFTIN,comparatie:[{model:MODEL,nume:'Sonnet (acum)',ok:x.ok,text:x.text,ms:x.ms,cost:x.cost,verif:vx},{model:MODEL_IEFTIN,nume:'Haiku (mai ieftin)',ok:y.ok,text:y.text,ms:y.ms,cost:y.cost,verif:vy,arTrimiteLaSonnet:!vy.bun}]});
    }
    // AI_MOD: „sonnet” (implicit, ca până acum) sau „auto” = bonurile le citește întâi Haiku; dacă totalul nu se potrivește, recitește automat Sonnet
    const auto=String(env.AI_MOD||'sonnet')==='auto'&&bon;
-   let r=await apel(env,auto?MODEL_IEFTIN:MODEL,content),folosit=auto?MODEL_IEFTIN:MODEL,recitit=false;
-   if(auto&&(!r.ok||!verificaBon(r.text).bun)){const r2=await apel(env,MODEL,content);if(r2.ok||!r.ok){r=r2;folosit=MODEL;recitit=true}}
+   let r=await apel(env,auto?MODEL_IEFTIN:MODEL,content,maxT),folosit=auto?MODEL_IEFTIN:MODEL,recitit=false;
+   if(auto&&(!r.ok||!verificaBon(r.text).bun)){const r2=await apel(env,MODEL,content,maxT);if(r2.ok||!r.ok){r=r2;folosit=MODEL;recitit=true}}
    console.log('ai',folosit,recitit?'recitit':'',r.status,size,r.cost);
-   if(!r.ok)return J({error:'ai',status:r.status,detail:r.detail},502);
+   if(!r.ok){await P.elibereaza(R,nCit);return J({error:'ai',status:r.status,detail:r.detail},502)}
    const text=r.text;
-   try{await P.numara(env,A,nCit)}catch(e){console.log("numara",String(e))}
-   return J({text,model:folosit,recitit,citiri:A.limita!=null?{...U,folosite:U.folosite+nCit}:null});
+   try{await P.dupaApel(env,A,R,nCit)}catch(e){console.log("numara",String(e))}
+   return J({text,model:folosit,recitit,citiri:A.limita!=null?{...U,folosite:R.rez?R.cur:U.folosite+nCit}:null});
   }
   return env.ASSETS.fetch(req);
  }

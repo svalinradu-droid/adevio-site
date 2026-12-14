@@ -94,6 +94,17 @@ export async function citiri(env,a){
  return{folosite:u,limita:a.limita,extra:vechi+rest+folPool,cumparate:rest,expiraCumparate:P[0]?.exp||null};
 }
 export async function numara(env,a,n=1){if(!a.lic)return;const k=cheieCitiri(a.lic,a.plan);const u0=+(await env.LIC.get(k)||0),u=u0+n;await env.LIC.put(k,String(u),{expirationTtl:a.plan==='proba'?400*86400:70*86400});
+ await numaraPool(env,a,u0,u)}
+// Limita atomică: citirile se rezervă înainte de apelul la AI, pe rând, într-un Durable Object (KV ar lăsa mai multe cereri simultane să treacă de limită).
+// Fără legătura SYNC rămâne verificarea veche (citire din KV).
+export async function rezerva(env,a,U,n){
+ if(!a.lic||a.limita==null||!env.SYNC)return{ok:a.limita==null||U.folosite+n<=a.limita+U.extra,rez:false,cur:U.folosite};
+ const k=cheieCitiri(a.lic,a.plan),ttl=a.plan==='proba'?400*86400:70*86400;const st=env.SYNC.get(env.SYNC.idFromName('lim:'+a.lic.cod));
+ const r=await st.rezerva(k,n,a.limita+U.extra,U.folosite,ttl);return{ok:r.ok,rez:r.ok,cur:r.cur,k,st}}
+export async function elibereaza(R,n){if(R&&R.rez){try{await R.st.elibereaza(R.k,n)}catch(e){console.log('elibereaza',String(e))}}}
+// după un apel reușit: dacă s-a trecut de pachet, citirile în plus se scad din cele cumpărate
+export async function dupaApel(env,a,R,n){if(R&&R.rez)return numaraPool(env,a,R.cur-n,R.cur);return numara(env,a,n)}
+async function numaraPool(env,a,u0,u){
  if(a.limita==null)return;const vechi=a.plan==='proba'?0:+(await env.LIC.get('extra:'+a.lic.cod+':'+luna())||0);const prag=a.limita+vechi;let dinPool=Math.max(0,u-prag)-Math.max(0,u0-prag);if(dinPool<=0)return;
  const P=await pool(env,a.lic.cod);let luat=0;for(const x of P){if(dinPool<=0)break;const t=Math.min(x.n,dinPool);x.n-=t;dinPool-=t;luat+=t}await poolSave(env,a.lic.cod,P.filter(x=>x.n>0));
  if(luat){const kp=cheiePool(a.lic,a.plan);await env.LIC.put(kp,String(+(await env.LIC.get(kp)||0)+luat),{expirationTtl:a.plan==='proba'?400*86400:70*86400})}}
@@ -131,7 +142,7 @@ export async function factura(env,lic,{suma,denumire,um,cheie}){
  const c=lic.client||{};const cui=String(c.cui||'').replace(/^RO/i,'').replace(/\D/g,'');
  const prod={name:denumire,price:suma,measuringUnit:um||'buc',quantity:1,vatIncluded:1,productType:'Serviciu'};
  if(env.OBLIO_TVA_NUME){prod.vatName=env.OBLIO_TVA_NUME;prod.vatPercentage=tva(env)}
- const body={cif:env.OBLIO_CIF,seriesName:env.OBLIO_SERIE,language:'RO',currency:'RON',issueDate:new Date().toISOString().slice(0,10),
+ const body={cif:env.OBLIO_CIF,seriesName:env.OBLIO_SERIE,language:'RO',currency:'RON',issueDate:new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Bucharest'}),
   client:{name:c.nume||lic.nume||lic.email||'Client Adevio',cif:cui||undefined,address:c.adresa||undefined,city:c.oras||undefined,state:c.judet||undefined,country:c.tara==='RO'||!c.tara?'Romania':c.tara,email:lic.email||undefined,save:1,autocomplete:cui?1:0},
   products:[prod],collect:{type:'Card',documentNumber:String(cheie||'').slice(-20)||undefined},idempotencyKey:cheie,sendEmail:0,
   mentions:'Plătit online cu cardul. Cod Adevio: '+lic.cod};
@@ -147,7 +158,7 @@ export async function trimiteEmail(env,{to,subiect,html,text,atasament,replyTo})
  if(!emailOn(env)||!to){console.log('email sarit',emailOn(env),!!to);return false}
  const from=env.EMAIL_FROM||'Adevio <contact@adevio.ro>';const rt=replyTo||'contact@adevio.ro';
  if(env.BREVO_API_KEY){const m=/^(.*?)\s*<([^>]+)>$/.exec(from);const body={sender:m?{name:m[1]||'Adevio',email:m[2]}:{name:'Adevio',email:from},to:[{email:to}],replyTo:{email:rt},subject:subiect,htmlContent:html,textContent:text||undefined};
-  if(atasament)body.attachment=[{name:atasament.filename,content:atasament.content}];
+  if(atasament)body.attachment=[atasament.content?{name:atasament.filename,content:atasament.content}:{name:atasament.filename,url:atasament.path}];
   const go=b=>fetch('https://api.brevo.com/v3/smtp/email',{method:'POST',headers:{'api-key':env.BREVO_API_KEY,'content-type':'application/json',accept:'application/json'},body:JSON.stringify(b)});
   let r=await go(body);if(!r.ok){console.log('brevo',r.status,(await r.text()).slice(0,200));if(atasament){delete body.attachment;r=await go(body)}}return r.ok}
  const body={from,to:[to],reply_to:rt,subject:subiect,html,text};
@@ -175,6 +186,15 @@ export const mail={
  proba:l=>({subiect:'Codul tău Adevio',html:cadru('Bine ai venit în Adevio!',`<p>Contul tău Adevio e gata. În primele ${PROBA.zile} de zile ai tot ce are pachetul Firmă, cu ${PROBA.citiri} de citiri automate (bonuri, facturi, PDF).</p><p>După ${PROBA.zile} de zile rămâi pe <b>Gratuit</b>, fără să plătești și fără să pierzi nimic: devize și oferte nelimitate, calculatoarele și ${GRATUIT.citiri} citiri pe lună. Când vrei facturi, logo sau stoc, alegi un pachet, cu același cod.</p><p>Codul tău:</p>${cutieCod(l.cod)}${pasiActivare(l.cod)}`),text:`Codul tău Adevio: ${l.cod}. ${PROBA.zile} de zile ai tot ce are Firmă, apoi rămâi pe Gratuit. Îl pui în aplicație la Cont → Abonament sau deschizi ${SITE}/app/?cod=${l.cod}.`}),
 };
 
+// ---------- alerte pentru tine: apar în pagina de administrare (Probleme) și, cu e-mailul configurat, la FEEDBACK_TO ----------
+export const cheieNoua=pre=>pre+':0'+String(1e13-Date.now()).padStart(13,'0')+':'+Math.random().toString(36).slice(2,6); // cele noi primele în listă
+export async function alerta(env,titlu,text){try{
+ if(env.LIC)await env.LIC.put(cheieNoua('pb'),JSON.stringify({data:nowIso(),text:titlu+'\n'+text,ecran:'server',versiune:'',disp:'',contact:'',cod:'',nume:'ALERTĂ',stare:'nou'}),{expirationTtl:730*86400});
+ if(emailOn(env))await trimiteEmail(env,{to:env.FEEDBACK_TO||'contact@adevio.ro',subiect:'[Adevio] '+titlu,html:cadru(esc(titlu),'<p style="white-space:pre-wrap">'+esc(text)+'</p>'),text:titlu+'\n'+text});
+}catch(e){console.log('alerta',String(e))}}
+// listele din KV vin în ordine alfabetică: cheile noi (pb:0…, fb:0…) sunt deja de la cea mai nouă; cele vechi (pb:17…) le întoarcem
+export async function ultimele(env,pre,n){const r=await env.LIC.list({prefix:pre+':',limit:1000});const noi=r.keys.filter(k=>k.name.startsWith(pre+':0')),vechi=r.keys.filter(k=>!k.name.startsWith(pre+':0')).reverse();return [...noi,...vechi].slice(0,n)}
+
 // ---------- logica plăților ----------
 const descriere=(l)=>'Abonament Adevio '+PLANS[l.plan].nume+' - '+(l.perioada==='y'?'1 an':'1 lună');
 async function clientDinSesiune(env,ses){
@@ -183,6 +203,7 @@ async function clientDinSesiune(env,ses){
  return{nume:(fn?.text?.value||'').trim()||cd.name||'',cui:(cf?.text?.value||'').trim(),adresa:[a.line1,a.line2].filter(Boolean).join(', '),oras:a.city||'',judet:a.state||'',tara:a.country||'RO',email:cd.email||'',persoana:cd.name||''};
 }
 async function asiguraClient(env,l){
+ if(!l.client){const c=await kv.get(env,'cli:'+l.cod);if(c){l.client=c.client;l.customer=l.customer||c.customer;l.email=l.email||c.client?.email||'';l.nume=l.nume||c.client?.persoana||''}}
  if(l.client||!l.sub)return;
  try{const s=await stripe(env,'GET','checkout/sessions',{subscription:l.sub,limit:1});const ses=s.data?.[0];if(ses){l.client=await clientDinSesiune(env,ses);l.email=l.email||l.client.email;l.nume=l.nume||l.client.persoana}}catch(e){console.log('client',String(e))}
 }
@@ -191,17 +212,18 @@ async function onCheckoutGata(env,ses){
  await kv.put(env,'ses:'+ses.id,cod,90*86400);
  const client=await clientDinSesiune(env,ses);
  if(ses.mode==='subscription'){
-  const l=(await getLic(env,cod))||{cod,plan:md.plan,perioada:md.perioada,stare:'asteapta',creat:nowIso(),plati:[]};
-  l.client=client;l.email=l.email||client.email;l.nume=l.nume||client.persoana;l.customer=ses.customer||l.customer;l.sub=ses.subscription||l.sub;
-  if(l.sub)await kv.put(env,'sub:'+l.sub,cod);
-  await putLic(env,l);return;
+  // Licența o scrie doar invoice.paid. Aici păstrăm separat datele clientului: cele două evenimente vin aproape deodată,
+  // iar o licență citită înainte de activare și scrisă la loc după ar fi readus-o în „asteapta” (clientul plătea, codul nu mergea).
+  await kv.put(env,'cli:'+cod,{client,customer:ses.customer||null,sub:ses.subscription||null});
+  if(ses.subscription)await kv.put(env,'sub:'+ses.subscription,cod);
+  return;
  }
  if(ses.mode==='payment'&&md.tip==='citiri'&&ses.payment_status==='paid'){
   const l=await getLic(env,cod);if(!l)return;
   if(await env.LIC.get('plcit:'+ses.id))return;await env.LIC.put('plcit:'+ses.id,'1',{expirationTtl:90*86400});
   await adaugaCitiri(env,cod,EXTRA.citiri);
   const suma=(ses.amount_total||0)/100;let f=null;
-  try{f=await factura(env,{...l,client:l.client||client},{suma,denumire:'Pachet '+EXTRA.citiri+' citiri automate Adevio',um:'buc',cheie:ses.id})}catch(e){console.log('factura extra',String(e))}
+  try{f=await factura(env,{...l,client:l.client||client},{suma,denumire:'Pachet '+EXTRA.citiri+' citiri automate Adevio',um:'buc',cheie:ses.id})}catch(e){console.log('factura extra',String(e));await alerta(env,'Factura NU s-a emis în Oblio','Plată '+suma+' lei (citiri) pe codul '+cod+', sesiunea '+ses.id+'. Eroare: '+String(e).slice(0,300))}
   l.plati=[...(l.plati||[]),{data:nowIso(),suma,tip:'citiri',factura:f,ref:ses.id}].slice(-60);await putLic(env,l);
   const m=mail.extra(l,suma,f);await trimiteEmail(env,{to:l.email||client.email,...m});
  }
@@ -222,7 +244,7 @@ async function onFacturaPlatita(env,inv){
  await asiguraClient(env,l);
  await kv.put(env,'sub:'+sub,cod);
  const suma=(inv.amount_paid||0)/100;let f=null;
- if(suma>0){try{f=await factura(env,l,{suma,denumire:descriere(l),um:l.perioada==='y'?'an':'luna',cheie:inv.id})}catch(e){console.log('factura',String(e))}}
+ if(suma>0){try{f=await factura(env,l,{suma,denumire:descriere(l),um:l.perioada==='y'?'an':'luna',cheie:inv.id})}catch(e){console.log('factura',String(e));await alerta(env,'Factura NU s-a emis în Oblio','Plată '+suma+' lei pe codul '+cod+', factura Stripe '+inv.id+'. Eroare: '+String(e).slice(0,300))}}
  l.plati=[...(l.plati||[]),{data:nowIso(),suma,tip:prima?'abonament':'reinnoire',factura:f,ref:inv.id}].slice(-60);
  await putLic(env,l);
  const m=prima?mail.bunVenit(l,suma,f):mail.reinnoire(l,suma,f);
@@ -266,7 +288,6 @@ export async function checkout(req,env){
  const plan=PLANS[b.plan]&&!PLANS[b.plan].vechi?b.plan:null;const per=b.perioada==='y'?'y':'m';if(!plan)return J({error:'plan'},400);
  const email=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(b.email||''))?String(b.email).trim():undefined;
  const cod=codNou();const md={cod,plan,perioada:per};
- await env.LIC.put('lic:'+cod,JSON.stringify({cod,plan,perioada:per,stare:'asteapta',creat:nowIso(),plati:[]}),{expirationTtl:3*86400});
  const p={mode:'subscription',locale:'ro',success_url:ret,cancel_url:SITE+'/#preturi',customer_email:email,billing_address_collection:'required',
   line_items:{0:{quantity:1,price_data:{currency:'ron',unit_amount:Math.round(cuTva(env,PLANS[plan][per])*100),recurring:{interval:per==='y'?'year':'month'},product_data:{name:'Adevio '+PLANS[plan].nume+(per==='y'?' (anual)':' (lunar)')}}}},
   custom_fields:{0:{key:'firma',type:'text',optional:true,label:{type:'custom',custom:'Denumirea firmei (pentru factură pe firmă)'}},1:{key:'cui',type:'text',optional:true,label:{type:'custom',custom:'CUI firmă (pentru factură pe firmă)'}}},
@@ -382,9 +403,9 @@ export async function admin(req,env){
    out.sort((a,b)=>String(b.creat).localeCompare(String(a.creat)));return J({ok:true,coduri:out})}
   case'seteaza':{const l=await getLic(env,b.cod);if(!l)return J({ok:false});if(b.maxDev!=null)l.maxDev=Math.min(20,Math.max(1,+b.maxDev||1));if(b.nume!=null)l.nume=String(b.nume).slice(0,80);if(b.contact!=null)l.contact=String(b.contact).slice(0,120);if(b.nota!=null)l.nota=String(b.nota).slice(0,300);if(b.nelimitat!=null)l.nelimitat=!!b.nelimitat;if(b.oblio!=null)l.oblio=!!b.oblio;await putLic(env,l);return J({ok:true,lic:l})}
   case'scoateDev':{const l=await getLic(env,b.cod);if(!l)return J({ok:false});l.dev=(l.dev||[]).filter(d=>d.id!==b.dev);await putLic(env,l);return J({ok:true,dev:l.dev})}
-  case'probleme':{if(!env.LIC)return J({error:'fara_kv'},503);const r=await env.LIC.list({prefix:'pb:',limit:1000});const out=[];for(const k of r.keys.slice(-150))out.push({id:k.name,...JSON.parse(await env.LIC.get(k.name)||'{}')});return J({ok:true,probleme:out.reverse()})}
+  case'probleme':{if(!env.LIC)return J({error:'fara_kv'},503);const out=[];for(const k of await ultimele(env,'pb',150))out.push({id:k.name,...JSON.parse(await env.LIC.get(k.name)||'{}')});return J({ok:true,probleme:out})}
   case'problemaRezolvata':{const t=await env.LIC.get(String(b.id||''));if(!t)return J({ok:false});const o=JSON.parse(t);o.stare=b.redeschide?'nou':'rezolvat';await env.LIC.put(String(b.id),JSON.stringify(o),{expirationTtl:730*86400});return J({ok:true})}
-  case'feedback':{if(!env.LIC)return J({error:'fara_kv'},503);const r=await env.LIC.list({prefix:'fb:',limit:1000});const out=[];for(const k of r.keys.slice(-150))out.push(JSON.parse(await env.LIC.get(k.name)||'{}'));return J({ok:true,feedback:out.reverse()})}
+  case'feedback':{if(!env.LIC)return J({error:'fara_kv'},503);const out=[];for(const k of await ultimele(env,'fb',150))out.push(JSON.parse(await env.LIC.get(k.name)||'{}'));return J({ok:true,feedback:out})}
   case'copii':return J({ok:true,copii:await SY.copii(env,normCod(b.cod))});
   case'copie':{const t=await SY.copie(env,normCod(b.cod),String(b.zi||''));return t?new Response(t,{headers:{'content-type':'application/json; charset=utf-8','content-disposition':'attachment; filename="adevio-'+normCod(b.cod)+'-'+String(b.zi||'')+'.json"'}}):J({ok:false},404)}
   case'restaureaza':return J({ok:await SY.restaureaza(env,normCod(b.cod),String(b.zi||''))});
@@ -408,7 +429,7 @@ export async function feedback(req,env){
  if(env.LIC){const ip=req.headers.get('cf-connecting-ip')||'?';const k='ipf:'+ip+':'+new Date().toISOString().slice(0,10);const n=+(await env.LIC.get(k)||0);if(n>=10)return J({error:'prea_multe'},429);await env.LIC.put(k,String(n+1),{expirationTtl:2*86400})}
  const plan=b.code?(await auth(env,b.code)).plan||'':'';
  const rec={data:nowIso(),stele,pro,contra,idei,email,nume,sursa,ver,plan};
- if(env.LIC)await env.LIC.put('fb:'+Date.now()+':'+Math.random().toString(36).slice(2,6),JSON.stringify(rec),{expirationTtl:730*86400});
+ if(env.LIC)await env.LIC.put(cheieNoua('fb'),JSON.stringify(rec),{expirationTtl:730*86400});
  const st='★'.repeat(stele)+'☆'.repeat(5-stele);
  const bloc=(t,v)=>v?`<p style="margin:14px 0 4px"><b>${t}</b></p><div style="white-space:pre-wrap;background:#f4f1ec;border-radius:10px;padding:10px">${esc(v)}</div>`:'';
  const html=cadru('Feedback nou: '+st,`<p style="font-size:26px;color:#f26b1d;margin:0">${st}</p><p class="m">${stele} din 5 · din ${sursa}${ver?' (v'+esc(ver)+')':''}${plan?' · pachet '+esc(PLANS[plan]?.nume||plan):''}</p>${bloc('Ce îi place',pro)}${bloc('Ce nu îi place',contra)}${bloc('Ce ar vrea să adăugăm',idei)}<p style="margin-top:16px">${email?'De la: '+esc(nume?nume+' · ':'')+'<a href="mailto:'+esc(email)+'">'+esc(email)+'</a>. Apasă „Răspunde” ca să-i scrii direct.':'Fără e-mail (nu se poate răspunde).'}</p>`);
