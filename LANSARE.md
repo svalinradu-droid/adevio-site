@@ -1,7 +1,7 @@
 # De făcut înainte de lansare (plăți live)
 
 Listă ținută în repo, ca să nu depindă de memoria unei conversații. Bifează `[x]` ce ai terminat.
-Ultima actualizare: 14 decembrie 2026.
+Ultima actualizare: 15 decembrie 2026.
 
 ## 1. Firma și textele legale (blochează tot restul)
 
@@ -36,7 +36,9 @@ Pași:
 - [ ] Secrete: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`.
 - [ ] Webhook în Stripe către `https://adevio.ro/api/plata/webhook`, cu evenimentele: `checkout.session.completed`, `invoice.paid`, `invoice.payment_failed`, `customer.subscription.updated`, `customer.subscription.deleted`.
 - [ ] În Stripe → Settings → Public details: link la termeni și confidențialitate; apoi `STRIPE_TERMENI=1`.
-- [ ] Cupon de lansare -30% (12 luni, max. 100 folosiri), id-ul lui în `STRIPE_COUPON_LANSARE` (gol = fără reducere).
+- Prețurile sunt în euro (Deviz 4 €, Meseriaș 6 €, Firmă 12 € pe lună; 40 / 60 / 120 € pe an; 100 de citiri în plus 4 €; coleg în echipă 3 € pe lună). La plată se convertesc în lei la cursul BNR din ziua plății (`plata.js`, `cursEur`), factura Oblio e în lei. Reducerea de lansare -30% a fost scoasă (15 decembrie 2026).
+- [ ] Opțional: `CURS_EUR_REZERVA` (ex. `5.10`), cursul folosit doar dacă bnr.ro nu răspunde și nu există curs salvat din ultimele 10 zile. Fără el, plata se oprește cu un mesaj până revine BNR.
+- [ ] De știut: la abonament, suma în lei se fixează la prima plată; reînnoirile Stripe iau aceeași sumă în lei, nu recalculează cursul.
 - [ ] `TVA_PROC` după ce hotărăște contabilul.
 - [ ] `PLATI_ACTIVE=1` abia la final, după un test cap-coadă: plată cu card real (sumă mică), webhook primit, cod activ, factură emisă, e-mail primit, apoi oprirea abonamentului.
 

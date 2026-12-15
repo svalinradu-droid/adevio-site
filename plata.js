@@ -5,7 +5,7 @@
 //  PLATI_ACTIVE=1            pornește vânzarea (fără ea, site-ul arată „Anunță-mă la lansare”)
 //  STRIPE_SECRET_KEY         sk_live_… (sau sk_test_… pentru probe)
 //  STRIPE_WEBHOOK_SECRET     whsec_… de la webhook-ul https://adevio.ro/api/plata/webhook
-//  STRIPE_COUPON_LANSARE     id-ul cuponului -30% (12 luni, max. 100 folosiri), doar la Deviz și Meseriaș; gol = fără reducere
+//  CURS_EUR_REZERVA          curs lei/euro folosit doar dacă BNR nu răspunde și nu există un curs salvat (ex. 5.10)
 //  CONT_GRATUIT=1            permite conturile gratuite din aplicație (implicit urmează PLATI_ACTIVE); fără e-mail configurat, codul se arată pe ecran
 //  STRIPE_TERMENI=1          cere bifarea termenilor în pagina de plată (după ce ai pus linkul la termeni în Stripe)
 //  TVA_PROC                  cota TVA adăugată peste prețuri (ex. 21); gol sau 0 = neplătitor de TVA
@@ -21,19 +21,20 @@ const SITE='https://adevio.ro';
 // Pachetele plătite (decembrie 2026): Deviz, Meseriaș, Firmă. „dev” = câte dispozitive pot folosi același cod.
 // Firmă are citiri „nelimitate” pe site, cu o limită de utilizare corectă de 1.000 pe lună.
 export const PLANS={
- deviz:{nume:'Deviz',m:20,y:200,citiri:50,dev:2},
- meserias:{nume:'Meseriaș',m:29,y:290,citiri:200,dev:2},
- firma:{nume:'Firmă',m:59,y:590,citiri:1000,dev:3},
+ // prețurile sunt în EURO, fără TVA; la plată se convertesc în lei la cursul BNR al zilei (vezi cursEur)
+ deviz:{nume:'Deviz',m:4,y:40,citiri:50,dev:2},
+ meserias:{nume:'Meseriaș',m:6,y:60,citiri:200,dev:2},
+ firma:{nume:'Firmă',m:12,y:120,citiri:1000,dev:3},
  // codurile vechi (Basic / Pro / Business) merg mai departe, pe pachetul nou echivalent; nu se mai vând
- basic:{nume:'Meseriaș',m:29,y:290,citiri:200,dev:2,vechi:'meserias'},
- pro:{nume:'Firmă',m:59,y:590,citiri:1000,dev:3,vechi:'firma'},
- business:{nume:'Firmă',m:59,y:590,citiri:1000,dev:3,vechi:'firma'},
+ basic:{nume:'Meseriaș',m:6,y:60,citiri:200,dev:2,vechi:'meserias'},
+ pro:{nume:'Firmă',m:12,y:120,citiri:1000,dev:3,vechi:'firma'},
+ business:{nume:'Firmă',m:12,y:120,citiri:1000,dev:3,vechi:'firma'},
 };
 export const planNou=p=>PLANS[p]?.vechi||p;
 // Codul gratuit pe e-mail: primele 30 de zile are tot ce are Firmă (proba), apoi rămâne pe Gratuit, fără să expire.
 export const GRATUIT={citiri:5,dev:1};
 export const PROBA={citiri:100,zile:30,lucrari:null};
-export const EXTRA={citiri:100,pret:19};
+export const EXTRA={citiri:100,pret:4}; // euro, fără TVA
 const GRATIE=3*864e5; // 3 zile după data de reînnoire, ca să nu tăiem accesul dacă plata întârzie câteva ore
 
 const J=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'}});
@@ -41,6 +42,20 @@ const nowIso=()=>new Date().toISOString();
 const luna=(d=new Date())=>d.toISOString().slice(0,7);
 const tva=env=>Math.max(0,+(env.TVA_PROC||0)||0);
 const cuTva=(env,lei)=>Math.round(lei*(1+tva(env)/100)*100)/100;
+// Cursul EUR al BNR (https://www.bnr.ro/nbrfxrates.xml), ținut 6 ore în KV. Dacă BNR nu răspunde: ultimul curs salvat (max. 10 zile), apoi CURS_EUR_REZERVA.
+export async function cursEur(env){
+ const k='curs:EUR';let c=null;try{c=env.LIC?await kv.get(env,k):null}catch(e){}
+ if(c&&Date.now()-c.ts<6*3600e3)return c;
+ try{const r=await fetch('https://www.bnr.ro/nbrfxrates.xml',{cf:{cacheTtl:3600}});const x=await r.text();
+  const v=+(/<Rate currency="EUR"[^>]*>([\d.]+)</.exec(x)||[])[1];const zi=(/<Cube date="(\d{4}-\d{2}-\d{2})"/.exec(x)||[])[1]||'';
+  if(v>3&&v<10){const n={curs:v,zi,ts:Date.now()};if(env.LIC)await kv.put(env,k,n);return n}}catch(e){console.log('bnr',String(e))}
+ if(c&&Date.now()-c.ts<10*864e5)return c;
+ const rz=+env.CURS_EUR_REZERVA;if(rz>3&&rz<10)return{curs:rz,zi:'',ts:Date.now(),rezerva:true};
+ throw new Error('curs_indisponibil');
+}
+// euro fără TVA -> lei cu TVA, la cursul dat, rotunjit la ban
+const eurLei=(env,eur,curs)=>Math.round(eur*curs*(1+tva(env)/100)*100)/100;
+const fmtEur=v=>(Number.isInteger(v)?v:Number(v).toFixed(2).replace('.',','))+' €';
 export const platiActive=env=>String(env.PLATI_ACTIVE||'')==='1'&&!!env.STRIPE_SECRET_KEY&&!!env.LIC;
 const probaActiva=env=>!!env.LIC&&(env.CONT_GRATUIT!==undefined?String(env.CONT_GRATUIT)==='1':env.PROBA_ACTIVA!==undefined?String(env.PROBA_ACTIVA)==='1':String(env.PLATI_ACTIVE||'')==='1');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -280,24 +295,24 @@ export async function checkout(req,env){
  const ret=SITE+'/multumim.html?s={CHECKOUT_SESSION_ID}';
  if(tip==='citiri'){
   const a=await auth(env,b.code);if(!a.ok||!a.lic)return J({error:'cod'},401);
+  let cx;try{cx=await cursEur(env)}catch(e){return J({error:'curs'},503)}
   const p={mode:'payment',locale:'ro',success_url:ret,cancel_url:SITE+'/app/#setari',customer:a.lic.customer||undefined,customer_email:a.lic.customer?undefined:(a.lic.email||undefined),
-   line_items:{0:{quantity:1,price_data:{currency:'ron',unit_amount:Math.round(cuTva(env,EXTRA.pret)*100),product_data:{name:EXTRA.citiri+' citiri automate în plus (valabile 12 luni)'}}}},
+   line_items:{0:{quantity:1,price_data:{currency:'ron',unit_amount:Math.round(eurLei(env,EXTRA.pret,cx.curs)*100),product_data:{name:EXTRA.citiri+' citiri automate în plus (valabile 12 luni)',description:fmtEur(EXTRA.pret)+(tva(env)?' + TVA':'')+', la cursul BNR de '+String(cx.curs).replace('.',',')+' lei/euro'}}}},
    metadata:{cod:a.lic.cod,tip:'citiri'},payment_intent_data:{metadata:{cod:a.lic.cod,tip:'citiri'}}};
   const s=await stripe(env,'POST','checkout/sessions',p);return J({url:s.url});
  }
  const plan=PLANS[b.plan]&&!PLANS[b.plan].vechi?b.plan:null;const per=b.perioada==='y'?'y':'m';if(!plan)return J({error:'plan'},400);
  const email=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(b.email||''))?String(b.email).trim():undefined;
- const cod=codNou();const md={cod,plan,perioada:per};
+ let cx;try{cx=await cursEur(env)}catch(e){return J({error:'curs'},503)}
+ const cod=codNou();const md={cod,plan,perioada:per,eur:String(PLANS[plan][per]),curs:String(cx.curs)};
  const p={mode:'subscription',locale:'ro',success_url:ret,cancel_url:SITE+'/#preturi',customer_email:email,billing_address_collection:'required',
-  line_items:{0:{quantity:1,price_data:{currency:'ron',unit_amount:Math.round(cuTva(env,PLANS[plan][per])*100),recurring:{interval:per==='y'?'year':'month'},product_data:{name:'Adevio '+PLANS[plan].nume+(per==='y'?' (anual)':' (lunar)')}}}},
+  line_items:{0:{quantity:1,price_data:{currency:'ron',unit_amount:Math.round(eurLei(env,PLANS[plan][per],cx.curs)*100),recurring:{interval:per==='y'?'year':'month'},product_data:{name:'Adevio '+PLANS[plan].nume+(per==='y'?' (anual)':' (lunar)'),description:fmtEur(PLANS[plan][per])+(tva(env)?' + TVA':'')+(per==='y'?' pe an':' pe lună')+', la cursul BNR de '+String(cx.curs).replace('.',',')+' lei/euro'}}}},
   custom_fields:{0:{key:'firma',type:'text',optional:true,label:{type:'custom',custom:'Denumirea firmei (pentru factură pe firmă)'}},1:{key:'cui',type:'text',optional:true,label:{type:'custom',custom:'CUI firmă (pentru factură pe firmă)'}}},
   metadata:md,subscription_data:{metadata:md}};
  if(String(env.STRIPE_TERMENI||'')==='1')p.consent_collection={terms_of_service:'required'};
- if(env.STRIPE_COUPON_LANSARE&&plan!=='firma')p.discounts={0:{coupon:env.STRIPE_COUPON_LANSARE}};else p.allow_promotion_codes=true; // reducerea de lansare: doar Deviz și Meseriaș
- let s;
- try{s=await stripe(env,'POST','checkout/sessions',p)}
- catch(e){if(p.discounts&&/coupon|discount|redemption/i.test(String(e.stripe?.message||e.message))){delete p.discounts;p.allow_promotion_codes=true;s=await stripe(env,'POST','checkout/sessions',p)}else throw e}
- return J({url:s.url,lansare:!!p.discounts});
+ p.allow_promotion_codes=true;
+ const s=await stripe(env,'POST','checkout/sessions',p);
+ return J({url:s.url,curs:cx.curs});
 }
 
 export async function sesiune(url,env){
@@ -380,7 +395,7 @@ export async function proba(req,env){
 }
 
 export function stare(env){
- return J({activ:platiActive(env),proba:probaActiva(env),lansare:!!env.STRIPE_COUPON_LANSARE,configurat:{stripe:!!env.STRIPE_SECRET_KEY,webhook:!!env.STRIPE_WEBHOOK_SECRET,kv:!!env.LIC,oblio:oblioOk(env),spv:String(env.OBLIO_SPV||'')==='1',email:emailOn(env),tva:tva(env)},preturi:Object.fromEntries(Object.entries(PLANS).filter(([k,p])=>!p.vechi).map(([k,p])=>[k,{m:p.m,y:p.y,citiri:p.citiri}]))});
+ return J({activ:platiActive(env),proba:probaActiva(env),moneda:'EUR',configurat:{stripe:!!env.STRIPE_SECRET_KEY,webhook:!!env.STRIPE_WEBHOOK_SECRET,kv:!!env.LIC,oblio:oblioOk(env),spv:String(env.OBLIO_SPV||'')==='1',email:emailOn(env),tva:tva(env)},preturi:Object.fromEntries(Object.entries(PLANS).filter(([k,p])=>!p.vechi).map(([k,p])=>[k,{m:p.m,y:p.y,citiri:p.citiri}]))});
 }
 
 // Unelte pentru tine (cer COD_TEST): cod manual, verificare cod, cote TVA și serii Oblio, e-mail de probă.

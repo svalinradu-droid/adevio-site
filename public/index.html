@@ -260,7 +260,7 @@ footer .cr a{color:#B3AC9E}
 .spv h3.big{font-size:clamp(26px,2.6vw,34px);font-weight:800;font-stretch:82%}
 .spv>p{color:var(--mute);margin-top:12px;max-width:640px}
 .spvc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
-.spvc>div{border:1px solid var(--line);border-radius:var(--r);padding:24px 26px;background:var(--paper)}
+.spvc>div{border:1px solid var(--line);border-radius:var(--r);padding:24px 26px;background:var(--card)}
 .spvc>div.wide{grid-column:1/-1}
 .spvc p{color:var(--mute);margin-top:8px;font-size:16px}
 .spvc .tg,.team .tg{font:500 12px/1 var(--mo);color:var(--orT);text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:12px}
@@ -334,7 +334,7 @@ form.wl small a{color:var(--orT)}
 <a class="skip" href="#continut">Sari la conținut</a>
 <header class="top" id="top"><div class="wrap">
  <a class="logo" href="/"><svg viewBox="0 0 40 40" role="img" aria-label="Sigla Adevio"><rect width="40" height="40" rx="10" fill="#2B2E35"/><path d="M20 7L33 33H26.5L20 19.5L13.5 33H7z" fill="#E2560B" stroke="#E2560B" stroke-width="1" stroke-linejoin="round"/><path d="M12.5 27.5l3.6 3.4l9-9.8" fill="none" stroke="#F4F4F2" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Adevio</a>
- <nav aria-label="Secțiuni"><a href="#devize">Devize</a><a href="#clienti">Clienți</a><a href="#facturi">Facturi</a><a href="#stoc">Stoc</a><a href="#unelte">Unelte</a><a href="#pret">Prețuri</a><a href="#intrebari">Întrebări</a></nav>
+ <nav aria-label="Secțiuni"><a href="#clienti">Clienți</a><a href="#unelte">Unelte</a><a href="#devize">Devize</a><a href="#stoc">Stoc</a><a href="#facturi">Facturi</a><a href="#pret">Prețuri</a><a href="#intrebari">Întrebări</a></nav>
  <a class="btn btn-or" href="/app/">Deschide aplicația</a>
 </div></header>
 
@@ -353,22 +353,7 @@ form.wl small a{color:var(--orT)}
  </div>
 </section>
 
-<section class="paper" id="devize" aria-labelledby="h-devize"><span class="anc" id="functii"></span><span class="anc" id="video"></span><span class="anc" id="cum-arata"></span>
- <div class="wrap">
-  <div class="sh"><h2 id="h-devize">Un deviz în trei pași, pe telefon sau pe laptop</h2><p class="lead">Nu mai copiezi bonurile de mână seara. Le pozezi pe șantier, iar devizul e gata până ajungi acasă.</p></div>
-  <ol class="steps">
-   <li><span class="n">01</span><h3>Faci poză sau încarci PDF-ul</h3><p>Bon, factură, fișierul din SPV sau o listă scrisă de mână. Un PDF poate avea până la 30 de pagini.</p></li>
-   <li><span class="n">02</span><h3>AI-ul citește documentul</h3><p>Produsele intră în deviz cu denumirea de pe bon, cantitatea și prețul. La fiecare rând vezi documentul de pe care vine, ca să verifici repede.</p></li>
-   <li><span class="n">03</span><h3>Pui manopera și îl trimiți</h3><p>Manopera pe ore, sumă fixă sau din valoarea totală. Devizul iese în PDF sau Excel, cu sigla ta, și pleacă pe WhatsApp sau e-mail.</p></li>
-  </ol>
-  <div class="phone mob" style="width:290px"><img src="/img/tel-deviz.webp" alt="Devizul pe telefon: produsele citite din factura distribuitorului și din bonul magazinului" width="780" height="1688" loading="lazy"></div>
-  <div class="laptop"><div class="scr"><img src="/img/lap-deviz.webp" alt="Devizul pe laptop: rândurile cu materiale în stânga și devizul gata de tipărit în dreapta, cu totalul de 27.100 lei" width="1920" height="1200" loading="lazy"></div><div class="base"></div></div>
-  <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span>Citirea o face Claude, modelul AI al firmei Anthropic: poza sau PDF-ul e trimis doar ca să fie citit, iar rezultatul se întoarce în aplicație. În aplicația demo, citirea automată pornește la lansare; până atunci încarci fișierul din SPV sau scrii produsele de mână.</span></p>
-  <p class="more"><a class="tlink" href="/program-devize">Programul de devize, pe larg →</a></p>
- </div>
-</section>
-
-<section class="night" id="clienti" aria-labelledby="h-clienti">
+<section class="night" id="clienti" aria-labelledby="h-clienti"><span class="anc" id="functii"></span>
  <div class="wrap">
   <div class="cl">
    <div>
@@ -399,16 +384,55 @@ form.wl small a{color:var(--orT)}
  </div>
 </section>
 
-<section class="trades photo" aria-labelledby="h-meserii">
- <div class="bg"><img src="/img/foto-meserii.jpg" alt="" width="1410" height="1290" loading="lazy"></div>
+<section class="tools photo" id="unelte" aria-labelledby="h-unelte">
+ <div class="bg"><img src="/img/foto-unelte.jpg" alt="" width="1920" height="1440" loading="lazy"></div>
  <div class="wrap">
-  <h2 id="h-meserii">Făcută pentru cine lucrează pe șantier, nu la birou</h2>
-  <p class="lead">Butoane mari, text clar, merge și fără semnal. Ce începi pe telefon la client termini acasă, pe laptop.</p>
-  <ul class="tlist"><li>Instalații termice și sanitare</li><li>Electrice</li><li>Construcții</li><li>Finisaje</li><li>Zugrăveli</li><li>Tâmplărie</li><li>Climatizare</li><li>Acoperișuri</li><li>Fotovoltaice</li></ul>
+  <h2 id="h-unelte">Calculele de pe șantier, în aceeași aplicație</h2>
+  <p class="lead">Nu mai cauți tabele pe internet. Le ai lângă deviz, iar din calculatorul electric rezultatul merge direct în deviz.</p>
+  <div class="tcards">
+   <div class="tcard"><span class="k">Electric</span><h3>Calculator electric</h3><p>Secțiunea cablului și siguranța, după puterea consumatorilor, plus scheme de montaj și ghid de tablou electric.</p></div>
+   <div class="tcard"><span class="k">m² · buc</span><h3>Necesar de materiale</h3><p>Gresie, faianță, parchet și rigips, cu tăieturi și pierderi. Vopsea, tencuială, șapă, zidărie, polistiren.</p></div>
+   <div class="tcard"><span class="k">C20/25</span><h3>Rețete de beton</h3><p>Pe clase de beton, la sac și la metru cub.</p></div>
+   <div class="tcard"><span class="k">W</span><h3>Calcul calorifer</h3><p>Puterea necesară pentru fiecare cameră.</p></div>
+   <div class="tcard"><span class="k">trepte · țiglă</span><h3>Scări și acoperiș</h3><p>Trepte după regula pasului. Pe acoperiș: suprafața, foile de tablă sau țiglele, coama, jgheabul și folia.</p></div>
+   <div class="tcard"><span class="k">rest minim</span><h3>Debitare</h3><p>Planul de tăiere pentru bare, țevi și plăci, cu cât mai puțin rest.</p></div>
+  </div>
+  <p class="more"><a class="tlink" style="color:var(--orL)" href="/calculator-materiale">Calculatorul de materiale →</a></p>
  </div>
 </section>
 
-<section class="light" id="facturi" aria-labelledby="h-facturi">
+<section class="paper" id="devize" aria-labelledby="h-devize"><span class="anc" id="video"></span><span class="anc" id="cum-arata"></span>
+ <div class="wrap">
+  <div class="sh"><h2 id="h-devize">Un deviz în trei pași, pe telefon sau pe laptop</h2><p class="lead">Nu mai copiezi bonurile de mână seara. Le pozezi pe șantier, iar devizul e gata până ajungi acasă.</p></div>
+  <ol class="steps">
+   <li><span class="n">01</span><h3>Faci poză sau încarci PDF-ul</h3><p>Bon, factură, fișierul din SPV sau o listă scrisă de mână. Un PDF poate avea până la 30 de pagini.</p></li>
+   <li><span class="n">02</span><h3>AI-ul citește documentul</h3><p>Produsele intră în deviz cu denumirea de pe bon, cantitatea și prețul. La fiecare rând vezi documentul de pe care vine, ca să verifici repede.</p></li>
+   <li><span class="n">03</span><h3>Pui manopera și îl trimiți</h3><p>Manopera pe ore, sumă fixă sau din valoarea totală. Devizul iese în PDF sau Excel, cu sigla ta, și pleacă pe WhatsApp sau e-mail.</p></li>
+  </ol>
+  <div class="phone mob" style="width:290px"><img src="/img/tel-deviz.webp" alt="Devizul pe telefon: produsele citite din factura distribuitorului și din bonul magazinului" width="780" height="1688" loading="lazy"></div>
+  <div class="laptop"><div class="scr"><img src="/img/lap-deviz.webp" alt="Devizul pe laptop: rândurile cu materiale în stânga și devizul gata de tipărit în dreapta, cu totalul de 27.100 lei" width="1920" height="1200" loading="lazy"></div><div class="base"></div></div>
+  <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span>Citirea o face Claude, modelul AI al firmei Anthropic: poza sau PDF-ul e trimis doar ca să fie citit, iar rezultatul se întoarce în aplicație. În aplicația demo, citirea automată pornește la lansare; până atunci încarci fișierul din SPV sau scrii produsele de mână.</span></p>
+  <p class="more"><a class="tlink" href="/program-devize">Programul de devize, pe larg →</a></p>
+ </div>
+</section>
+
+<section class="light" id="stoc" aria-labelledby="h-stoc"><span class="anc" id="contabil"></span>
+ <div class="wrap">
+  <div class="sh"><h2 id="h-stoc">Ce rămâne de pe bon intră în stoc. Contabilul primește tot.</h2><p class="lead">Fiecare bon și fiecare factură devin documente numerotate. La final de lună le dai contabilului dintr-un apăsat.</p></div>
+  <div class="grid3">
+   <div><h3>Note de recepție făcute singure</h3><p>Fiecare bon și factură are nota ei de recepție, numerotată, gata de PDF sau Excel.</p></div>
+   <div><h3>Stoc rămas, pe fiecare material</h3><p>Cu istoric complet: de pe ce document a intrat, pe ce lucrare a ieșit. Ce a rămas muți în altă lucrare.</p></div>
+   <div><h3>Profitul real pe lucrare</h3><p>Costul materialelor vine din bonuri și facturi, fără adaos, și îl vezi lângă valoarea devizului.</p></div>
+  </div>
+  <div class="duo">
+   <div class="laptop"><div class="scr"><img src="/img/lap-rapoarte.webp" alt="Rapoartele pe laptop: facturile lunii, rapoarte gata făcute și raportul lunar al firmei" width="1920" height="1200" loading="lazy"></div><div class="base"></div></div>
+   <div class="phone"><img src="/img/tel-total.webp" alt="Totalurile devizului pe telefon și profitul lucrării: 5.778,52 lei, adică 25,8%" width="780" height="1688" loading="lazy"></div>
+  </div>
+  <p class="more"><a class="tlink" href="/note-de-receptie-si-stoc">Note de recepție și stoc, pe larg →</a></p>
+ </div>
+</section>
+
+<section class="paper" id="facturi" aria-labelledby="h-facturi">
  <div class="wrap split">
   <div>
    <h2 id="h-facturi">Din deviz în factură, apoi la bani încasați</h2>
@@ -429,36 +453,12 @@ form.wl small a{color:var(--orT)}
  </div>
 </section>
 
-<section class="paper" id="stoc" aria-labelledby="h-stoc"><span class="anc" id="contabil"></span>
+<section class="trades photo" aria-labelledby="h-meserii">
+ <div class="bg"><img src="/img/foto-meserii.jpg" alt="" width="1410" height="1290" loading="lazy"></div>
  <div class="wrap">
-  <div class="sh"><h2 id="h-stoc">Ce rămâne de pe bon intră în stoc. Contabilul primește tot.</h2><p class="lead">Fiecare bon și fiecare factură devin documente numerotate. La final de lună le dai contabilului dintr-un apăsat.</p></div>
-  <div class="grid3">
-   <div><h3>Note de recepție făcute singure</h3><p>Fiecare bon și factură are nota ei de recepție, numerotată, gata de PDF sau Excel.</p></div>
-   <div><h3>Stoc rămas, pe fiecare material</h3><p>Cu istoric complet: de pe ce document a intrat, pe ce lucrare a ieșit. Ce a rămas muți în altă lucrare.</p></div>
-   <div><h3>Profitul real pe lucrare</h3><p>Costul materialelor vine din bonuri și facturi, fără adaos, și îl vezi lângă valoarea devizului.</p></div>
-  </div>
-  <div class="duo">
-   <div class="laptop"><div class="scr"><img src="/img/lap-rapoarte.webp" alt="Rapoartele pe laptop: facturile lunii, rapoarte gata făcute și raportul lunar al firmei" width="1920" height="1200" loading="lazy"></div><div class="base"></div></div>
-   <div class="phone"><img src="/img/tel-total.webp" alt="Totalurile devizului pe telefon și profitul lucrării: 5.778,52 lei, adică 25,8%" width="780" height="1688" loading="lazy"></div>
-  </div>
-  <p class="more"><a class="tlink" href="/note-de-receptie-si-stoc">Note de recepție și stoc, pe larg →</a></p>
- </div>
-</section>
-
-<section class="tools photo" id="unelte" aria-labelledby="h-unelte">
- <div class="bg"><img src="/img/foto-unelte.jpg" alt="" width="1920" height="1440" loading="lazy"></div>
- <div class="wrap">
-  <h2 id="h-unelte">Calculele de pe șantier, în aceeași aplicație</h2>
-  <p class="lead">Nu mai cauți tabele pe internet. Le ai lângă deviz, iar din calculatorul electric rezultatul merge direct în deviz.</p>
-  <div class="tcards">
-   <div class="tcard"><span class="k">Electric</span><h3>Calculator electric</h3><p>Secțiunea cablului și siguranța, după puterea consumatorilor, plus scheme de montaj și ghid de tablou electric.</p></div>
-   <div class="tcard"><span class="k">m² · buc</span><h3>Necesar de materiale</h3><p>Gresie, faianță, parchet și rigips, cu tăieturi și pierderi. Vopsea, tencuială, șapă, zidărie, polistiren.</p></div>
-   <div class="tcard"><span class="k">C20/25</span><h3>Rețete de beton</h3><p>Pe clase de beton, la sac și la metru cub.</p></div>
-   <div class="tcard"><span class="k">W</span><h3>Calcul calorifer</h3><p>Puterea necesară pentru fiecare cameră.</p></div>
-   <div class="tcard"><span class="k">trepte · țiglă</span><h3>Scări și acoperiș</h3><p>Trepte după regula pasului. Pe acoperiș: suprafața, foile de tablă sau țiglele, coama, jgheabul și folia.</p></div>
-   <div class="tcard"><span class="k">rest minim</span><h3>Debitare</h3><p>Planul de tăiere pentru bare, țevi și plăci, cu cât mai puțin rest.</p></div>
-  </div>
-  <p class="more"><a class="tlink" style="color:var(--orL)" href="/calculator-materiale">Calculatorul de materiale →</a></p>
+  <h2 id="h-meserii">Făcută pentru meseriile din construcții și instalații</h2>
+  <p class="lead">Butoane mari, text clar, merge și fără semnal. Ce începi pe telefon la client termini acasă, pe laptop.</p>
+  <ul class="tlist"><li>Instalații termice și sanitare</li><li>Electrice</li><li>Construcții</li><li>Finisaje</li><li>Zugrăveli</li><li>Tâmplărie</li><li>Climatizare</li><li>Acoperișuri</li><li>Fotovoltaice</li></ul>
  </div>
 </section>
 
@@ -492,8 +492,8 @@ form.wl small a{color:var(--orT)}
 <section class="night team" id="echipa" aria-labelledby="h-echipa">
  <div class="wrap">
   <div class="sh"><div><span class="tg">La lansarea conturilor</span><h2 id="h-echipa">Echipa ta în Adevio</h2></div><p class="lead">Îți faci cont cu e-mailul tău, te loghezi pe telefon și pe laptop și îți inviți oamenii prin e-mail. Fiecare intră cu contul lui și vede doar ce i-ai dat voie.</p></div>
-  <div class="roles"><div><h3>Administrator</h3><p>Tu, patronul. Vezi și schimbi tot: lucrări, prețuri, facturi, rapoarte, abonament și cine are acces.</p></div><div><h3>Angajat</h3><p>Lucrează în lucrările lui: devize, poze, materiale, notițe, programări. Nu vede rapoartele cu bani, profitul și încasările firmei.</p></div><div><h3>Contabil</h3><p>Doar citire: intră singur, alege luna și descarcă note de recepție, facturi, bonuri și exporturile pentru program.</p></div></div>
-  <ul><li>Deviz și Meseriaș: un utilizator, pe telefonul și laptopul lui.</li><li>Firmă: colegi în echipă, fiecare cu rolul lui, la 15 lei pe lună fiecare.</li><li>Fiecare cont merge pe un număr limitat de dispozitive, ca accesul să rămână doar la oamenii tăi.</li><li>Îi poți scoate accesul cuiva oricând, dintr-un apăsat.</li></ul>
+  <div class="roles"><div><h3>Administrator</h3><p>Tu, administratorul. Vezi și schimbi tot: lucrări, prețuri, facturi, rapoarte, abonament și cine are acces.</p></div><div><h3>Angajat</h3><p>Lucrează în lucrările lui: devize, poze, materiale, notițe, programări. Nu vede rapoartele cu bani, profitul și încasările firmei.</p></div><div><h3>Contabil</h3><p>Doar citire: intră singur, alege luna și descarcă note de recepție, facturi, bonuri și exporturile pentru program.</p></div></div>
+  <ul><li>Deviz și Meseriaș: un utilizator, pe telefonul și laptopul lui.</li><li>Firmă: colegi în echipă, fiecare cu rolul lui, la 3 € pe lună fiecare.</li><li>Fiecare cont merge pe un număr limitat de dispozitive, ca accesul să rămână doar la oamenii tăi.</li><li>Îi poți scoate accesul cuiva oricând, dintr-un apăsat.</li></ul>
  </div>
 </section>
 
@@ -502,23 +502,23 @@ form.wl small a{color:var(--orT)}
   <div class="sh" id="preturi"><h2 id="h-preturi">Prețuri</h2><p class="lead">Un pachet gratuit pentru totdeauna și trei plătite, fără contract. Plătești lunar sau pe an, cu 2 luni gratuite.</p></div>
   <div class="pertog" role="group" aria-label="Perioada de plată"><button type="button" class="on" data-per="m">Lunar</button><button type="button" data-per="y">Anual · 2 luni gratuite</button></div>
   <div class="plans">
-   <div class="plan"><h3>Gratuit</h3><p class="who">Pentru devize din când în când</p><div class="pr"><span class="num" data-m="0" data-y="0">0</span><small data-m="lei / lună" data-y="lei / an">lei / lună</small></div><p class="yr"><span data-m="Fără card, pentru totdeauna" data-y="Fără card, pentru totdeauna">Fără card, pentru totdeauna</span></p><p class="lim"><b>Nelimitat:</b> lucrări, devize și oferte<br><b>5</b> citiri automate cu AI pe lună (bonuri, facturi, PDF)</p>
+   <div class="plan"><h3>Gratuit</h3><p class="who">Pentru devize din când în când</p><div class="pr"><span class="num" data-m="0" data-y="0">0</span><small data-m="€ / lună" data-y="€ / an">€ / lună</small></div><p class="yr"><span data-m="Fără card, pentru totdeauna" data-y="Fără card, pentru totdeauna">Fără card, pentru totdeauna</span></p><p class="lim"><b>Nelimitat:</b> lucrări, devize și oferte<br><b>5</b> citiri automate cu AI pe lună (bonuri, facturi, PDF)</p>
     <ul><li>Lucrări, devize, oferte și Deviz / Ofertă rapid, fără lucrare</li><li>PDF și Excel trimise pe WhatsApp sau e-mail, cu mențiunea „Document creat cu Adevio”</li><li>Semnătura clientului pe ecran</li><li>Calculator, suprafețe și volume, scări, acoperiș (tablă sau țiglă)</li><li>Necesar de materiale: gresie și faianță, parchet și rigips (pe m² sau în bucăți), vopsea, tencuială, șapă, beton, zidărie, polistiren</li><li>Rețete beton și calcul calorifer</li><li>Calculator electric: electrocasnice, secțiune cablu, putere și branșament, scheme, ghid tablou electric, iluminat, priză de pământ, culori</li><li>Debitare: plan de tăiere pentru plăci și bare</li><li>Notițe</li><li>Pe un dispozitiv, în alb sau negru</li></ul>
     <a class="btn btn-line pbtn" href="/app/">Începe gratuit</a><p class="pn">Fără card și fără cont. Când salvezi primul deviz, îți cerem doar e-mailul, ca să-ți trimitem codul gratuit.</p></div>
-   <div class="plan"><h3>Deviz</h3><p class="who">Pentru meseriașul care face devize și oferte</p><div class="pr"><span class="num" data-m="20" data-y="200">20</span><small data-m="lei / lună" data-y="lei / an">lei / lună</small></div><p class="yr"><span data-m="sau 200 lei pe an (2 luni gratuite)" data-y="adică 16,67 lei pe lună, plătit o dată pe an">sau 200 lei pe an (2 luni gratuite)</span></p><p class="disc"><b>-30% primul an</b> pentru primii 100 de abonați: <span data-m="14 lei / lună" data-y="140 lei / an">14 lei / lună</span></p><p class="lim"><b>Nelimitat:</b> lucrări, devize, oferte și clienți<br><b>50</b> de citiri automate cu AI pe lună (bonuri, facturi, PDF)</p>
+   <div class="plan"><h3>Deviz</h3><p class="who">Pentru meseriașul care face devize și oferte</p><div class="pr"><span class="num" data-m="4" data-y="40">4</span><small data-m="€ / lună" data-y="€ / an">€ / lună</small></div><p class="yr"><span data-m="sau 40 € pe an (2 luni gratuite)" data-y="adică 3,33 € pe lună, plătit o dată pe an">sau 40 € pe an (2 luni gratuite)</span></p><p class="lim"><b>Nelimitat:</b> lucrări, devize, oferte și clienți<br><b>50</b> de citiri automate cu AI pe lună (bonuri, facturi, PDF)</p>
     <ul><li>Tot ce are Gratuit</li><li>PDF și Excel cu logo-ul tău, fără mențiunea Adevio</li><li>Clienți cu datele luate din ANAF după CUI</li><li>Listă devize, cu căutare după client, număr, lucrare și perioadă</li><li>Proces-verbal de recepție, certificat de garanție, fișă de intervenție</li><li>Calendar cu programări și mementouri</li><li>Mesaje pentru client: sunt pe drum, memento programare, cerere de recenzie Google</li><li>Aceleași date pe telefon și laptop, sincronizate singur, cu copie de siguranță zilnică</li></ul>
     <a data-plan="deviz" class="btn btn-line pbtn" href="#wl">Anunță-mă la lansare</a></div>
-   <div class="plan rec"><h3>Meseriaș <span class="tag">recomandat</span></h3><p class="who">Pentru cine face devize și facturi</p><div class="pr"><span class="num" data-m="29" data-y="290">29</span><small data-m="lei / lună" data-y="lei / an">lei / lună</small></div><p class="yr"><span data-m="sau 290 lei pe an (2 luni gratuite)" data-y="adică 24,17 lei pe lună, plătit o dată pe an">sau 290 lei pe an (2 luni gratuite)</span></p><p class="disc"><b>-30% primul an</b> pentru primii 100 de abonați: <span data-m="20,30 lei / lună" data-y="203 lei / an">20,30 lei / lună</span></p><p class="lim"><b>Nelimitat:</b> lucrări, devize, oferte și clienți<br><b>200</b> de citiri automate cu AI pe lună (bonuri, facturi, PDF)</p>
+   <div class="plan rec"><h3>Meseriaș <span class="tag">recomandat</span></h3><p class="who">Pentru cine face devize și facturi</p><div class="pr"><span class="num" data-m="6" data-y="60">6</span><small data-m="€ / lună" data-y="€ / an">€ / lună</small></div><p class="yr"><span data-m="sau 60 € pe an (2 luni gratuite)" data-y="adică 5 € pe lună, plătit o dată pe an">sau 60 € pe an (2 luni gratuite)</span></p><p class="lim"><b>Nelimitat:</b> lucrări, devize, oferte și clienți<br><b>200</b> de citiri automate cu AI pe lună (bonuri, facturi, PDF)</p>
     <ul><li>Tot ce are Deviz</li><li>Factură din deviz, facturi de avans și export XML pentru RO e-Factura</li><li>Listă facturi, cu căutare după client, număr și perioadă</li><li>Restanțe cu mesaj de plată pe WhatsApp și chitanțe pentru numerar</li><li>Contracte din lucrare</li><li>Borderou și debit note</li></ul>
     <a data-plan="meserias" class="btn btn-or pbtn" href="#wl">Anunță-mă la lansare</a></div>
-   <div class="plan"><h3>Firmă</h3><p class="who">Pentru stoc, profit, rapoarte și contabil</p><div class="pr"><span class="num" data-m="59" data-y="590">59</span><small data-m="lei / lună" data-y="lei / an">lei / lună</small></div><p class="yr"><span data-m="sau 590 lei pe an (2 luni gratuite)" data-y="adică 49,17 lei pe lună, plătit o dată pe an">sau 590 lei pe an (2 luni gratuite)</span></p><p class="lim"><b>Nelimitat:</b> lucrări, devize, oferte și clienți<br><b>Citiri automate cu AI nelimitate</b> (utilizare corectă: până la 1.000 pe lună)</p>
-    <ul><li>Tot ce are Meseriaș</li><li>Stoc rămas, cu istoricul fiecărui material</li><li>Materialul rămas îl muți cu un apăsat în altă lucrare</li><li>Note de recepție făcute singure și bonuri de consum</li><li>Cheltuieli și profit pe lucrare: costul real față de deviz</li><li>Rapoarte gata făcute: lunar, cheltuieli, materiale folosite, profit, stoc, în PDF și Excel</li><li>Mai multe firme în același cont, fiecare cu datele ei</li><li>Raportul lunar al firmei și export pentru contabil: Excel și arhivă XML e-Factura</li><li>Inventar valoric și stocuri pe perioadă</li><li>Contractul tău propriu, citit cu AI</li><li>Raport personalizat și devize tipărite în lot</li><li>Pe 3 dispozitive</li><li>La lansarea conturilor: cont pentru contabil, colegi în echipă (15 lei / lună fiecare), ofertă trimisă ca link</li></ul>
+   <div class="plan"><h3>Firmă</h3><p class="who">Pentru stoc, profit, rapoarte și contabil</p><div class="pr"><span class="num" data-m="12" data-y="120">12</span><small data-m="€ / lună" data-y="€ / an">€ / lună</small></div><p class="yr"><span data-m="sau 120 € pe an (2 luni gratuite)" data-y="adică 10 € pe lună, plătit o dată pe an">sau 120 € pe an (2 luni gratuite)</span></p><p class="lim"><b>Nelimitat:</b> lucrări, devize, oferte și clienți<br><b>Citiri automate cu AI nelimitate</b> (utilizare corectă: până la 1.000 pe lună)</p>
+    <ul><li>Tot ce are Meseriaș</li><li>Stoc rămas, cu istoricul fiecărui material</li><li>Materialul rămas îl muți cu un apăsat în altă lucrare</li><li>Note de recepție făcute singure și bonuri de consum</li><li>Cheltuieli și profit pe lucrare: costul real față de deviz</li><li>Rapoarte gata făcute: lunar, cheltuieli, materiale folosite, profit, stoc, în PDF și Excel</li><li>Mai multe firme în același cont, fiecare cu datele ei</li><li>Raportul lunar al firmei și export pentru contabil: Excel și arhivă XML e-Factura</li><li>Inventar valoric și stocuri pe perioadă</li><li>Contractul tău propriu, citit cu AI</li><li>Raport personalizat și devize tipărite în lot</li><li>Pe 3 dispozitive</li><li>La lansarea conturilor: cont pentru contabil, colegi în echipă (3 € / lună fiecare), ofertă trimisă ca link</li></ul>
     <a data-plan="firma" class="btn btn-line pbtn" href="#wl">Anunță-mă la lansare</a></div>
   </div>
   <p class="pnote" id="pproba" hidden><a href="/app/"><b>Cod gratuit pe e-mail</b></a>: primele 30 de zile ai tot ce are Firmă, cu 100 de citiri. Apoi rămâi pe Gratuit, fără card.</p>
-  <p class="pnote">O citire = o poză de bon sau factură, ori un PDF de până la 3 pagini, citit automat. Peste limită: un pachet de încă 100 de citiri la 19 lei, valabile 12 luni, oricare ar fi pachetul (și la Gratuit), sau introduci manual / din fișierul SPV. Prețuri în lei; TVA se adaugă doar dacă se aplică.</p>
+  <p class="pnote">O citire = o poză de bon sau factură, ori un PDF de până la 3 pagini, citit automat. Peste limită: un pachet de încă 100 de citiri la 4 €, valabile 12 luni, oricare ar fi pachetul (și la Gratuit), sau introduci manual / din fișierul SPV. Prețurile sunt în euro. La plată se convertesc în lei, la cursul BNR din ziua plății, și primești factura în lei. TVA se adaugă doar dacă se aplică.</p>
   <div class="wlbox">
-   <div class="free"><span class="tg">Cod gratuit pe e-mail</span><h3>Gratuit pentru totdeauna</h3><p>Primești un cod pe e-mail, fără card, fără cont și fără parolă. Primele 30 de zile ai tot ce are Firmă, cu 100 de citiri automate. Apoi rămâi pe Gratuit și nu pierzi nimic.</p><ul><li><b>Ofertă de lansare:</b> -30% primul an pentru primii 100 de abonați, la Deviz și Meseriaș</li><li>Toate funcțiile, pe telefon și pe laptop</li><li>Datele tale rămân la tine și nu se șterg</li><li>Fără contract, renunți oricând</li></ul></div>
+   <div class="free"><span class="tg">Cod gratuit pe e-mail</span><h3>Gratuit pentru totdeauna</h3><p>Primești un cod pe e-mail, fără card, fără cont și fără parolă. Primele 30 de zile ai tot ce are Firmă, cu 100 de citiri automate. Apoi rămâi pe Gratuit și nu pierzi nimic.</p><ul><li>Toate funcțiile, pe telefon și pe laptop</li><li>Datele tale rămân la tine și nu se șterg</li><li>Fără contract, renunți oricând</li></ul></div>
    <form class="wl" id="wl">
 <h3>Anunță-mă la lansare</h3>
 <label>Nume<input name="nume" required autocomplete="name"></label>
@@ -545,7 +545,7 @@ form.wl small a{color:var(--orT)}
    <details><summary>Merge dacă nu sunt plătitor de TVA?</summary><p>Da. Alegi „Nu, fără TVA” când pornești aplicația (sau scoți bifa „Firma este plătitoare de TVA” din Cont) și toate devizele, ofertele și rapoartele se fac fără TVA. Dacă devii plătitor, pui bifa la loc.</p></details>
    <details><summary>Pot să-mi fac devizul cum vreau eu?</summary><p>Da. Alegi dacă apar materialele, manopera (pe ore, sumă fixă sau din valoarea finală) și deplasarea. Fiecare deviz se poate schimba separat.</p></details>
    <details><summary>Citește singură bonurile?</summary><p>Da: citește poze și PDF-uri (bonuri, facturi, până la 30 de pagini) și trece produsele, cantitățile și prețurile în deviz. În demo, citirea automată pornește la lansare. Până atunci încarci fișierul SPV (e-Factura) sau scrii produsele de mână.</p></details>
-   <details><summary>Cât costă?</summary><p>Pachetul Gratuit rămâne gratuit pentru totdeauna: devize și oferte nelimitate, calculatoarele și 5 citiri automate pe lună. Îți faci cont doar cu e-mailul și primele 30 de zile ai tot ce are Firmă. Pachetele plătite: Deviz 20 lei, Meseriaș 29 lei și Firmă 59 lei pe lună (sau pe an, cu 2 luni gratuite). Primii 100 de abonați la Deviz sau Meseriaș au -30% în primul an. Lasă-ne datele la „Anunță-mă la lansare” și te contactăm primul.</p></details>
+   <details><summary>Cât costă?</summary><p>Pachetul Gratuit rămâne gratuit pentru totdeauna: devize și oferte nelimitate, calculatoarele și 5 citiri automate pe lună. Îți faci cont doar cu e-mailul și primele 30 de zile ai tot ce are Firmă. Pachetele plătite: Deviz 4 €, Meseriaș 6 € și Firmă 12 € pe lună (sau pe an, cu 2 luni gratuite). La plată, suma se convertește în lei la cursul BNR din ziua plății. Lasă-ne datele la „Anunță-mă la lansare” și te contactăm primul.</p></details>
    <details><summary>Cum opresc abonamentul?</summary><p>Din aplicație, cu un clic: <b>Cont → Abonament → Oprește abonamentul</b> și confirmi. Nu se mai ia niciun ban de pe card, folosești aplicația până la sfârșitul perioadei deja plătite, iar datele tale rămân la tine. Primești imediat un e-mail de confirmare. <a href="/oprire-abonament.html">Pașii pe larg</a>.</p></details>
    <details><summary>Ce primește contabilul meu?</summary><p>Note de recepție, bonuri de consum, fișe de magazie, situația stocurilor, liste de inventariere și un export lunar în Excel cu intrări, devize și încasări. Acum i le trimiți tu din aplicație; în curând va avea cont propriu, doar cu drept de citire, ca să le descarce singur.</p></details>
    <details><summary>Ce se întâmplă cu datele după perioada gratuită?</summary><p>Nu se șterge nimic. Le poți vedea și descărca oricând; ca să lucrezi mai departe, alegi un abonament.</p></details>
