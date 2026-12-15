@@ -375,6 +375,7 @@ body:has(.sat-home) #nav svg{stroke-linecap:round;stroke-linejoin:round;stroke-w
 .sat-activity h2{font-size:17.5px;font-weight:650;letter-spacing:-.035em;margin:21px 0 10px}
 .sat-date{isolation:isolate;position:relative;display:flex;flex-direction:column;justify-content:center;background:var(--sat-date);margin-inline:calc(-1 * var(--sat-side));padding:16px var(--sat-side);min-height:clamp(115px,9.1vw,148px);gap:5px}
 .sat-date svg{position:absolute;z-index:-1;right:0;bottom:0;height:100%;width:100%;mask-image:linear-gradient(to right,transparent 39%,black 58%);mix-blend-mode:var(--sat-blend,normal);filter:var(--sat-filter,none);pointer-events:none}
+.sat-date.click{cursor:pointer;transition:filter .15s}.sat-date.click:hover{filter:brightness(.97)}.sat-date.click:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .sat-date span{font-size:15px;font-weight:600;color:var(--sat-day)}
 .sat-date span::first-letter{text-transform:uppercase}
 .sat-date b{font-size:clamp(20px,1.53vw,25px);letter-spacing:-.045em;line-height:1.18}
@@ -632,7 +633,7 @@ const byId=(k,id)=>S[k].find(x=>x.id===id);
 
 
 /* ---------- AI prin serverul adevio.ro (cheia stă pe server; până la lansare cere codul de test) ---------- */
-const APPV='6.80';
+const APPV='6.81';
 /* TEST Sonnet / Haiku: pornești cu adevio.ro/app/?compara=1 (doar cu codul de test); oprești cu ?compara=0 */
 let CMP=null;try{const qt=new URLSearchParams(location.search).get('testcont');if(qt==='1'||qt==='0'){qt==='1'?localStorage.setItem('adevio.testcont','1'):localStorage.removeItem('adevio.testcont');history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast(qt==='1'?'Testul pentru codul gratuit e pornit.':'Testul pentru codul gratuit e oprit.'),900)}}catch(e){}try{const q=new URLSearchParams(location.search).get('compara');if(q==='1'||q==='0'){q==='1'?localStorage.setItem('adevio.compara','1'):localStorage.removeItem('adevio.compara');history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast(q==='1'?'Testul Sonnet / Haiku e pornit: la fiecare bon citit vezi ambele rezultate.':'Testul Sonnet / Haiku e oprit.'),800)}}catch(e){}
 function cmpArata(C){const lei=u=>(u*4.4).toLocaleString('ro-RO',{minimumFractionDigits:3,maximumFractionDigits:3});
@@ -744,7 +745,7 @@ function homeGroups(){const on=S.set.tiles.filter(k=>TILES[k]&&(k!=='debit'||mod
 // Ilustrația este decorativă. Calendarul rămâne în grupa și poziția alese de utilizator.
 function satinDate(){
  const d=new Date();
- return `<div class="sat-date"><span>${d.toLocaleDateString('ro-RO',{weekday:'long'})}</span><b>${d.toLocaleDateString('ro-RO',{day:'numeric',month:'long'})}</b>
+ return `<div class="sat-date click" data-a="go" data-v="calendar" role="link" tabindex="0" title="Deschide calendarul" aria-label="Deschide calendarul"><span>${d.toLocaleDateString('ro-RO',{weekday:'long'})}</span><b>${d.toLocaleDateString('ro-RO',{day:'numeric',month:'long'})}</b>
  <svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" viewBox="0 0 424 148" fill="none">
 <defs>
  <linearGradient id="sat-sun" x2="0" y2="1"><stop stop-color="#ffac59"/><stop offset="1" stop-color="#ffdfb8"/></linearGradient>
@@ -3089,7 +3090,8 @@ document.addEventListener('focusin',e=>{if(e.target.dataset&&e.target.dataset.lo
 document.addEventListener('input',e=>{const el=e.target;if(el.dataset&&el.dataset.loc!==undefined&&e.isTrusted)locShow(el)});
 document.addEventListener('mousedown',e=>{const b=e.target.closest('#locdd [data-li]');if(b){e.preventDefault();locPick(+b.dataset.li)}else if(!e.target.closest('#locdd'))locHide()},true);
 document.addEventListener('touchstart',e=>{const b=e.target.closest('#locdd [data-li]');if(b){e.preventDefault();locPick(+b.dataset.li)}},{capture:true,passive:false});
-document.addEventListener('keydown',e=>{if(!LOCEL||!$('#locdd'))return;if(e.key==='Escape')locHide();else if(e.key==='Enter'&&LOCR.length){e.preventDefault();locPick(0)}});
+document.addEventListener('keydown',e=>{const t=e.target;if((e.key==='Enter'||e.key===' ')&&t&&t.classList&&t.classList.contains('sat-date')){e.preventDefault();t.click()}});
+addEventListener('keydown',e=>{if(!LOCEL||!$('#locdd'))return;if(e.key==='Escape')locHide();else if(e.key==='Enter'&&LOCR.length){e.preventDefault();locPick(0)}});
 document.addEventListener('focusout',e=>{if(e.target===LOCEL)setTimeout(()=>{if(document.activeElement!==LOCEL)locHide()},180)});
 window.addEventListener('scroll',()=>{if(LOCEL)locHide()},{passive:true});
 document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('details[data-more]'))window.__cliMore=e.target.open},true);
