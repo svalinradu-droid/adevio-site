@@ -69,7 +69,8 @@ Pași:
 
 ## În așteptare: le pornesc când spui „start”
 
-- [ ] **Pagina de test /proba-design**: nu mai e de actualitate, pagina principală a fost înlocuită pe 15.12.2026 (vezi mai jos). Se poate șterge când spui. Meta description pe termeni, confidențialitate și oprire-abonament rămâne de adăugat când spui.
+- [x] Pagina de test /proba-design a fost ștearsă (15.12.2026).
+- [ ] Meta description pe termeni, confidențialitate și oprire-abonament: de adăugat când spui.
 - [ ] **Poze proprii pe pagina principală**: acum sunt 4 poze de pe Wikimedia Commons (licență CC BY-SA / CC0, creditate în subsol): `public/img/foto-hero.jpg`, `foto-meserii.jpg`, `foto-unelte.jpg`, `foto-final.jpg`. Când ai poze de pe șantierele tale, le înlocuiesc și scot creditele.
 - [ ] **og.jpg** (imaginea care apare când trimiți linkul pe WhatsApp/Facebook) e cea veche; de refăcut în stilul nou.
 
