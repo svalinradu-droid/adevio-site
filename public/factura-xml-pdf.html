@@ -285,7 +285,7 @@ footer .cr a{color:#B3AC9E}
  <h2 id="h-faq">Întrebări despre facturile XML</h2>
  <div class="qs">
  <details><summary>E sigur să-mi încarc factura aici?</summary><p>Da. Pagina citește fișierul direct în browserul tău, pe telefon sau pe calculator. Factura nu se trimite pe niciun server, nici la noi, și nu rămâne nicăieri după ce închizi pagina.</p></details>
- <details><summary>Ce fișiere merg?</summary><p>Facturile e-Factura în formatul cerut de ANAF (UBL 2.1, CIUS-RO): facturi, facturi storno și note de credit, primite sau trimise. Merge arhiva .zip descărcată din SPV sau fișierul .xml din ea. Formatul CII, folosit foarte rar, nu e citit încă.</p></details>
+ <details><summary>Ce fișiere merg?</summary><p>Facturile e-Factura în formatul cerut de ANAF (UBL 2.1, CIUS-RO): facturi, facturi storno și note de credit, primite sau trimise. Merge arhiva .zip descărcată din SPV, fișierul .xml din ea sau o arhivă .zip a ta cu mai multe facturi (XML-uri sau arhive din SPV) puse împreună. Formatul CII, folosit foarte rar, nu e citit încă.</p></details>
  <details><summary>PDF-ul are valoare de factură?</summary><p>Factura originală, cu valoare legală, este fișierul XML din SPV, semnat de Ministerul Finanțelor. PDF-ul și pagina printată sunt o reprezentare a lui, ușor de citit, pentru dosar, contabil sau client. De aceea scrie asta și în josul paginii.</p></details>
  <details><summary>Pot încărca mai multe facturi deodată?</summary><p>Da. Alegi mai multe fișiere sau arhive, iar fiecare factură apare pe paginile ei. „Descarcă PDF” le pune pe toate într-un singur PDF, iar „Printează” le printează una după alta.</p></details>
  <details><summary>Factura are atașat un PDF de la furnizor. Îl văd?</summary><p>Dacă furnizorul a pus în XML un fișier atașat (de obicei PDF-ul facturii lui), pagina ți-l arată deasupra facturii, cu un buton de descărcare.</p></details>
@@ -506,10 +506,19 @@ async function deschide(files){
   try{
    const buf=await file.arrayBuffer(),u=new Uint8Array(buf.slice(0,4));
    if(u[0]===0x50&&u[1]===0x4b){
-    const ent=(await unzip(buf)).filter(e=>/\.xml$/i.test(e.name));
-    const fact=ent.filter(e=>!/(^|\/)semnatura/i.test(e.name));
-    if(!fact.length)throw new Error(ent.length?'semnatura':'gol');
-    for(const e of fact){try{ok.push({f:citeste(dec(await e.data()),e.name),nume:file.name})}catch(x){err.push(file.name+': '+(MESAJ[x.message]||MESAJ.nu))}}
+    // arhiva din SPV (XML + semnătură) sau o arhivă făcută de tine cu mai multe XML-uri ori mai multe arhive din SPV
+    const n0=ok.length;let xmlGasit=0;
+    const dinZip=async(b,eticheta,adanc)=>{
+     for(const e of await unzip(b)){
+      const baza=e.name.split('/').pop();
+      if(/(^|\/)__MACOSX\//.test(e.name)||baza.startsWith('._')||!baza)continue;
+      if(/\.zip$/i.test(baza)&&adanc<2){try{await dinZip((await e.data()).slice().buffer,eticheta+' › '+baza,adanc+1)}catch(x){err.push(eticheta+' › '+baza+': '+(MESAJ[x.message]||MESAJ.zip))}continue}
+      if(!/\.xml$/i.test(baza))continue;xmlGasit++;
+      if(/^semnatura/i.test(baza))continue;
+      try{ok.push({f:citeste(dec(await e.data()),baza),nume:eticheta})}catch(x){err.push(eticheta+(adanc||baza!==eticheta?' › '+baza:'')+': '+(MESAJ[x.message]||MESAJ.nu))}
+     }};
+    await dinZip(buf,file.name,0);
+    if(ok.length===n0&&!err.length)throw new Error(xmlGasit?'semnatura':'gol');
    }else if(/\.xml$/i.test(file.name)||/^\s*</.test(dec(new Uint8Array(buf.slice(0,200))))){ok.push({f:citeste(dec(new Uint8Array(buf)),file.name),nume:file.name})}
    else throw new Error('tip');
   }catch(x){console.warn(x);err.push(file.name+': '+(MESAJ[x.message]||MESAJ.nu))}
