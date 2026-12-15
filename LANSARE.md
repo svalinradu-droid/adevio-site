@@ -47,6 +47,9 @@ Pași:
   - `FEEDBACK_TO` (adresa ta, unde vin alertele și feedback-ul).
 - [ ] Test: din pagina de administrare, „e-mail de probă”; apoi cere un cod gratuit cu o adresă a ta și verifică să nu ajungă în Spam.
 - [ ] Verifică `https://adevio.ro/api/plata/stare`: trebuie `"email":true`.
+- [ ] **Backup pe e-mail** (făcut în aplicație, v6.74): pornește singur când e-mailul e configurat. Implicit la 14 zile de la primele date, sau la 7 zile ori oprit, din Cont → Date; plus butonul „Trimite acum pe e-mail” (cel mult 3 pe zi). Arhiva trece prin server doar cât se trimite, nu se păstrează.
+  - De verificat la Brevo / Resend limita de mărime a atașamentului; aplicația refuză peste ~7,5 MB de arhivă și spune clientului să folosească „Descarcă backup”.
+  - După ce merge: pe pagina principală, în nota de la „Siguranța datelor” și în întrebarea „Unde se păstrează datele?”, scot „pornește odată cu lansarea”.
 
 ## 3. Plăți (Stripe)
 
@@ -69,6 +72,7 @@ Pași:
 ## 5. Securitate și limite
 
 - [ ] **Cheia Oblio a clienților:** codul de criptare e gata și publicat (AES-GCM, `oblio.js`). Rămâne de pus secretul `OBLIO_ENC_KEY` în Cloudflare (32 de octeți aleatori, în base64). Fără el, cheile rămân necriptate ca înainte; după ce îl pui, cele vechi se criptează singure la prima folosire. Secretul nu se mai schimbă după aceea: dacă se pierde, clienții trebuie să-și reconecteze Oblio.
+- [ ] **Datele din proba de 30 de zile:** cine pornește pe cod gratuit are 30 de zile Firmă, deci sincronizare pe server. După probă, sincronizarea se oprește, dar ce era pe server rămâne acolo. De hotărât: le ștergem după probă (atunci e adevărat „pe Gratuit nu păstrăm datele pe server”) sau le păstrăm o perioadă, ca să revină dacă își ia un pachet (și scriem asta în Confidențialitate).
 - [ ] Planul Cloudflare: pe Free, KV are 1.000 de scrieri și 100.000 de citiri pe zi, iar Worker-ul 100.000 de cereri pe zi. La primii clienți plătitori, trecerea pe **Workers Paid (5 $/lună)** e recomandată. Durable Objects (sincronizarea) merg și pe Free, în limitele planului.
 - [ ] Pagina de administrare, „Coduri” / „Conturi”: citește toate codurile din KV la fiecare deschidere. Merge pentru zeci–câteva sute de coduri; peste asta trebuie un index (de refăcut când ajungi acolo).
 

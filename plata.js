@@ -169,17 +169,17 @@ export async function factura(env,lic,{suma,denumire,um,cheie}){
 // ---------- e-mail ----------
 // trimiterea e-mailurilor: Brevo (BREVO_API_KEY, firmă din UE) sau Resend (RESEND_API_KEY)
 export const emailOn=env=>!!(env.BREVO_API_KEY||env.RESEND_API_KEY);
-export async function trimiteEmail(env,{to,subiect,html,text,atasament,replyTo}){
+export async function trimiteEmail(env,{to,subiect,html,text,atasament,replyTo,strict}){
  if(!emailOn(env)||!to){console.log('email sarit',emailOn(env),!!to);return false}
  const from=env.EMAIL_FROM||'Adevio <contact@adevio.ro>';const rt=replyTo||'contact@adevio.ro';
  if(env.BREVO_API_KEY){const m=/^(.*?)\s*<([^>]+)>$/.exec(from);const body={sender:m?{name:m[1]||'Adevio',email:m[2]}:{name:'Adevio',email:from},to:[{email:to}],replyTo:{email:rt},subject:subiect,htmlContent:html,textContent:text||undefined};
   if(atasament)body.attachment=[atasament.content?{name:atasament.filename,content:atasament.content}:{name:atasament.filename,url:atasament.path}];
   const go=b=>fetch('https://api.brevo.com/v3/smtp/email',{method:'POST',headers:{'api-key':env.BREVO_API_KEY,'content-type':'application/json',accept:'application/json'},body:JSON.stringify(b)});
-  let r=await go(body);if(!r.ok){console.log('brevo',r.status,(await r.text()).slice(0,200));if(atasament){delete body.attachment;r=await go(body)}}return r.ok}
+  let r=await go(body);if(!r.ok){console.log('brevo',r.status,(await r.text()).slice(0,200));if(atasament&&!strict){delete body.attachment;r=await go(body)}}return r.ok}
  const body={from,to:[to],reply_to:rt,subject:subiect,html,text};
  if(atasament)body.attachments=[atasament];
  const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{authorization:'Bearer '+env.RESEND_API_KEY,'content-type':'application/json'},body:JSON.stringify(body)});
- if(!r.ok){console.log('email',r.status,(await r.text()).slice(0,200));if(atasament){delete body.attachments;const r2=await fetch('https://api.resend.com/emails',{method:'POST',headers:{authorization:'Bearer '+env.RESEND_API_KEY,'content-type':'application/json'},body:JSON.stringify(body)});return r2.ok}return false}
+ if(!r.ok){console.log('email',r.status,(await r.text()).slice(0,200));if(atasament&&!strict){delete body.attachments;const r2=await fetch('https://api.resend.com/emails',{method:'POST',headers:{authorization:'Bearer '+env.RESEND_API_KEY,'content-type':'application/json'},body:JSON.stringify(body)});return r2.ok}return false}
  return true;
 }
 const cadru=(titlu,corp)=>`<!doctype html><html lang="ro"><body style="margin:0;background:#f4f1ec;font-family:Arial,Helvetica,sans-serif;color:#1d1a16"><div style="max-width:560px;margin:0 auto;padding:24px 16px"><div style="font-size:22px;font-weight:700;margin-bottom:14px">Adevio</div><div style="background:#fff;border-radius:14px;padding:22px;line-height:1.55;font-size:15px"><h1 style="font-size:20px;margin:0 0 12px">${titlu}</h1>${corp}</div><p style="font-size:12px;color:#7a7268;margin:14px 4px">Primești acest e-mail pentru că ai un cont Adevio. Întrebări: răspunde la acest e-mail sau scrie la contact@adevio.ro.<br><a href="${SITE}" style="color:#7a7268">adevio.ro</a></p></div></body></html>`;
@@ -419,6 +419,25 @@ export async function retragere(req,env){
   text:'Am primit cererea ta de retragere din contractul Adevio.\n'+rows.map(([k,v])=>k+': '+v).join('\n')+'\nOprim abonamentul și îți rambursăm banii în cel mult 14 zile. Dacă ai cerut începerea imediată, se scad doar zilele folosite.'});
  await alerta(env,'Cerere de retragere din contract '+id,`Data: ${cand}\nNume: ${nume}\nContract: ${contract}\nE-mail: ${email}\n`+(lic?`Cod găsit: ${lic.cod}, plan ${lic.plan}, abonament Stripe ${lic.sub||'-'}, prima plată ${lic.plati?.[0]?.data||'-'} (acum ${zile} zile)\n`:'Codul nu a fost găsit automat; caută după e-mail în Stripe.\n')+'De făcut în cel mult 14 zile: oprește abonamentul în Stripe și rambursează (proporțional cu zilele folosite, dacă clientul a cerut începerea imediată). Confirmarea pe e-mail către client: '+(trimis?'trimisă':'NU s-a trimis (e-mail neconfigurat): trimite-o tu'));
  return J({ok:true,id,data,cand,trimis});
+}
+
+// Backup pe e-mail: aplicația trimite arhiva cu datele (zip, base64), iar serverul o trimite doar la adresa codului. Nu se păstrează nimic pe server.
+const BKMAX=10*1024*1024; // base64, cam 7,5 MB de arhivă
+export async function backupEmail(req,env){
+ if(!env.LIC)return J({error:'inchis'},503);if(!emailOn(env))return J({error:'email_oprit'},503);
+ let b={};try{b=await req.json()}catch(e){return J({error:'json'},400)}
+ const a=await auth(env,b.code);const l=a.lic;if(!l||!(a.ok||a.motiv==='expirat'))return J({error:'cod'},401);
+ if(!l.email)return J({error:'fara_email'},400);
+ const zip=String(b.zip||'');if(!zip||!/^[A-Za-z0-9+/=]+$/.test(zip))return J({error:'fisier'},400);if(zip.length>BKMAX)return J({error:'prea_mare',marime:zip.length},413);
+ const k='bkm:'+l.cod+':'+new Date().toISOString().slice(0,10);const n=+(await env.LIC.get(k)||0);if(n>=3)return J({error:'prea_multe'},429);
+ const z=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Bucharest'}),fis='adevio-backup-'+z+'.zip',inr=Math.max(0,+b.nr||0);
+ const auto=!!b.auto;
+ const ok=await trimiteEmail(env,{to:l.email,strict:true,subiect:'Backup Adevio din '+z.split('-').reverse().join('.'),atasament:{filename:fis,content:zip},
+  html:cadru('Backup-ul datelor tale',`<p>Atașat găsești backup-ul datelor tale din aplicația Adevio${inr?` (${inr} înregistrări)`:''}, din ${esc(z.split('-').reverse().join('.'))}.</p><p><b>Păstrează acest e-mail.</b> Dacă se strică sau se pierde telefonul, deschizi Adevio pe alt dispozitiv, mergi la <b>Cont → Date → Încarcă backup</b> și alegi fișierul <b>${esc(fis)}</b>. Datele revin așa cum erau în ziua backup-ului.</p><p style="color:#5c6068;font-size:13px">${auto?'Backup-ul vine automat. Cât de des (la 7 sau la 14 zile) ori oprirea lui le alegi din aplicație, în Cont → Date.':'L-ai cerut din aplicație, din Cont → Date.'} Fișierul conține datele tale și ale clienților tăi: nu-l trimite mai departe.</p>`),
+  text:'Atașat găsești backup-ul datelor tale din Adevio, din '+z+'. Păstrează acest e-mail. Ca să readuci datele: Adevio → Cont → Date → Încarcă backup și alegi fișierul '+fis+'.'});
+ if(!ok)return J({error:'trimitere'},502);
+ await env.LIC.put(k,String(n+1),{expirationTtl:2*86400});
+ const e=l.email,i=e.indexOf('@');return J({ok:true,email:(i>2?e.slice(0,2)+'…':'')+e.slice(i)});
 }
 
 export function stare(env){

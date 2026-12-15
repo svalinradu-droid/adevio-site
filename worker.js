@@ -58,7 +58,7 @@ export default{
     if(r==='/api/plata/opreste')return await P.opreste(req,env,false);
     if(r==='/api/plata/reporneste')return await P.opreste(req,env,true);
     if(r==='/api/plata/admin')return await P.admin(req,env);
-    if(r==='/api/plata/retragere')return await P.retragere(req,env);
+    if(r==='/api/plata/retragere')return await P.retragere(req,env);if(r==='/api/plata/backup')return await P.backupEmail(req,env);
     if(r==='/api/licenta')return await P.licenta(req,env);
     if(r==='/api/proba')return await P.proba(req,env);
     if(r==='/api/feedback')return await P.feedback(req,env);
