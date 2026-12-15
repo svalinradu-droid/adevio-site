@@ -58,6 +58,8 @@ export class ContSync extends DurableObject{
   return{ok:true,t:now,recs:Object.values(D.recs).filter(r=>(r._s||0)>since),del:Object.entries(D.dels).filter(([,v])=>(v.s||0)>since).map(([id,v])=>({id,t:v.t})),total:Object.keys(D.recs).length};
  })}
 
+ // textul complet al datelor (pentru arhivarea după încheierea accesului); din KV dacă obiectul n-a fost folosit încă
+ exporta(cod){return this.rand(async()=>{const t=await this.citesteTxt();if(t!=null)return t;return await this.env.LIC.get('sync:'+cod)||''})}
  sterge(cod){return this.rand(async()=>{this.cod=cod;
   await this.ctx.storage.deleteAll();this.D=gol();await this.scrieTxt(JSON.stringify(this.D));
   await this.env.LIC.delete('sync:'+cod);await this.env.LIC.delete('synci:'+cod);await this.env.LIC.delete('snapd:'+cod);

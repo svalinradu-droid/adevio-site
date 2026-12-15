@@ -47,8 +47,8 @@ Pași:
   - `FEEDBACK_TO` (adresa ta, unde vin alertele și feedback-ul).
 - [ ] Test: din pagina de administrare, „e-mail de probă”; apoi cere un cod gratuit cu o adresă a ta și verifică să nu ajungă în Spam.
 - [ ] Verifică `https://adevio.ro/api/plata/stare`: trebuie `"email":true`.
-- [ ] **Backup pe e-mail** (făcut în aplicație, v6.74): pornește singur când e-mailul e configurat. Implicit la 14 zile de la primele date, sau la 7 zile ori oprit, din Cont → Date; plus butonul „Trimite acum pe e-mail” (cel mult 3 pe zi). Arhiva trece prin server doar cât se trimite, nu se păstrează.
-  - De verificat la Brevo / Resend limita de mărime a atașamentului; aplicația refuză peste ~7,5 MB de arhivă și spune clientului să folosească „Descarcă backup”.
+- [ ] **Backup pe e-mail** (făcut în aplicație, v6.74): pornește singur când e-mailul e configurat. Implicit la 14 zile de la primele date, sau la 7 zile ori oprit, din Cont → Date; plus butonul „Trimite acum pe e-mail” (cel mult 3 pe zi). Arhiva mică trece prin server doar cât se trimite; cea mare stă 30 de zile la un link privat (vezi mai jos).
+  - Limita Brevo: un e-mail are cel mult 20 MB, iar atașamentele e bine să fie sub 4 MB fiecare. De aceea (v6.75): arhiva de până la 3,5 MB vine atașată; peste, stă 30 de zile în KV (`bkf:<cheie aleatoare>`) și e-mailul are un link `adevio.ro/api/backup/<cheie>`. Maximum 24 MB de arhivă.
   - După ce merge: pe pagina principală, în nota de la „Siguranța datelor” și în întrebarea „Unde se păstrează datele?”, scot „pornește odată cu lansarea”.
 
 ## 3. Plăți (Stripe)
@@ -72,7 +72,9 @@ Pași:
 ## 5. Securitate și limite
 
 - [ ] **Cheia Oblio a clienților:** codul de criptare e gata și publicat (AES-GCM, `oblio.js`). Rămâne de pus secretul `OBLIO_ENC_KEY` în Cloudflare (32 de octeți aleatori, în base64). Fără el, cheile rămân necriptate ca înainte; după ce îl pui, cele vechi se criptează singure la prima folosire. Secretul nu se mai schimbă după aceea: dacă se pierde, clienții trebuie să-și reconecteze Oblio.
-- [ ] **Datele din proba de 30 de zile:** cine pornește pe cod gratuit are 30 de zile Firmă, deci sincronizare pe server. După probă, sincronizarea se oprește, dar ce era pe server rămâne acolo. De hotărât: le ștergem după probă (atunci e adevărat „pe Gratuit nu păstrăm datele pe server”) sau le păstrăm o perioadă, ca să revină dacă își ia un pachet (și scriem asta în Confidențialitate).
+- [ ] **Datele după probă / după abonament** (hotărât și făcut, v6.75): zilnic la 9:17 (ora României; cron `17 7 * * *` UTC, `arhiva.js`), conturile care au date pe server și accesul încheiat de 15 zile primesc pe e-mail toate datele (zip, atașat sau link) cu un mesaj de mulțumire și invitație să revină; apoi datele se șterg de pe server. Nu se ating codurile manuale / de test. Cel mult 5 conturi pe zi.
+  - Pornește doar cu e-mailul configurat. Pe Workers Free o rulare are 10 ms de procesor: pentru conturi mari (arhivare + zip) trebuie **Workers Paid**; până atunci, dacă o rulare pică, contul rămâne pe server și se reîncearcă a doua zi.
+  - Test după lansare: un cod de probă cu `probaPana` mutat în trecut cu 16 zile (din admin sau KV) și o înregistrare sincronizată; a doua zi verifici e-mailul și că datele au dispărut de pe server.
 - [ ] Planul Cloudflare: pe Free, KV are 1.000 de scrieri și 100.000 de citiri pe zi, iar Worker-ul 100.000 de cereri pe zi. La primii clienți plătitori, trecerea pe **Workers Paid (5 $/lună)** e recomandată. Durable Objects (sincronizarea) merg și pe Free, în limitele planului.
 - [ ] Pagina de administrare, „Coduri” / „Conturi”: citește toate codurile din KV la fiecare deschidere. Merge pentru zeci–câteva sute de coduri; peste asta trebuie un index (de refăcut când ajungi acolo).
 
