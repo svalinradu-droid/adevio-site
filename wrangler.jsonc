@@ -12,7 +12,7 @@
   "durable_objects": { "bindings": [{ "name": "SYNC", "class_name": "ContSync" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ContSync"] }],
   "vars": { "CONT_GRATUIT": "1" },
-  "triggers": { "crons": ["17 7 * * *"] },
+  "triggers": { "crons": ["17 7 * * *", "43 11 * * *"] },
   "observability": { "enabled": true },
   "keep_vars": true
 }
