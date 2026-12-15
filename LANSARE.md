@@ -10,7 +10,11 @@ Ultima actualizare: 15 decembrie 2026.
 - [ ] În termeni, scoate fraza „suntem în faza de testare, nu încasăm plăți” și adaugă partea de abonament:
   - prețuri, perioadă, reînnoire automată, cum se oprește;
   - informațiile cerute de Legea 365/2002 (comerț electronic) și OUG 34/2014 (contracte la distanță, inclusiv dreptul de retragere de 14 zile și când se pierde la conținut digital furnizat imediat, cu acordul clientului);
-  - ANPC / SAL / SOL (link-urile obligatorii pentru consumatori).
+  - ANPC / SAL (link-urile pentru consumatori). Platforma europeană SOL/ODR a fost închisă pe 20 iulie 2025 (Regulamentul UE 2024/3228), deci linkul SOL nu mai e cerut; de verificat cu juristul doar forma cerută acum de ANPC pentru SAL.
+- [ ] **Funcția de retragere online** (OUG 18/2026, obligatorie din 19 iunie 2026): partea tehnică e gata și publicată (15.12.2026): pagina `/retragere` cu butonul „Confirmați retragerea”, confirmare pe ecran și pe e-mail (număr, dată și oră), legături „Retrageți-vă din contract aici” în subsolul tuturor paginilor, în aplicație (Cont → Abonament) și în e-mailul de bun venit. Rămân pentru tine:
+  - un jurist să verifice textele de pe `/retragere`, din termeni și din confidențialitate;
+  - fiecare cerere ajunge în administrare, la „Probleme” (și pe e-mail, după pasul 2). În cel mult 14 zile: oprești abonamentul din Stripe și returnezi banii, mai puțin zilele folosite (clientul a cerut pornirea imediată la plată);
+  - lista cererilor: API-ul de administrare, acțiunea `retrageri`.
 - [ ] În confidențialitate, adaugă procesatorii care intră la lansare: **Stripe** (plăți), **Oblio** (facturi), **Brevo** sau **Resend** (e-mail). Cloudflare și Anthropic sunt deja trecuți.
 - [ ] Discuție cu un contabil: plătitor / neplătitor de TVA la început, `TVA_PROC`, taxarea inversă și cota 0% din facturile făcute în aplicație (XML-ul trece deja validatorul ANAF, dar încadrarea fiscală o hotărăște contabilul).
 
@@ -35,7 +39,7 @@ Pași:
 - [ ] Cont Stripe pe firmă, verificat. Cheile **live** (nu test).
 - [ ] Secrete: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`.
 - [ ] Webhook în Stripe către `https://adevio.ro/api/plata/webhook`, cu evenimentele: `checkout.session.completed`, `invoice.paid`, `invoice.payment_failed`, `customer.subscription.updated`, `customer.subscription.deleted`.
-- [ ] În Stripe → Settings → Public details: link la termeni și confidențialitate; apoi `STRIPE_TERMENI=1`.
+- [ ] În Stripe → Settings → Public details: link la termeni și confidențialitate; apoi `STRIPE_TERMENI=1`. Cu el pornit, la plată apare bifa obligatorie: „Sunt de acord cu Termenii Adevio și cer ca abonamentul să înceapă imediat. Știu că, dacă mă retrag din contract în 14 zile, plătesc doar zilele folosite.”
 - Prețurile sunt în euro (Deviz 4 €, Meseriaș 6 €, Firmă 12 € pe lună; 40 / 60 / 120 € pe an; 100 de citiri în plus 4 €; coleg în echipă 3 € pe lună). La plată se convertesc în lei la cursul BNR din ziua plății (`plata.js`, `cursEur`), factura Oblio e în lei. Reducerea de lansare -30% a fost scoasă (15 decembrie 2026).
 - [ ] Opțional: `CURS_EUR_REZERVA` (ex. `5.10`), cursul folosit doar dacă bnr.ro nu răspunde și nu există curs salvat din ultimele 10 zile. Fără el, plata se oprește cu un mesaj până revine BNR.
 - [ ] De știut: la abonament, suma în lei se fixează la prima plată; reînnoirile Stripe iau aceeași sumă în lei, nu recalculează cursul.
@@ -62,7 +66,7 @@ Pași:
 - [ ] Aplicația se deschide, sincronizarea merge pe două dispozitive (Durable Object `ContSync`, migrarea `v1`).
 - [ ] Cloudflare → Worker → Logs: fără erori noi.
 
-## 7. Curățenie (după 2–4 săptămâni de la publicarea v6.65)
+## 7. Curățenie (după 2–4 săptămâni de la publicarea v6.65, adică nu înainte de ~28 decembrie 2026)
 
 - [ ] Scoate din `worker.js` drumul vechi pentru AI (`prompt` trimis de aplicație), păstrat doar pentru telefoanele care încă au versiunea veche în cache.
 - [ ] Șterge din KV copiile vechi `sync:<cod>` (au termen de 30 de zile și dispar singure).
@@ -70,9 +74,9 @@ Pași:
 ## În așteptare: le pornesc când spui „start”
 
 - [x] Pagina de test /proba-design a fost ștearsă (15.12.2026).
-- [ ] Meta description pe termeni, confidențialitate și oprire-abonament: de adăugat când spui.
+- [x] Meta description pe termeni, confidențialitate și oprire-abonament (15.12.2026).
 - [ ] **Poze proprii pe pagina principală**: acum sunt 4 poze de pe Wikimedia Commons (licență CC BY-SA / CC0, creditate în subsol): `public/img/foto-hero.jpg`, `foto-meserii.jpg`, `foto-unelte.jpg`, `foto-final.jpg`. Când ai poze de pe șantierele tale, le înlocuiesc și scot creditele.
-- [ ] **og.jpg** (imaginea care apare când trimiți linkul pe WhatsApp/Facebook) e cea veche; de refăcut în stilul nou.
+- [x] **og.jpg** refăcută în stilul nou (15.12.2026), sursa în `tools/og.html`. WhatsApp și Facebook țin imaginea veche în cache câteva zile; pe Facebook se poate forța din „Sharing Debugger”.
 
 ## Făcut deja
 

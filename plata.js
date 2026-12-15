@@ -190,7 +190,7 @@ const linieFactura=f=>f?.link?`<p>Factura <b>${esc(f.serie||'')} ${esc(f.nr||'')
 const atasFact=f=>f?.link?{filename:'Factura-'+(f.serie||'')+'-'+(f.nr||'')+'.pdf',path:f.link}:null;
 
 export const mail={
- bunVenit:(l,suma,f)=>({subiect:'Mulțumim! Codul tău Adevio '+PLANS[l.plan].nume,html:cadru('Mulțumim pentru abonament!',`<p>Bună${l.nume?', '+esc(l.nume.split(' ')[0]):''},</p><p>Plata de <b>${fmtLei(suma)}</b> pentru <b>Adevio ${PLANS[l.plan].nume}</b> (${l.perioada==='y'?'anual':'lunar'}) a fost primită. Abonamentul e activ până pe <b>${fmtData(l.expira)}</b> și se reînnoiește automat.</p><p>Codul tău de utilizare:</p>${cutieCod(l.cod)}${pasiActivare(l.cod)}${linieFactura(f)}<p>Ai inclus <b>${PLANS[l.plan].citiri}</b> de citiri automate pe lună (bonuri, facturi, PDF).</p>`),text:`Mulțumim! Plata de ${fmtLei(suma)} pentru Adevio ${PLANS[l.plan].nume} a fost primită. Codul tău: ${l.cod}. Îl pui în aplicație la Cont → Abonament sau deschizi ${SITE}/app/?cod=${l.cod}. Activ până pe ${fmtData(l.expira)}.${f?.link?' Factura: '+f.link:''}`,atasament:atasFact(f)}),
+ bunVenit:(l,suma,f)=>({subiect:'Mulțumim! Codul tău Adevio '+PLANS[l.plan].nume,html:cadru('Mulțumim pentru abonament!',`<p>Bună${l.nume?', '+esc(l.nume.split(' ')[0]):''},</p><p>Plata de <b>${fmtLei(suma)}</b> pentru <b>Adevio ${PLANS[l.plan].nume}</b> (${l.perioada==='y'?'anual':'lunar'}) a fost primită. Abonamentul e activ până pe <b>${fmtData(l.expira)}</b> și se reînnoiește automat.</p><p>Codul tău de utilizare:</p>${cutieCod(l.cod)}${pasiActivare(l.cod)}${linieFactura(f)}<p>Ai inclus <b>${PLANS[l.plan].citiri}</b> de citiri automate pe lună (bonuri, facturi, PDF).</p><p style="font-size:13px;color:#7a7268">Te poți retrage din contract în 14 zile de la plată, fără motiv: <a href="${SITE}/retragere">Retrageți-vă din contract aici</a>. Dacă vrei doar să nu se mai reînnoiască, folosește <a href="${SITE}/oprire-abonament">oprirea abonamentului</a>.</p>`),text:`Mulțumim! Plata de ${fmtLei(suma)} pentru Adevio ${PLANS[l.plan].nume} a fost primită. Codul tău: ${l.cod}. Îl pui în aplicație la Cont → Abonament sau deschizi ${SITE}/app/?cod=${l.cod}. Activ până pe ${fmtData(l.expira)}.${f?.link?' Factura: '+f.link:''}`,atasament:atasFact(f)}),
  reinnoire:(l,suma,f)=>({subiect:'Abonamentul Adevio a fost reînnoit',html:cadru('Abonament reînnoit',`<p>Am primit plata de <b>${fmtLei(suma)}</b> pentru <b>Adevio ${PLANS[l.plan].nume}</b>. Abonamentul e activ până pe <b>${fmtData(l.expira)}</b>.</p><p>Codul tău rămâne același: <b>${esc(l.cod)}</b>.</p>${linieFactura(f)}`),text:`Am primit plata de ${fmtLei(suma)} pentru Adevio ${PLANS[l.plan].nume}. Activ până pe ${fmtData(l.expira)}. Codul rămâne ${l.cod}.${f?.link?' Factura: '+f.link:''}`,atasament:atasFact(f)}),
  extra:(l,suma,f)=>({subiect:'Ai primit 100 de citiri în plus',html:cadru('100 de citiri în plus',`<p>Am primit plata de <b>${fmtLei(suma)}</b>. Pe codul <b>${esc(l.cod)}</b> ai acum <b>${EXTRA.citiri}</b> de citiri automate în plus, valabile 12 luni. Se folosesc după ce termini citirile din pachetul tău.</p>${linieFactura(f)}`),text:`Am primit plata de ${fmtLei(suma)}. Ai 100 de citiri în plus pe codul ${l.cod}, valabile 12 luni.${f?.link?' Factura: '+f.link:''}`,atasament:atasFact(f)}),
  esuat:l=>({subiect:'Plata pentru Adevio nu a trecut',html:cadru('Plata nu a trecut',`<p>Nu am putut încasa reînnoirea abonamentului <b>Adevio ${PLANS[l.plan]?.nume||''}</b>. Banca mai încearcă automat în zilele următoare.</p><p>Ca să nu rămâi fără acces, verifică sau schimbă cardul din aplicație: <b>Cont → Abonament → Cardul și facturile</b>.</p>${btn(SITE+'/app/#setari','Deschide contul')}<p style="font-size:13px;color:#7a7268">Datele tale nu se pierd. Abonamentul rămâne activ până pe ${fmtData(l.expira)}.</p>`),text:`Plata pentru reînnoirea Adevio nu a trecut. Verifică cardul în aplicație: Cont → Abonament. Activ până pe ${fmtData(l.expira)}.`}),
@@ -309,7 +309,7 @@ export async function checkout(req,env){
   line_items:{0:{quantity:1,price_data:{currency:'ron',unit_amount:Math.round(eurLei(env,PLANS[plan][per],cx.curs)*100),recurring:{interval:per==='y'?'year':'month'},product_data:{name:'Adevio '+PLANS[plan].nume+(per==='y'?' (anual)':' (lunar)'),description:fmtEur(PLANS[plan][per])+(tva(env)?' + TVA':'')+(per==='y'?' pe an':' pe lună')+', la cursul BNR de '+String(cx.curs).replace('.',',')+' lei/euro'}}}},
   custom_fields:{0:{key:'firma',type:'text',optional:true,label:{type:'custom',custom:'Denumirea firmei (pentru factură pe firmă)'}},1:{key:'cui',type:'text',optional:true,label:{type:'custom',custom:'CUI firmă (pentru factură pe firmă)'}}},
   metadata:md,subscription_data:{metadata:md}};
- if(String(env.STRIPE_TERMENI||'')==='1')p.consent_collection={terms_of_service:'required'};
+ if(String(env.STRIPE_TERMENI||'')==='1'){p.consent_collection={terms_of_service:'required'};p.custom_text={terms_of_service_acceptance:{message:'Sunt de acord cu [Termenii Adevio]('+SITE+'/termeni) și cer ca abonamentul să înceapă imediat. Știu că, dacă mă retrag din contract în 14 zile, plătesc doar zilele folosite.'}}}
  p.allow_promotion_codes=true;
  const s=await stripe(env,'POST','checkout/sessions',p);
  return J({url:s.url,curs:cx.curs});
@@ -394,6 +394,33 @@ export async function proba(req,env){
  return J({ok:true,trimis:false,retrimis:false,cod:l.cod});
 }
 
+// ---------- retragere din contract (OUG 34/2014 cu modificările din OUG 18/2026; art. 11a din Directiva 2011/83/UE) ----------
+// Formularul din /retragere: numele, ce identifică contractul (cod ADV- sau e-mailul de la plată), e-mailul pentru confirmare.
+// Cererea se păstrează în KV (dovada), confirmarea de primire pleacă pe e-mail cu conținutul, data și ora, iar tu primești alertă.
+// Rambursarea (proporțional cu zilele folosite) și oprirea abonamentului le faci tu, în Stripe, în cel mult 14 zile.
+const oraRo=iso=>new Date(iso).toLocaleString('ro-RO',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'Europe/Bucharest'});
+export async function retragere(req,env){
+ if(!env.LIC)return J({error:'inchis'},503);
+ let b={};try{b=await req.json()}catch(e){}
+ const nume=String(b.nume||'').trim().slice(0,120),contract=String(b.contract||'').trim().slice(0,160),email=String(b.email||'').trim().toLowerCase().slice(0,120);
+ if(nume.length<3)return J({error:'nume'},400);if(contract.length<3)return J({error:'contract'},400);if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email))return J({error:'email'},400);
+ const ip=req.headers.get('cf-connecting-ip')||'?';const ki='ipr:'+ip+':'+new Date().toISOString().slice(0,10);const n=+(await env.LIC.get(ki)||0);if(n>=10)return J({error:'prea_multe'},429);
+ await env.LIC.put(ki,String(n+1),{expirationTtl:2*86400});
+ const data=nowIso(),id='R-'+data.slice(0,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,7).toUpperCase();
+ let lic=null;if(/^ADV-/i.test(contract.replace(/\s+/g,'')))lic=await getLic(env,contract);
+ const zile=lic&&lic.plati&&lic.plati[0]?Math.floor((Date.now()-Date.parse(lic.plati[0].data))/864e5):null;
+ const o={id,data,nume,contract,email,cod:lic?.cod||'',plan:lic?.plan||'',sub:lic?.sub||'',primaPlata:lic?.plati?.[0]?.data||'',zile,stare:'nou'};
+ await env.LIC.put(cheieNoua('ret'),JSON.stringify(o),{expirationTtl:(3*365+30)*86400});
+ const cand=oraRo(data);
+ const rows=[['Numărul cererii',id],['Data și ora',cand+' (ora României)'],['Nume',nume],['Contractul',contract],['E-mail pentru confirmare',email]];
+ let trimis=false;
+ if(emailOn(env))trimis=await trimiteEmail(env,{to:email,subiect:'Am primit cererea ta de retragere din contract ('+id+')',
+  html:cadru('Am primit cererea de retragere','<p>Confirmăm primirea cererii tale de retragere din contractul Adevio, cu următorul conținut:</p><table style="border-collapse:collapse;width:100%">'+rows.map(([k,v])=>'<tr><td style="padding:6px 8px;border:1px solid #e2e0da;color:#5c6068">'+esc(k)+'</td><td style="padding:6px 8px;border:1px solid #e2e0da"><b>'+esc(v)+'</b></td></tr>').join('')+'</table><p>Oprim abonamentul și îți rambursăm banii în cel mult 14 zile, pe același card cu care ai plătit. Dacă ai cerut ca abonamentul să înceapă imediat, din sumă se scad doar zilele folosite până la data cererii.</p><p style="font-size:13px;color:#7a7268">Păstrează acest e-mail: este confirmarea de primire a cererii.</p>'),
+  text:'Am primit cererea ta de retragere din contractul Adevio.\n'+rows.map(([k,v])=>k+': '+v).join('\n')+'\nOprim abonamentul și îți rambursăm banii în cel mult 14 zile. Dacă ai cerut începerea imediată, se scad doar zilele folosite.'});
+ await alerta(env,'Cerere de retragere din contract '+id,`Data: ${cand}\nNume: ${nume}\nContract: ${contract}\nE-mail: ${email}\n`+(lic?`Cod găsit: ${lic.cod}, plan ${lic.plan}, abonament Stripe ${lic.sub||'-'}, prima plată ${lic.plati?.[0]?.data||'-'} (acum ${zile} zile)\n`:'Codul nu a fost găsit automat; caută după e-mail în Stripe.\n')+'De făcut în cel mult 14 zile: oprește abonamentul în Stripe și rambursează (proporțional cu zilele folosite, dacă clientul a cerut începerea imediată). Confirmarea pe e-mail către client: '+(trimis?'trimisă':'NU s-a trimis (e-mail neconfigurat): trimite-o tu'));
+ return J({ok:true,id,data,cand,trimis});
+}
+
 export function stare(env){
  return J({activ:platiActive(env),proba:probaActiva(env),moneda:'EUR',configurat:{stripe:!!env.STRIPE_SECRET_KEY,webhook:!!env.STRIPE_WEBHOOK_SECRET,kv:!!env.LIC,oblio:oblioOk(env),spv:String(env.OBLIO_SPV||'')==='1',email:emailOn(env),tva:tva(env)},preturi:Object.fromEntries(Object.entries(PLANS).filter(([k,p])=>!p.vechi).map(([k,p])=>[k,{m:p.m,y:p.y,citiri:p.citiri}]))});
 }
@@ -427,6 +454,7 @@ export async function admin(req,env){
   case'blocheaza':{const l=await getLic(env,b.cod);if(!l)return J({ok:false});l.stare=b.deblocheaza?'activ':'blocat';await putLic(env,l);return J({ok:true,stare:l.stare})}
   case'tva':{if(!oblioOk(env))return J({error:'fara_oblio'},503);return J(await oblio(env,'GET','nomenclature/vat_rates?cif='+encodeURIComponent(env.OBLIO_CIF)))}
   case'serii':{if(!oblioOk(env))return J({error:'fara_oblio'},503);return J(await oblio(env,'GET','nomenclature/series?cif='+encodeURIComponent(env.OBLIO_CIF)))}
+  case'retrageri':{if(!env.LIC)return J({error:'fara_kv'},503);const out=[];for(const k of await ultimele(env,'ret',200))out.push({key:k.name,...JSON.parse(await env.LIC.get(k.name)||'{}')});return J({ok:true,retrageri:out})}
   case'email':{const ok=await trimiteEmail(env,{to:String(b.email||''),subiect:'Test e-mail Adevio',html:cadru('Test reușit','<p>Dacă vezi acest mesaj, trimiterea e-mailurilor din Adevio funcționează.</p>'),text:'Test reușit.'});return J({ok})}
   case'previzualizare':{const l={cod:'ADV-TEST-COD0-0000',plan:'pro',perioada:'m',expira:new Date(Date.now()+30*864e5).toISOString(),email:'',nume:'Ion Popescu'};const f={serie:'ADV',nr:'0001',link:SITE};const m=(mail[b.tip]||mail.bunVenit)(l,48,f);return new Response(m.html,{headers:{'content-type':'text/html; charset=utf-8'}})}
  }
