@@ -215,8 +215,9 @@ footer .cr a{color:#B3AC9E}
 @media (prefers-reduced-motion:reduce){[data-enter]>*{animation:none}.drop,.btn{transition:none}}
 
 /* PDF: lățimea utilă a paginii, fără umbră și margini proprii */
-.a4.pdfm{width:184mm;min-height:0;padding:0;box-shadow:none}
+.a4.pdfm{width:184mm;min-height:0;padding:0 2.5mm 0 0;box-shadow:none}
 .a4.pdfm::before{display:none}
+.pdfm.mic .ln td.m,.pdfm.mic .tv td{font-size:7.4pt}.pdfm.mic .ln th,.pdfm.mic .tv th{font-size:6.6pt;letter-spacing:0}.pdfm.mic .ln th,.pdfm.mic .ln td{padding-left:1mm;padding-right:1mm}
 .a4.pdfm{padding-top:3mm}
 .a4.pdfm .hd{border-top:5px solid var(--or);padding-top:4mm}
 .a4.pdfm,.a4.pdfm *{font-stretch:100%!important}
@@ -565,6 +566,10 @@ $('#pdf').addEventListener('click',async()=>{const b=$('#pdf'),t=b.innerHTML;b.d
    const w=document.createTreeWalker(a,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(n.nodeValue.includes('-'))n.nodeValue=n.nodeValue.replace(/-/g,'‑');
    box.appendChild(a)});
   document.body.appendChild(hold);const sy=scrollY;scrollTo(0,0);
+  // fonturile foii noi trebuie încărcate înainte de desen; apoi, dacă ceva iese din lățimea paginii (alt font, numere lungi), micșorăm foaia până încape
+  try{await Promise.all(['400 10px Plex','500 10px Plex','600 10px Plex','500 10px PlexMono','700 10px Archivo'].map(f=>document.fonts.load(f,'ĂÂÎȘȚăâîșț0123456789')))}catch(e){}await document.fonts.ready;
+  box.querySelectorAll('.pdfm').forEach(a=>{const lat=()=>{const L=a.getBoundingClientRect().left;let m=0;a.querySelectorAll('*').forEach(e=>{const r=e.getBoundingClientRect();if(r.width)m=Math.max(m,r.right-L)});return Math.max(m,a.scrollWidth)};
+   if(lat()>a.clientWidth+.5)a.classList.add('mic')});
   try{await html2pdf().set({margin:[12,13,11,13],filename:FACT.length===1?numeFis(FACT[0].f):'Facturi_'+FACT.length+'.pdf',image:{type:'jpeg',quality:.96},html2canvas:{scale:2.4,backgroundColor:'#ffffff',useCORS:true,scrollX:0,scrollY:0},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['tr','.pp','.bt>div','.ft']}}).from(box).save()}finally{scrollTo(0,sy)}
   hold.remove()}catch(x){console.error(x);alert('Nu am putut face PDF-ul. Folosește „Printează” și alege „Salvează ca PDF”.')}
  finally{b.disabled=false;b.innerHTML=t}});
