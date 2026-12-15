@@ -4,7 +4,7 @@
 // www.bnr.ro aproape mereu, curs.bnr.ro cam o dată din două. De aceea:
 //  - încercăm de mai multe ori, întâi curs.bnr.ro, apoi www.bnr.ro (aceleași fișiere oficiale);
 //  - orice curs primit se păstrează în KV (curs:<an>), așa că o zi aflată o dată nu mai depinde de BNR;
-//  - cronul îl aduce de două ori pe zi (dimineața și după publicarea de la ~13:00), ca omul să-l găsească gata.
+//  - cronul de dimineață aduce ultimele 10 zile; cursul zilei (publicat pe la 13:00) se ia la prima cerere și apoi rămâne păstrat.
 const J=(o,s=200,cache='no-store')=>new Response(JSON.stringify(o),{status:s,headers:{'content-type':'application/json; charset=utf-8','cache-control':cache}});
 export const GAZDE=['https://curs.bnr.ro','https://www.bnr.ro'];
 const INCERCARI=6;

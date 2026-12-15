@@ -20,7 +20,7 @@ function verificaBon(text){let o=null;try{const t=String(text||'').replace(/```j
  const cu=o.preturi_cu_tva!==false;const suma=L.reduce((s,l)=>{const v=(Number(l.cantitate)||1)*(Number(l.pret_unitar)||0);return s+(cu?v:v*(1+(Number(l.cota_tva)||21)/100))},0);
  const dif=Math.abs(suma-tot);return{bun:dif<=Math.max(1,tot*0.01),motiv:'total',linii:L.length,suma:+suma.toFixed(2),total:tot,dif:+dif.toFixed(2)}}
 export default{
- async scheduled(ev,env,ctx){ctx.waitUntil(cursZilnic(env));if(ev.cron==='43 11 * * *')return;ctx.waitUntil(A.zilnic(env).catch(e=>console.log('cron',String(e))));ctx.waitUntil(R.zilnic(env).catch(e=>console.log('cron rem',String(e))));ctx.waitUntil(SPV.zilnic(env).catch(e=>console.log('cron spv',String(e))))},
+ async scheduled(ev,env,ctx){ctx.waitUntil(cursZilnic(env));ctx.waitUntil(A.zilnic(env).catch(e=>console.log('cron',String(e))));ctx.waitUntil(R.zilnic(env).catch(e=>console.log('cron rem',String(e))));ctx.waitUntil(SPV.zilnic(env).catch(e=>console.log('cron spv',String(e))))},
  async email(message,env){try{await P.emailPrimit(message,env)}catch(e){console.log('email',String(e))}},
  async fetch(req,env){
   const url=new URL(req.url);
