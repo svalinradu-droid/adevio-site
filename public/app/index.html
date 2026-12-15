@@ -288,7 +288,7 @@ label.chk{display:flex;align-items:center;gap:8px;flex-direction:row}label.chk i
 .ctbcard{border-left:4px solid #2F6FB3}.ctbcard>h2{color:#2F6FB3;font-size:15px;letter-spacing:.04em}
 @media(max-width:520px){.ftabs button{font-size:14px!important;padding:8px 2px!important}.ftabs button svg{display:none}}
 /* Satin – doar ecranul Acasă, inclusiv tema automată a dispozitivului. */
-:root{--sat-bg:#f4f5f8;--sat-card:#fff;--sat-ink:#171c26;--sat-sub:#5b6475;--sat-hair:#e4e6eb;--sat-edge:#111c310e;--sat-soft:#f1f3f6;--sat-warm:#fff0e6;--sat-accent:#b54306;--sat-shadow:0 1px 2px #121d3210,0 3px 10px #121d3203;--sat-date:linear-gradient(120deg,#ffefe2,#ffdfbf);--sat-day:#a33e03;--sat-pop:#263041}
+:root{--sat-bg:#E4E6EA;--sat-card:#fff;--sat-ink:#171c26;--sat-sub:#5b6475;--sat-hair:#e4e6eb;--sat-edge:#C5CAD2;--sat-soft:#f1f3f6;--sat-warm:#fff0e6;--sat-accent:#b54306;--sat-shadow:0 1px 2px #121d321f,0 4px 12px #121d3214;--sat-date:linear-gradient(120deg,#ffefe2,#ffdfbf);--sat-day:#a33e03;--sat-pop:#263041}
 :root[data-theme=dark]{--sat-bg:#101216;--sat-card:#1d2027;--sat-ink:#f6f7fa;--sat-sub:#b1bbca;--sat-hair:#323740;--sat-edge:#323740;--sat-soft:#292e37;--sat-warm:#402b22;--sat-accent:#ff9b60;--sat-shadow:0 2px 6px #0001;--sat-date:linear-gradient(115deg,#34251e,#663617);--sat-day:#ffb07a;--sat-pop:#f1f4f8;--sat-blend:screen;--sat-badge-shadow:inset 0 1px 1px #ffffff55,inset 0 -1px 1px #11162c38,0 3px 6px #0002;--sat-filter:invert(1) sepia(1) saturate(3) hue-rotate(330deg) brightness(1.16)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sat-bg:#101216;--sat-card:#1d2027;--sat-ink:#f6f7fa;--sat-sub:#b1bbca;--sat-hair:#323740;--sat-edge:#323740;--sat-soft:#292e37;--sat-warm:#402b22;--sat-accent:#ff9b60;--sat-shadow:0 2px 6px #0001;--sat-date:linear-gradient(115deg,#34251e,#663617);--sat-day:#ffb07a;--sat-pop:#f1f4f8;--sat-blend:screen;--sat-badge-shadow:inset 0 1px 1px #ffffff55,inset 0 -1px 1px #11162c38,0 3px 6px #0002;--sat-filter:invert(1) sepia(1) saturate(3) hue-rotate(330deg) brightness(1.16)}}
 body:has(.sat-home){background:var(--sat-bg)}
@@ -629,7 +629,7 @@ const byId=(k,id)=>S[k].find(x=>x.id===id);
 
 
 /* ---------- AI prin serverul adevio.ro (cheia stă pe server; până la lansare cere codul de test) ---------- */
-const APPV='6.67';
+const APPV='6.68';
 /* TEST Sonnet / Haiku: pornești cu adevio.ro/app/?compara=1 (doar cu codul de test); oprești cu ?compara=0 */
 let CMP=null;try{const qt=new URLSearchParams(location.search).get('testcont');if(qt==='1'||qt==='0'){qt==='1'?localStorage.setItem('adevio.testcont','1'):localStorage.removeItem('adevio.testcont');history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast(qt==='1'?'Testul pentru codul gratuit e pornit.':'Testul pentru codul gratuit e oprit.'),900)}}catch(e){}try{const q=new URLSearchParams(location.search).get('compara');if(q==='1'||q==='0'){q==='1'?localStorage.setItem('adevio.compara','1'):localStorage.removeItem('adevio.compara');history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast(q==='1'?'Testul Sonnet / Haiku e pornit: la fiecare bon citit vezi ambele rezultate.':'Testul Sonnet / Haiku e oprit.'),800)}}catch(e){}
 function cmpArata(C){const lei=u=>(u*4.4).toLocaleString('ro-RO',{minimumFractionDigits:3,maximumFractionDigits:3});
