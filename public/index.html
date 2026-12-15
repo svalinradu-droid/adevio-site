@@ -243,6 +243,12 @@ footer .cr a{color:#B3AC9E}
 @media(max-width:560px){body{font-size:16px}.btn{width:100%}.hero .cta .btn{width:100%}}
 
 .mob{display:none}
+.primite .feats li{border-color:#34312A}.primite .feats span{color:var(--onnight2)}.primite .feats b{color:#fff}
+.primite .note{color:var(--onnight2);max-width:none;margin:48px 0 0}.primite .note svg{color:var(--orL)}.primite .note b{color:#fff}
+.primite .laptop{margin-top:72px;max-width:1000px}
+.primite .phone{width:290px}
+@media(max-width:700px){.primite .laptop{display:none}}
+
 @media(max-width:700px){#devize .laptop{display:none}.mob{display:block;margin:0 auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -387,6 +393,7 @@ form.wl small a{color:var(--orT)}
      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span><b>Istoricul clientului.</b> Lucrări, devize, contracte și facturi, în ordinea datelor, cu cât ai facturat, cât ai încasat și cât mai are de plată.</span></li>
      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg><span><b>Firmele, cu datele din ANAF.</b> Scrii CUI-ul, iar numele, adresa și numărul de la Registrul Comerțului se completează singure.</span></li>
      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><b>Suni sau scrii pe WhatsApp</b> direct din fișa clientului: „Sunt pe drum”, memento pentru programare, mesajul de plată.</span></li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span><b>Îi aduci din alt program.</b> „Importă din Excel” ia lista din SmartBill, FGO sau din orice tabel, iar clienții pe care îi ai deja nu se dublează.</span></li>
      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg><span><b>Fișa clientului în PDF sau Excel,</b> cu tot ce ai lucrat pentru el, când ți-o cere sau când o cere contabilul.</span></li>
     </ul>
    </div>
@@ -440,6 +447,26 @@ form.wl small a{color:var(--orT)}
  </div>
 </section>
 
+<section class="night primite" id="facturi-primite" aria-labelledby="h-primite">
+ <div class="wrap">
+  <div class="split">
+   <div>
+    <h2 id="h-primite">Facturile de la furnizori, din SPV direct în deviz</h2>
+    <p class="lead" style="margin-top:22px">Îți vezi în aplicație facturile primite în SPV și alegi exact ce produse intră în devizul fiecărei lucrări.</p>
+    <ul class="feats">
+     <li><b>Toate facturile primite, într-un loc</b><span>Furnizor, număr, dată și total. Deschizi una și vezi produsele, prețurile și TVA-ul, fără să mai intri în SPV.</span></li>
+     <li><b>Alegi lucrarea și bifezi produsele</b><span>Pui în deviz doar ce ai cumpărat pentru lucrarea aceea. Restul facturii îl pui la altă lucrare.</span></li>
+     <li><b>Fără descărcat, tipărit și scris din nou</b><span>Produsele intră la materiale cu denumirea și prețul de pe factură. Factura în euro se trece în lei la cursul BNR din ziua ei.</span></li>
+     <li><b>Ascunzi ce nu ține de lucrări</b><span>Factura de telefon sau de motorină nu-ți mai încurcă lista.</span></li>
+     <li><b>Sau o pui în stoc</b><span>Cu notă de recepție, în pachetul Firmă.</span></li>
+    </ul>
+   </div>
+   <div class="media"><div class="phone"><img src="/img/tel-spv.webp" alt="Pune în deviz pe telefon: factura de la magazin, lucrarea Baie, ap. 12 aleasă și trei produse din cinci bifate" width="780" height="1688" loading="lazy"></div></div>
+  </div>
+  <div class="laptop"><div class="scr"><img src="/img/lap-spv.webp" alt="Facturi primite din SPV pe laptop: factura deschisă cu produsele, cantitățile, prețurile fără TVA și butoanele Pune în deviz, Pune în stoc și Ascunde" width="1920" height="1200" loading="lazy"></div><div class="base"></div></div>
+  <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span>Acum descarci facturile din SPV (e-Factura → Facturi primite) și le încarci în aplicație: fișierele .xml sau arhiva .zip, mai multe deodată. <b>În curând</b> vin singure din SPV, în fiecare dimineață, după ce te conectezi o dată cu certificatul digital.</span></p>
+ </div>
+</section>
 <section class="light" id="stoc" aria-labelledby="h-stoc"><span class="anc" id="contabil"></span>
  <div class="wrap">
   <div class="sh"><h2 id="h-stoc">Ce rămâne de pe bon intră în stoc. Contabilul primește tot.</h2><p class="lead">Fiecare bon și fiecare factură devin documente numerotate. La final de lună le dai contabilului dintr-un apăsat.</p></div>
@@ -462,9 +489,11 @@ form.wl small a{color:var(--orT)}
    <h2 id="h-facturi">Din deviz în factură, apoi la bani încasați</h2>
    <p class="lead" style="margin-top:22px">Devizul acceptat devine factură dintr-un apăsat, iar aplicația ține minte cine ți-a plătit și cine nu.</p>
    <ul class="feats">
-    <li><b>Factură din deviz</b><span>În formatul clasic românesc, cu mențiunile legale. Facturi de avans și factura finală care stornează avansurile.</span></li>
-    <li><b>RO e-Factura</b><span>Din orice factură faci fișierul XML pe care îl urci în SPV. Trimiterea prin Oblio, SmartBill sau FGO vine la lansare.</span></li>
-    <li><b>Restanțe</b><span>Vezi cine îți datorează și de câte zile. Mesajul de plată pleacă pe WhatsApp cu suma, scadența și contul tău.</span></li>
+    <li><b>Factură din deviz</b><span>În formatul clasic românesc, cu mențiunile legale. Facturi de avans și factura finală care stornează avansurile. O faci și din deviz ofertă sau duplici una mai veche, cu număr nou și data de azi.</span></li>
+    <li><b>Facturi recurente</b><span>Pentru întreținere sau abonamente de service: alegi lunar sau la 3 luni. La termen, copia te așteaptă pe Acasă; tu o verifici și o emiți.</span></li>
+    <li><b>Preț în euro</b><span>Scrii „150 eur”, iar aplicația ia cursul BNR din ziua facturii și trece suma în lei. Dacă vrei, totalul în euro apare și pe factură.</span></li>
+    <li><b>RO e-Factura</b><span>Din orice factură faci fișierul XML pe care îl urci în SPV. Dacă verificarea la ANAF găsește greșeli, îți spunem pe înțeles ce e greșit și unde se repară. Trimiterea prin Oblio, SmartBill sau FGO vine la lansare.</span></li>
+    <li><b>Restanțe</b><span>Vezi cine îți datorează și de câte zile. Mesajul de plată pleacă pe WhatsApp cu suma, scadența și contul tău. Dacă pornești reamintirile, clientul primește singur un e-mail politicos în numele firmei tale, la 3 și la 10 zile după termen.</span></li>
     <li><b>Chitanțe</b><span>La plata cash faci chitanța pe loc, cu suma scrisă și în litere.</span></li>
     <li><b>Acte pentru client</b><span>Contract, proces-verbal de recepție, certificat de garanție și fișă de intervenție. Clientul poate semna pe ecranul telefonului.</span></li>
    </ul>
@@ -571,6 +600,8 @@ form.wl small a{color:var(--orT)}
    <details><summary>Citește singură bonurile?</summary><p>Da: citește poze și PDF-uri (bonuri, facturi, până la 30 de pagini) și trece produsele, cantitățile și prețurile în deviz. În demo, citirea automată pornește la lansare. Până atunci încarci fișierul SPV (e-Factura) sau scrii produsele de mână.</p></details>
    <details><summary>Cât costă?</summary><p>Pachetul Gratuit rămâne gratuit pentru totdeauna: devize și oferte nelimitate, calculatoarele și 5 citiri automate pe lună. Îți faci cont doar cu e-mailul și primele 30 de zile ai tot ce are Firmă. Pachetele plătite: Deviz 4 €, Meseriaș 6 € și Firmă 12 € pe lună (sau pe an, cu 2 luni gratuite). La plată, suma se convertește în lei la cursul BNR din ziua plății. Lasă-ne datele la „Anunță-mă la lansare” și te contactăm primul.</p></details>
    <details><summary>Cum opresc abonamentul?</summary><p>Din aplicație, cu un clic: <b>Cont → Abonament → Oprește abonamentul</b> și confirmi. Nu se mai ia niciun ban de pe card, folosești aplicația până la sfârșitul perioadei deja plătite, iar datele tale rămân la tine. Primești imediat un e-mail de confirmare. <a href="/oprire-abonament.html">Pașii pe larg</a>.</p></details>
+   <details><summary>Pot să-mi văd în aplicație facturile primite în SPV?</summary><p>Da. În „Facturi din SPV” le vezi pe toate: furnizor, număr, dată, total și, când o deschizi, produsele cu prețuri și TVA. Alegi lucrarea și bifezi produsele care intră în devizul ei; restul le pui la altă lucrare, în stoc (pachetul Firmă) sau ascunzi factura. Acum le încarci tu, din fișierele .xml sau .zip descărcate din SPV, mai multe deodată. În curând vin singure, în fiecare dimineață, după ce te conectezi o dată cu certificatul digital.</p></details>
+   <details><summary>Pot muta clienții din alt program?</summary><p>Da. În Clienți apeși „Importă din Excel” și alegi fișierul exportat din SmartBill, FGO sau orice tabel cu nume, CIF, adresă, telefon și e-mail. Clienții pe care îi ai deja nu se dublează.</p></details>
    <details><summary>Ce primește contabilul meu?</summary><p>Note de recepție, bonuri de consum, fișe de magazie, situația stocurilor, liste de inventariere și un export lunar în Excel cu intrări, devize și încasări. Acum i le trimiți tu din aplicație; în curând va avea cont propriu, doar cu drept de citire, ca să le descarce singur.</p></details>
    <details><summary>Ce se întâmplă cu datele după perioada gratuită?</summary><p>Nu se șterge nimic. Le poți vedea și descărca oricând; ca să lucrezi mai departe, alegi un abonament.</p></details>
   </div>
