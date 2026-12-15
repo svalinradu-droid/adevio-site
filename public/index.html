@@ -80,6 +80,7 @@ p{margin:0}
 .top nav{display:flex;gap:4px;margin-left:auto}
 .top nav a{font-size:15px;font-weight:500;text-decoration:none;padding:12px 12px;border-radius:6px;color:var(--onnight)}
 .top nav a:hover{background:rgba(255,255,255,.1)}
+.top nav a.nfree{color:var(--orL)}
 .top .btn{min-height:44px;padding:0 18px;font-size:15px}
 @media(max-width:960px){.top nav{display:none}.top .btn{margin-left:auto}}
 
@@ -320,6 +321,23 @@ form.wl small a{color:var(--orT)}
 .faq summary:hover{color:var(--orT)}
 .faq details p{color:var(--ink2);padding:0 0 20px;max-width:780px}
 .faq details p+p{margin-top:-8px}
+/* unealta gratuită: factură XML în PDF */
+.xmlpdf{padding:clamp(80px,9vw,128px) 0;border-top:1px solid var(--line);overflow:hidden}
+.xmlpdf .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(40px,6vw,88px);align-items:center}
+.xmlpdf .tag{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--mute);margin-bottom:20px}
+.xmlpdf .free{font:700 13px/1 var(--hd);letter-spacing:.08em;text-transform:uppercase;background:var(--or);color:var(--night);padding:7px 10px;border-radius:5px}
+.xmlpdf h2 em{font-style:normal;color:var(--orT)}
+.xmlpdf .lead{margin-top:22px}
+.xmlpdf .ok{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px;color:var(--ink2)}
+.xmlpdf .ok li{position:relative;padding-left:32px}
+.xmlpdf .ok li::before{content:'';position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:var(--or) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314130F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.xmlpdf .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.xmlpdf .sheet{display:block;justify-self:center;width:min(100%,470px);border-radius:4px;overflow:hidden;background:#fff;box-shadow:0 2px 4px rgba(26,25,21,.08),0 34px 70px -28px rgba(26,25,21,.45),0 0 0 1px rgba(26,25,21,.06)}
+.xmlpdf .sheet img{width:100%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.xmlpdf .sheet:hover img{transform:scale(1.025)}
+@media(max-width:900px){.xmlpdf .wrap{grid-template-columns:1fr}.xmlpdf .sheet{width:min(100%,420px)}}
+@media(max-width:520px){.xmlpdf .cta .btn{width:100%}}
+@media (prefers-reduced-motion:reduce){.xmlpdf .sheet img{transition:none}}
 /* subsol */
 .fcols{display:grid;grid-template-columns:1.2fr repeat(5,minmax(0,1fr));gap:28px;padding-bottom:36px;border-bottom:1px solid #2E2B25}
 .fcols b{display:block;color:var(--onnight);font-weight:600;margin-bottom:10px}
@@ -340,7 +358,7 @@ form.wl small a{color:var(--orT)}
 <a class="skip" href="#continut">Sari la conținut</a>
 <header class="top" id="top"><div class="wrap">
  <a class="logo" href="/"><svg viewBox="0 0 40 40" role="img" aria-label="Sigla Adevio"><rect width="40" height="40" rx="10" fill="#2B2E35"/><path d="M20 7L33 33H26.5L20 19.5L13.5 33H7z" fill="#E2560B" stroke="#E2560B" stroke-width="1" stroke-linejoin="round"/><path d="M12.5 27.5l3.6 3.4l9-9.8" fill="none" stroke="#F4F4F2" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Adevio</a>
- <nav aria-label="Secțiuni"><a href="#clienti">Clienți</a><a href="#unelte">Unelte</a><a href="#devize">Devize</a><a href="#stoc">Stoc</a><a href="#facturi">Facturi</a><a href="#pret">Prețuri</a><a href="#intrebari">Întrebări</a></nav>
+ <nav aria-label="Secțiuni"><a href="#clienti">Clienți</a><a href="#unelte">Unelte</a><a href="#devize">Devize</a><a href="#stoc">Stoc</a><a href="#facturi">Facturi</a><a href="#pret">Prețuri</a><a href="#intrebari">Întrebări</a><a href="#factura-xml" class="nfree">XML în PDF</a></nav>
  <a class="btn btn-or" href="/app/">Deschide aplicația</a>
 </div></header>
 
@@ -565,6 +583,23 @@ form.wl small a{color:var(--orT)}
   <h2 id="h-end">Fă primul deviz în aplicația demo, cu date de exemplu</h2>
   <p class="lead">Nu-ți faci cont și nu dai cardul. Când vrei să lucrezi cu datele tale, ștergi exemplele dintr-un apăsat.</p>
   <div class="cta"><a class="btn btn-or" href="/app/">Deschide aplicația <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-line" href="/app/?instalare=1">Instalează pe telefon</a></div>
+ </div>
+</section>
+
+<section class="paper xmlpdf" id="factura-xml" aria-labelledby="h-xml">
+ <div class="wrap">
+  <div class="tx">
+   <p class="tag"><span class="free">Gratuit</span> pentru oricine, fără cont</p>
+   <h2 id="h-xml">Factura XML din SPV, <em>pe o pagină A4</em></h2>
+   <p class="lead">Încarci arhiva .zip sau fișierul XML descărcat din SPV și vezi factura așezată pe A4: furnizor, client, produse, TVA și totaluri. O printezi sau o salvezi ca PDF, de pe telefon sau de pe calculator.</p>
+   <ul class="ok">
+    <li>Fișierul se citește doar în browserul tău și nu se trimite nicăieri.</li>
+    <li>Facturi, facturi storno și note de credit, în lei sau în valută.</li>
+    <li>Mai multe facturi deodată, într-un singur PDF.</li>
+   </ul>
+   <div class="cta"><a class="btn btn-or" href="/factura-xml-pdf">Transformă o factură <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-line" href="/factura-xml-pdf#exemplu">Vezi un exemplu</a></div>
+  </div>
+  <a class="sheet" href="/factura-xml-pdf" aria-label="Deschide unealta Factură XML în PDF"><img src="/img/factura-xml-a4.webp" alt="Factură din SPV așezată pe o pagină A4: furnizorul și cumpărătorul, șase produse cu cantități și prețuri, defalcarea TVA și totalul de plată de 2.880,60 lei" width="760" height="1076" loading="lazy"></a>
  </div>
 </section>
 

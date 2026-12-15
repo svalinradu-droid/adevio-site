@@ -543,7 +543,7 @@ addEventListener('dragover',e=>{if([...e.dataTransfer.types].includes('Files'))e
 addEventListener('drop',e=>{e.preventDefault();dc=0;drop.classList.remove('on');if(e.dataTransfer.files.length)deschide([...e.dataTransfer.files])});
 $('#alta').addEventListener('click',()=>{$('#rez').hidden=true;$('#foi').innerHTML='';$('#err').hidden=true;scrollTo({top:0});inp.click()});
 $('#print').addEventListener('click',()=>print());
-$('#exemplu').addEventListener('click',()=>{try{arata([{f:citeste(document.getElementById('xml-exemplu').textContent.trim(),'4251234567.xml'),nume:'exemplu'}])}catch(x){console.error(x)}});
+const exemplu=()=>{try{arata([{f:citeste(document.getElementById('xml-exemplu').textContent.trim(),'4251234567.xml'),nume:'exemplu'}])}catch(x){console.error(x)}};$('#exemplu').addEventListener('click',exemplu);if(location.hash==='#exemplu')exemplu();
 
 /* PDF: html2pdf (html2canvas + jsPDF), încărcat doar la nevoie */
 let h2p=null;const lib=()=>h2p||(h2p=new Promise((ok,no)=>{const s=document.createElement('script');s.src='/app/lib/html2pdf-0.10.1.bundle.min.js';s.onload=()=>ok(window.html2pdf);s.onerror=no;document.head.appendChild(s)}));
