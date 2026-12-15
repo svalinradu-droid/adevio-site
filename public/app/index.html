@@ -335,7 +335,7 @@ body:has(.sat-home) #nav svg{stroke-linecap:round;stroke-linejoin:round;stroke-w
 .sat-home [data-k="contracte"]{--top:#a489f6;--low:#6844c9;--face:#8b6de4}
 .sat-home [data-k="lctr"]{--top:#ba8bef;--low:#803ac0;--face:#a26adc}
 .sat-home [data-k="facturi"]{--top:#31c68d;--low:#008253;--face:#1aa672}
-.sat-home [data-k="storno"]{--top:#f06a6a;--low:#a51d1d;--face:#d23c3c}
+.sat-home [data-k="storno"]{--top:#f06a6a;--low:#a51d1d;--face:#d23c3c}.sat-home [data-k="spv"]{--top:#4cc2e6;--low:#0a6a8f;--face:#1d93bf}
 .sat-home [data-k="receptii"]{--top:#67c58b;--low:#248447;--face:#44a368}
 .sat-home [data-k="debit"]{--top:#8a9ab3;--low:#475269;--face:#6f7c95}
 .sat-home [data-k="notite"]{--top:#ffc457;--low:#b66803;--face:#ca821b}
@@ -549,6 +549,7 @@ const ST={oferta:'Ofertă',lucru:'În lucru',finalizata:'Finalizată',facturata:
 const TSUB={oferte:'fără lucrare'};const TSHORT={restante:'Restanțe',storno:'Storno',ldev:'Listă devize',lctr:'Listă contracte',notite:'Notițe',receptii:'Note recepție',debit:'Borderou',materiale:'Materiale',electric:'Electric',stoc:'Stoc rămas',calorifer:'Calorifer',beton:'Rețete beton',bconsum:'Bonuri consum',fmag:'Fișe magazie',sitstoc:'Situația stocului',inventar:'Inventar',rlunar:'Raport lunar',expcont:'Export contabil'};
 
 const SATIN_ICONS={
+ spv:'<path class="tone" d="M4 18 7.5 6.5A2 2 0 0 1 9.4 5h13.2a2 2 0 0 1 1.9 1.5L28 18v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M4 18h6.5l2 3h7l2-3H28"/><path d="M16 8.5v8m-3.5-3.5 3.5 3.5 3.5-3.5"/>',
  lucrari:'<rect x="3" y="9" width="26" height="19" rx="4" class="tone"/><path d="M11 9V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3M3 15q13 6 26 0M16 17v4"/>',
  oferte:'<path class="tone" d="M16 4h9a3 3 0 0 1 3 3v9a3 3 0 0 1-1 2L16 29a2.8 2.8 0 0 1-4 0l-9-9a2.8 2.8 0 0 1 0-4L14 5a3 3 0 0 1 2-1Z"/><circle cx="21.5" cy="10.5" r="2"/><path d="m9.5 17 5.5 5.5"/>',
  devize:'<path class="tone" d="M19 3H9a3 3 0 0 0-3 3v20a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V10Z"/><path d="M19 3v5a2 2 0 0 0 2 2h5M11 13h4m-4 5h10m-10 5h7"/>',
@@ -631,7 +632,7 @@ const byId=(k,id)=>S[k].find(x=>x.id===id);
 
 
 /* ---------- AI prin serverul adevio.ro (cheia stă pe server; până la lansare cere codul de test) ---------- */
-const APPV='6.78';
+const APPV='6.79';
 /* TEST Sonnet / Haiku: pornești cu adevio.ro/app/?compara=1 (doar cu codul de test); oprești cu ?compara=0 */
 let CMP=null;try{const qt=new URLSearchParams(location.search).get('testcont');if(qt==='1'||qt==='0'){qt==='1'?localStorage.setItem('adevio.testcont','1'):localStorage.removeItem('adevio.testcont');history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast(qt==='1'?'Testul pentru codul gratuit e pornit.':'Testul pentru codul gratuit e oprit.'),900)}}catch(e){}try{const q=new URLSearchParams(location.search).get('compara');if(q==='1'||q==='0'){q==='1'?localStorage.setItem('adevio.compara','1'):localStorage.removeItem('adevio.compara');history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast(q==='1'?'Testul Sonnet / Haiku e pornit: la fiecare bon citit vezi ambele rezultate.':'Testul Sonnet / Haiku e oprit.'),800)}}catch(e){}
 function cmpArata(C){const lei=u=>(u*4.4).toLocaleString('ro-RO',{minimumFractionDigits:3,maximumFractionDigits:3});
