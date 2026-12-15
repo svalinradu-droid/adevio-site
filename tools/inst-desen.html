@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!-- Sursa desenelor din public/img/inst-*.webp. Se deschide servit din public/ (căile /img și /app/icon-192.png), apoi se face captură la fiecare #ios, #and, #lap la deviceScaleFactor 2. -->
+<html lang="ro"><head><meta charset="utf-8"><title>desene instalare</title>
+<style>
+@font-face{font-family:Inter;src:local('Inter'),local('Arial')}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#16181C}
+.strip{display:flex;gap:26px;padding:22px 20px 18px;background:#F3F1EC;width:max-content}
+.step{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
+.n{width:30px;height:30px;border-radius:50%;background:#E8590C;color:#fff;font:700 16px/30px Arial;text-align:center}
+.lbl{font:700 20px/1.2 Arial;color:#16181C;text-align:center;max-width:220px;min-height:48px}
+/* telefon */
+.ph{width:200px;height:420px;border-radius:30px;background:#16181C;padding:7px;box-shadow:0 6px 18px #0002}
+.sc{position:relative;width:100%;height:100%;border-radius:24px;overflow:hidden;background:#fff}
+.shot{position:absolute;left:0;top:0;width:100%;display:block}
+.dim:after{content:"";position:absolute;inset:0;background:#0006;z-index:2}
+.hl{outline:3px solid #E8590C!important;outline-offset:-1px;box-shadow:0 0 0 7px #E8590C45!important;position:relative;z-index:9}
+.ring{position:absolute;border:3px solid #E8590C;border-radius:999px;box-shadow:0 0 0 4px #E8590C40;z-index:9}
+/* iOS */
+.isb{position:absolute;left:0;right:0;top:0;height:22px;background:#fff;font:600 9px/22px Arial;padding:0 16px;display:flex;justify-content:space-between;z-index:3}
+.ibar{position:absolute;left:8px;right:8px;bottom:10px;height:40px;display:flex;gap:6px;align-items:center;z-index:3}
+.ibar .b{width:40px;height:40px;border-radius:50%;background:#ffffffee;box-shadow:0 2px 8px #0003;display:grid;place-items:center;font:700 17px Arial;color:#222}
+.ibar .u{flex:1;height:40px;border-radius:20px;background:#ffffffee;box-shadow:0 2px 8px #0003;font:500 11px/40px Arial;text-align:center;color:#222}
+.menu{position:absolute;z-index:5;background:#F7F7F8;border-radius:16px;box-shadow:0 8px 24px #0004;overflow:hidden;font:500 11.5px Arial}
+.menu div{padding:9px 12px;border-bottom:1px solid #0001;display:flex;justify-content:space-between;align-items:center;gap:8px;white-space:nowrap}
+.menu div:last-child{border-bottom:0}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:5;background:#F2F2F6;border-radius:16px 16px 0 0;padding:10px 10px 14px;font:500 11px Arial}
+.sheet .hd{display:flex;gap:8px;align-items:center;padding:4px 2px 10px;border-bottom:1px solid #0001}
+.ico{width:30px;height:30px;border-radius:8px;background:url(/app/icon-192.png) center/cover}
+.apps{display:flex;gap:10px;padding:10px 2px}
+.apps i{width:30px;height:30px;border-radius:9px;background:#D4D4DA;display:block}
+.grp{background:#fff;border-radius:10px;margin-top:6px}
+.grp>div{padding:9px 10px;border-bottom:1px solid #0001;display:flex;justify-content:space-between}
+.grp>div:last-child{border-bottom:0}
+.full{position:absolute;inset:0;z-index:5;background:#F2F2F6;font:500 11px Arial}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:30px 8px 10px;font:500 10.5px Arial;gap:4px}
+.nav b{font-size:12px}
+.blue{color:#0A7AFF}
+.tog{width:34px;height:20px;border-radius:10px;background:#34C759;position:relative;flex:none}
+.tog:after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+/* Android */
+.asb{position:absolute;left:0;right:0;top:0;height:20px;background:#fff;z-index:3}
+.abar{position:absolute;left:0;right:0;top:20px;height:40px;background:#fff;display:flex;align-items:center;gap:6px;padding:0 8px;z-index:3;border-bottom:1px solid #0001}
+.abar .u{flex:1;height:28px;border-radius:14px;background:#EEF0F3;font:500 11px/28px Arial;padding-left:10px;color:#333}
+.abar .d{font:900 16px Arial;color:#444;width:18px;text-align:center}
+.amenu{position:absolute;right:6px;top:24px;width:178px;z-index:5;background:#fff;border-radius:8px;box-shadow:0 6px 20px #0004;font:500 11px Arial;padding:4px 0}
+.amenu div{padding:8px 12px}
+.dlg{position:absolute;z-index:6;background:#fff;border-radius:18px;box-shadow:0 10px 30px #0005;padding:16px;font:500 11.5px Arial}
+.dlg h4{font:600 14px Arial;margin-bottom:10px}
+.btns{display:flex;justify-content:flex-end;gap:10px;margin-top:14px;font:600 11px Arial;align-items:center}
+.pill{background:#0B57D0;color:#fff;border-radius:16px;padding:6px 11px}
+.home{position:absolute;inset:0;background:linear-gradient(160deg,#3a4e6b,#a3784f);padding:40px 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px 10px;align-content:start}
+.home span{display:flex;flex-direction:column;align-items:center;gap:4px;font:500 8.5px Arial;color:#fff}
+.home i{width:36px;height:36px;border-radius:10px;background:#ffffff55;display:block}
+.home i.ad{background:url(/app/icon-192.png) center/cover}
+/* laptop */
+.lp{width:440px}
+.scr{width:440px;height:290px;border-radius:12px 12px 4px 4px;background:#16181C;padding:9px}
+.win{position:relative;width:100%;height:100%;background:#fff;overflow:hidden;border-radius:4px}
+.base{width:480px;height:12px;margin-left:-20px;background:#C9CCD1;border-radius:0 0 10px 10px}
+.tabs{height:22px;background:#DFE3E8;display:flex;align-items:flex-end;padding-left:8px}
+.tab{background:#fff;border-radius:7px 7px 0 0;height:18px;width:120px;font:500 9px/18px Arial;padding-left:20px;position:relative}
+.tab:before{content:"";position:absolute;left:6px;top:4px;width:10px;height:10px;border-radius:3px;background:url(/app/icon-192.png) center/cover}
+.addr{height:24px;background:#fff;display:flex;align-items:center;gap:6px;padding:0 8px;border-bottom:1px solid #0002}
+.addr .u{flex:1;height:18px;border-radius:9px;background:#EEF0F3;font:500 9px/18px Arial;padding-left:9px;display:flex;justify-content:space-between;padding-right:6px;align-items:center}
+.inst-ic{width:14px;height:12px;border:1.6px solid #444;border-radius:2px;position:relative}
+.inst-ic:after{content:"↓";position:absolute;left:2px;top:-4px;font:700 9px Arial;color:#444}
+.pg{position:absolute;left:0;right:0;bottom:0;overflow:hidden}
+.pg img{width:100%;display:block}
+.ttl{height:22px;background:#16181C;color:#fff;font:600 9px/22px Arial;padding-left:28px;position:relative}
+.ttl:before{content:"";position:absolute;left:8px;top:5px;width:12px;height:12px;border-radius:3px;background:url(/app/icon-192.png) center/cover}
+</style></head><body>
+
+<!-- iPhone -->
+<div class="strip" id="ios">
+ <div class="step"><div class="n">1</div><div class="ph"><div class="sc"><div class="isb"><span>9:41</span><span>●●●</span></div><img class="shot" src="/img/tel-acasa.webp" style="top:22px"><div class="ibar"><div class="b">‹</div><div class="u">adevio.ro</div><div class="b hl">⋯</div></div></div></div><div class="lbl">Apasă ⋯ lângă adresă</div></div>
+ <div class="step"><div class="n">2</div><div class="ph"><div class="sc dim"><div class="isb"><span>9:41</span><span>●●●</span></div><img class="shot" src="/img/tel-acasa.webp" style="top:22px"><div class="menu" style="right:8px;bottom:60px;width:150px"><div class="hl" style="border-radius:14px 14px 0 0">Partajează <span>⬆︎</span></div><div>Adaugă la marcaje <span>📖</span></div><div>Filă nouă <span>＋</span></div></div><div class="ibar"><div class="b">‹</div><div class="u">adevio.ro</div><div class="b">⋯</div></div></div></div><div class="lbl">Alege Partajează</div></div>
+ <div class="step"><div class="n">3</div><div class="ph"><div class="sc dim"><div class="isb"><span>9:41</span><span>●●●</span></div><img class="shot" src="/img/tel-acasa.webp" style="top:22px"><div class="sheet"><div class="hd"><div class="ico"></div><div><b>Adevio</b><br><span style="color:#888">adevio.ro</span></div></div><div class="apps"><i></i><i></i><i></i><i></i><i></i></div><div class="grp"><div>Copiază <span>⧉</span></div><div class="hl" style="border-radius:8px">Adaugă pe ecranul principal <span>⊞</span></div><div>Adaugă la marcaje <span>📖</span></div></div></div></div></div><div class="lbl">Adaugă pe ecranul principal</div></div>
+ <div class="step"><div class="n">4</div><div class="ph"><div class="sc"><div class="full"><div class="nav"><span class="blue">Anulează</span><b style="font-size:10px;white-space:nowrap">Ecran principal</b><span class="blue hl" style="border-radius:10px;padding:2px 3px;margin-right:2px"><b>Adaugă</b></span></div><div class="grp" style="margin:6px 10px"><div style="justify-content:flex-start;gap:10px;align-items:center"><div class="ico" style="width:40px;height:40px;border-radius:10px"></div><span style="display:block"><b>Adevio</b><br><span style="color:#888">adevio.ro/app</span></span></div></div><div class="grp" style="margin:10px 10px"><div style="align-items:center">Deschide ca aplicație web<span class="tog"></span></div></div></div></div></div><div class="lbl">Lasă comutatorul pornit și apasă Adaugă</div></div>
+ <div class="step"><div class="n">5</div><div class="ph"><div class="sc"><div class="home"><span><i></i>Telefon</span><span><i></i>Mesaje</span><span><i></i>Cameră</span><span><i></i>Poze</span><span><i></i>Hărți</span><span><i></i>Setări</span><span class="hl" style="border-radius:12px;padding:3px 0"><i class="ad"></i>Adevio</span></div></div></div><div class="lbl">Pornești Adevio din iconiță</div></div>
+</div>
+
+<!-- Android -->
+<div class="strip" id="and">
+ <div class="step"><div class="n">1</div><div class="ph"><div class="sc"><div class="asb"></div><div class="abar"><span class="d">⌂</span><div class="u">adevio.ro/app</div><span class="d hl" style="border-radius:50%;width:24px;height:24px;line-height:24px">⋮</span></div><img class="shot" src="/img/tel-acasa.webp" style="top:60px"></div></div><div class="lbl">Apasă ⋮ din colțul de sus</div></div>
+ <div class="step"><div class="n">2</div><div class="ph"><div class="sc dim"><div class="asb"></div><div class="abar"><span class="d">⌂</span><div class="u">adevio.ro/app</div><span class="d">⋮</span></div><img class="shot" src="/img/tel-acasa.webp" style="top:60px"><div class="amenu"><div>Filă nouă</div><div>Istoric</div><div>Descărcări</div><div>Marcaje</div><div>Partajează…</div><div class="hl" style="white-space:nowrap;border-radius:6px">Adaugă pe ecranul de pornire</div><div>Setări</div></div></div></div><div class="lbl">Adaugă pe ecranul de pornire</div></div>
+ <div class="step"><div class="n">3</div><div class="ph"><div class="sc dim"><div class="asb"></div><div class="abar"><span class="d">⌂</span><div class="u">adevio.ro/app</div><span class="d">⋮</span></div><img class="shot" src="/img/tel-acasa.webp" style="top:60px"><div class="dlg" style="left:12px;right:12px;top:150px"><h4>Instalezi aplicația?</h4><div style="display:flex;gap:10px;align-items:center"><div class="ico"></div><div><b>Adevio</b><br><span style="color:#777">adevio.ro</span></div></div><div class="btns"><span style="color:#0B57D0">Anulează</span><span class="pill hl">Instalează</span></div></div></div></div><div class="lbl">Apasă Instalează</div></div>
+ <div class="step"><div class="n">4</div><div class="ph"><div class="sc"><div class="home" style="background:linear-gradient(160deg,#2d5a4c,#6f8fa8)"><span><i></i>Telefon</span><span><i></i>Mesaje</span><span><i></i>Chrome</span><span><i></i>Galerie</span><span><i></i>Maps</span><span><i></i>Setări</span><span class="hl" style="border-radius:12px;padding:3px 0"><i class="ad"></i>Adevio</span></div></div></div><div class="lbl">Pornești Adevio din iconiță</div></div>
+</div>
+
+<!-- Laptop -->
+<div class="strip" id="lap">
+ <div class="step"><div class="n">1</div><div class="lp"><div class="scr"><div class="win"><div class="tabs"><div class="tab">Adevio</div></div><div class="addr"><span style="font:700 10px Arial;color:#555">‹ ›</span><div class="u"><span>adevio.ro/app</span><span class="inst-ic hl" style="outline-offset:3px;border-radius:2px"></span></div><span style="font:900 11px Arial;color:#444">⋮</span></div><div class="pg" style="top:46px"><img src="/img/lap-acasa.webp"></div></div></div><div class="base"></div></div><div class="lbl">Apasă iconița de instalare din bara de adresă</div></div>
+ <div class="step"><div class="n">2</div><div class="lp"><div class="scr"><div class="win dim"><div class="tabs"><div class="tab">Adevio</div></div><div class="addr"><span style="font:700 10px Arial;color:#555">‹ ›</span><div class="u"><span>adevio.ro/app</span><span class="inst-ic"></span></div><span style="font:900 11px Arial;color:#444">⋮</span></div><div class="pg" style="top:46px"><img src="/img/lap-acasa.webp"></div><div class="dlg" style="right:14px;top:50px;width:220px;border-radius:10px"><h4>Instalezi aplicația?</h4><div style="display:flex;gap:10px;align-items:center"><div class="ico"></div><div><b>Adevio</b><br><span style="color:#777">adevio.ro</span></div></div><div class="btns"><span class="pill hl">Instalează</span><span style="color:#0B57D0">Anulează</span></div></div></div></div><div class="base"></div></div><div class="lbl">Apasă Instalează</div></div>
+ <div class="step"><div class="n">3</div><div class="lp"><div class="scr"><div class="win"><div class="ttl">Adevio</div><div class="pg" style="top:22px"><img src="/img/lap-acasa.webp"></div></div></div><div class="base"></div></div><div class="lbl">Adevio se deschide în fereastra lui, din Start sau din Dock</div></div>
+</div>
+</body></html>
