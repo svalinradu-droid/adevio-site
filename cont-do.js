@@ -33,8 +33,11 @@ export class ContSync extends DurableObject{
   await this.scrieTxt(raw||JSON.stringify(this.D));
   if(raw){try{await this.env.LIC.put('sync:'+cod,raw,{expirationTtl:30*86400})}catch(e){console.log('kv vechi',String(e))}}
   return this.D}
- async rezumat(txt,fortat){const now=Date.now();if(!fortat&&now-this.rezumatLa<5*60e3)return;this.rezumatLa=now;
-  try{await this.env.LIC.put('synci:'+this.cod,JSON.stringify({marime:txt.length,inregistrari:Object.keys(this.D.recs).length,ultima:this.D.t}))}catch(e){console.log('rezumat',String(e))}}
+ async rezumat(txt,fortat){const now=Date.now();
+  // „rem” = contul a pornit reamintirile automate (Restanțe); scris ca metadata, ca rularea zilnică să găsească conturile fără să citească fiecare valoare
+  const rem=Object.values(this.D.recs).some(r=>r&&r.kind==='set'&&r.remAuto)?1:0;if(rem!==this.remScris)fortat=true;
+  if(!fortat&&now-this.rezumatLa<5*60e3)return;this.rezumatLa=now;
+  try{await this.env.LIC.put('synci:'+this.cod,JSON.stringify({marime:txt.length,inregistrari:Object.keys(this.D.recs).length,ultima:this.D.t}),rem?{metadata:{rem:1}}:undefined);this.remScris=rem}catch(e){console.log('rezumat',String(e))}}
  // copia zilei = cum erau datele la începutul zilei, înainte de prima modificare de azi
  async copieZi(txtVechi){if(!txtVechi)return;const z=zi();if((await this.ctx.storage.get('snapd'))===z)return;
   await this.env.LIC.put('snap:'+this.cod+':'+z,txtVechi,{expirationTtl:8*86400});await this.ctx.storage.put('snapd',z)}

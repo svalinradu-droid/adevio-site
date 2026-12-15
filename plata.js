@@ -169,9 +169,11 @@ export async function factura(env,lic,{suma,denumire,um,cheie}){
 // ---------- e-mail ----------
 // trimiterea e-mailurilor: Brevo (BREVO_API_KEY, firmă din UE) sau Resend (RESEND_API_KEY)
 export const emailOn=env=>!!(env.BREVO_API_KEY||env.RESEND_API_KEY);
-export async function trimiteEmail(env,{to,subiect,html,text,atasament,replyTo,strict}){
+export async function trimiteEmail(env,{to,subiect,html,text,atasament,replyTo,strict,numeExp}){
  if(!emailOn(env)||!to){console.log('email sarit',emailOn(env),!!to);return false}
- const from=env.EMAIL_FROM||'Adevio <contact@adevio.ro>';const rt=replyTo||'contact@adevio.ro';
+ let from=env.EMAIL_FROM||'Adevio <contact@adevio.ro>';
+ // numeExp: alt nume afișat la expeditor (ex. firma meseriașului, la reamintirile de plată); adresa rămâne a noastră
+ if(numeExp){const m=/<([^>]+)>/.exec(from);from=String(numeExp).replace(/[<>"\r\n]/g,'').slice(0,70)+' <'+(m?m[1]:from)+'>'}const rt=replyTo||'contact@adevio.ro';
  if(env.BREVO_API_KEY){const m=/^(.*?)\s*<([^>]+)>$/.exec(from);const body={sender:m?{name:m[1]||'Adevio',email:m[2]}:{name:'Adevio',email:from},to:[{email:to}],replyTo:{email:rt},subject:subiect,htmlContent:html,textContent:text||undefined};
   if(atasament)body.attachment=[atasament.content?{name:atasament.filename,content:atasament.content}:{name:atasament.filename,url:atasament.path}];
   const go=b=>fetch('https://api.brevo.com/v3/smtp/email',{method:'POST',headers:{'api-key':env.BREVO_API_KEY,'content-type':'application/json',accept:'application/json'},body:JSON.stringify(b)});

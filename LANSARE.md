@@ -28,7 +28,7 @@ Detaliile fiecărui pas sunt mai jos.
   - un jurist să verifice textele de pe `/retragere`, din termeni și din confidențialitate;
   - fiecare cerere ajunge în administrare, la „Probleme” (și pe e-mail, după pasul 2). În cel mult 14 zile: oprești abonamentul din Stripe și returnezi banii, mai puțin zilele folosite (clientul a cerut pornirea imediată la plată);
   - lista cererilor: API-ul de administrare, acțiunea `retrageri`.
-- [ ] În confidențialitate, adaugă procesatorii care intră la lansare: **Stripe** (plăți), **Oblio** (facturi), **Brevo** sau **Resend** (e-mail). Cloudflare și Anthropic sunt deja trecuți.
+- [ ] În confidențialitate, adaugă procesatorii care intră la lansare: **Stripe** (plăți), **Oblio** (facturi), **Brevo** sau **Resend** (e-mail). Cloudflare și Anthropic sunt deja trecuți. (Brevo e trecut deja la reamintirile de plată; dacă alegi Resend, schimbă acolo.)
 - [ ] **Modelele de contract și certificatul de garanție din aplicație** (pentru clienții meseriașilor), de arătat juristului împreună cu termenii. Lipsuri găsite la 15.12.2026 (detaliile sunt în conversație): informarea consumatorului despre retragerea în 14 zile la contractele semnate la client acasă (OUG 34/2014) și, pe certificatul de garanție, mențiunea despre garanția legală de conformitate (OUG 140/2021).
 - [ ] Discuție cu un contabil: plătitor / neplătitor de TVA la început, `TVA_PROC`, taxarea inversă și cota 0% din facturile făcute în aplicație (XML-ul trece deja validatorul ANAF, dar încadrarea fiscală o hotărăște contabilul).
 
@@ -50,6 +50,10 @@ Pași:
 - [ ] **Backup pe e-mail** (făcut în aplicație, v6.74): pornește singur când e-mailul e configurat. Implicit la 14 zile de la primele date, sau la 7 zile ori oprit, din Cont → Date; plus butonul „Trimite acum pe e-mail” (cel mult 3 pe zi). Arhiva mică trece prin server doar cât se trimite; cea mare stă 30 de zile la un link privat (vezi mai jos).
   - Limita Brevo: un e-mail are cel mult 20 MB, iar atașamentele e bine să fie sub 4 MB fiecare. De aceea (v6.75): arhiva de până la 3,5 MB vine atașată; peste, stă 30 de zile în KV (`bkf:<cheie aleatoare>`) și e-mailul are un link `adevio.ro/api/backup/<cheie>`. Maximum 24 MB de arhivă.
   - După ce merge: pe pagina principală, în nota de la „Siguranța datelor” și în întrebarea „Unde se păstrează datele?”, scot „pornește odată cu lansarea”.
+- [ ] **Reamintiri automate de plată** (v6.76): pornesc singure când e-mailul e configurat. Le pornește fiecare meseriaș din Restanțe; serverul le trimite zilnic (cronul de la 07:17 UTC), la 3 și la 10 zile după scadență, în numele firmei lui, cu răspunsul la e-mailul firmei (Cont → Datele firmei). Cod: `reamintiri.js`; ce s-a trimis se notează în datele contului (`rml_<factură>`).
+  - Limite: cel mult 20 de e-mailuri pe cont și 200 pe rulare (Brevo gratuit: 300 pe zi, împărțite cu codurile, backup-urile etc.). Dacă trec mulți clienți pe reamintiri, treci pe un plan Brevo plătit și mărește `PE_RULARE`.
+  - Test după configurare: un cod de test cu o factură scadentă de 3 zile și e-mailul tău la client; a doua zi dimineață trebuie să vină mesajul, iar în Restanțe să apară „Reamintire trimisă”.
+- [ ] **Curs BNR** (`/api/curs`, v6.76): după publicare, verifică `https://adevio.ro/api/curs` (trebuie să dea cursul EUR al zilei). Cursul vine din fișierele XML publice ale BNR (bnr.ro).
 
 ## 3. Plăți (Stripe)
 
