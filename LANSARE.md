@@ -3,6 +3,19 @@
 Listă ținută în repo, ca să nu depindă de memoria unei conversații. Bifează `[x]` ce ai terminat.
 Ultima actualizare: 15 decembrie 2026.
 
+## Pe scurt: ce ai de făcut tu, în ordine
+
+1. **Firma**: înființarea, apoi datele ei (denumire, CUI, nr. Registrul Comerțului, sediu) în Termeni și Confidențialitate.
+2. **Jurist**: verificarea textelor de pe `/retragere`, din Termeni și din Confidențialitate (OUG 18/2026 n-a putut fi citită în textul oficial; amenzile de 5.000–15.000 lei sunt din articole, neverificate).
+3. **Contabil**: plătitor / neplătitor de TVA, `TVA_PROC`.
+4. **E-mail** (Brevo sau Resend): DNS în Cloudflare, `BREVO_API_KEY`, `EMAIL_FROM`, `FEEDBACK_TO`. Fără el, confirmarea retragerii apare doar pe ecran.
+5. **Stripe**: cont pe firmă, chei live, webhook, `STRIPE_TERMENI=1`, opțional `CURS_EUR_REZERVA`, la final `PLATI_ACTIVE=1` după o plată de probă.
+6. **Oblio**: cont și variabile; `OBLIO_SPV=1` după legarea de SPV.
+7. **`OBLIO_ENC_KEY`**: memento programat pe 16 decembrie 2026, 18:40.
+8. **Workers Paid** (5 $/lună) la primii clienți plătitori.
+
+Detaliile fiecărui pas sunt mai jos.
+
 ## 1. Firma și textele legale (blochează tot restul)
 
 - [ ] Înființarea firmei (SRL / PFA). Fără ea nu se pot porni Stripe, Oblio și facturarea.
@@ -58,8 +71,6 @@ Pași:
 - [ ] Planul Cloudflare: pe Free, KV are 1.000 de scrieri și 100.000 de citiri pe zi, iar Worker-ul 100.000 de cereri pe zi. La primii clienți plătitori, trecerea pe **Workers Paid (5 $/lună)** e recomandată. Durable Objects (sincronizarea) merg și pe Free, în limitele planului.
 - [ ] Pagina de administrare, „Coduri” / „Conturi”: citește toate codurile din KV la fiecare deschidere. Merge pentru zeci–câteva sute de coduri; peste asta trebuie un index (de refăcut când ajungi acolo).
 
-- [ ] Cu un electrician autorizat ANRE: confirmarea pragurilor din calculatorul electric față de normativul I7 (textul normativului nu e public, așa că am comparat cu IEC 60364-5-52).
-
 ## 6. După fiecare publicare
 
 - [ ] `https://adevio.ro/api/plata/stare` și `https://adevio.ro/api/ai/stare` răspund.
@@ -75,7 +86,6 @@ Pași:
 
 - [x] Pagina de test /proba-design a fost ștearsă (15.12.2026).
 - [x] Meta description pe termeni, confidențialitate și oprire-abonament (15.12.2026).
-- [ ] **Poze proprii pe pagina principală**: acum sunt 4 poze de pe Wikimedia Commons (licență CC BY-SA / CC0, creditate în subsol): `public/img/foto-hero.jpg`, `foto-meserii.jpg`, `foto-unelte.jpg`, `foto-final.jpg`. Când ai poze de pe șantierele tale, le înlocuiesc și scot creditele.
 - [x] **og.jpg** refăcută în stilul nou (15.12.2026), sursa în `tools/og.html`. WhatsApp și Facebook țin imaginea veche în cache câteva zile; pe Facebook se poate forța din „Sharing Debugger”.
 
 ## Făcut deja
