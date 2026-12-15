@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Factură XML din SPV în PDF, gratuit · Adevio</title>
+<meta name="description" content="Încarci factura XML sau arhiva .zip din SPV și o vezi pe o pagină A4, gata de printat sau salvat ca PDF. Gratuit, fără cont; fișierul rămâne în browserul tău.">
+<link rel="canonical" href="https://adevio.ro/factura-xml-pdf">
+<meta property="og:url" content="https://adevio.ro/factura-xml-pdf">
+<meta property="og:site_name" content="Adevio">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Factură XML din SPV în PDF, gratuit · Adevio">
+<meta property="og:description" content="Încarci factura XML sau arhiva .zip din SPV și o vezi pe o pagină A4, gata de printat sau salvat ca PDF. Gratuit, fără cont; fișierul rămâne în browserul tău.">
+<meta property="og:image" content="https://adevio.ro/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Adevio">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
+<meta name="theme-color" content="#14130F">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(/fonts/archivo-latin-wdth-normal.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Archivo;src:url(/fonts/archivo-latin-ext-wdth-normal.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Plex;src:url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Plex;src:url(/fonts/ibm-plex-sans-latin-ext-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Plex;src:url(/fonts/ibm-plex-sans-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Plex;src:url(/fonts/ibm-plex-sans-latin-ext-500-normal.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Plex;src:url(/fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Plex;src:url(/fonts/ibm-plex-sans-latin-ext-600-normal.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:PlexMono;src:url(/fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:PlexMono;src:url(/fonts/ibm-plex-mono-latin-ext-500-normal.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F}
+:root{
+ --paper:#F2EEE6;--paper2:#E9E3D7;--card:#FBF9F5;--ink:#1A1915;--ink2:#3A372F;--mute:#5B5750;--line:#D5CEC0;
+ --night:#14130F;--night2:#1F1D18;--onnight:#EDE8DD;--onnight2:#B3AC9E;
+ --or:#E2560B;--orT:#AE3F0A;--orL:#F39A5B;
+ --w:1200px;--gut:clamp(20px,4vw,48px);--r:8px;
+ --hd:'Archivo',system-ui,sans-serif;--bd:'Plex',system-ui,sans-serif;--mo:'PlexMono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--bd);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:var(--hd);font-stretch:82%;margin:0;line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(32px,4.2vw,52px);font-weight:800}
+h3{font-size:21px;font-weight:700;font-stretch:90%;line-height:1.2}
+p{margin:0}
+.wrap{max-width:calc(var(--w) + 2*var(--gut));margin:0 auto;padding:0 var(--gut)}
+.lead{font-size:clamp(18px,1.6vw,20px);line-height:1.55;max-width:640px}
+.skip{position:absolute;left:12px;top:-80px;z-index:60;background:#fff;color:var(--ink);padding:12px 16px;border-radius:var(--r);font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--orT);outline-offset:3px}
+.night :focus-visible,.top :focus-visible,.bar :focus-visible{outline-color:var(--orL)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:var(--r);font:600 17px/1 var(--bd);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background-color .18s,border-color .18s,color .18s,transform .08s}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-or{background:var(--or);color:var(--night)}.btn-or:hover{background:#F26A1F}
+.btn-dk{background:#2E2B25;color:#fff}.btn-dk:hover{background:#3C3830}
+.btn-ln{border-color:#5A554B;color:var(--onnight);background:transparent}.btn-ln:hover{border-color:#8F887A;background:rgba(255,255,255,.06)}
+.btn[disabled]{opacity:.6;cursor:progress}
+.tlink{color:var(--orT);font-weight:600;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .25s;padding-bottom:2px}
+.tlink:hover{background-size:100% 2px}
+.top{position:sticky;top:0;z-index:50;color:var(--onnight);background:rgba(20,19,15,.97)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font:800 22px/1 var(--hd);font-stretch:90%;text-decoration:none;color:#fff}
+.logo svg{width:32px;height:32px}
+.top nav{display:flex;gap:4px;margin-left:auto}
+.top nav a{font-size:15px;font-weight:500;text-decoration:none;padding:12px;border-radius:6px;color:var(--onnight)}
+.top nav a:hover{background:rgba(255,255,255,.1)}
+.top .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media(max-width:860px){.top nav{display:none}.top .btn{margin-left:auto}}
+section{position:relative;padding:clamp(72px,9vw,120px) 0}
+.paper{background:var(--paper)}.light{background:var(--card)}
+.night{background:var(--night);color:var(--onnight)}
+
+/* unealta */
+.tool{background:radial-gradient(1200px 500px at 85% -10%,rgba(226,86,11,.16),transparent 60%),var(--night);padding:clamp(56px,7vw,96px) 0 clamp(64px,8vw,104px)}
+.tool .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);grid-template-areas:"ey dr" "h1 dr" "ld dr" "fa dr" "ex dr" "er er";column-gap:64px;align-items:start}
+.eyebrow{grid-area:ey;display:flex;align-items:center;gap:12px;font-size:15px;color:var(--onnight2);margin-bottom:18px}
+.free{font:700 13px/1 var(--hd);letter-spacing:.08em;text-transform:uppercase;background:var(--or);color:var(--night);padding:7px 10px;border-radius:5px}
+.tool h1{grid-area:h1;font-size:clamp(40px,5.4vw,74px);font-weight:850;font-stretch:78%;line-height:.98}
+.tool h1 em{font-style:normal;color:var(--orL)}
+.tool .lead{grid-area:ld;color:#E2DCD0;margin-top:22px}
+.fact{grid-area:fa;display:flex;gap:12px;align-items:flex-start;margin-top:26px;font-size:15px;color:#D8D1C3;max-width:560px}
+.fact b{color:#fff;font-weight:600}
+.fact svg{flex:none;width:22px;height:22px;color:var(--orL);margin-top:1px}
+.ex{grid-area:ex;margin-top:14px}
+.tbtn{font:600 16px/1.3 var(--bd);color:var(--orL);background:none;border:0;padding:12px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;min-height:44px}
+.tbtn:hover{color:#fff}
+.drop{grid-area:dr;align-self:center;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;min-height:320px;padding:36px 28px;border:2px dashed #6B645A;border-radius:14px;background:rgba(255,255,255,.035);cursor:pointer;transition:border-color .18s,background-color .18s,transform .18s}
+.drop:hover,.drop.on{border-color:var(--orL);background:rgba(243,154,91,.08)}
+.drop.on{transform:scale(1.01)}
+.drop:focus-within{outline:3px solid var(--orL);outline-offset:4px}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop svg{width:54px;height:54px;color:var(--orL);margin-bottom:6px}
+.drop .t1{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:var(--r);background:var(--or);color:var(--night);font:600 18px/1 var(--bd);transition:background-color .18s}
+.drop:hover .t1{background:#F26A1F}
+.drop .t2{color:var(--onnight2);font-size:15px;max-width:340px}
+.err{grid-area:er;margin-top:24px;background:#3A1E12;border:1px solid #8A3A12;color:#FFE2D1;border-radius:10px;padding:14px 18px;font-size:16px}
+@media(max-width:900px){.tool .wrap{grid-template-columns:1fr;grid-template-areas:"ey" "h1" "ld" "dr" "fa" "ex" "er"}.drop{min-height:220px;margin-top:30px}}
+
+/* rezultat */
+.rez{padding:0 0 64px;background:#DAD3C6}
+.bar{position:sticky;top:72px;z-index:20;background:var(--night2);color:var(--onnight);border-top:1px solid #2E2B25}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;min-height:76px;padding-top:12px;padding-bottom:12px}
+.bar .nume{font-size:15px;color:var(--onnight2);min-width:0;overflow-wrap:anywhere}
+.bar .nume b{color:#fff;font-weight:600}
+.bar .act{margin-left:auto;display:flex;flex-wrap:wrap;gap:10px}
+.bar .btn{min-height:48px;padding:0 20px;font-size:16px}
+@media(max-width:700px){.top{position:relative}.bar{top:0}.bar .wrap{min-height:0}.bar .nume{font-size:14px}.bar .act{margin-left:0;width:100%}.bar .act .btn{flex:1 1 auto}}
+.att{max-width:calc(210mm + 2*var(--gut));margin:24px auto 0;padding:0 var(--gut)}
+.att p{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.att p+p{margin-top:8px}
+.att a{color:var(--orT);font-weight:600}
+.foi{display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px var(--gut) 0}
+.sc{width:100%;display:flex;justify-content:center}
+.sc>.inner{transform-origin:top left}
+
+/* foaia A4 */
+.a4{width:210mm;min-height:297mm;background:#fff;color:#1A1915;padding:13mm 13mm 11mm;box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 40px -18px rgba(0,0,0,.35);font:9.4pt/1.42 var(--bd);display:flex;flex-direction:column;position:relative}
+.a4::before{content:'';position:absolute;left:0;right:0;top:0;height:5px;background:var(--or)}
+.a4 .hd{display:flex;justify-content:space-between;gap:10mm;align-items:flex-start;padding-bottom:5mm;border-bottom:1.5pt solid #1A1915}
+.a4 .tit{font:850 22pt/1 var(--hd);font-stretch:80%;letter-spacing:.01em;text-transform:uppercase}
+.a4 .tit small{display:block;font:500 9pt/1.3 var(--bd);text-transform:none;letter-spacing:0;color:#5B5750;margin-top:2mm}
+.a4 .nr{font:500 13pt/1.2 var(--mo);margin-top:3mm}
+.a4 .nr span{font:400 8.5pt var(--bd);color:#5B5750;display:block;margin-bottom:.6mm}
+.a4 .meta{border-collapse:collapse;font-size:9pt}
+.a4 .meta td{padding:.7mm 0 .7mm 6mm;text-align:right;white-space:nowrap}
+.a4 .meta td:first-child{color:#5B5750;padding-left:0;text-align:left}
+.a4 .meta b{font:500 9.4pt var(--mo)}
+.a4 .pt{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:5mm}
+.a4 .pp{border:.75pt solid #D5CEC0;border-radius:2mm;padding:3.5mm 4mm;background:#FAF8F4;break-inside:avoid}
+.a4 .pp .lb{font:700 7.6pt/1 var(--hd);letter-spacing:.1em;text-transform:uppercase;color:#AE3F0A;margin-bottom:2mm}
+.a4 .pp .nm{font:700 11pt/1.25 var(--hd);font-stretch:90%;margin-bottom:1.6mm}
+.a4 .pp div{overflow-wrap:anywhere}
+.a4 .pp .k{color:#5B5750}
+.a4 .refs{display:flex;flex-wrap:wrap;gap:1mm 7mm;margin-top:4mm;font-size:8.8pt}
+.a4 .refs span{color:#5B5750}
+.a4 table.ln{width:100%;border-collapse:collapse;margin-top:5mm;font-size:8.9pt}
+.a4 .ln th{font:600 7.4pt/1.2 var(--bd);text-transform:uppercase;letter-spacing:.04em;color:#5B5750;text-align:right;padding:1.6mm 1.4mm;border-bottom:1pt solid #1A1915;vertical-align:bottom}
+.a4 .ln th:nth-child(2),.a4 .ln td:nth-child(2){text-align:left}
+.a4 .ln th:first-child,.a4 .ln td:first-child{text-align:left;padding-left:0;width:7mm}
+.a4 .ln th:last-child,.a4 .ln td:last-child{padding-right:0}
+.a4 .ln td{padding:1.9mm 1.4mm;border-bottom:.5pt solid #E3DDD1;text-align:right;vertical-align:top}
+.a4 .ln td.m{font-family:var(--mo);font-size:8.6pt;white-space:nowrap}
+.a4 .ln tr{break-inside:avoid}
+.a4 .ln thead{display:table-header-group}
+.a4 .ln .d{font-weight:500;overflow-wrap:anywhere}
+.a4 .ln .s{display:block;color:#5B5750;font-size:8pt;margin-top:.5mm;overflow-wrap:anywhere}
+.a4 .ln .ac td{color:#5B5750;font-size:8.6pt}
+.a4 .bt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8mm;margin-top:5mm;align-items:start}
+.a4 .bt>div{break-inside:avoid}
+.a4 .h{font:700 7.6pt/1 var(--hd);letter-spacing:.1em;text-transform:uppercase;color:#AE3F0A;margin:0 0 1.8mm}
+.a4 table.tv{border-collapse:collapse;width:100%;font-size:8.6pt;margin-bottom:4mm}
+.a4 .tv th{font:600 7.2pt var(--bd);color:#5B5750;text-transform:uppercase;letter-spacing:.04em;text-align:right;padding:1mm 1.2mm;border-bottom:.75pt solid #1A1915}
+.a4 .tv td{padding:1.1mm 1.2mm;text-align:right;border-bottom:.5pt solid #E3DDD1;font-family:var(--mo);font-size:8.4pt}
+.a4 .tv th:first-child,.a4 .tv td:first-child{text-align:left;padding-left:0;font-family:var(--bd);font-size:8.6pt}
+.a4 .tv .why{display:block;color:#5B5750;font-size:7.8pt}
+.a4 .pay{font-size:8.8pt;margin-bottom:4mm}
+.a4 .pay div{overflow-wrap:anywhere}
+.a4 .pay .k{color:#5B5750}
+.a4 .iban{font:500 9pt var(--mo);letter-spacing:.02em}
+.a4 .note{font-size:8.6pt;color:#3A372F;white-space:pre-line;overflow-wrap:anywhere}
+.a4 table.tot{width:100%;min-width:70mm;border-collapse:collapse;font-size:9.2pt}
+.a4 .tot td{padding:1.3mm 0;border-bottom:.5pt solid #E3DDD1}
+.a4 .tot td:last-child{text-align:right;font-family:var(--mo);white-space:nowrap;padding-left:3mm}
+.a4 .tot .g td{border-bottom:0;border-top:1pt solid #1A1915;padding-top:2.4mm;font-weight:700}
+.a4 .tot .pl td{background:#FFF1E6;border:0;padding:3mm 3mm;font:800 11.5pt/1.1 var(--hd);font-stretch:85%}
+.a4 .tot .pl td:last-child{font:600 12pt var(--mo);color:#1A1915}
+.a4 .tot .pl td:first-child{border-left:3pt solid var(--or);white-space:nowrap}
+.a4 .tot .ron td{font-size:8.2pt;color:#5B5750;border:0;padding-top:1.6mm}
+.a4 .ft{margin-top:auto;padding-top:6mm}
+.a4 .ft .in{display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;border-top:.5pt solid #D5CEC0;padding-top:2.6mm;font-size:7.6pt;color:#5B5750}
+.a4 .ft .br{display:flex;align-items:center;gap:1.6mm;white-space:nowrap;font:700 8pt var(--hd);color:#3A372F}
+.a4 .ft .br svg{width:4.2mm;height:4.2mm}
+
+/* intrebari si pasi */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink);margin:48px 0 0;padding:0}
+.steps li{list-style:none;padding:26px 28px 0 0}
+.steps li+li{padding-left:28px;border-left:1px solid var(--line)}
+.steps .n{font:500 15px/1 var(--mo);color:var(--orT);display:block;margin-bottom:16px}
+.steps p{color:var(--mute);margin-top:10px}
+@media(max-width:860px){.steps{grid-template-columns:1fr}.steps li,.steps li+li{padding:22px 0;border-left:0;border-top:1px solid var(--line)}.steps li:first-child{border-top:0}}
+.qs{margin-top:40px;border-top:1px solid var(--line);max-width:900px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:20px 0;font:700 20px/1.3 var(--hd);font-stretch:90%;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';font:400 28px/1 var(--bd);color:var(--orT);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:hover{color:var(--orT)}
+.faq details p{color:var(--ink2);padding:0 0 20px;max-width:780px}
+
+/* subsol */
+footer{background:var(--night);color:var(--onnight2);padding:56px 0 40px;font-size:15px}
+.fcols{display:grid;grid-template-columns:1.2fr repeat(5,minmax(0,1fr));gap:28px;padding-bottom:36px;border-bottom:1px solid #2E2B25}
+.fcols b{display:block;color:var(--onnight);font-weight:600;margin-bottom:10px}
+.fcols a{display:block;text-decoration:none;color:var(--onnight2);padding:5px 0}
+.fcols a:hover{color:#fff;text-decoration:underline}
+.fcols .logo{display:flex;color:#fff;margin-bottom:12px}
+.fcols .lg p{font-size:14px;color:var(--onnight2);max-width:300px}
+.fbot{display:flex;flex-wrap:wrap;gap:10px 24px;padding-top:22px;font-size:14px}
+.fbot a{color:var(--onnight);text-decoration:none}
+.fbot a:hover{text-decoration:underline}
+.fbot .sp{margin-left:auto;display:flex;flex-wrap:wrap;gap:10px 20px}
+footer .cr{margin-top:28px;font-size:13px;color:#8F887A;border-top:1px solid #2E2B25;padding-top:20px}
+footer .cr a{color:#B3AC9E}
+@media(max-width:1100px){.fcols{grid-template-columns:repeat(3,minmax(0,1fr))}.fcols .lg{grid-column:1/-1}}
+@media(max-width:640px){.fcols{grid-template-columns:1fr 1fr}.fbot .sp{margin-left:0}}
+
+[data-enter]>*{animation:in .7s cubic-bezier(.2,.7,.2,1) both}
+[data-enter]>*:nth-child(2){animation-delay:.06s}[data-enter]>*:nth-child(3){animation-delay:.12s}[data-enter]>*:nth-child(4){animation-delay:.18s}[data-enter]>*:nth-child(5){animation-delay:.24s}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){[data-enter]>*{animation:none}.drop,.btn{transition:none}}
+
+/* PDF: lățimea utilă a paginii, fără umbră și margini proprii */
+.a4.pdfm{width:184mm;min-height:0;padding:0;box-shadow:none}
+.a4.pdfm::before{display:none}
+.a4.pdfm{padding-top:3mm}
+.a4.pdfm .hd{border-top:5px solid var(--or);padding-top:4mm}
+.a4.pdfm,.a4.pdfm *{font-stretch:100%!important}
+
+@page{size:A4;margin:12mm 12mm 11mm}
+@media print{
+ html,body{background:#fff}
+ .noprint,header,footer,.skip{display:none!important}
+ .rez{padding:0;background:#fff}
+ .foi{display:block;padding:0}
+ .sc{display:block;height:auto!important}
+ .sc>.inner{transform:none!important;width:auto!important}
+ .a4{width:auto;min-height:0;padding:3mm 0 0;box-shadow:none;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sc:last-child .a4{break-after:auto}
+ .a4 .ft{margin-top:6mm}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#continut">Sari la conținut</a>
+<header class="top solid noprint" id="top"><div class="wrap">
+ <a class="logo" href="/"><svg viewBox="0 0 40 40" role="img" aria-label="Sigla Adevio"><rect width="40" height="40" rx="10" fill="#2B2E35"/><path d="M20 7L33 33H26.5L20 19.5L13.5 33H7z" fill="#E2560B" stroke="#E2560B" stroke-width="1" stroke-linejoin="round"/><path d="M12.5 27.5l3.6 3.4l9-9.8" fill="none" stroke="#F4F4F2" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Adevio</a>
+ <nav aria-label="Pagină"><a href="#cum">Cum merge</a><a href="#intrebari">Întrebări</a><a href="/">Aplicația Adevio</a></nav>
+ <a class="btn btn-or" href="/app/">Deschide aplicația</a>
+</div></header>
+
+<main id="continut">
+<section class="night tool noprint" aria-labelledby="h1"><div class="wrap" data-enter>
+ <p class="eyebrow"><span class="free">Gratuit</span> fără cont, fără instalare</p>
+ <h1 id="h1">Factura XML din SPV, <em>pe o pagină A4</em></h1>
+ <p class="lead">Încarci fișierul descărcat din SPV, XML sau arhiva .zip, și vezi factura așezată pe A4: furnizor, client, produse, TVA și totaluri. O printezi sau o salvezi ca PDF.</p>
+ <label class="drop" id="drop" for="f">
+  <input type="file" id="f" accept=".xml,.zip,text/xml,application/xml,application/zip" multiple>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v5h5M12 18v-6m-3 3l3-3l3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span class="t1">Alege factura din SPV</span>
+  <span class="t2">sau trage aici fișierul .xml ori arhiva .zip. Poți alege mai multe deodată.</span>
+ </label>
+ <p class="fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10c-4-1.7-7-5.5-7-10V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2l4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Factura se citește <b>doar în browserul tău</b>. Fișierul nu se trimite nicăieri și nu-l păstrăm.</span></p>
+ <p class="ex"><button type="button" class="tbtn" id="exemplu">Vezi un exemplu de factură</button></p>
+ <p class="err" id="err" role="alert" hidden></p>
+</div></section>
+
+<section class="rez" id="rez" hidden aria-label="Factura încărcată">
+ <div class="bar noprint"><div class="wrap">
+  <span class="nume" id="nume"></span>
+  <span class="act">
+   <button type="button" class="btn btn-or" id="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Descarcă PDF</button>
+   <button type="button" class="btn btn-dk" id="print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M7 14h10v6H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Printează</button>
+   <button type="button" class="btn btn-ln" id="alta">Altă factură</button>
+  </span>
+ </div></div>
+ <div class="att noprint" id="att" hidden></div>
+ <div class="foi" id="foi"></div>
+</section>
+
+<section class="paper noprint" id="cum" aria-labelledby="h-cum"><div class="wrap">
+ <h2 id="h-cum">Din SPV pe hârtie, în trei pași</h2>
+ <ol class="steps">
+  <li><span class="n">01</span><h3>Descarci factura din SPV</h3><p>În Spațiul Privat Virtual, la e-Factura, descarci factura primită sau trimisă. Primești o arhivă .zip cu fișierul XML și semnătura Ministerului Finanțelor.</p></li>
+  <li><span class="n">02</span><h3>O încarci aici</h3><p>Alegi arhiva .zip întreagă sau doar fișierul .xml. Pagina găsește singură factura și lasă deoparte semnătura.</p></li>
+  <li><span class="n">03</span><h3>Printezi sau salvezi PDF</h3><p>Factura apare pe o pagină A4, cu toate datele din fișier. Descarci PDF-ul pentru contabil sau dosar, ori o printezi direct.</p></li>
+ </ol>
+</div></section>
+
+<section class="light faq noprint" id="intrebari" aria-labelledby="h-faq"><div class="wrap">
+ <h2 id="h-faq">Întrebări despre facturile XML</h2>
+ <div class="qs">
+ <details><summary>E sigur să-mi încarc factura aici?</summary><p>Da. Pagina citește fișierul direct în browserul tău, pe telefon sau pe calculator. Factura nu se trimite pe niciun server, nici la noi, și nu rămâne nicăieri după ce închizi pagina.</p></details>
+ <details><summary>Ce fișiere merg?</summary><p>Facturile e-Factura în formatul cerut de ANAF (UBL 2.1, CIUS-RO): facturi, facturi storno și note de credit, primite sau trimise. Merge arhiva .zip descărcată din SPV sau fișierul .xml din ea. Formatul CII, folosit foarte rar, nu e citit încă.</p></details>
+ <details><summary>PDF-ul are valoare de factură?</summary><p>Factura originală, cu valoare legală, este fișierul XML din SPV, semnat de Ministerul Finanțelor. PDF-ul și pagina printată sunt o reprezentare a lui, ușor de citit, pentru dosar, contabil sau client. De aceea scrie asta și în josul paginii.</p></details>
+ <details><summary>Pot încărca mai multe facturi deodată?</summary><p>Da. Alegi mai multe fișiere sau arhive, iar fiecare factură apare pe paginile ei. „Descarcă PDF” le pune pe toate într-un singur PDF, iar „Printează” le printează una după alta.</p></details>
+ <details><summary>Factura are atașat un PDF de la furnizor. Îl văd?</summary><p>Dacă furnizorul a pus în XML un fișier atașat (de obicei PDF-ul facturii lui), pagina ți-l arată deasupra facturii, cu un buton de descărcare.</p></details>
+ <details><summary>De ce aș folosi Adevio pentru facturile mele?</summary><p>Adevio e aplicația în care meseriașii fac devize, oferte și facturi. Factura iese din deviz și se trimite în SPV ca e-Factura. Pachetul Gratuit rămâne gratuit. <a class="tlink" href="/">Vezi aplicația</a></p></details>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="fcols"><div class="lg"><a class="logo" href="/" style="font-size:20px"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#2B2E35"/><path d="M20 7L33 33H26.5L20 19.5L13.5 33H7z" fill="#E2560B"/><path d="M12.5 27.5l3.6 3.4l9-9.8" fill="none" stroke="#F4F4F2" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Adevio</a><p>Tot ce ține de lucrare, într-o singură aplicație: deviz, ofertă, factură, contract, stoc și calculatoare.</p></div><div><b>Funcții</b><a href="/program-devize">Program de devize</a><a href="/aplicatie-oferte-de-pret">Oferte de preț</a><a href="/factura-din-deviz">Factură din deviz și e-Factura</a><a href="/note-de-receptie-si-stoc">Note de recepție și stoc</a><a href="/baza-de-date-clienti">Clienți și istoric</a></div><div><b>Calculatoare</b><a href="/calculator-materiale">Calculator de materiale</a><a href="/calcul-scara">Calcul scară</a><a href="/program-debitare">Program de debitare</a></div><div><b>Ghiduri</b><a href="/ghid/cum-faci-un-deviz">Cum faci un deviz</a><a href="/ghid/cum-calculezi-pretul-unei-lucrari">Cum calculezi prețul unei lucrări</a></div><div><b>Urmărește-ne</b><a href="https://www.instagram.com/adevio.app/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597418160161" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@AdevioRO" target="_blank" rel="noopener">YouTube</a></div><div><b>Gratuit</b><a href="/factura-xml-pdf" aria-current="page">Factură XML în PDF</a></div></div>
+ <div class="fbot"><span>© 2026 Adevio</span><a href="mailto:contact@adevio.ro">contact@adevio.ro</a><span class="sp"><a href="/termeni">Termeni</a><a href="/confidentialitate">Confidențialitate</a><a href="/oprire-abonament">Oprire abonament</a><a href="/retragere">Retrageți-vă din contract aici</a><a href="https://anpc.ro" rel="noopener" target="_blank">ANPC</a></span></div>
+ <p class="cr" id="credite">Fotografii de pe Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Cameroon_male_plumbier_at_work_05.jpg">Gatien Titcho Seumo</a>, <a href="https://commons.wikimedia.org/wiki/File:Electrician_installing_socket.jpg">Santeri Viinamäki</a>, <a href="https://commons.wikimedia.org/wiki/File:Construction_worker_measuring_framing_at_hollywoodHUB,_Portland,_Oregon.jpg">PortlandAppraisalBlog</a> (decupată), licență <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ro">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:A_construction_worker_is_working_underground_during_the_renovation_of_Central_station_Amsterdam;_free_photo_Amsterdam_by_Fons_Heijnsbroek,_2012.jpg">Fons Heijnsbroek</a>, CC0.</p>
+</div></footer>
+
+<script type="application/xml" id="xml-exemplu">
+<?xml version="1.0" encoding="UTF-8"?>
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+<cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:efactura.mfinante.ro:CIUS-RO:1.0.1</cbc:CustomizationID>
+<cbc:ID>MCE 2026-0418</cbc:ID>
+<cbc:IssueDate>2026-12-10</cbc:IssueDate>
+<cbc:DueDate>2026-12-24</cbc:DueDate>
+<cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
+<cbc:Note>Marfa a fost livrată la punctul de lucru al clientului.</cbc:Note>
+<cbc:DocumentCurrencyCode>RON</cbc:DocumentCurrencyCode>
+<cac:OrderReference><cbc:ID>CMD 112</cbc:ID></cac:OrderReference>
+<cac:AccountingSupplierParty><cac:Party>
+ <cac:PostalAddress><cbc:StreetName>Str. Exemplului nr. 10</cbc:StreetName><cbc:CityName>SECTOR3</cbc:CityName><cbc:CountrySubentity>RO-B</cbc:CountrySubentity><cac:Country><cbc:IdentificationCode>RO</cbc:IdentificationCode></cac:Country></cac:PostalAddress>
+ <cac:PartyTaxScheme><cbc:CompanyID>RO12345678</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>
+ <cac:PartyLegalEntity><cbc:RegistrationName>Materiale Construct Exemplu SRL</cbc:RegistrationName><cbc:CompanyID>J40/1234/2015</cbc:CompanyID><cbc:CompanyLegalForm>Capital social 200 lei</cbc:CompanyLegalForm></cac:PartyLegalEntity>
+ <cac:Contact><cbc:Telephone>021 000 0000</cbc:Telephone><cbc:ElectronicMail>vanzari@exemplu.example</cbc:ElectronicMail></cac:Contact>
+</cac:Party></cac:AccountingSupplierParty>
+<cac:AccountingCustomerParty><cac:Party>
+ <cac:PostalAddress><cbc:StreetName>Str. Model nr. 5</cbc:StreetName><cbc:CityName>Cluj-Napoca</cbc:CityName><cbc:CountrySubentity>RO-CJ</cbc:CountrySubentity><cac:Country><cbc:IdentificationCode>RO</cbc:IdentificationCode></cac:Country></cac:PostalAddress>
+ <cac:PartyTaxScheme><cbc:CompanyID>RO87654321</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>
+ <cac:PartyLegalEntity><cbc:RegistrationName>Instal Pro Exemplu SRL</cbc:RegistrationName><cbc:CompanyID>J12/567/2019</cbc:CompanyID></cac:PartyLegalEntity>
+</cac:Party></cac:AccountingCustomerParty>
+<cac:PaymentMeans><cbc:PaymentMeansCode>30</cbc:PaymentMeansCode><cac:PayeeFinancialAccount><cbc:ID>RO49AAAA1B31007593840000</cbc:ID><cac:FinancialInstitutionBranch><cbc:ID>Banca Exemplu</cbc:ID></cac:FinancialInstitutionBranch></cac:PayeeFinancialAccount></cac:PaymentMeans>
+<cac:PaymentTerms><cbc:Note>14 zile de la emitere</cbc:Note></cac:PaymentTerms>
+<cac:TaxTotal><cbc:TaxAmount currencyID="RON">499.94</cbc:TaxAmount>
+ <cac:TaxSubtotal><cbc:TaxableAmount currencyID="RON">2380.66</cbc:TaxableAmount><cbc:TaxAmount currencyID="RON">499.94</cbc:TaxAmount><cac:TaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>21</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:TaxCategory></cac:TaxSubtotal>
+</cac:TaxTotal>
+<cac:LegalMonetaryTotal><cbc:LineExtensionAmount currencyID="RON">2380.66</cbc:LineExtensionAmount><cbc:TaxExclusiveAmount currencyID="RON">2380.66</cbc:TaxExclusiveAmount><cbc:TaxInclusiveAmount currencyID="RON">2880.60</cbc:TaxInclusiveAmount><cbc:PayableAmount currencyID="RON">2880.60</cbc:PayableAmount></cac:LegalMonetaryTotal>
+<cac:InvoiceLine><cbc:ID>1</cbc:ID><cbc:InvoicedQuantity unitCode="XSA">12</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID="RON">510.00</cbc:LineExtensionAmount><cac:Item><cbc:Name>Adeziv gresie C1, sac 25 kg</cbc:Name><cac:SellersItemIdentification><cbc:ID>ADZ-25</cbc:ID></cac:SellersItemIdentification><cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>21</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory></cac:Item><cac:Price><cbc:PriceAmount currencyID="RON">42.50</cbc:PriceAmount></cac:Price></cac:InvoiceLine>
+<cac:InvoiceLine><cbc:ID>2</cbc:ID><cbc:InvoicedQuantity unitCode="MTK">18.72</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID="RON">1289.81</cbc:LineExtensionAmount><cac:Item><cbc:Name>Gresie porțelanată 60x60 cm, gri mat</cbc:Name><cac:SellersItemIdentification><cbc:ID>GR-6060G</cbc:ID></cac:SellersItemIdentification><cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>21</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory></cac:Item><cac:Price><cbc:PriceAmount currencyID="RON">68.90</cbc:PriceAmount></cac:Price></cac:InvoiceLine>
+<cac:InvoiceLine><cbc:ID>3</cbc:ID><cbc:InvoicedQuantity unitCode="H87">8</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID="RON">113.60</cbc:LineExtensionAmount><cac:Item><cbc:Name>Profil colț aluminiu 2,5 m</cbc:Name><cac:SellersItemIdentification><cbc:ID>PRF-AL25</cbc:ID></cac:SellersItemIdentification><cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>21</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory></cac:Item><cac:Price><cbc:PriceAmount currencyID="RON">14.20</cbc:PriceAmount></cac:Price></cac:InvoiceLine>
+<cac:InvoiceLine><cbc:ID>4</cbc:ID><cbc:InvoicedQuantity unitCode="MTR">50</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID="RON">308.25</cbc:LineExtensionAmount><cac:AllowanceCharge><cbc:ChargeIndicator>false</cbc:ChargeIndicator><cbc:AllowanceChargeReason>Discount cantitate</cbc:AllowanceChargeReason><cbc:MultiplierFactorNumeric>10</cbc:MultiplierFactorNumeric><cbc:Amount currencyID="RON">34.25</cbc:Amount><cbc:BaseAmount currencyID="RON">342.50</cbc:BaseAmount></cac:AllowanceCharge><cac:Item><cbc:Name>Cablu CYY-F 3x2,5 mm²</cbc:Name><cac:SellersItemIdentification><cbc:ID>CBL-325</cbc:ID></cac:SellersItemIdentification><cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>21</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory></cac:Item><cac:Price><cbc:PriceAmount currencyID="RON">6.85</cbc:PriceAmount></cac:Price></cac:InvoiceLine>
+<cac:InvoiceLine><cbc:ID>5</cbc:ID><cbc:InvoicedQuantity unitCode="H87">20</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID="RON">39.00</cbc:LineExtensionAmount><cac:Item><cbc:Name>Doză aparat îngropată</cbc:Name><cac:SellersItemIdentification><cbc:ID>DZ-01</cbc:ID></cac:SellersItemIdentification><cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>21</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory></cac:Item><cac:Price><cbc:PriceAmount currencyID="RON">1.95</cbc:PriceAmount></cac:Price></cac:InvoiceLine>
+<cac:InvoiceLine><cbc:ID>6</cbc:ID><cbc:InvoicedQuantity unitCode="C62">1</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID="RON">120.00</cbc:LineExtensionAmount><cac:Item><cbc:Name>Transport marfă la punctul de lucru</cbc:Name><cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>21</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory></cac:Item><cac:Price><cbc:PriceAmount currencyID="RON">120.00</cbc:PriceAmount></cac:Price></cac:InvoiceLine>
+</Invoice>
+</script>
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- arhive .zip (fără biblioteci: DecompressionStream) ---------- */
+async function unzip(buf){
+ const u=new Uint8Array(buf),dv=new DataView(buf),out=[];
+ let e=-1;for(let i=u.length-22;i>=Math.max(0,u.length-65557);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
+ if(e<0)throw new Error('zip');
+ const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);
+ for(let k=0;k<n;k++){
+  if(dv.getUint32(p,true)!==0x02014b50)break;
+  const met=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+  const name=new TextDecoder().decode(u.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+  if(name.endsWith('/'))continue;
+  const st=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),raw=u.subarray(st,st+cs);
+  out.push({name,data:async()=>{
+   if(met===0)return raw;
+   if(met!==8||typeof DecompressionStream==='undefined')throw new Error('zipmet');
+   const s=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+   return new Uint8Array(await new Response(s).arrayBuffer())}});
+ }
+ return out}
+const dec=b=>{let t=new TextDecoder('utf-8').decode(b);if(t.charCodeAt(0)===0xFEFF)t=t.slice(1);return t};
+
+/* ---------- citire XML UBL (CIUS-RO) ---------- */
+const kids=(el,n)=>el?[...el.children].filter(c=>c.localName===n):[];
+const one=(el,path)=>{let c=el;for(const n of path.split('/')){c=kids(c,n)[0];if(!c)return null}return c};
+const all=(el,path)=>{const ps=path.split('/'),last=ps.pop();const p=ps.length?one(el,ps.join('/')):el;return kids(p,last)};
+const tx=(el,path)=>{const x=path?one(el,path):el;return x?x.textContent.trim():''};
+const num=(el,path)=>{const t=tx(el,path);return t===''?null:Number(t)};
+
+const JUD={AB:'Alba',AR:'Arad',AG:'Argeș',BC:'Bacău',BH:'Bihor',BN:'Bistrița-Năsăud',BT:'Botoșani',BV:'Brașov',BR:'Brăila',B:'București',BZ:'Buzău',CS:'Caraș-Severin',CL:'Călărași',CJ:'Cluj',CT:'Constanța',CV:'Covasna',DB:'Dâmbovița',DJ:'Dolj',GL:'Galați',GR:'Giurgiu',GJ:'Gorj',HR:'Harghita',HD:'Hunedoara',IL:'Ialomița',IS:'Iași',IF:'Ilfov',MM:'Maramureș',MH:'Mehedinți',MS:'Mureș',NT:'Neamț',OT:'Olt',PH:'Prahova',SM:'Satu Mare',SJ:'Sălaj',SB:'Sibiu',SV:'Suceava',TR:'Teleorman',TM:'Timiș',TL:'Tulcea',VS:'Vaslui',VL:'Vâlcea',VN:'Vrancea'};
+const TARI={RO:'România',DE:'Germania',IT:'Italia',FR:'Franța',ES:'Spania',AT:'Austria',HU:'Ungaria',BG:'Bulgaria',MD:'Republica Moldova',PL:'Polonia',NL:'Țările de Jos',BE:'Belgia',CZ:'Cehia',SK:'Slovacia',GB:'Regatul Unit',US:'S.U.A.',CN:'China',TR:'Turcia',GR:'Grecia',PT:'Portugalia',IE:'Irlanda',LU:'Luxemburg',CH:'Elveția',SE:'Suedia',DK:'Danemarca',FI:'Finlanda',SI:'Slovenia',HR:'Croația',RS:'Serbia',UA:'Ucraina'};
+const UM={H87:'buc',C62:'buc',XPP:'buc',EA:'buc',XUN:'unit.',NAR:'art.',KGM:'kg',GRM:'g',TNE:'t',MTR:'m',CMT:'cm',MMT:'mm',KMT:'km',MTK:'mp',MTQ:'mc',LTR:'l',MLT:'ml',HUR:'ore',DAY:'zile',WEE:'săpt.',MON:'luni',ANN:'ani',MIN:'min',SET:'set',PR:'per.',XBX:'cutie',XPK:'pachet',XPA:'pachet',XBG:'sac',XSA:'sac',XRO:'rolă',XBO:'sticlă',XCT:'carton',XPX:'palet',XTU:'tub',XCA:'cutie',KWH:'kWh',MWH:'MWh',KWT:'kW',WTT:'W',E48:'serv.',ACT:'activ.',LS:'forfetar',XKI:'kit',XDR:'butoi',XCX:'cutie',XBJ:'găleată',XTN:'tablă',P1:'%'};
+const PLATA={'1':'Nespecificat','10':'Numerar','20':'Cec','30':'Transfer bancar','31':'Transfer bancar','42':'Plată în cont bancar','48':'Card bancar','49':'Debitare directă','54':'Card de credit','55':'Card de debit','57':'Ordin de plată permanent','58':'Transfer SEPA','59':'Debitare directă SEPA','68':'Plată online','97':'Compensare','ZZZ':'Altă modalitate'};
+const TIP={'380':'Factură','381':'Notă de credit','383':'Notă de debit','384':'Factură corectată','386':'Factură de avans','389':'Autofactură','751':'Factură'};
+const CAT={S:'Cota standard',Z:'Cota zero',E:'Scutit de TVA',AE:'Taxare inversă',K:'Livrare intracomunitară',G:'Export',O:'Neimpozabil',L:'Canare',M:'Ceuta și Melilla'};
+
+function adresa(a){if(!a)return'';
+ const oras=tx(a,'CityName').replace(/^SECTOR\s*(\d)$/i,'Sector $1'),jc=tx(a,'CountrySubentity').replace(/^RO-/,''),tara=tx(a,'Country/IdentificationCode');
+ const jud=JUD[jc]?(jc==='B'?'':'jud. '+JUD[jc]):jc;
+ const l=[tx(a,'StreetName'),tx(a,'AdditionalStreetName'),tx(a,'AddressLine/Line')].filter(Boolean).join(', ');
+ return[l,[oras,jud].filter(Boolean).join(', ')+(jc==='B'?(oras?', ':'')+'București':''),tx(a,'PostalZone'),tara&&tara!=='RO'?(TARI[tara]||tara):''].filter(Boolean).join(', ')}
+function parte(p){if(!p)return null;
+ const reg=tx(p,'PartyLegalEntity/RegistrationName')||tx(p,'PartyName/Name');
+ const tva=all(p,'PartyTaxScheme').map(t=>tx(t,'CompanyID')).find(Boolean)||'';
+ const leg=tx(p,'PartyLegalEntity/CompanyID');const ids=all(p,'PartyIdentification').map(i=>tx(i,'ID')).filter(Boolean);
+ const o={nume:reg,comercial:tx(p,'PartyName/Name'),tva,leg,ids,forma:tx(p,'PartyLegalEntity/CompanyLegalForm'),adresa:adresa(one(p,'PostalAddress')),
+  contact:tx(p,'Contact/Name'),tel:tx(p,'Contact/Telephone'),mail:tx(p,'Contact/ElectronicMail')};
+ return o}
+
+function citeste(xml,fis){
+ const d=new DOMParser().parseFromString(xml,'application/xml');
+ if(d.getElementsByTagName('parsererror').length)throw new Error('xml');
+ const r=d.documentElement,ln=r.localName;
+ if(ln==='CrossIndustryInvoice')throw new Error('cii');
+ if(/Signature|DocumentSignatures?/i.test(ln)||/^semnatura/i.test(fis||''))throw new Error('semnatura');
+ if(ln==='header'||ln==='Header'||r.querySelector('Errors,errors'))throw new Error('raspuns');
+ if(ln!=='Invoice'&&ln!=='CreditNote')throw new Error('nu');
+ const cn=ln==='CreditNote',cur=tx(r,'DocumentCurrencyCode')||'RON',taxCur=tx(r,'TaxCurrencyCode');
+ const tip=tx(r,cn?'CreditNoteTypeCode':'InvoiceTypeCode')||(cn?'381':'380');
+ const lm=one(r,'LegalMonetaryTotal');
+ const taxTot=all(r,'TaxTotal');const tt=taxTot.find(t=>one(t,'TaxSubtotal'))||taxTot.find(t=>(one(t,'TaxAmount')?.getAttribute('currencyID')||cur)===cur)||taxTot[0];
+ const ttRon=taxCur&&taxCur!==cur?taxTot.find(t=>one(t,'TaxAmount')?.getAttribute('currencyID')===taxCur):null;
+ const ac=el=>all(el,'AllowanceCharge').map(a=>({maj:tx(a,'ChargeIndicator')==='true',motiv:tx(a,'AllowanceChargeReason')||tx(a,'AllowanceChargeReasonCode'),suma:num(a,'Amount'),baza:num(a,'BaseAmount'),proc:num(a,'MultiplierFactorNumeric'),cota:num(a,'TaxCategory/Percent')}));
+ const linii=all(r,cn?'CreditNoteLine':'InvoiceLine').map(l=>{
+  const q=one(l,cn?'CreditedQuantity':'InvoicedQuantity'),it=one(l,'Item'),pr=one(l,'Price');
+  const bq=pr?one(pr,'BaseQuantity'):null;
+  return{id:tx(l,'ID'),cant:q?Number(q.textContent):null,um:q?.getAttribute('unitCode')||'',val:num(l,'LineExtensionAmount'),
+   nume:tx(it,'Name'),desc:tx(it,'Description'),cod:tx(it,'SellersItemIdentification/ID'),codc:tx(it,'BuyersItemIdentification/ID'),ean:tx(it,'StandardItemIdentification/ID'),
+   cota:num(it,'ClassifiedTaxCategory/Percent'),cat:tx(it,'ClassifiedTaxCategory/ID'),
+   pret:pr?num(pr,'PriceAmount'):null,bq:bq?Number(bq.textContent):null,bqum:bq?.getAttribute('unitCode')||'',
+   red:ac(l),redPret:pr?ac(pr):[],nota:all(l,'Note').map(n=>n.textContent.trim()).filter(Boolean),
+   prop:all(it,'AdditionalItemProperty').map(p=>[tx(p,'Name'),tx(p,'Value')]).filter(p=>p[0]&&p[1]),
+   per:[tx(l,'InvoicePeriod/StartDate'),tx(l,'InvoicePeriod/EndDate')]}});
+ const atas=all(r,'AdditionalDocumentReference').map(a=>{const b=one(a,'Attachment/EmbeddedDocumentBinaryObject');return{id:tx(a,'ID'),desc:tx(a,'DocumentDescription'),b64:b?b.textContent.replace(/\s+/g,''):'',mime:b?.getAttribute('mimeCode')||'',fis:b?.getAttribute('filename')||'',url:tx(a,'Attachment/ExternalReference/URI')}});
+ const plati=all(r,'PaymentMeans').map(p=>({cod:tx(p,'PaymentMeansCode'),text:one(p,'PaymentMeansCode')?.getAttribute('name')||'',ref:tx(p,'PaymentID'),iban:tx(p,'PayeeFinancialAccount/ID'),cont:tx(p,'PayeeFinancialAccount/Name'),banca:tx(p,'PayeeFinancialAccount/FinancialInstitutionBranch/Name')||tx(p,'PayeeFinancialAccount/FinancialInstitutionBranch/ID'),scad:tx(p,'PaymentDueDate')}));
+ const m=/^(\d{6,})\.xml$/i.exec((fis||'').split('/').pop());
+ return{cn,tip,cur,taxCur,id:tx(r,'ID'),data:tx(r,'IssueDate'),scad:tx(r,'DueDate')||plati.map(p=>p.scad).find(Boolean)||'',livr:tx(r,'Delivery/ActualDeliveryDate'),
+  tvaData:tx(r,'TaxPointDate'),per:[tx(r,'InvoicePeriod/StartDate'),tx(r,'InvoicePeriod/EndDate')],
+  note:all(r,'Note').map(n=>n.textContent.trim()).filter(Boolean),termen:all(r,'PaymentTerms').map(p=>tx(p,'Note')).filter(Boolean),
+  refs:[['Comandă',tx(r,'OrderReference/ID')],['Comanda furnizorului',tx(r,'OrderReference/SalesOrderID')],['Contract',tx(r,'ContractDocumentReference/ID')],
+   ['Factura corectată',all(r,'BillingReference').map(b=>{const i=tx(b,'InvoiceDocumentReference/ID'),dd=tx(b,'InvoiceDocumentReference/IssueDate');return i?i+(dd?' din '+zi(dd):''):''}).filter(Boolean).join('; ')],
+   ['Aviz',tx(r,'DespatchDocumentReference/ID')],['Recepție',tx(r,'ReceiptDocumentReference/ID')],['Proiect',tx(r,'ProjectReference/ID')],['Referința cumpărătorului',tx(r,'BuyerReference')],['Cont contabil',tx(r,'AccountingCost')]].filter(x=>x[1]),
+  furn:parte(one(r,'AccountingSupplierParty/Party')),cump:parte(one(r,'AccountingCustomerParty/Party')),benef:parte(one(r,'PayeeParty')),
+  livrLa:[tx(r,'Delivery/DeliveryParty/PartyName/Name'),adresa(one(r,'Delivery/DeliveryLocation/Address'))].filter(Boolean).join(', '),
+  plati,linii,acDoc:ac(r),
+  tva:tt?all(tt,'TaxSubtotal').map(s=>({baza:num(s,'TaxableAmount'),tva:num(s,'TaxAmount'),cat:tx(s,'TaxCategory/ID'),cota:num(s,'TaxCategory/Percent'),motiv:tx(s,'TaxCategory/TaxExemptionReason'),motivCod:tx(s,'TaxCategory/TaxExemptionReasonCode')})):[],
+  tvaTot:tt?num(tt,'TaxAmount'):null,tvaRon:ttRon?num(ttRon,'TaxAmount'):null,
+  tot:lm?{linii:num(lm,'LineExtensionAmount'),fara:num(lm,'TaxExclusiveAmount'),cu:num(lm,'TaxInclusiveAmount'),red:num(lm,'AllowanceTotalAmount'),maj:num(lm,'ChargeTotalAmount'),avans:num(lm,'PrepaidAmount'),rot:num(lm,'PayableRoundingAmount'),plata:num(lm,'PayableAmount')}:{},
+  atas,spv:m?m[1]:''}}
+
+/* ---------- formatare ---------- */
+const fm=(v,min=2,max=2)=>v==null||isNaN(v)?'':new Intl.NumberFormat('ro-RO',{minimumFractionDigits:min,maximumFractionDigits:max}).format(v);
+const bani=v=>fm(v,2,2);
+const pretU=v=>fm(v,2,4);
+const cant=v=>fm(v,0,3);
+const zi=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?m[3]+'.'+m[2]+'.'+m[1]:esc(s)};
+const um=c=>UM[c]||c||'';
+const proc=v=>v==null?'':fm(v,0,2)+'%';
+const nul=s=>!s||/^0+$/.test(s.replace(/\D/g,''))&&!/[A-Z]{2}/.test(s);
+const LOGO='<svg viewBox="0 0 40 40" width="16" height="16" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#2B2E35"/><path d="M20 7L33 33H26.5L20 19.5L13.5 33H7z" fill="#E2560B"/><path d="M12.5 27.5l3.6 3.4l9-9.8" fill="none" stroke="#F4F4F2" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function titlu(f){
+ if(f.cn)return'Notă de credit';
+ if(f.tip==='380'&&f.tot.plata!=null&&f.tot.plata<0)return'Factură storno';
+ if(f.tip==='381')return'Factură storno';
+ return TIP[f.tip]||'Factură'}
+function blocParte(lb,p,f,furn){
+ if(!p)return'';const r=[];
+ if(p.tva){r.push(`<div><span class="k">${/^[A-Z]{2}/.test(p.tva)?'Cod TVA':'CUI'}:</span> ${esc(p.tva)}</div>`)}
+ const leg=p.leg&&p.leg!==p.tva&&p.leg!==p.tva.replace(/^RO/i,'')?p.leg:'';
+ if(leg&&!nul(leg))r.push(`<div><span class="k">${/^[JFC]\s*\d|\/\d{4}|^[JFC]\d{2}/i.test(leg)?'Nr. Reg. Com.':(p.tva?'Nr. înregistrare':'CUI / CNP')}:</span> ${esc(leg)}</div>`);
+ else if(!p.tva&&p.ids[0]&&!nul(p.ids[0]))r.push(`<div><span class="k">Cod:</span> ${esc(p.ids[0])}</div>`);
+ if(p.forma)r.push(`<div>${esc(p.forma)}</div>`);
+ if(p.adresa)r.push(`<div><span class="k">Adresa:</span> ${esc(p.adresa)}</div>`);
+ if(furn)for(const x of f.plati.filter(x=>x.iban))r.push(`<div><span class="k">IBAN:</span> <span class="iban">${esc(x.iban.replace(/(.{4})/g,'$1 ').trim())}</span>${x.banca?' · '+esc(x.banca):''}</div>`);
+ const c=[p.contact,p.tel,p.mail].filter(Boolean).map(esc).join(' · ');if(c)r.push(`<div><span class="k">Contact:</span> ${c}</div>`);
+ return`<div class="pp"><div class="lb">${lb}</div><div class="nm">${esc(p.nume||'—')}</div>${p.comercial&&p.comercial!==p.nume?`<div class="k">${esc(p.comercial)}</div>`:''}${r.join('')}</div>`}
+
+function foaie(f){
+ const c=esc(f.cur),T=f.tot,neg=x=>x?'−'+bani(Math.abs(x)):'';
+ const meta=[['Data emiterii',zi(f.data)],f.scad&&['Data scadentă',zi(f.scad)],f.livr&&['Data livrării',zi(f.livr)],f.tvaData&&['Data exigibilității TVA',zi(f.tvaData)],(f.per[0]||f.per[1])&&['Perioada',zi(f.per[0])+' – '+zi(f.per[1])],['Moneda',c]].filter(Boolean);
+ const rows=f.linii.map((l,i)=>{
+  const s=[];if(l.desc&&l.desc!==l.nume)s.push(esc(l.desc));
+  const cod=[l.cod&&'Cod: '+l.cod,l.codc&&'Cod client: '+l.codc,l.ean&&'EAN: '+l.ean].filter(Boolean).join(' · ');if(cod)s.push(esc(cod));
+  for(const [k,v] of l.prop)s.push(esc(k+': '+v));
+  if(l.per[0]||l.per[1])s.push('Perioada: '+zi(l.per[0])+' – '+zi(l.per[1]));
+  for(const n of l.nota)s.push(esc(n));
+  for(const a of l.redPret)if(a.suma)s.push(`Preț de listă redus cu ${bani(a.suma)} ${c}`+(a.baza?` (din ${pretU(a.baza)})`:''));
+  const bq=l.bq&&l.bq!==1?` / ${cant(l.bq)} ${esc(um(l.bqum||l.um))}`:'';
+  let h=`<tr><td>${esc(l.id||i+1)}</td><td><span class="d">${esc(l.nume||l.desc||'—')}</span>${s.map(x=>`<span class="s">${x}</span>`).join('')}</td><td>${esc(um(l.um))}</td><td class="m">${cant(l.cant)}</td><td class="m">${pretU(l.pret)}${bq}</td><td class="m">${bani(l.val)}</td><td class="m">${l.cat==='AE'?'TI':l.cat==='E'||l.cat==='O'||l.cat==='K'||l.cat==='G'?esc(l.cat):proc(l.cota)}</td></tr>`;
+  for(const a of l.red)h+=`<tr class="ac"><td></td><td>${a.maj?'Majorare':'Reducere'}${a.motiv?': '+esc(a.motiv):''}${a.proc?` (${fm(a.proc,0,2)}%)`:''}</td><td></td><td></td><td></td><td class="m">${a.maj?'':'−'}${bani(a.suma)}</td><td></td></tr>`;
+  return h}).join('');
+ const acd=f.acDoc.map(a=>`<tr><td>${a.maj?'Majorare':'Reducere'}${a.motiv?': '+esc(a.motiv):''}${a.cota!=null?` · TVA ${proc(a.cota)}`:''}</td><td>${a.maj?'':'−'}${bani(a.suma)} ${c}</td></tr>`).join('');
+ const tva=f.tva.length?`<div class="h">Defalcare TVA</div><table class="tv"><thead><tr><th>Categoria</th><th>Cota</th><th>Baza</th><th>TVA</th></tr></thead><tbody>${f.tva.map(t=>`<tr><td>${esc(CAT[t.cat]||t.cat)}${t.motiv||t.motivCod?`<span class="why">${esc(t.motiv||t.motivCod)}</span>`:''}</td><td>${proc(t.cota)}</td><td>${bani(t.baza)}</td><td>${bani(t.tva)}</td></tr>`).join('')}</tbody></table>`:'';
+ const pl=f.plati.map(p=>{const z=[p.text||PLATA[p.cod]||p.cod];if(p.ref)z.push('referință plată: '+p.ref);return`<div>${esc(z.filter(Boolean).join(' · '))}</div>`}).join('');
+ const pay=pl||f.termen.length?`<div class="h">Plata</div><div class="pay">${pl}${f.termen.map(t=>`<div><span class="k">Termen:</span> ${esc(t)}</div>`).join('')}${f.benef?`<div><span class="k">Beneficiarul plății:</span> ${esc(f.benef.nume)}</div>`:''}</div>`:'';
+ const livr=f.livrLa?`<div class="h">Livrare</div><div class="pay"><div>${esc(f.livrLa)}</div></div>`:'';
+ const note=f.note.length?`<div class="h">Mențiuni</div><div class="note">${f.note.map(esc).join('\n')}</div>`:'';
+ const tr=(k,v,cls='')=>v==null||v===''?'':`<tr${cls?` class="${cls}"`:''}><td>${k}</td><td>${v}</td></tr>`;
+ const tot=`<table class="tot"><tbody>
+  ${T.red||T.maj?tr('Total linii',bani(T.linii)):''}${T.red?tr('Reduceri',neg(T.red)):''}${T.maj?tr('Majorări',bani(T.maj)):''}
+  ${tr('Total fără TVA',bani(T.fara))}${tr('TVA',bani(f.tvaTot!=null?f.tvaTot:(T.cu-T.fara)))}
+  ${tr('Total cu TVA',bani(T.cu),'g')}${T.avans?tr('Plătit în avans',neg(T.avans)):''}${T.rot?tr('Rotunjire',bani(T.rot)):''}
+  ${tr('Total de plată',bani(T.plata)+' '+c,'pl')}${f.tvaRon!=null?tr('TVA în '+esc(f.taxCur),bani(f.tvaRon)+' '+esc(f.taxCur),'ron'):''}</tbody></table>`;
+ const tip=f.tip&&!['380','381'].includes(f.tip)&&TIP[f.tip]?'':'';
+ return`<article class="a4">
+ <div class="hd"><div><div class="tit">${titlu(f)}${f.tip==='751'?'<small>Informații în scopuri contabile</small>':''}${tip}</div><div class="nr"><span>Seria și numărul</span>${esc(f.id||'—')}</div></div>
+ <table class="meta"><tbody>${meta.map(m=>`<tr><td>${m[0]}</td><td><b>${m[1]}</b></td></tr>`).join('')}</tbody></table></div>
+ <div class="pt">${blocParte('Furnizor',f.furn,f,true)}${blocParte('Cumpărător',f.cump,f,false)}</div>
+ ${f.refs.length?`<div class="refs">${f.refs.map(r=>`<div><span>${r[0]}:</span> ${esc(r[1])}</div>`).join('')}</div>`:''}
+ <table class="ln"><thead><tr><th>Nr.</th><th>Denumirea produselor sau a serviciilor</th><th>U.M.</th><th>Cant.</th><th>Preț unitar<br>fără TVA</th><th>Valoare<br>fără TVA</th><th>TVA</th></tr></thead><tbody>${rows||'<tr><td></td><td colspan="6">Factura nu are linii.</td></tr>'}</tbody></table>
+ ${acd?`<table class="tot" style="margin-top:3mm">${acd}</table>`:''}
+ <div class="bt"><div>${tva}${pay}${livr}${note}</div><div>${tot}</div></div>
+ <div class="ft"><div class="in"><span>Reprezentare a facturii electronice${f.spv?`, index de încărcare SPV <b>${esc(f.spv)}</b>`:''}. Factura originală este fișierul XML din sistemul RO e-Factura.</span><span class="br">${LOGO}Făcut cu Adevio · adevio.ro</span></div></div>
+</article>`}
+
+/* ---------- încărcare ---------- */
+let FACT=[];const ATT=[];
+const MESAJ={xml:'Fișierul nu e un XML valid. Verifică să fie fișierul descărcat din SPV.',cii:'Factura e în formatul CII, pe care pagina nu-l citește încă. Majoritatea facturilor din SPV sunt în formatul UBL, care merge.',semnatura:'Ai ales fișierul cu semnătura Ministerului Finanțelor. Alege celălalt fișier XML din arhivă sau toată arhiva .zip.',raspuns:'Fișierul e un răspuns al SPV (de exemplu o listă de erori), nu o factură.',nu:'Fișierul nu pare o factură e-Factura (UBL). Alege XML-ul facturii sau arhiva .zip din SPV.',zip:'Arhiva .zip nu se poate deschide. Descarc-o din nou din SPV.',zipmet:'Browserul tău nu poate deschide arhiva. Dezarhiveaz-o și alege fișierul .xml din ea, sau deschide pagina în Chrome, Edge, Safari sau Firefox actualizat.',gol:'În arhivă nu e nicio factură XML.',tip:'Alege un fișier .xml sau o arhivă .zip din SPV.'};
+async function deschide(files){
+ const err=[],ok=[];
+ for(const file of files){
+  try{
+   const buf=await file.arrayBuffer(),u=new Uint8Array(buf.slice(0,4));
+   if(u[0]===0x50&&u[1]===0x4b){
+    const ent=(await unzip(buf)).filter(e=>/\.xml$/i.test(e.name));
+    const fact=ent.filter(e=>!/(^|\/)semnatura/i.test(e.name));
+    if(!fact.length)throw new Error(ent.length?'semnatura':'gol');
+    for(const e of fact){try{ok.push({f:citeste(dec(await e.data()),e.name),nume:file.name})}catch(x){err.push(file.name+': '+(MESAJ[x.message]||MESAJ.nu))}}
+   }else if(/\.xml$/i.test(file.name)||/^\s*</.test(dec(new Uint8Array(buf.slice(0,200))))){ok.push({f:citeste(dec(new Uint8Array(buf)),file.name),nume:file.name})}
+   else throw new Error('tip');
+  }catch(x){console.warn(x);err.push(file.name+': '+(MESAJ[x.message]||MESAJ.nu))}
+ }
+ const E=$('#err');E.hidden=!err.length;E.innerHTML=err.map(esc).join('<br>');
+ if(ok.length)arata(ok);
+}
+function arata(ok){
+ FACT=ok;ATT.length=0;const foi=$('#foi');
+ foi.innerHTML=ok.map(o=>`<div class="sc"><div class="inner">${foaie(o.f)}</div></div>`).join('');
+ const n=ok.length,f=ok[0].f;
+ $('#nume').innerHTML=n===1?`<b>${esc(titlu(f))} ${esc(f.id)}</b> · ${esc(f.furn?.nume||'')} · ${bani(f.tot.plata)} ${esc(f.cur)}`:`<b>${n} facturi</b> · ${esc(ok.map(o=>o.f.id).join(', '))}`;
+ const at=[];for(const o of ok)for(const a of o.f.atas){if(a.b64){const nm=a.fis||((a.id||'atasament')+(/pdf/.test(a.mime)?'.pdf':''));at.push(`<p><span>Factura ${esc(o.f.id)} are atașat fișierul <b>${esc(nm)}</b>${a.desc?' ('+esc(a.desc)+')':''}.</span><a href="#" data-at="${ATT.length}" data-nm="${esc(nm)}">Descarcă atașamentul</a></p>`);ATT.push(a)}else if(a.url)at.push(`<p><span>Factura ${esc(o.f.id)} trimite la un document extern.</span><a href="${esc(a.url)}" rel="noopener nofollow" target="_blank">Deschide linkul</a></p>`)}
+ const A=$('#att');A.hidden=!at.length;A.innerHTML=at.join('');
+ $('#rez').hidden=false;potriveste();
+ $('#rez').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-at]');if(!a)return;e.preventDefault();const x=ATT[+a.dataset.at];
+ const b=Uint8Array.from(atob(x.b64),c=>c.charCodeAt(0));const url=URL.createObjectURL(new Blob([b],{type:x.mime||'application/octet-stream'}));
+ const l=document.createElement('a');l.href=url;l.download=a.dataset.nm;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(url),4000)});
+/* foaia A4 se micșorează pe ecrane înguste, fără să-și schimbe așezarea */
+function potriveste(){for(const sc of document.querySelectorAll('.sc')){const i=sc.firstElementChild,a=i.firstElementChild;i.style.transform='';sc.style.height='';
+ const W=a.offsetWidth,av=sc.clientWidth;if(av<W){const k=av/W;i.style.transform=`scale(${k})`;i.style.width=W+'px';sc.style.height=a.offsetHeight*k+'px';sc.style.justifyContent='flex-start';sc.style.overflow='hidden'}else{i.style.width='';sc.style.justifyContent='';sc.style.overflow=''}}}
+addEventListener('resize',()=>{if(!$('#rez').hidden)potriveste()});
+
+const inp=$('#f');inp.addEventListener('change',()=>{if(inp.files.length)deschide([...inp.files]);inp.value=''});
+const drop=$('#drop');let dc=0;
+addEventListener('dragenter',e=>{if([...e.dataTransfer.types].includes('Files')){dc++;drop.classList.add('on')}});
+addEventListener('dragleave',()=>{if(--dc<=0){dc=0;drop.classList.remove('on')}});
+addEventListener('dragover',e=>{if([...e.dataTransfer.types].includes('Files'))e.preventDefault()});
+addEventListener('drop',e=>{e.preventDefault();dc=0;drop.classList.remove('on');if(e.dataTransfer.files.length)deschide([...e.dataTransfer.files])});
+$('#alta').addEventListener('click',()=>{$('#rez').hidden=true;$('#foi').innerHTML='';$('#err').hidden=true;scrollTo({top:0});inp.click()});
+$('#print').addEventListener('click',()=>print());
+$('#exemplu').addEventListener('click',()=>{try{arata([{f:citeste(document.getElementById('xml-exemplu').textContent.trim(),'4251234567.xml'),nume:'exemplu'}])}catch(x){console.error(x)}});
+
+/* PDF: html2pdf (html2canvas + jsPDF), încărcat doar la nevoie */
+let h2p=null;const lib=()=>h2p||(h2p=new Promise((ok,no)=>{const s=document.createElement('script');s.src='/app/lib/html2pdf-0.10.1.bundle.min.js';s.onload=()=>ok(window.html2pdf);s.onerror=no;document.head.appendChild(s)}));
+const numeFis=f=>('Factura '+(f.id||'')+' '+(f.furn?.nume||'')).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w.-]+/g,'_').replace(/_+/g,'_').replace(/^_|_$/g,'').slice(0,90)+'.pdf';
+$('#pdf').addEventListener('click',async()=>{const b=$('#pdf'),t=b.innerHTML;b.disabled=true;b.lastChild.textContent='Se pregătește PDF-ul…';
+ try{const html2pdf=await lib();await document.fonts.ready;
+  const hold=document.createElement('div');hold.style.cssText='position:fixed;left:0;top:0;width:0;height:0;overflow:hidden;z-index:-1';const box=document.createElement('div');box.style.cssText='width:184mm;background:#fff';hold.appendChild(box);
+  FACT.forEach((o,i)=>{const d=document.createElement('div');d.innerHTML=foaie(o.f);const a=d.firstElementChild;a.classList.add('pdfm');if(i){const br=document.createElement('div');br.className='html2pdf__page-break';box.appendChild(br)}
+   // html2canvas lasă spațiu după cratimă: cratima care nu desparte
+   const w=document.createTreeWalker(a,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(n.nodeValue.includes('-'))n.nodeValue=n.nodeValue.replace(/-/g,'‑');
+   box.appendChild(a)});
+  document.body.appendChild(hold);const sy=scrollY;scrollTo(0,0);
+  try{await html2pdf().set({margin:[12,13,11,13],filename:FACT.length===1?numeFis(FACT[0].f):'Facturi_'+FACT.length+'.pdf',image:{type:'jpeg',quality:.96},html2canvas:{scale:2.4,backgroundColor:'#ffffff',useCORS:true,scrollX:0,scrollY:0},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['tr','.pp','.bt>div','.ft']}}).from(box).save()}finally{scrollTo(0,sy)}
+  hold.remove()}catch(x){console.error(x);alert('Nu am putut face PDF-ul. Folosește „Printează” și alege „Salvează ca PDF”.')}
+ finally{b.disabled=false;b.innerHTML=t}});
+})();
+</script>
+</body>
+</html>
