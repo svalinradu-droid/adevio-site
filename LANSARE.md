@@ -67,7 +67,9 @@ Pași:
 
 ## În așteptare: le pornesc când spui „start”
 
-- [ ] **Pagina de test https://adevio.ro/proba-design** (corecturile 1–5 din `rapoarte/design-2026-12-14.md`): o compari cu pagina principală. Dacă e bună, mut schimbările pe pagina principală și șterg pagina de test. Meta description pe termeni, confidențialitate și oprire-abonament nu se poate arăta pe pagina de test; o adaug direct când spui.
+- [ ] **Pagina de test /proba-design**: nu mai e de actualitate, pagina principală a fost înlocuită pe 15.12.2026 (vezi mai jos). Se poate șterge când spui. Meta description pe termeni, confidențialitate și oprire-abonament rămâne de adăugat când spui.
+- [ ] **Poze proprii pe pagina principală**: acum sunt 4 poze de pe Wikimedia Commons (licență CC BY-SA / CC0, creditate în subsol): `public/img/foto-hero.jpg`, `foto-meserii.jpg`, `foto-unelte.jpg`, `foto-final.jpg`. Când ai poze de pe șantierele tale, le înlocuiesc și scot creditele.
+- [ ] **og.jpg** (imaginea care apare când trimiți linkul pe WhatsApp/Facebook) e cea veche; de refăcut în stilul nou.
 
 ## Făcut deja
 
