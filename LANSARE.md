@@ -29,6 +29,7 @@ Detaliile fiecărui pas sunt mai jos.
   - fiecare cerere ajunge în administrare, la „Probleme” (și pe e-mail, după pasul 2). În cel mult 14 zile: oprești abonamentul din Stripe și returnezi banii, mai puțin zilele folosite (clientul a cerut pornirea imediată la plată);
   - lista cererilor: API-ul de administrare, acțiunea `retrageri`.
 - [ ] În confidențialitate, adaugă procesatorii care intră la lansare: **Stripe** (plăți), **Oblio** (facturi), **Brevo** sau **Resend** (e-mail). Cloudflare și Anthropic sunt deja trecuți.
+- [ ] **Modelele de contract și certificatul de garanție din aplicație** (pentru clienții meseriașilor), de arătat juristului împreună cu termenii. Lipsuri găsite la 15.12.2026 (detaliile sunt în conversație): informarea consumatorului despre retragerea în 14 zile la contractele semnate la client acasă (OUG 34/2014) și, pe certificatul de garanție, mențiunea despre garanția legală de conformitate (OUG 140/2021).
 - [ ] Discuție cu un contabil: plătitor / neplătitor de TVA la început, `TVA_PROC`, taxarea inversă și cota 0% din facturile făcute în aplicație (XML-ul trece deja validatorul ANAF, dar încadrarea fiscală o hotărăște contabilul).
 
 ## 2. E-mail (obligatoriu la lansare)
