@@ -21,9 +21,9 @@ let KC=null;
 async function ckey(env){const r=String(env.OBLIO_ENC_KEY||'').trim();if(!r)return null;if(KC&&KC.r===r)return KC.k;
  const raw=din64(r);if(raw.length!==32)throw new Error('OBLIO_ENC_KEY trebuie să aibă 32 de octeți în base64');
  const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);KC={r,k};return k}
-async function cripteaza(env,t){const k=await ckey(env);if(!k)return t;const iv=crypto.getRandomValues(new Uint8Array(12));
+export async function cripteaza(env,t){const k=await ckey(env);if(!k)return t;const iv=crypto.getRandomValues(new Uint8Array(12));
  return 'v1:'+b64(iv)+':'+b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(t)))}
-async function decripteaza(env,s){if(!String(s).startsWith('v1:'))return s;const k=await ckey(env);if(!k)throw new Error('lipsește OBLIO_ENC_KEY');
+export async function decripteaza(env,s){if(!String(s).startsWith('v1:'))return s;const k=await ckey(env);if(!k)throw new Error('lipsește OBLIO_ENC_KEY');
  const[,iv,ct]=String(s).split(':');return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:din64(iv)},k,din64(ct)))}
 async function salveaza(env,l,c){await env.LIC.put(cheie(l),JSON.stringify({...c,secret:await cripteaza(env,c.secret)}))}
 async function cfg(env,l){const t=await env.LIC.get(cheie(l));if(!t)return null;const c=JSON.parse(t);const vechi=c.secret&&!String(c.secret).startsWith('v1:');

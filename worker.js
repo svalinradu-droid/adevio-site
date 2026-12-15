@@ -1,6 +1,6 @@
 // Adevio: site static + /api/plata, /api/licenta, /api/proba (abonamente, vezi plata.js) + /api/ai (citire bonuri cu Claude) + /api/anaf (date firmă după CUI, validare XML e-Factura). Cheia stă doar în secretul ANTHROPIC_API_KEY.
 import*as P from './plata.js';
-import*as S from './sync.js';import*as A from './arhiva.js';import*as R from './reamintiri.js';export {ContSync} from './cont-do.js';import {oblio} from './oblio.js';import {curs} from './curs.js';import {SARCINI} from './prompts.js';
+import*as S from './sync.js';import*as A from './arhiva.js';import*as R from './reamintiri.js';export {ContSync} from './cont-do.js';import {oblio} from './oblio.js';import {curs} from './curs.js';import * as SPV from './spv.js';import {SARCINI} from './prompts.js';
 const J=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'}});
 const MODEL='claude-sonnet-5-5',MODEL_IEFTIN='claude-haiku-5-5';
 // preț în dolari pe milion de tokeni (intrare, ieșire), pentru costul afișat la comparare
@@ -20,7 +20,7 @@ function verificaBon(text){let o=null;try{const t=String(text||'').replace(/```j
  const cu=o.preturi_cu_tva!==false;const suma=L.reduce((s,l)=>{const v=(Number(l.cantitate)||1)*(Number(l.pret_unitar)||0);return s+(cu?v:v*(1+(Number(l.cota_tva)||21)/100))},0);
  const dif=Math.abs(suma-tot);return{bun:dif<=Math.max(1,tot*0.01),motiv:'total',linii:L.length,suma:+suma.toFixed(2),total:tot,dif:+dif.toFixed(2)}}
 export default{
- async scheduled(ev,env,ctx){ctx.waitUntil(A.zilnic(env).catch(e=>console.log('cron',String(e))));ctx.waitUntil(R.zilnic(env).catch(e=>console.log('cron rem',String(e))))},
+ async scheduled(ev,env,ctx){ctx.waitUntil(A.zilnic(env).catch(e=>console.log('cron',String(e))));ctx.waitUntil(R.zilnic(env).catch(e=>console.log('cron rem',String(e))));ctx.waitUntil(SPV.zilnic(env).catch(e=>console.log('cron spv',String(e))))},
  async email(message,env){try{await P.emailPrimit(message,env)}catch(e){console.log('email',String(e))}},
  async fetch(req,env){
   const url=new URL(req.url);
@@ -68,6 +68,7 @@ export default{
    return J({error:'necunoscut'},404);
   }
   if(url.pathname==='/api/curs'&&req.method==='GET')return await curs(req,env);
+  if(url.pathname==='/api/spv'||url.pathname==='/api/spv/callback'){try{return await SPV.spv(req,env)}catch(e){console.log('spv',String(e));return J({error:'server'},502)}}
   if(url.pathname==='/api/anaf/cui'||url.pathname==='/api/anaf/valid'){
    if(req.method!=='POST')return J({error:'metoda'},405);
    let b;try{b=await req.json()}catch(e){return J({error:'cerere'},400)}
