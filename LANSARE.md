@@ -48,7 +48,7 @@ Pași:
   - `BREVO_API_KEY` (sau `RESEND_API_KEY`), ca **Secret**;
   - `EMAIL_FROM` (ex. `Adevio <contact@adevio.ro>`);
   - `FEEDBACK_TO` (adresa ta, unde vin alertele și feedback-ul).
-- [ ] Test: din pagina de administrare, „e-mail de probă”; apoi cere un cod gratuit cu o adresă a ta și verifică să nu ajungă în Spam.
+- [x] Test: din pagina de administrare (fila Lansare → „Trimite e-mail de probă”) — **reușit pe 16 decembrie 2026, a ajuns în Zoho.** Rămâne de verificat: „e-mail de probă”; apoi cere un cod gratuit cu o adresă a ta și verifică să nu ajungă în Spam.
 - [x] Verifică `https://adevio.ro/api/plata/stare`: trebuie `"email":true` (verificat 16 decembrie 2026).
 - [ ] **Backup pe e-mail** (făcut în aplicație, v6.74): pornește singur când e-mailul e configurat. Implicit la 14 zile de la primele date, sau la 7 zile ori oprit, din Cont → Date; plus butonul „Trimite acum pe e-mail” (cel mult 3 pe zi). Arhiva mică trece prin server doar cât se trimite; cea mare stă 30 de zile la un link privat (vezi mai jos).
   - Limita Brevo: un e-mail are cel mult 20 MB, iar atașamentele e bine să fie sub 4 MB fiecare. De aceea (v6.75): arhiva de până la 3,5 MB vine atașată; peste, stă 30 de zile în KV (`bkf:<cheie aleatoare>`) și e-mailul are un link `adevio.ro/api/backup/<cheie>`. Maximum 24 MB de arhivă.
