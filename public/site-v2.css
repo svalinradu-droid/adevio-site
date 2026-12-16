@@ -249,3 +249,10 @@ header.top nav a.nxml,header.top .btn{white-space:nowrap}
 /* hero: telefonul în dreapta jos, ca să rămână vizibilă poza */
 .heromedia{padding:0 34px 34px 0}
 .heromedia .phone{left:auto;right:0}
+/* Hero: poza întreagă (cască + nivelă), telefonul în stânga jos */
+.heromedia .photo{aspect-ratio:3/2}
+.heromedia .photo img{object-position:50% 50%}
+.heromedia{padding:0 0 110px 0}
+.heromedia .phone{left:12px;right:auto;bottom:0;width:110px}
+@media(min-width:901px){.heromedia{padding:0 0 70px 0}.heromedia .phone{left:-20px;width:clamp(120px,10vw,145px)}}
+@media(min-width:1280px){.heromedia .phone{left:-72px}}
