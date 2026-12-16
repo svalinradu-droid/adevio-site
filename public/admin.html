@@ -83,7 +83,7 @@ table.tc{width:100%;border-collapse:collapse;font-size:13.5px}table.tc th{text-a
  </div>
 
  <div id="t-probleme" class="card hide"><h2>Probleme raportate</h2><div class="acts"><button class="g sm" data-r="probleme">Reîncarcă</button></div><div id="p-list"></div></div>
- <div id="t-lansare" class="card hide"><h2>Anunță-mă la lansare</h2><div class="acts"><button class="g sm" id="w-re">Reîncarcă</button> <button class="g sm" id="w-csv">Descarcă CSV</button></div><div id="w-list"></div></div>
+ <div id="t-lansare" class="card hide"><h2>Anunță-mă la lansare</h2><div class="acts"><button class="g sm" id="w-re">Reîncarcă</button> <button class="g sm" id="w-csv">Descarcă CSV</button></div><div id="w-list"></div><h2 style="margin-top:22px">E-mail de probă</h2><p class="mut">Verifică dacă serverul poate trimite e-mailuri (Brevo).</p><div class="row"><input id="e-to" type="email" value="contact@adevio.ro"><button class="g sm" id="e-trimite">Trimite e-mail de probă</button></div><p id="e-rez" class="mut"></p></div>
 <div id="t-feedback" class="card hide"><h2>Păreri</h2><div class="acts"><button class="g sm" data-r="feedback">Reîncarcă</button></div><div id="f-list"></div></div>
  <div id="t-copii" class="card hide">
   <h2>Copii de siguranță (zilnice, ultimele 8 zile)</h2>
@@ -167,6 +167,7 @@ async function incarcaPb(){$('#p-list').innerHTML='<p class="mut">Se încarcă�
  <div class="acts"><button class="g sm" data-id="${esc(p.id)}" data-re="${p.stare==='rezolvat'?1:''}">${p.stare==='rezolvat'?'Redeschide':'Marchează rezolvat'}</button></div></div>`).join(''):'<p class="mut">Nicio problemă raportată.</p>'}
 $('#p-list').onclick=async e=>{const b=e.target.closest('button[data-id]');if(!b)return;await api('problemaRezolvata',{id:b.dataset.id,redeschide:!!b.dataset.re});incarcaPb()};
 
+$('#e-trimite').onclick=async()=>{const to=$('#e-to').value.trim();if(!to)return;$('#e-rez').textContent='Se trimite…';try{const r=await api('email',{email:to});$('#e-rez').textContent=r.ok?'Trimis. Verifică Inbox și Spam la '+to+'.':'Nu s-a trimis. Brevo a refuzat sau e-mailul nu e configurat.'}catch(e){$('#e-rez').textContent='Eroare: '+e.message}};
 let WL=[];async function incarcaWl(){$('#w-list').innerHTML='<p class="mut">Se încarcă…</p>';const r=await api('lansare');WL=r.lansare||[];
  $('#w-list').innerHTML=WL.length?'<p class="mut">'+WL.length+' înscrieri</p>'+WL.map(w=>`<div class="it"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(w.nume)}</b><span class="mut">${dt(w.data)}</span></div><div>${esc(w.contact)}</div><div class="mut">${[w.meserie,w.oras,w.fact&&'facturează cu: '+w.fact].filter(Boolean).map(esc).join(' · ')}</div><div class="acts"><button class="sm r" data-wl="${esc(w.id)}">Șterge</button></div></div>`).join(''):'<p class="mut">Nicio înscriere încă.</p>'}
 $('#w-re').onclick=incarcaWl;
