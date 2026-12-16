@@ -486,7 +486,8 @@ export async function admin(req,env){
   case'scoateDev':{const l=await getLic(env,b.cod);if(!l)return J({ok:false});l.dev=(l.dev||[]).filter(d=>d.id!==b.dev);await putLic(env,l);return J({ok:true,dev:l.dev})}
   case'probleme':{if(!env.LIC)return J({error:'fara_kv'},503);const out=[];for(const k of await ultimele(env,'pb',150))out.push({id:k.name,...JSON.parse(await env.LIC.get(k.name)||'{}')});return J({ok:true,probleme:out})}
   case'problemaRezolvata':{const t=await env.LIC.get(String(b.id||''));if(!t)return J({ok:false});const o=JSON.parse(t);o.stare=b.redeschide?'nou':'rezolvat';await env.LIC.put(String(b.id),JSON.stringify(o),{expirationTtl:730*86400});return J({ok:true})}
-  case'feedback':{if(!env.LIC)return J({error:'fara_kv'},503);const out=[];for(const k of await ultimele(env,'fb',150))out.push(JSON.parse(await env.LIC.get(k.name)||'{}'));return J({ok:true,feedback:out})}
+  case'feedback':{if(!env.LIC)return J({error:'fara_kv'},503);const out=[];for(const k of await ultimele(env,'fb',150))out.push({id:k.name,...JSON.parse(await env.LIC.get(k.name)||'{}')});return J({ok:true,feedback:out})}
+  case'feedbackSterge':{const id=String(b.id||'');if(!id.startsWith('fb:'))return J({ok:false});await env.LIC.delete(id);return J({ok:true})}
   case'lansare':{if(!env.LIC)return J({error:'fara_kv'},503);const out=[];for(const k of await ultimele(env,'wl',1000))out.push({id:k.name,...JSON.parse(await env.LIC.get(k.name)||'{}')});return J({ok:true,lansare:out})}
   case'lansareSterge':{const id=String(b.id||'');if(!id.startsWith('wl:'))return J({ok:false});await env.LIC.delete(id);return J({ok:true})}
   case'copii':return J({ok:true,copii:await SY.copii(env,normCod(b.cod))});
