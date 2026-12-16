@@ -79,6 +79,10 @@ Pași:
 - [ ] Cont Oblio pe firmă. Secrete / variabile: `OBLIO_EMAIL`, `OBLIO_SECRET`, `OBLIO_CIF`, `OBLIO_SERIE`, `OBLIO_TVA_NUME` (vezi în administrare, „tva”).
 - [ ] `OBLIO_SPV=1` doar după ce ai legat Oblio de SPV (e-Factura).
 - [ ] Test: o factură de probă și verificarea ei în Oblio și în SPV.
+- [ ] **Starea în SPV și trimiterea automată după 4 zile (v6.82, 16 decembrie 2026).** În aplicație: Cont → Încărcare în SPV („Eu, cu XML” / „Prin Oblio” / „Direct din Adevio · în curând”). Pe server: al doilea cron `47 7 * * *` (9:47 ora României, `oblio.js` → `zilnic`) citește din Oblio starea facturilor netrimise (`/docs/invoice/list` cu `withEinvoiceStatus`) și, la cine a pornit trimiterea automată, trimite în SPV (`/docs/einvoice`) facturile din Oblio netrimise la 4 zile de la emitere, o singură încercare pe factură. Rezultatul se scrie ca înregistrare `spvs_<factură>`. Facturile care nu sunt în Oblio nu se creează automat (ar primi alt număr). Limite: 20 de cereri Oblio pe cont și 40 pe rulare (Workers Free: 50 de cereri externe pe rulare).
+  - Merge doar pentru codurile cu Oblio pornit din administrare și cu sincronizare (pachet plătit). Dacă cheia Oblio e criptată, are nevoie de `OBLIO_ENC_KEY`.
+  - **Netestat cu un cont Oblio real.** Test la lansare: o factură trimisă în Oblio fără SPV, cu data emiterii mutată cu 4 zile în urmă; a doua zi după 9:47 verifici în Oblio că a plecat în SPV și în aplicație că scrie „la verificare ANAF” / „acceptată”.
+  - SmartBill și FGO nu se leagă: API-urile lor nu trimit în SPV la cerere și nu spun dacă factura a ajuns (verificat 16 decembrie 2026). Hotărât: rămâne doar Oblio.
 
 ## 5. Securitate și limite
 

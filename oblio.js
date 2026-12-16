@@ -1,6 +1,7 @@
 // Legătura cu Oblio (API oficial https://www.oblio.eu/api): trimiterea facturilor din Adevio în Oblio și, de acolo, în SPV.
 // Activă doar pentru codurile cu „oblio” pornit din pagina de administrare.
-import {auth} from './plata.js';
+import {auth,getLic} from './plata.js';
+import {contActiv} from './reamintiri.js';
 const J=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'}});
 const API='https://www.oblio.eu/api';
 const curat=(s,n=200)=>String(s==null?'':s).trim().slice(0,n);
@@ -83,6 +84,11 @@ export async function oblio(req,env){
    const d=r.d.data||{};let spv=null;
    if(c.spvAuto){const s=await cere(env,c,'POST','/docs/einvoice',{cif:c.cif,seriesName:d.seriesName,number:d.number});spv=s.ok?(s.d.data||{}):{eroare:mesaj(s)}}
    return J({ok:true,serie:d.seriesName,numar:d.number,link:d.link,spv})}
+  case'stareSpv':{
+   const c=await cfg(env,l);if(!c)return J({ok:false,mesaj:'Oblio nu e conectat.'},400);
+   const L=(Array.isArray(b.facturi)?b.facturi:[]).slice(0,25),stari={};
+   for(const x of L){if(!x||!x.serie||!x.numar)continue;stari[curat(x.id,60)]=await stareDoc(env,c,curat(x.serie,20),curat(x.numar,20))}
+   return J({ok:true,stari})}
   case'spv':{
    const c=await cfg(env,l);if(!c)return J({ok:false,mesaj:'Oblio nu e conectat.'},400);
    const s=await cere(env,c,'POST','/docs/einvoice',{cif:c.cif,seriesName:curat(b.serie,20),number:curat(b.numar,20)});
@@ -92,3 +98,70 @@ export async function oblio(req,env){
  }catch(e){return J({ok:false,mesaj:'Nu am putut vorbi cu Oblio acum. Încearcă din nou.'},502)}
  return J({error:'actiune'},400);
 }
+
+// ---------- starea facturilor în SPV, citită din Oblio, și trimiterea automată după 4 zile ----------
+// Clientul alege în aplicație (Cont → Încărcare în SPV) „Prin Oblio”; setarea ajunge pe server prin sincronizare (set.spvCale, set.spvAuto4).
+// Rulează zilnic (cron separat, ca să aibă bugetul lui de cereri). Pentru fiecare factură trimisă în Oblio și neconfirmată în SPV:
+// citește starea din Oblio; dacă e încă netrimisă și au trecut AUTO_ZILE de la emitere, iar clientul a bifat trimiterea automată, o trimite în SPV.
+// Facturile care nu sunt în Oblio NU se creează automat acolo: Oblio le-ar da alt număr decât cel de pe factura dată clientului.
+// Rezultatul se scrie în datele contului ca înregistrare „spvs_<factură>”, ca aplicația să-l arate.
+export const AUTO_ZILE=4;
+const MAX_ZILE=60,PE_CONT_SPV=20,PE_RULARE_SPV=40;
+const ziRo=t=>new Date(t).toLocaleDateString('en-CA',{timeZone:'Europe/Bucharest'});
+const cifN=s=>String(s||'').replace(/\s/g,'').replace(/^RO/i,'').toUpperCase();
+const pauza=ms=>new Promise(r=>setTimeout(r,ms));
+const nrN=x=>String(x||'').replace(/^0+/,'');
+
+export async function stareDoc(env,c,serie,numar){
+ const r=await cere(env,c,'GET','/docs/invoice/list?'+new URLSearchParams({cif:c.cif,seriesName:serie,number:numar,withEinvoiceStatus:'1'}));
+ if(!r.ok)return{eroare:mesaj(r)};
+ const L=r.d.data||[],d=L.find(x=>nrN(x.number)===nrN(numar)&&(!x.seriesName||x.seriesName===serie))||(L.length===1?L[0]:null);
+ if(!d)return{eroare:'Factura '+serie+' '+numar+' nu mai apare în Oblio.'};
+ if(String(d.canceled)==='1')return{anulata:true,text:'Anulată în Oblio'};
+ const s=d.einvoiceStatus||{};return{code:Number.isFinite(+s.code)?+s.code:-1,text:curat(s.text,300),sent:!!s.sent}}
+
+// ce facturi sunt de verificat azi (fără efecte)
+export function deVerificat(recs,azi){
+ const set=recs.find(r=>r.kind==='set')||{};if(set.spvCale!=='oblio')return{set,lista:[]};
+ const st={};for(const r of recs)if(r.kind==='spvs')st[r.fct]=r;
+ const lista=[];
+ for(const f of recs){if(f.kind!=='fct'||!f.oblio?.numar)continue;
+  const s=st[f.id]||(f.oblio.spv?{code:f.oblio.spv.code}:null);if(s&&(s.code===1||s.anulata))continue;
+  const zile=Math.round((Date.parse(azi)-Date.parse(f.data||azi))/864e5);if(zile>MAX_ZILE)continue;
+  const auto=!!set.spvAuto4&&zile>=AUTO_ZILE&&!(st[f.id]?.auto);
+  lista.push({f,s:st[f.id]||null,zile,auto})}
+ // întâi cele de trimis automat, apoi cele mai vechi
+ lista.sort((a,b)=>(b.auto-a.auto)||(b.zile-a.zile));
+ return{set,lista}}
+
+const obiectSync=(env,k)=>env.SYNC.get(env.SYNC.idFromName(k));
+export async function contSpv(env,k,{azi=ziRo(Date.now()),max=PE_CONT_SPV,pas=350}={}){
+ const cod=k.split('~')[0],l=await getLic(env,cod);if(!l||!l.oblio)return{n:0};
+ const c=await cfg(env,l);if(!c)return{n:0};
+ const t=await obiectSync(env,k).exporta(k);if(!t)return{n:0};let D;try{D=JSON.parse(t)}catch(e){return{n:0}}
+ const recs=Object.values(D.recs||{});const{set,lista}=deVerificat(recs,azi);
+ if(!lista.length)return{n:0};
+ if(cifN(set.cif)&&cifN(set.cif)!==cifN(c.cif))return{n:0,motiv:'alt CIF în Oblio'};
+ let n=0,trimise=0;const note=[];
+ for(const x of lista){if(n>=max)break;
+  let s=await stareDoc(env,c,x.f.oblio.serie,x.f.oblio.numar);n++;let auto='';
+  if(x.auto&&!s.eroare&&!s.anulata&&s.code===-1&&n<max){await pauza(pas);
+   const r=await cere(env,c,'POST','/docs/einvoice',{cif:c.cif,seriesName:x.f.oblio.serie,number:x.f.oblio.numar});n++;auto=azi;
+   if(r.ok){const d=r.d.data||{};s={code:Number.isFinite(+d.code)?+d.code:0,text:curat(d.text,300),sent:!!d.sent};trimise++}
+   else s={code:2,text:mesaj(r),eroare:mesaj(r)}}
+  const v=x.s||{};
+  if(auto||v.code!==s.code||(v.text||'')!==(s.text||'')||(v.eroare||'')!==(s.eroare||'')||!!v.anulata!==!!s.anulata)
+   note.push({kind:'spvs',id:'spvs_'+x.f.id,fct:x.f.id,code:s.code,text:s.text||'',eroare:s.eroare||'',anulata:!!s.anulata,verif:azi,auto:auto||v.auto||'',_t:Date.now()});
+  await pauza(pas)}
+ if(note.length)await obiectSync(env,k).sync(k,{recs:note,del:[],since:Date.now()});
+ return{n,trimise,schimbate:note.length}}
+
+export async function zilnic(env,opt={}){
+ if(!env.LIC||!env.SYNC)return{oprit:true};
+ const chei=[];let cur;do{const r=await env.LIC.list({prefix:'synci:',cursor:cur});for(const k of r.keys)if(k.metadata?.spvo)chei.push(k.name.slice(6));cur=r.list_complete?null:r.cursor}while(cur);
+ const rez=[],activ={};let total=0;const max=opt.max||PE_RULARE_SPV;
+ for(const k of chei){if(total>=max)break;const cod=k.split('~')[0];
+  if(activ[cod]===undefined)activ[cod]=await contActiv(env,cod);if(!activ[cod])continue;
+  try{const r=await contSpv(env,k,{...opt,max:Math.min(PE_CONT_SPV,max-total)});total+=r.n||0;if(r.n)rez.push({k,...r})}catch(e){console.log('spv oblio',k,String(e));rez.push({k,e:String(e)})}}
+ if(rez.length)console.log('spv oblio',JSON.stringify(rez));
+ return{rez,total}}
