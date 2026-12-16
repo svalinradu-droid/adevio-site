@@ -11,7 +11,7 @@
   "kv_namespaces": [{ "binding": "LIC" }],
   "durable_objects": { "bindings": [{ "name": "SYNC", "class_name": "ContSync" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ContSync"] }],
-  "vars": { "CONT_GRATUIT": "1" },
+  "vars": { "CONT_GRATUIT": "1", "EMAIL_FROM": "Adevio <contact@adevio.ro>", "FEEDBACK_TO": "contact@adevio.ro" },
   "triggers": { "crons": ["17 7 * * *", "27 7 * * *", "37 7 * * *", "47 7 * * *"] },
   "observability": { "enabled": true },
   "keep_vars": true

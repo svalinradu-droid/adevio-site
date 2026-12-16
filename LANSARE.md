@@ -44,12 +44,12 @@ Pași:
 - [x] Cont la Brevo. Domeniul `adevio.ro` autentificat prin integrarea cu Cloudflare (16 decembrie 2026): DKIM și DMARC bifate, expeditor `Adevio <contact@adevio.ro>` verificat. SPF-ul rămâne cel de la Zoho (Brevo nu-l cere).
 - [ ] **Cheia API Brevo „adevio-site” expiră pe 16 decembrie 2027.** Înainte de data asta: Brevo → SMTP & API → API Keys → cheie nouă (Restricted, Transactional email: **All**, restul None), pusă în Cloudflare la `BREVO_API_KEY` în locul celei vechi, apoi Deploy.
   - Brevo dezactivează și o cheie nefolosită 90 de zile. Ca să nu se întâmple în lunile fără e-mailuri, serverul face pe 1 și 15 ale lunii, la rularea de la 9:17, o citire de statistici la Brevo (nu trimite nimic; `plata.js` → `brevoViu`). Dacă Brevo răspunde cu eroare, primești alertă.
-- [ ] În Cloudflare → Worker → Settings → Variables and Secrets:
+- [x] În Cloudflare → Worker → Settings → Variables and Secrets (16 decembrie 2026: puse `BREVO_API_KEY` și `OBLIO_ENC_KEY` ca Secret; `EMAIL_FROM` și `FEEDBACK_TO` sunt acum în `wrangler.jsonc` la `vars`, deci se pun singure la fiecare publicare):
   - `BREVO_API_KEY` (sau `RESEND_API_KEY`), ca **Secret**;
   - `EMAIL_FROM` (ex. `Adevio <contact@adevio.ro>`);
   - `FEEDBACK_TO` (adresa ta, unde vin alertele și feedback-ul).
 - [ ] Test: din pagina de administrare, „e-mail de probă”; apoi cere un cod gratuit cu o adresă a ta și verifică să nu ajungă în Spam.
-- [ ] Verifică `https://adevio.ro/api/plata/stare`: trebuie `"email":true`.
+- [x] Verifică `https://adevio.ro/api/plata/stare`: trebuie `"email":true` (verificat 16 decembrie 2026).
 - [ ] **Backup pe e-mail** (făcut în aplicație, v6.74): pornește singur când e-mailul e configurat. Implicit la 14 zile de la primele date, sau la 7 zile ori oprit, din Cont → Date; plus butonul „Trimite acum pe e-mail” (cel mult 3 pe zi). Arhiva mică trece prin server doar cât se trimite; cea mare stă 30 de zile la un link privat (vezi mai jos).
   - Limita Brevo: un e-mail are cel mult 20 MB, iar atașamentele e bine să fie sub 4 MB fiecare. De aceea (v6.75): arhiva de până la 3,5 MB vine atașată; peste, stă 30 de zile în KV (`bkf:<cheie aleatoare>`) și e-mailul are un link `adevio.ro/api/backup/<cheie>`. Maximum 24 MB de arhivă.
   - După ce merge: pe pagina principală, în nota de la „Siguranța datelor” și în întrebarea „Unde se păstrează datele?”, scot „pornește odată cu lansarea”.
@@ -91,7 +91,7 @@ Pași:
 
 ## 5. Securitate și limite
 
-- [ ] **Cheia Oblio a clienților:** codul de criptare e gata și publicat (AES-GCM, `oblio.js`). Rămâne de pus secretul `OBLIO_ENC_KEY` în Cloudflare (32 de octeți aleatori, în base64). Fără el, cheile rămân necriptate ca înainte; după ce îl pui, cele vechi se criptează singure la prima folosire. Secretul nu se mai schimbă după aceea: dacă se pierde, clienții trebuie să-și reconecteze Oblio.
+- [x] **Cheia Oblio a clienților (secretul `OBLIO_ENC_KEY` pus pe 16 decembrie 2026):** codul de criptare e gata și publicat (AES-GCM, `oblio.js`). Rămâne de pus secretul `OBLIO_ENC_KEY` în Cloudflare (32 de octeți aleatori, în base64). Fără el, cheile rămân necriptate ca înainte; după ce îl pui, cele vechi se criptează singure la prima folosire. Secretul nu se mai schimbă după aceea: dacă se pierde, clienții trebuie să-și reconecteze Oblio.
 - [ ] **Datele după probă / după abonament** (hotărât și făcut, v6.75): zilnic la 9:17 (ora României; cron `17 7 * * *` UTC, `arhiva.js`), conturile care au date pe server și accesul încheiat de 15 zile primesc pe e-mail toate datele (zip, atașat sau link) cu un mesaj de mulțumire și invitație să revină; apoi datele se șterg de pe server. Nu se ating codurile manuale / de test. Cel mult 5 conturi pe zi.
   - Pornește doar cu e-mailul configurat. Pe Workers Free o rulare are 10 ms de procesor: pentru conturi mari (arhivare + zip) trebuie **Workers Paid**; până atunci, dacă o rulare pică, contul rămâne pe server și se reîncearcă a doua zi.
   - Test după lansare: un cod de probă cu `probaPana` mutat în trecut cu 16 zile (din admin sau KV) și o înregistrare sincronizată; a doua zi verifici e-mailul și că datele au dispărut de pe server.
