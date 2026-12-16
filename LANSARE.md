@@ -41,7 +41,9 @@ De ce: fără e-mail configurat, codul gratuit se arată pe ecran. Asta înseamn
 - alertele (facturi eșuate) și feedback-ul nu ajung la tine pe e-mail, ci doar în pagina de administrare.
 
 Pași:
-- [ ] Cont la Brevo (sau Resend). Adaugă domeniul `adevio.ro` și pune în DNS (Cloudflare) înregistrările SPF, DKIM și DMARC pe care ți le dă serviciul.
+- [x] Cont la Brevo. Domeniul `adevio.ro` autentificat prin integrarea cu Cloudflare (16 decembrie 2026): DKIM și DMARC bifate, expeditor `Adevio <contact@adevio.ro>` verificat. SPF-ul rămâne cel de la Zoho (Brevo nu-l cere).
+- [ ] **Cheia API Brevo „adevio-site” expiră pe 16 decembrie 2027.** Înainte de data asta: Brevo → SMTP & API → API Keys → cheie nouă (Restricted, Transactional email: **All**, restul None), pusă în Cloudflare la `BREVO_API_KEY` în locul celei vechi, apoi Deploy.
+  - Brevo dezactivează și o cheie nefolosită 90 de zile. Ca să nu se întâmple în lunile fără e-mailuri, serverul face pe 1 și 15 ale lunii, la rularea de la 9:17, o citire de statistici la Brevo (nu trimite nimic; `plata.js` → `brevoViu`). Dacă Brevo răspunde cu eroare, primești alertă.
 - [ ] În Cloudflare → Worker → Settings → Variables and Secrets:
   - `BREVO_API_KEY` (sau `RESEND_API_KEY`), ca **Secret**;
   - `EMAIL_FROM` (ex. `Adevio <contact@adevio.ro>`);

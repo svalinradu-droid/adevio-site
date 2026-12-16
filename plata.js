@@ -171,6 +171,11 @@ export async function factura(env,lic,{suma,denumire,um,cheie}){
 // ---------- e-mail ----------
 // trimiterea e-mailurilor: Brevo (BREVO_API_KEY, firmă din UE) sau Resend (RESEND_API_KEY)
 export const emailOn=env=>!!(env.BREVO_API_KEY||env.RESEND_API_KEY);
+// Brevo dezactivează cheile API nefolosite 90 de zile. Pe 1 și 15 ale lunii (cronul de la 07:17) facem o citire de statistici, care nu trimite nimic, ca cheia să rămână activă.
+export async function brevoViu(env,f=fetch){const z=new Date().getUTCDate();if(!env.BREVO_API_KEY||(z!==1&&z!==15))return null;
+ const r=await f('https://api.brevo.com/v3/smtp/statistics/aggregatedReport?days=1',{headers:{'api-key':env.BREVO_API_KEY,accept:'application/json'}});
+ if(!r.ok)await alerta(env,'Cheia Brevo nu mai merge','Verificarea de pe '+new Date().toISOString().slice(0,10)+' a primit '+r.status+' de la Brevo. Fă o cheie nouă în Brevo (SMTP & API → API Keys, Transactional email: All) și pune-o în Cloudflare la BREVO_API_KEY.').catch(()=>{});
+ console.log('brevo viu',r.status);return r.status}
 export async function trimiteEmail(env,{to,subiect,html,text,atasament,replyTo,strict,numeExp}){
  if(!emailOn(env)||!to){console.log('email sarit',emailOn(env),!!to);return false}
  let from=env.EMAIL_FROM||'Adevio <contact@adevio.ro>';

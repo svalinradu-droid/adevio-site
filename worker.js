@@ -26,7 +26,7 @@ export default{
    case'27 7 * * *':return L('rem',R.zilnic(env));
    case'37 7 * * *':return L('spv',SPV.zilnic(env));
    case'47 7 * * *':return L('oblio',oblioZilnic(env));
-   default:L('curs',Promise.resolve(cursZilnic(env)));L('arhiva',A.zilnic(env))}},
+   default:L('curs',Promise.resolve(cursZilnic(env)));L('arhiva',A.zilnic(env));L('brevo',P.brevoViu(env))}},
  async email(message,env){try{await P.emailPrimit(message,env)}catch(e){console.log('email',String(e))}},
  async fetch(req,env){
   const url=new URL(req.url);
