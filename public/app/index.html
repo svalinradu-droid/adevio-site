@@ -497,6 +497,8 @@ body:has(.sat-home) #nav svg{stroke-linecap:round;stroke-linejoin:round;stroke-w
 .mci td{background:color-mix(in srgb,var(--line) 35%,transparent)}.mcok td{background:color-mix(in srgb,var(--ok) 13%,transparent)}.mcok td b{color:var(--ok)}.mcko td{background:color-mix(in srgb,var(--bad) 12%,transparent)}.mcko td b{color:var(--bad)}
 .elap{display:grid;gap:4px;margin-top:10px}.elapr{display:grid;grid-template-columns:34px minmax(0,1fr) 78px 18px;align-items:center;gap:8px;padding:4px 6px;border:1px solid var(--line);border-radius:10px}.elapr.on{border-color:#F5B700;background:rgba(245,183,0,.10)}.elapr span{font-size:14px;line-height:1.25}.elapr small{display:block;font-size:11.5px;color:var(--mut,#6b7280)}.elapr input{min-height:36px;text-align:right}.elapr em{font-style:normal;font-size:12px;color:var(--mut,#6b7280)}.elapc{width:30px;height:30px;border-radius:8px;border:2px solid #C9CDD3;background:transparent;color:#16181C;font-weight:800;cursor:pointer}.elapr.on .elapc{background:#F5B700;border-color:#F5B700}
 .schg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-bottom:12px}.schb{min-height:44px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;padding:6px 10px;text-align:left}.schb.on{background:#F5B700;border-color:#F5B700;color:#16181C}.schsvg{width:100%;max-width:640px;height:auto;display:block;margin:6px auto 10px;background:#fff;border:1px solid var(--line);border-radius:12px}.schsvg text{font:600 11px Inter,system-ui,sans-serif;fill:#16181C}.schleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;margin:0 0 10px}.schleg i{display:inline-block;width:22px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}.ghid{display:grid;gap:10px}.ghid .card{margin:0}.ghid h3{margin:0 0 4px;font-size:16px}.ghid p{margin:4px 0}.ghid ul{margin:4px 0 0;padding-left:18px}
+/* telefon: starea sincronizării nu mai intră peste butonul (i) */
+@media(max-width:480px){header #mode{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}}
 /* laptop: butoane compacte (iconiță mică + nume pe rând, 4 pe rând), ca să încapă toate pe un ecran */
 @media(min-width:900px){
  .sat-home{--sat-gap:8px}
@@ -643,7 +645,7 @@ const byId=(k,id)=>S[k].find(x=>x.id===id);
 
 
 /* ---------- AI prin serverul adevio.ro (cheia stă pe server; până la lansare cere codul de test) ---------- */
-const APPV='6.84';
+const APPV='6.85';
 /* TEST Sonnet / Haiku: pornești cu adevio.ro/app/?compara=1 (doar cu codul de test); oprești cu ?compara=0 */
 let CMP=null;try{const qt=new URLSearchParams(location.search).get('testcont');if(qt==='1'||qt==='0'){qt==='1'?localStorage.setItem('adevio.testcont','1'):localStorage.removeItem('adevio.testcont');history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast(qt==='1'?'Testul pentru codul gratuit e pornit.':'Testul pentru codul gratuit e oprit.'),900)}}catch(e){}try{const q=new URLSearchParams(location.search).get('compara');if(q==='1'||q==='0'){q==='1'?localStorage.setItem('adevio.compara','1'):localStorage.removeItem('adevio.compara');history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast(q==='1'?'Testul Sonnet / Haiku e pornit: la fiecare bon citit vezi ambele rezultate.':'Testul Sonnet / Haiku e oprit.'),800)}}catch(e){}
 function cmpArata(C){const lei=u=>(u*4.4).toLocaleString('ro-RO',{minimumFractionDigits:3,maximumFractionDigits:3});
