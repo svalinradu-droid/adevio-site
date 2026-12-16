@@ -375,6 +375,8 @@ export async function licenta(req,env){
  const plati=platiActive(env);
  if(!a.ok){return J({ok:false,motiv:a.motiv,plati,...(a.lic?{plan:a.lic.plan,expira:a.lic.expira}:{})},a.motiv==='expirat'?402:401)}
  const l=a.lic;
+ // codurile gratuite primite înainte de lansare primesc proba de 30 de zile la prima folosire după lansare
+ if(l&&l.plan==='gratuit'&&!l.probaPana&&platiActive(env)){l.probaPana=new Date(Date.now()+PROBA.zile*864e5).toISOString();await putLic(env,l);a.plan=planEfectiv(l);a.limita=limita(l,a.plan)}
  if(l){const dev=String(b.dev||'').slice(0,40);if(dev){l.dev=Array.isArray(l.dev)?l.dev:[];const max=maxDev(l,a.plan);let d=l.dev.find(x=>x.id===dev);const now=nowIso();
   if(d&&l.dev.indexOf(d)>=max)return J({ok:false,motiv:'dispozitive',max,plati,plan:a.plan},403);
   if(!d){if(l.dev.length>=max)return J({ok:false,motiv:'dispozitive',max,plati,plan:a.plan},403);d={id:dev,nume:String(b.devNume||'').slice(0,80),prim:now,ultim:now};l.dev.push(d);await putLic(env,l)}
