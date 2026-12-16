@@ -384,10 +384,10 @@ export async function licenta(req,env){
  if(l&&l.plan==='gratuit'&&!l.probaPana&&platiActive(env)){l.probaPana=new Date(Date.now()+PROBA.zile*864e5).toISOString();await putLic(env,l);a.plan=planEfectiv(l);a.limita=limita(l,a.plan)}
  if(l){const dev=String(b.dev||'').slice(0,40);if(dev){l.dev=Array.isArray(l.dev)?l.dev:[];const max=maxDev(l,a.plan);let d=l.dev.find(x=>x.id===dev);const now=nowIso();
   if(d&&l.dev.indexOf(d)>=max)return J({ok:false,motiv:'dispozitive',max,plati,plan:a.plan},403);
-  if(!d){if(l.dev.length>=max)return J({ok:false,motiv:'dispozitive',max,plati,plan:a.plan},403);d={id:dev,nume:String(b.devNume||'').slice(0,80),prim:now,ultim:now};l.dev.push(d);await putLic(env,l)}
+  if(!d){if(l.dev.length>=max)return J({ok:false,motiv:'dispozitive',max,plati,plan:a.plan},403);d={id:dev,nume:String(b.devNume||'').slice(0,80),prim:now,ultim:now};l.dev.push(d);await putLic(env,l);await env.LIC.put('dv:'+dev,l.cod)}
   else if(Date.now()-Date.parse(d.ultim||0)>864e5){/* o dată pe zi (KV gratuit: 1000 scrieri/zi) */d.ultim=now;if(b.devNume)d.nume=String(b.devNume).slice(0,80);await putLic(env,l)}}}
  const u=await citiri(env,a);
- return J({ok:true,plati,oblio:!!l?.oblio,nume:l?.nume||'',bunVenit:!!l?.manual,maxDev:l?maxDev(l,a.plan):null,probaPana:l?.plan==='gratuit'?(l.probaPana||null):null,plan:a.plan,perioada:l?.perioada||null,expira:l?.expira||null,ultimaZi:l?.expira?ziRo(l.expira):null,poateOpri:!!(l?.sub&&l.stare==='activ'),stare:l?.stare||'activ',anulareLa:l?.anulareLa||null,poatePortal:!!l?.customer,citiri:u,lucrari:null,email:l?.email?l.email.replace(/^(.).*(@.*)$/,'$1…$2'):''});
+ return J({ok:true,plati,oblio:!!l?.oblio,nume:l?.nume||'',bunVenit:!!l?.manual,maxDev:l?maxDev(l,a.plan):null,probaPana:l?.plan==='gratuit'?(l.probaPana||null):null,plan:a.plan,perioada:l?.perioada||null,expira:l?.expira||null,ultimaZi:l?.expira?ziRo(l.expira):null,poateOpri:!!(l?.sub&&l.stare==='activ'),stare:l?.stare||'activ',anulareLa:l?.anulareLa||null,poatePortal:!!l?.customer,citiri:u,lucrari:null,email:l?.email||''});
 }
 
 // ---------- mutarea codului pe un dispozitiv nou (când e folosit deja pe toate dispozitivele permise) ----------
@@ -434,8 +434,12 @@ export async function proba(req,env){
  const ip=req.headers.get('cf-connecting-ip')||'?';const ki='ipp:'+ip+':'+new Date().toISOString().slice(0,10);const n=+(await env.LIC.get(ki)||0);if(n>=5)return J({error:'prea_multe'},429);
  await env.LIC.put(ki,String(n+1),{expirationTtl:2*86400});
  const ex=await kv.get(env,'prb:'+email);
+ // un singur cod gratuit pe dispozitiv: dacă pe dispozitivul acesta s-a folosit deja un cod cu alt e-mail, nu facem altul
+ const dev=String(b.dev||'').slice(0,40);
+ if(dev){const cv=await env.LIC.get('dv:'+dev);const lv=cv?await getLic(env,cv):null;
+  if(lv&&lv.email!==email&&lv.stare!=='blocat'){let retrimis=false;if(lv.email&&emailOn(env)&&lv.plan==='gratuit')retrimis=await trimiteEmail(env,{to:lv.email,...mail.proba(lv)});return J({error:'dispozitiv',email:lv.email?mascaEmail(lv.email):'',retrimis},409)}}
  let l=ex?await getLic(env,ex):null;
- if(!l){const cod=codNou();l={cod,plan:'gratuit',perioada:null,stare:'activ',email,nume:String(b.nume||'').slice(0,80),noutati:!!b.noutati,creat:nowIso(),probaPana:platiActive(env)?new Date(Date.now()+PROBA.zile*864e5).toISOString():null,expira:'2099-12-31T21:00:00.000Z',dev:[],plati:[]};await putLic(env,l);await kv.put(env,'prb:'+email,cod)}
+ if(!l){const cod=codNou();l={cod,plan:'gratuit',perioada:null,stare:'activ',email,nume:String(b.nume||'').slice(0,80),noutati:!!b.noutati,creat:nowIso(),probaPana:platiActive(env)?new Date(Date.now()+PROBA.zile*864e5).toISOString():null,expira:'2099-12-31T21:00:00.000Z',dev:[],plati:[]};await putLic(env,l);await kv.put(env,'prb:'+email,cod);if(dev)await env.LIC.put('dv:'+dev,cod)}
  else if(b.noutati&&!l.noutati){l.noutati=true;await putLic(env,l)}
  if(emailOn(env)){const ok=await trimiteEmail(env,{to:email,...mail.proba(l)});return J({ok,trimis:true,retrimis:!!ex})}
  if(ex)return J({error:'exista'},409);

@@ -151,3 +151,17 @@ test('mutarea codului: e-mail cu link, alegi dispozitivul vechi, cel nou îi ia 
   assert.match(await (await P.confirma(new Request(url),env,url)).text(),/expirat/);
  }finally{globalThis.fetch=vechi}
 });
+
+test('un singur cod gratuit pe dispozitiv: alt e-mail de pe același dispozitiv e refuzat, iar /api/licenta întoarce e-mailul', async()=>{
+ const LIC=kv();const trimise=[];const vechi=globalThis.fetch;globalThis.fetch=async(u,o)=>{trimise.push(JSON.parse(o.body));return new Response('{}',{status:201})};
+ const env={LIC,BREVO_API_KEY:'x',CONT_GRATUIT:'1'};let ip=0;
+ const post=o=>new Request('https://adevio.ro/x',{method:'POST',headers:{'content-type':'application/json','cf-connecting-ip':'1.1.1.'+(ip++)},body:JSON.stringify(o)});
+ try{
+  const a=await (await P.proba(post({email:'ion@exemplu.ro',dev:'D1'}),env)).json();assert.equal(a.trimis,true);
+  const cod=trimise.at(-1).subject.split(': ')[1];assert.match(cod,/^ADV-/);
+  const b=await P.proba(post({email:'altul@exemplu.ro',dev:'D1'}),env);assert.equal(b.status,409);const bj=await b.json();assert.equal(bj.error,'dispozitiv');assert.equal(bj.retrimis,true);assert.equal(trimise.at(-1).to[0].email,'ion@exemplu.ro');
+  assert.equal((await (await P.proba(post({email:'ion@exemplu.ro',dev:'D1'}),env)).json()).trimis,true);
+  assert.equal((await (await P.proba(post({email:'altul@exemplu.ro',dev:'D2'}),env)).json()).trimis,true);
+  const r=await (await P.licenta(post({code:cod,dev:'D1'}),env)).json();assert.equal(r.ok,true);assert.equal(r.email,'ion@exemplu.ro');
+ }finally{globalThis.fetch=vechi}
+});
