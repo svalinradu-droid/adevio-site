@@ -246,3 +246,6 @@ header.top nav a.nxml,header.top .btn{white-space:nowrap}
 @media(max-width:380px){.logo{font-size:0;gap:0}.logo svg{width:30px;height:30px}}
 .feat>*,.dev>*,.hero .wrap>*,.endgrid>*{min-width:0}
 @media(max-width:900px){.hero .wrap,.feat,.dev,.wlbox,.endgrid{grid-template-columns:minmax(0,1fr)}}
+/* hero: telefonul în dreapta jos, ca să rămână vizibilă poza */
+.heromedia{padding:0 34px 34px 0}
+.heromedia .phone{left:auto;right:0}
