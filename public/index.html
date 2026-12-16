@@ -254,15 +254,14 @@
 <script>
 (function(){var f=document.getElementById('wl');if(!f)return;var m=document.getElementById('wlmsg'),bt=f.querySelector('button[type=submit]');
 f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f),o={};d.forEach(function(v,k){o[k]=v});
- var mail=function(){var b='Bună ziua! Vreau să fiu anunțat la lansarea Adevio.\nNume: '+o.nume+'\nContact: '+o.tel+'\nMeserie: '+o.meserie+(o.oras?'\nOraș: '+o.oras:'')+'\nFacturare: '+o.fact;location.href='mailto:contact@adevio.ro?subject='+encodeURIComponent('Adevio - anunță-mă la lansare')+'&body='+encodeURIComponent(b)};
  bt.disabled=true;m.className='full wlmsg';m.textContent='Se trimite…';
  fetch('/api/anunta',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({nume:o.nume,contact:o.tel,meserie:o.meserie,oras:o.oras,fact:o.fact,web:o.web})}).then(function(r){return r.json().then(function(x){return{ok:r.ok,x:x}})}).then(function(r){
   if(r.ok&&r.x.ok){f.reset();m.className='full wlmsg ok';m.textContent='Mulțumim! Te anunțăm când pornește Adevio.';bt.disabled=false;return}
   bt.disabled=false;m.className='full wlmsg err';
   if(r.x.error==='contact')m.textContent='Scrie un număr de telefon sau o adresă de e-mail corectă.';
   else if(r.x.error==='prea_multe')m.textContent='Prea multe înscrieri azi de pe această conexiune. Încearcă mâine.';
-  else{m.textContent='Nu s-a putut trimite. Se deschide un e-mail gata completat.';mail()}
- }).catch(function(){bt.disabled=false;m.className='full wlmsg err';m.textContent='Nu s-a putut trimite. Se deschide un e-mail gata completat.';mail()})})})();
+  else m.textContent='Nu s-a putut trimite acum. Încearcă din nou peste câteva minute.';
+ }).catch(function(){bt.disabled=false;m.className='full wlmsg err';m.textContent='Nu s-a putut trimite. Verifică internetul și încearcă din nou.'})})})();
 (function(){var g=document.querySelector('.pertog');if(!g)return;g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.dataset.per;g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.plans [data-m]').forEach(function(el){el.textContent=el.dataset[k]})})})();
 (function(){var per=function(){var b=document.querySelector('.pertog button.on');return b&&b.dataset.per==='y'?'y':'m'};
 fetch('/api/plata/stare').then(function(r){return r.json()}).then(function(d){if(!d.activ)return;
