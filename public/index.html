@@ -18,649 +18,249 @@
 <meta property="og:image:alt" content="Adevio: faci poză la bon, primești devizul">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
-<meta name="theme-color" content="#14130F">
+<meta name="theme-color" content="#F7F5F1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/img/foto-hero.jpg" as="image" fetchpriority="high">
-<style>
-@font-face{font-family:Archivo;src:url(/fonts/archivo-latin-wdth-normal.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:Archivo;src:url(/fonts/archivo-latin-ext-wdth-normal.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:Plex;src:url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
-@font-face{font-family:Plex;src:url(/fonts/ibm-plex-sans-latin-ext-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:Plex;src:url(/fonts/ibm-plex-sans-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
-@font-face{font-family:Plex;src:url(/fonts/ibm-plex-sans-latin-ext-500-normal.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:Plex;src:url(/fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
-@font-face{font-family:Plex;src:url(/fonts/ibm-plex-sans-latin-ext-600-normal.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:PlexMono;src:url(/fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
-@font-face{font-family:PlexMono;src:url(/fonts/ibm-plex-mono-latin-ext-500-normal.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F}
-
-:root{
- --paper:#F2EEE6;--paper2:#E9E3D7;--card:#FBF9F5;--ink:#1A1915;--ink2:#3A372F;--mute:#5B5750;--line:#D5CEC0;
- --night:#14130F;--night2:#1F1D18;--onnight:#EDE8DD;--onnight2:#B3AC9E;
- --or:#E2560B;--orT:#AE3F0A;--orL:#F39A5B;
- --w:1200px;--gut:clamp(20px,4vw,48px);--r:8px;
- --hd:'Archivo',system-ui,sans-serif;--bd:'Plex',system-ui,sans-serif;--mo:'PlexMono',ui-monospace,monospace;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--bd);-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit}
-h1,h2,h3{font-family:var(--hd);font-stretch:82%;margin:0;line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
-h2{font-size:clamp(34px,4.6vw,58px);font-weight:800}
-h3{font-size:21px;font-weight:700;font-stretch:90%;line-height:1.2}
-p{margin:0}
-.wrap{max-width:calc(var(--w) + 2*var(--gut));margin:0 auto;padding:0 var(--gut)}
-.lead{font-size:clamp(18px,1.6vw,20px);line-height:1.55;color:var(--ink2);max-width:600px}
-.num{font-family:var(--mo);font-weight:500;letter-spacing:-.01em}
-.skip{position:absolute;left:12px;top:-80px;z-index:60;background:#fff;color:var(--ink);padding:12px 16px;border-radius:var(--r);font-weight:600;text-decoration:none}
-.skip:focus{top:12px}
-:focus-visible{outline:3px solid var(--orT);outline-offset:3px}
-.night :focus-visible,.photo :focus-visible,.top :focus-visible{outline-color:var(--orL)}
-
-/* butoane */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:var(--r);font:600 17px/1 var(--bd);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background-color .18s,border-color .18s,color .18s,transform .08s}
-.btn:active{transform:translateY(1px)}
-.btn-or{background:var(--or);color:var(--night)}
-.btn-or:hover{background:#F26A1F}
-.btn-line{border-color:currentColor;color:inherit;background:transparent}
-.btn-line:hover{background:rgba(255,255,255,.1)}
-.paper .btn-line:hover,.light .btn-line:hover{background:rgba(26,25,21,.06)}
-.btn svg{width:18px;height:18px;transition:transform .18s}
-.btn:hover svg{transform:translateX(3px)}
-.tlink{color:var(--orT);font-weight:600;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .25s;padding-bottom:2px}
-.tlink:hover{background-size:100% 2px}
-
-/* antet */
-.top{position:fixed;inset:0 0 auto;z-index:50;color:var(--onnight);transition:background-color .25s}
-.top.solid{background:rgba(20,19,15,.96)}
-.top .wrap{display:flex;align-items:center;gap:28px;height:72px}
-.logo{display:flex;align-items:center;gap:10px;font:800 22px/1 var(--hd);font-stretch:90%;text-decoration:none;color:#fff}
-.logo svg{width:32px;height:32px}
-.top nav{display:flex;gap:4px;margin-left:auto}
-.top nav a{font-size:15px;font-weight:500;text-decoration:none;padding:12px 12px;border-radius:6px;color:var(--onnight)}
-.top nav a:hover{background:rgba(255,255,255,.1)}
-.top nav a.nfree{color:var(--orL)}
-.top .btn{min-height:44px;padding:0 18px;font-size:15px}
-@media(max-width:960px){.top nav{display:none}.top .btn{margin-left:auto}}
-
-/* secțiuni */
-section{position:relative;padding:clamp(88px,11vw,140px) 0}
-.paper{background:var(--paper)}
-.light{background:var(--card)}
-.night{background:var(--night);color:var(--onnight)}
-.night .lead{color:var(--onnight2)}
-.sh{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px 64px;align-items:end;margin-bottom:56px}
-.sh .lead{justify-self:end}
-@media(max-width:900px){.sh{grid-template-columns:1fr;align-items:start}.sh .lead{justify-self:start}}
-
-/* fotografii pe tot ecranul */
-.photo{color:#fff;background:#2A2823 center/cover no-repeat;isolation:isolate;overflow:hidden}
-.photo>.bg{position:absolute;inset:0;z-index:-2}
-.photo>.bg img{width:100%;height:100%;object-fit:cover}
-.hero>.bg img{object-position:60% 35%}
-.trades>.bg img{object-position:50% 40%}
-.photo::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,13,10,.88) 0%,rgba(14,13,10,.7) 42%,rgba(14,13,10,.25) 100%)}
-@media(max-width:700px){.photo::before{background:linear-gradient(180deg,rgba(14,13,10,.82),rgba(14,13,10,.7) 55%,rgba(14,13,10,.86))}}
-
-/* hero */
-.hero{min-height:100svh;display:flex;align-items:center;padding:120px 0 72px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:center;width:100%}
-.hero h1{font-size:clamp(44px,6.4vw,88px);font-weight:850;font-stretch:78%;line-height:.98;max-width:760px}
-.hero h1 em{font-style:normal;color:var(--orL)}
-.hero .lead{color:#E2DCD0;margin-top:26px;max-width:560px}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.hero .fact{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:15px;color:#D8D1C3}
-.hero .fact b{color:#fff;font-weight:600}
-.hero .fact svg{flex:none;width:20px;height:20px;color:var(--orL)}
-.phone{width:300px;border-radius:38px;background:#0C0B09;padding:10px;box-shadow:0 30px 70px -20px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.08) inset}
-.phone img{border-radius:29px;width:100%}
-.hero .phone{width:min(320px,26vw)}
-@media(max-width:860px){.hero{padding-top:104px}.hero .wrap{grid-template-columns:1fr}.hero .phone{display:none}}
-
-[data-enter]>*{animation:in .7s cubic-bezier(.2,.7,.2,1) both}
-[data-enter]>*:nth-child(2){animation-delay:.08s}[data-enter]>*:nth-child(3){animation-delay:.16s}[data-enter]>*:nth-child(4){animation-delay:.24s}
-.hero .phone{animation:inR .9s .2s cubic-bezier(.2,.7,.2,1) both}
-@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes inR{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
-
-/* pașii devizului */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink);margin-bottom:64px}
-.steps li{list-style:none;padding:26px 28px 0 0}
-.steps li+li{padding-left:28px;border-left:1px solid var(--line)}
-.steps .n{font:500 15px/1 var(--mo);color:var(--orT);display:block;margin-bottom:16px}
-.steps p{color:var(--mute);margin-top:10px}
-@media(max-width:860px){.steps{grid-template-columns:1fr}.steps li,.steps li+li{padding:22px 0;border-left:0;border-top:1px solid var(--line)}}
-.laptop{position:relative;max-width:1080px;margin:0 auto}
-.laptop .scr{background:#0C0B09;border-radius:16px 16px 0 0;padding:14px 14px 18px}
-.laptop .scr img{border-radius:4px;width:100%}
-.laptop .base{height:18px;background:linear-gradient(#CFC8BA,#AFA797);border-radius:0 0 18px 18px;margin:0 -4%;box-shadow:0 26px 40px -24px rgba(0,0,0,.5)}
-.note{display:flex;gap:14px;align-items:flex-start;max-width:760px;margin:40px auto 0;font-size:15px;color:var(--mute)}
-.note svg{flex:none;width:22px;height:22px;color:var(--orT);margin-top:2px}
-
-/* clienți */
-.cl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
-.hub{position:relative;aspect-ratio:1/1;max-width:560px;width:100%}
-.hub svg.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.hub .ln{stroke:#4A463C;stroke-width:1.5;fill:none}
-.hub .pl{stroke:var(--orL);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-dasharray:6 200;animation:pulse 3.2s linear infinite}
-@keyframes pulse{from{stroke-dashoffset:206}to{stroke-dashoffset:0}}
-.hub .c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30%;aspect-ratio:1;border-radius:50%;background:var(--or);color:var(--night);display:grid;place-items:center;text-align:center;font:800 clamp(20px,2.2vw,28px)/1 var(--hd);font-stretch:85%;box-shadow:0 0 0 10px rgba(226,86,11,.16)}
-.hub .c small{display:block;font:500 12px/1.3 var(--bd);margin-top:6px}
-.hub .nd{position:absolute;transform:translate(-50%,-50%);background:var(--night2);border:1px solid #3A372F;border-radius:6px;padding:9px 12px;font-size:14px;font-weight:500;white-space:nowrap;color:var(--onnight)}
-.hub .nd b{display:block;font:500 12px/1.2 var(--mo);color:var(--onnight2);font-weight:500;margin-top:3px}
-.cl ul{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:18px}
-.cl li{display:grid;grid-template-columns:26px 1fr;gap:12px;color:var(--onnight2)}
-.cl li b{color:var(--onnight);font-weight:600}
-.cl li svg{width:22px;height:22px;color:var(--orL);margin-top:3px}
-.clpair{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;margin-top:72px;padding-top:56px;border-top:1px solid #34312A}
-.clpair .phone{width:280px}
-@media(max-width:960px){.cl,.clpair{grid-template-columns:1fr}.hub{margin:0 auto}.clpair .phone{margin:0 auto}}
-@media(max-width:560px){.hub .nd{font-size:12px;padding:7px 9px}.hub .nd b{display:none}}
-
-/* meserii, fotografie */
-.trades{min-height:88svh;display:flex;align-items:flex-end}
-.trades h2{max-width:820px}
-.trades .lead{color:#E2DCD0;margin-top:22px}
-.tlist{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px;padding:0;list-style:none}
-.tlist li{border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:9px 14px;font-size:15px;font-weight:500;background:rgba(14,13,10,.35)}
-
-/* listă cu funcții + telefon */
-.split{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:72px;align-items:center}
-.split.rev{grid-template-columns:auto minmax(0,1fr)}
-.split.rev .media{order:-1}
-.feats{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:0}
-.feats li{padding:18px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:20px}
-.feats li:last-child{border-bottom:1px solid var(--line)}
-.feats b{font-weight:600}
-.feats span{color:var(--mute)}
-.soon{display:inline-block;font:500 12px/1 var(--mo);color:var(--orT);border:1px solid currentColor;border-radius:4px;padding:3px 6px;margin-left:6px;vertical-align:2px}
-@media(max-width:960px){.split,.split.rev{grid-template-columns:1fr}.split .media{order:0;justify-self:center}.feats li{grid-template-columns:1fr;gap:4px}}
-
-/* stoc + rapoarte */
-.duo{position:relative;margin-top:64px}
-.duo .laptop{max-width:960px;margin:0}
-.duo .phone{position:absolute;right:0;bottom:-30px;width:240px}
-@media(max-width:960px){.duo .phone{position:static;margin:40px auto 0}}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
-.grid3>div{padding:24px 28px 26px 0}
-.grid3>div+div{padding-left:28px;border-left:1px solid var(--line)}
-.grid3 p{color:var(--mute);margin-top:8px}
-@media(max-width:860px){.grid3{grid-template-columns:1fr}.grid3>div,.grid3>div+div{padding:20px 0;border-left:0;border-top:1px solid var(--line)}}
-
-/* unelte, pe fotografie */
-.tools{min-height:100svh}
-.tools .lead{color:#E2DCD0;margin-top:20px}
-.tcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:52px}
-.tcard{background:rgba(20,19,15,.82);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:22px 22px 24px}
-.tcard h3{color:#fff}
-.tcard p{color:#CFC8BA;font-size:15px;margin-top:8px}
-
-@media(max-width:900px){.tcards{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.tcards{grid-template-columns:1fr}}
-
-/* date + dispozitive */
-.dev{position:relative;margin-top:8px}
-.dev .laptop{max-width:880px;margin:0 0 0 auto}
-.dev .phone{position:absolute;left:0;bottom:-24px;width:230px}
-@media(max-width:960px){.dev .phone{position:static;margin:36px auto 0}}
-
-/* prețuri */
-.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;background:var(--card)}
-.plan{padding:28px 24px 30px;display:flex;flex-direction:column}
-.plan+.plan{border-left:1px solid var(--line)}
-.plan.rec{background:var(--night);color:var(--onnight)}
-.plan .who{color:var(--mute);font-size:15px;margin-top:6px;min-height:48px}
-.plan.rec .who{color:var(--onnight2)}
-.plan .pr{display:flex;align-items:baseline;gap:8px;margin:20px 0 4px}
-.plan .pr .num{font-size:46px;line-height:1}
-.plan .pr small{font-size:15px;color:var(--mute)}
-.plan.rec .pr small{color:var(--onnight2)}
-.plan .yr{font-size:14px;color:var(--mute);min-height:22px}
-.plan.rec .yr{color:var(--onnight2)}
-.plan ul{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:10px;font-size:15px;flex:1}
-.plan li{padding-left:22px;position:relative}
-.plan li::before{content:'';position:absolute;left:2px;top:.6em;width:10px;height:2px;background:var(--orT)}
-.plan.rec li::before{background:var(--orL)}
-.plan .btn{width:100%}
-.plan .tag{font:500 12px/1 var(--mo);color:var(--orL);margin-left:8px;vertical-align:3px}
-.pnote{margin-top:22px;color:var(--mute);font-size:15px;max-width:760px}
-@media(max-width:1060px){.plans{grid-template-columns:1fr 1fr}.plan:nth-child(3){border-left:0}.plan:nth-child(n+3){border-top:1px solid var(--line)}}
-@media(max-width:600px){.plans{grid-template-columns:1fr}.plan+.plan{border-left:0;border-top:1px solid var(--line)}}
-
-/* final */
-.end{min-height:86svh;display:flex;align-items:center}
-.end h2{max-width:760px}
-.end .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.end .lead{color:#E2DCD0;margin-top:22px}
-footer{background:var(--night);color:var(--onnight2);padding:56px 0 40px;font-size:15px}
-footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
-footer .row a{text-decoration:none;color:var(--onnight)}
-footer .row a:hover{text-decoration:underline}
-footer .cr{margin-top:28px;font-size:13px;color:#8F887A;border-top:1px solid #2E2B25;padding-top:20px}
-footer .cr a{color:#B3AC9E}
-
-@media(max-width:560px){body{font-size:16px}.btn{width:100%}.hero .cta .btn{width:100%}}
-
-.mob{display:none}
-.primite .feats li{border-color:#34312A}.primite .feats span{color:var(--onnight2)}.primite .feats b{color:#fff}
-.primite .note{color:var(--onnight2);max-width:none;margin:48px 0 0}.primite .note svg{color:var(--orL)}.primite .note b{color:#fff}
-.primite .laptop{margin-top:72px;max-width:1000px}
-.primite .phone{width:290px}
-@media(max-width:700px){.primite .laptop{display:none}}
-
-@media(max-width:700px){#devize .laptop{display:none}.mob{display:block;margin:0 auto}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-/* ancore sub antetul fix */
-[id]{scroll-margin-top:84px}
-.anc{position:absolute;top:0;left:0}
-.more{margin-top:28px}
-.grid3.g6>div:nth-child(3n+1){padding-left:0;border-left:0}
-.grid3.g6>div:nth-child(n+4){border-top:1px solid var(--line)}
-@media(max-width:860px){.grid3.g6>div:nth-child(n){padding:20px 0;border-left:0;border-top:1px solid var(--line)}}
-.secnote{margin-top:28px;color:var(--mute);font-size:15px;max-width:760px}
-.secnote a,.grid3 a,.inst a,.faq a,.spvc a,.pnote a{color:var(--orT)}
-/* SPV */
-.spv{margin-top:96px;grid-column:1/-1}
-.split>.more{grid-column:1/-1}
-.spv h3.big{font-size:clamp(26px,2.6vw,34px);font-weight:800;font-stretch:82%}
-.spv>p{color:var(--mute);margin-top:12px;max-width:640px}
-.spvc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
-.spvc>div{border:1px solid var(--line);border-radius:var(--r);padding:24px 26px;background:var(--card)}
-.spvc>div.wide{grid-column:1/-1}
-.spvc p{color:var(--mute);margin-top:8px;font-size:16px}
-.spvc .tg,.team .tg{font:500 12px/1 var(--mo);color:var(--orT);text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:12px}
-@media(max-width:760px){.spvc{grid-template-columns:1fr}}
-/* instalare */
-.inst{display:grid;grid-template-columns:1fr;gap:14px}
-.inst>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:center}
-.instf{grid-row:1/3}.instf img{width:100%;height:auto;display:block;border-radius:12px}
-.inst>div>div{min-width:0}
-.inst>div.wide{grid-template-columns:1fr}.inst>div.wide .instf{grid-row:auto}
-@media(max-width:860px){.inst>div{grid-template-columns:1fr;gap:16px}.instf{grid-row:auto;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;border-radius:12px}.instf img{width:auto;max-width:none;height:370px}}
-.inst>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 26px}
-.inst ol{margin:12px 0 0;padding-left:20px;color:var(--ink2);display:grid;gap:8px;font-size:16px}
-.inst .sm{color:var(--mute);font-size:14px;margin-top:10px}
-@media(max-width:900px){.inst{grid-template-columns:1fr}}
-.inst-cta{margin-bottom:36px}
-/* echipa */
-.team .tg{color:var(--orL)}
-.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
-.roles>div{border:1px solid #34312A;border-radius:var(--r);padding:24px 26px}
-.roles p{color:var(--onnight2);margin-top:8px;font-size:16px}
-.team ul{margin:32px 0 0;padding-left:20px;color:var(--onnight2);display:grid;gap:8px;max-width:820px}
-@media(max-width:900px){.roles{grid-template-columns:1fr}}
-/* prețuri: comutator, liste, formular */
-.pertog{display:inline-flex;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;margin-bottom:24px}
-.pertog button{font:600 15px/1 var(--bd);min-height:44px;padding:0 18px;border:0;background:transparent;color:var(--ink);cursor:pointer}
-.pertog button.on{background:var(--ink);color:var(--paper)}
-.plan .disc{font-size:14px;margin-top:10px;color:var(--orT)}
-.plan.rec .disc{color:var(--orL)}
-.plan .lim{font-size:15px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-.plan.rec .lim{border-color:#34312A}
-.plan ul{font-size:14.5px;gap:8px;align-content:start}
-.plan .pn{font-size:13px;color:var(--mute);margin-top:10px}
-.wlbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px;margin-top:56px}
-.wlbox .free{background:var(--night);color:var(--onnight);border-radius:var(--r);padding:32px 32px 34px}
-.wlbox .free h3{font-size:clamp(26px,2.6vw,34px);font-weight:800;font-stretch:82%;color:#fff;margin:6px 0 12px}
-.wlbox .free .tg{font:500 12px/1 var(--mo);color:var(--orL);text-transform:uppercase;letter-spacing:.04em}
-.wlbox .free p{color:var(--onnight2)}
-.wlbox .free ul{margin:20px 0 0;padding-left:20px;color:var(--onnight2);display:grid;gap:8px}
-.wlbox .free b{color:#fff}
-form.wl{background:var(--card);border:2px solid var(--ink);border-radius:var(--r);padding:30px 32px;display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
-form.wl h3{grid-column:1/-1;font-size:26px;font-weight:800;font-stretch:82%}
-form.wl label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--ink2)}
-form.wl input,form.wl select{font:400 16px/1.2 var(--bd);min-height:48px;padding:0 12px;border:1px solid #B9B1A2;border-radius:6px;background:#fff;color:var(--ink);width:100%}
-form.wl .full{grid-column:1/-1}
-form.wl small{color:var(--mute);font-size:13px}
-form.wl small a{color:var(--orT)}
-@media(max-width:900px){.wlbox{grid-template-columns:1fr}}
-@media(max-width:560px){form.wl{grid-template-columns:1fr;padding:24px 20px}}
-/* întrebări */
-.faq{max-width:900px;border-top:2px solid var(--ink)}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font:700 20px/1.3 var(--hd);font-stretch:90%;position:relative}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:'+';position:absolute;right:6px;top:16px;font:400 28px/1 var(--bd);color:var(--orT);transition:transform .2s}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq summary:hover{color:var(--orT)}
-.faq details p{color:var(--ink2);padding:0 0 20px;max-width:780px}
-.faq details p+p{margin-top:-8px}
-/* unealta gratuită: factură XML în PDF */
-.xmlpdf{padding:clamp(80px,9vw,128px) 0;border-top:1px solid var(--line);overflow:hidden}
-.xmlpdf .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(40px,6vw,88px);align-items:center}
-.xmlpdf .tag{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--mute);margin-bottom:20px}
-.xmlpdf .free{font:700 13px/1 var(--hd);letter-spacing:.08em;text-transform:uppercase;background:var(--or);color:var(--night);padding:7px 10px;border-radius:5px}
-.xmlpdf h2 em{font-style:normal;color:var(--orT)}
-.xmlpdf .lead{margin-top:22px}
-.xmlpdf .ok{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px;color:var(--ink2)}
-.xmlpdf .ok li{position:relative;padding-left:32px}
-.xmlpdf .ok li::before{content:'';position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:var(--or) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314130F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
-.xmlpdf .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.xmlpdf .sheet{display:block;justify-self:center;width:min(100%,470px);border-radius:4px;overflow:hidden;background:#fff;box-shadow:0 2px 4px rgba(26,25,21,.08),0 34px 70px -28px rgba(26,25,21,.45),0 0 0 1px rgba(26,25,21,.06)}
-.xmlpdf .sheet img{width:100%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.xmlpdf .sheet:hover img{transform:scale(1.025)}
-@media(max-width:900px){.xmlpdf .wrap{grid-template-columns:1fr}.xmlpdf .sheet{width:min(100%,420px)}}
-@media(max-width:520px){.xmlpdf .cta .btn{width:100%}}
-@media (prefers-reduced-motion:reduce){.xmlpdf .sheet img{transition:none}}
-/* subsol */
-.fcols{display:grid;grid-template-columns:1.2fr repeat(5,minmax(0,1fr));gap:28px;padding-bottom:36px;border-bottom:1px solid #2E2B25}
-.fcols b{display:block;color:var(--onnight);font-weight:600;margin-bottom:10px}
-.fcols a{display:block;text-decoration:none;color:var(--onnight2);padding:5px 0}
-.fcols a:hover{color:#fff;text-decoration:underline}
-.fcols .logo{display:flex;color:#fff;margin-bottom:12px}
-.fcols .lg p{font-size:14px;color:var(--onnight2);max-width:300px}
-.fbot{display:flex;flex-wrap:wrap;gap:10px 24px;padding-top:22px;font-size:14px}
-.fbot a{color:var(--onnight);text-decoration:none}
-.fbot a:hover{text-decoration:underline}
-.fbot .sp{margin-left:auto;display:flex;flex-wrap:wrap;gap:10px 20px}
-@media(max-width:1180px){.fcols{grid-template-columns:repeat(3,minmax(0,1fr))}.fcols .lg{grid-column:1/-1}}
-@media(max-width:960px){.fcols{grid-template-columns:1fr 1fr}.fcols .lg{grid-column:1/-1}.fbot .sp{margin-left:0}}
-</style>
+<link rel="stylesheet" href="/site-v2.css">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Adevio", "url": "https://adevio.ro/", "applicationCategory": "BusinessApplication", "operatingSystem": "Android, iOS, Windows, macOS (în browser)", "inLanguage": "ro", "description": "Devize, oferte de preț, facturare cu export XML pentru RO e-Factura și stocuri, într-o singură aplicație: deviz din poza bonului, note de recepție, restanțe și chitanțe, calcul scară, debitare și calculator de materiale."}, {"@context": "https://schema.org", "@type": "WebSite", "name": "Adevio", "alternateName": "adevio.ro", "url": "https://adevio.ro/", "inLanguage": "ro"}, {"@context": "https://schema.org", "@type": "Organization", "name": "Adevio", "url": "https://adevio.ro/", "sameAs": ["https://www.instagram.com/adevio.app/", "https://www.facebook.com/profile.php?id=61597418160161", "https://www.youtube.com/@AdevioRO"], "email": "contact@adevio.ro", "areaServed": "RO"}]</script>
 </head>
 <body>
 <a class="skip" href="#continut">Sari la conținut</a>
-<header class="top" id="top"><div class="wrap">
+<header class="top"><div class="wrap">
  <a class="logo" href="/"><svg viewBox="0 0 40 40" role="img" aria-label="Sigla Adevio"><rect width="40" height="40" rx="10" fill="#2B2E35"/><path d="M20 7L33 33H26.5L20 19.5L13.5 33H7z" fill="#E2560B" stroke="#E2560B" stroke-width="1" stroke-linejoin="round"/><path d="M12.5 27.5l3.6 3.4l9-9.8" fill="none" stroke="#F4F4F2" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Adevio</a>
- <nav aria-label="Secțiuni"><a href="#clienti">Clienți</a><a href="#unelte">Unelte</a><a href="#devize">Devize</a><a href="#stoc">Stoc</a><a href="#facturi">Facturi</a><a href="#pret">Prețuri</a><a href="#intrebari">Întrebări</a><a href="#factura-xml" class="nfree">XML în PDF</a></nav>
+ <nav aria-label="Secțiuni"><a href="#functii">Funcții</a><a href="#unelte">Calculatoare</a><a href="#siguranta">Datele tale</a><a href="#pret">Prețuri</a><a href="/intrebari">Întrebări</a><a href="/factura-xml-pdf">XML în PDF</a></nav>
  <a class="btn btn-or" href="/app/">Deschide aplicația</a>
 </div></header>
 
 <main id="continut">
 
-<section class="hero photo" aria-labelledby="h1">
- <div class="bg"><img src="/img/foto-hero.jpg" alt="" width="1920" height="1199" fetchpriority="high"></div>
+<section class="hero" aria-labelledby="h1">
  <div class="wrap">
-  <div data-enter>
-   <h1 id="h1">Devize și facturi pentru meseriași, <em>din poza bonului.</em></h1>
-   <p class="lead">Faci poză la bonul de la magazin sau la factura furnizorului. AI-ul citește produsele, cantitățile și prețurile și le trece în deviz. Tu pui manopera și devizul e gata: îl salvezi pe telefon sau laptop ori îl trimiți pe e-mail sau WhatsApp, clientului sau contabilului.</p>
-   <div class="cta"><a class="btn btn-or" href="/app/">Deschide aplicația <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-line" href="#pret">Vezi prețurile</a></div>
-   <p class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>Gratuit pentru totdeauna:</b> devize nelimitate și 5 citiri cu AI pe lună, fără card.</span></p>
-  </div>
-  <div class="phone"><img src="/img/tel-deviz.webp" alt="Devizul unei lucrări în aplicație, pe telefon: produsele citite din factura distribuitorului și din bonul magazinului, cu cantitate și valoare" width="780" height="1688"></div>
- </div>
-</section>
-
-<section class="night" id="clienti" aria-labelledby="h-clienti"><span class="anc" id="functii"></span>
- <div class="wrap">
-  <div class="cl">
-   <div>
-    <h2 id="h-clienti">Clienții tăi, o bază de date care se face singură</h2>
-    <p class="lead" style="margin-top:22px">Nu completezi fișe separate. Când faci o lucrare, un deviz, un contract sau o programare, clientul intră singur în listă. Tot ce faci pentru el se leagă apoi de numele lui.</p>
-    <ul>
-     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span><b>Istoricul clientului.</b> Lucrări, devize, contracte și facturi, în ordinea datelor, cu cât ai facturat, cât ai încasat și cât mai are de plată.</span></li>
-     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg><span><b>Firmele, cu datele din ANAF.</b> Scrii CUI-ul, iar numele, adresa și numărul de la Registrul Comerțului se completează singure.</span></li>
-     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><b>Suni sau scrii pe WhatsApp</b> direct din fișa clientului: „Sunt pe drum”, memento pentru programare, mesajul de plată.</span></li>
-     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span><b>Îi aduci din alt program.</b> „Importă din Excel” ia lista din SmartBill, FGO sau din orice tabel, iar clienții pe care îi ai deja nu se dublează.</span></li>
-     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg><span><b>Fișa clientului în PDF sau Excel,</b> cu tot ce ai lucrat pentru el, când ți-o cere sau când o cere contabilul.</span></li>
-    </ul>
-   </div>
-   <div class="hub" aria-label="Clientul e legat de lucrări, devize și oferte, contracte, facturi, încasări, programări, notițe și acte" role="img">
-    <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-     <g class="ln-g"></g>
-    </svg>
-    <div class="c"><span>Client<small>Andrei Popescu</small></span></div>
-   </div>
-  </div>
-  <div class="clpair">
-   <div>
-    <h3 style="color:#fff;font-size:26px">Apeși „Istoric” și vezi tot</h3>
-    <p class="lead" style="margin-top:12px">Exemplul din aplicație: o pompă de căldură montată la Andrei Popescu. Lucrarea, devizul nr. 3, contractul și factura nr. 1 sunt toate în fișa lui, iar factura apare ca restanță din ziua în care a trecut scadența.</p>
-   </div>
-   <div class="phone"><img src="/img/tel-client.webp" alt="Istoricul clientului Andrei Popescu: facturat 24.800 lei, încasat 0 lei, de plată 24.800 lei, cu factura, contractul, devizul și lucrarea" width="780" height="1688" loading="lazy"></div>
-  </div>
-  <p class="more"><a class="tlink" style="color:var(--orL)" href="/baza-de-date-clienti">Clienți și istoric, pe larg →</a></p>
- </div>
-</section>
-
-<section class="tools photo" id="unelte" aria-labelledby="h-unelte">
- <div class="bg"><img src="/img/foto-unelte.jpg" alt="" width="1920" height="1440" loading="lazy"></div>
- <div class="wrap">
-  <h2 id="h-unelte">Calculele de pe șantier, în aceeași aplicație</h2>
-  <p class="lead">Nu mai cauți tabele pe internet. Le ai lângă deviz, iar din calculatorul electric rezultatul merge direct în deviz.</p>
-  <div class="tcards">
-   <div class="tcard"><h3>Calculator electric</h3><p>Secțiunea cablului și siguranța, după puterea consumatorilor, plus scheme de montaj și ghid de tablou electric.</p></div>
-   <div class="tcard"><h3>Necesar de materiale</h3><p>Gresie, faianță, parchet și rigips, cu tăieturi și pierderi. Vopsea, tencuială, șapă, zidărie, polistiren.</p></div>
-   <div class="tcard"><h3>Rețete de beton</h3><p>Pe clase de beton, la sac și la metru cub.</p></div>
-   <div class="tcard"><h3>Calcul calorifer</h3><p>Puterea necesară pentru fiecare cameră.</p></div>
-   <div class="tcard"><h3>Scări și acoperiș</h3><p>Trepte după regula pasului. Pe acoperiș: suprafața, foile de tablă sau țiglele, coama, jgheabul și folia.</p></div>
-   <div class="tcard"><h3>Debitare</h3><p>Planul de tăiere pentru bare, țevi și plăci, cu cât mai puțin rest.</p></div>
-  </div>
-  <p class="more"><a class="tlink" style="color:var(--orL)" href="/calculator-materiale">Calculatorul de materiale →</a></p>
- </div>
-</section>
-
-<section class="paper" id="devize" aria-labelledby="h-devize"><span class="anc" id="video"></span><span class="anc" id="cum-arata"></span>
- <div class="wrap">
-  <div class="sh"><h2 id="h-devize">Un deviz în trei pași, pe telefon sau pe laptop</h2><p class="lead">Nu mai copiezi bonurile de mână seara. Le pozezi pe șantier, iar devizul e gata până ajungi acasă.</p></div>
-  <ol class="steps">
-   <li><span class="n">01</span><h3>Faci poză sau încarci PDF-ul</h3><p>Bon, factură, fișierul din SPV sau o listă scrisă de mână. Un PDF poate avea până la 30 de pagini.</p></li>
-   <li><span class="n">02</span><h3>AI-ul citește documentul</h3><p>Produsele intră în deviz cu denumirea de pe bon, cantitatea și prețul. La fiecare rând vezi documentul de pe care vine, ca să verifici repede.</p></li>
-   <li><span class="n">03</span><h3>Pui manopera și devizul e gata</h3><p>Manopera pe ore, sumă fixă sau din valoarea totală. Devizul iese în PDF sau Excel, cu sigla ta: îl salvezi pe telefon sau laptop ori îl trimiți pe e-mail sau WhatsApp, clientului sau contabilului.</p></li>
-  </ol>
-  <div class="phone mob" style="width:290px"><img src="/img/tel-deviz.webp" alt="Devizul pe telefon: produsele citite din factura distribuitorului și din bonul magazinului" width="780" height="1688" loading="lazy"></div>
-  <div class="laptop"><div class="scr"><img src="/img/lap-deviz.webp" alt="Devizul pe laptop: rândurile cu materiale în stânga și devizul gata de tipărit în dreapta, cu totalul de 27.100 lei" width="1920" height="1200" loading="lazy"></div><div class="base"></div></div>
-  <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span>Citirea se face cu AI: poza sau PDF-ul e trimis doar ca să fie citit, iar rezultatul se întoarce în aplicație. În aplicația demo, citirea automată pornește la lansare; până atunci încarci fișierul din SPV sau scrii produsele de mână.</span></p>
-  <p class="more"><a class="tlink" href="/program-devize">Programul de devize, pe larg →</a></p>
- </div>
-</section>
-
-<section class="night primite" id="facturi-primite" aria-labelledby="h-primite">
- <div class="wrap">
-  <div class="split">
-   <div>
-    <h2 id="h-primite">Facturile de la furnizori, din SPV direct în deviz</h2>
-    <p class="lead" style="margin-top:22px">Îți vezi în aplicație facturile primite în SPV și alegi exact ce produse intră în devizul fiecărei lucrări.</p>
-    <ul class="feats">
-     <li><b>Toate facturile primite, într-un loc</b><span>Furnizor, număr, dată și total. Deschizi una și vezi produsele, prețurile și TVA-ul, fără să mai intri în SPV.</span></li>
-     <li><b>Alegi lucrarea și bifezi produsele</b><span>Pui în deviz doar ce ai cumpărat pentru lucrarea aceea. Restul facturii îl pui la altă lucrare.</span></li>
-     <li><b>Fără descărcat, tipărit și scris din nou</b><span>Produsele intră la materiale cu denumirea și prețul de pe factură. Factura în euro se trece în lei la cursul BNR din ziua ei.</span></li>
-     <li><b>Ascunzi ce nu ține de lucrări</b><span>Factura de telefon sau de motorină nu-ți mai încurcă lista.</span></li>
-     <li><b>Sau o pui în stoc</b><span>Cu notă de recepție, în pachetul Firmă.</span></li>
-    </ul>
-   </div>
-   <div class="media"><div class="phone"><img src="/img/tel-spv.webp" alt="Pune în deviz pe telefon: factura de la magazin, lucrarea Baie, ap. 12 aleasă și trei produse din cinci bifate" width="780" height="1688" loading="lazy"></div></div>
-  </div>
-  <div class="laptop"><div class="scr"><img src="/img/lap-spv.webp" alt="Facturi primite din SPV pe laptop: factura deschisă cu produsele, cantitățile, prețurile fără TVA și butoanele Pune în deviz, Pune în stoc și Ascunde" width="1920" height="1200" loading="lazy"></div><div class="base"></div></div>
-  <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span>Acum descarci facturile din SPV (e-Factura → Facturi primite) și le încarci în aplicație: fișierele .xml sau arhiva .zip, mai multe deodată. <b>În curând</b> vin singure din SPV, în fiecare dimineață, după ce te conectezi o dată cu certificatul digital.</span></p>
- </div>
-</section>
-<section class="light" id="stoc" aria-labelledby="h-stoc"><span class="anc" id="contabil"></span>
- <div class="wrap">
-  <div class="sh"><h2 id="h-stoc">Ce rămâne de pe bon intră în stoc. Contabilul primește tot.</h2><p class="lead">Fiecare bon și fiecare factură devin documente numerotate. La final de lună le dai contabilului dintr-un click.</p></div>
-  <div class="grid3">
-   <div><h3>Note de recepție făcute singure</h3><p>Fiecare bon și factură are nota ei de recepție, numerotată, gata de PDF sau Excel.</p></div>
-   <div><h3>Stoc rămas, pe fiecare material</h3><p>Cu istoric complet: de pe ce document a intrat, pe ce lucrare a ieșit. Ce a rămas muți în altă lucrare.</p></div>
-   <div><h3>Profitul real pe lucrare</h3><p>Costul materialelor vine din bonuri și facturi, fără adaos, și îl vezi lângă valoarea devizului.</p></div>
-  </div>
-  <div class="duo">
-   <div class="laptop"><div class="scr"><img src="/img/lap-rapoarte.webp" alt="Rapoartele pe laptop: facturile lunii, rapoarte gata făcute și raportul lunar al firmei" width="1920" height="1200" loading="lazy"></div><div class="base"></div></div>
-   <div class="phone"><img src="/img/tel-total.webp" alt="Totalurile devizului pe telefon și profitul lucrării: 5.778,52 lei, adică 25,8%" width="780" height="1688" loading="lazy"></div>
-  </div>
-  <p class="more"><a class="tlink" href="/note-de-receptie-si-stoc">Note de recepție și stoc, pe larg →</a></p>
- </div>
-</section>
-
-<section class="paper" id="facturi" aria-labelledby="h-facturi">
- <div class="wrap split">
   <div>
-   <h2 id="h-facturi">Din deviz în factură, apoi la bani încasați</h2>
-   <p class="lead" style="margin-top:22px">Devizul acceptat devine factură dintr-un click, iar aplicația ține minte cine ți-a plătit și cine nu.</p>
-   <ul class="feats">
-    <li><b>Factură din deviz</b><span>În formatul clasic românesc, cu mențiunile legale. Facturi de avans și factura finală care stornează avansurile. O faci și din deviz ofertă sau duplici una mai veche, cu număr nou și data de azi.</span></li>
-    <li><b>Facturi recurente</b><span>Pentru întreținere sau abonamente de service: alegi lunar sau la 3 luni. La termen, copia te așteaptă pe Acasă; tu o verifici și o emiți.</span></li>
-    <li><b>Preț în euro</b><span>Scrii „150 euro”, iar aplicația ia cursul BNR din ziua facturii și trece suma în lei. Dacă vrei, totalul în euro apare și pe factură.</span></li>
-    <li><b>RO e-Factura</b><span>Din orice factură faci fișierul XML pe care îl urci în SPV. Dacă verificarea la ANAF găsește greșeli, îți spunem pe înțeles ce e greșit și unde se repară. Dacă lucrezi cu Oblio, factura pleacă prin Oblio în SPV, iar aplicația îți arată dacă a ajuns.</span></li>
-    <li><b>Restanțe</b><span>Vezi cine îți datorează și de câte zile. Mesajul de plată pleacă pe WhatsApp cu suma, scadența și contul tău. Dacă pornești reamintirile, clientul primește singur un e-mail politicos în numele firmei tale, la 3 și la 10 zile după termen.</span></li>
-    <li><b>Chitanțe</b><span>La plata cash faci chitanța pe loc, cu suma scrisă și în litere.</span></li>
-    <li><b>Acte pentru client</b><span>Contract, proces-verbal de recepție, certificat de garanție și fișă de intervenție. Clientul poate semna pe ecranul telefonului.</span></li>
-   </ul>
+   <h1 id="h1">Devize și facturi pentru meseriași, <em>din poza bonului.</em></h1>
+   <p class="lead">Faci poză la bonul de la magazin sau la factura furnizorului. AI-ul citește produsele, cantitățile și prețurile și le trece în deviz. Tu pui manopera, iar devizul pleacă pe WhatsApp sau e-mail.</p>
+   <div class="cta"><a class="btn btn-or" href="/app/">Deschide aplicația <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-line" href="#pret">Vezi prețurile</a></div>
+   <p class="fact"><b>Gratuit pentru totdeauna:</b> devize nelimitate și 5 citiri cu AI pe lună, fără card.</p>
+   <ul class="chips" aria-label="Meserii"><li>Instalații</li><li>Electrice</li><li>Construcții</li><li>Finisaje</li><li>Zugrăveli</li><li>Tâmplărie</li><li>Climatizare</li><li>Acoperișuri</li><li>Fotovoltaice</li></ul>
   </div>
-  <div class="media"><div class="phone" style="width:290px"><img src="/img/tel-restante.webp" alt="Ecranul Restanțe: 24.800 lei cu scadența trecută de 4 zile și 6.900 lei de încasat în termen, fiecare cu butoanele WhatsApp și Încasat" width="780" height="1688" loading="lazy"></div></div>
-  <div class="spv" id="spv">
-   <h3 class="big">Facturile tale, trimise în SPV</h3><p>Factura o faci în Adevio. Ca să ajungă în SPV (e-Factura), ai două variante.</p>
-   <div class="spvc"><div><span class="tg">La lansare</span><h3>Prin Oblio</h3><p>Dacă emiți facturi cu <b>Oblio</b>, legi contul tău de Adevio. Factura făcută în Adevio pleacă în Oblio, iar de acolo în SPV. Adevio îți arată la fiecare factură dacă a ajuns în SPV. Dacă vrei, facturile rămase netrimise după 4 zile pleacă singure, ca să nu treacă termenul de 5 zile lucrătoare. Verifică în Oblio dacă abonamentul tău include accesul prin API.</p></div><div><h3>Fișierul XML, urcat de tine în SPV</h3><p>Din orice factură făcută în Adevio faci exportul XML pentru RO e-Factura și îl încarci tu în SPV. Exportul nu înseamnă că factura a fost acceptată: starea ei o vezi în SPV, după încărcare. Merge cu orice program și chiar fără niciunul.</p></div><div class="wide"><h3>Ai nevoie de semnătură electronică</h3><p>Ca să trimiți facturi în SPV, pe orice cale (din Adevio, prin Oblio sau direct pe site-ul ANAF), ai nevoie de un <b>certificat digital calificat</b>, adică o semnătură electronică calificată, pe numele reprezentantului legal al firmei sau al unei persoane împuternicite de firmă, înregistrată în SPV. Cu el se face autentificarea la ANAF și se autorizează programul să trimită facturile în numele firmei. Firma trebuie să fie înregistrată și în SPV.</p><p>Certificatul îl cumperi de la un furnizor autorizat. De obicei totul se face online: completezi cererea, îți confirmi identitatea prin video sau la un birou al furnizorului, iar certificatul îl primești pe un stick (token) sau în cloud, cu confirmare pe telefon. Costă orientativ 30–50 de euro pe an, fără TVA, și se ia pe 1, 2 sau 3 ani.</p><p>Furnizori din România: <a href="https://www.certsign.ro/" target="_blank" rel="noopener">certSIGN</a>, <a href="https://www.digisign.ro/" target="_blank" rel="noopener">DigiSign</a>, <a href="https://alfasign.ro/" target="_blank" rel="noopener">AlfaSign</a>, <a href="https://www.transsped.ro/" target="_blank" rel="noopener">Trans Sped</a>, <a href="https://www.certdigital.ro/" target="_blank" rel="noopener">CertDigital</a>. Toți apar în <a href="https://www.adr.gov.ro/semnatura-electronica-trusted-list/" target="_blank" rel="noopener">lista oficială a furnizorilor calificați (ADR)</a>. Nu avem nicio legătură cu ei; îi dăm doar ca să știi de unde să începi.</p></div></div>
+  <div class="heromedia">
+   <div class="photo"><img src="/img/foto-hero.jpg" alt="Instalator care montează o țeavă de scurgere sub planșeu" width="1920" height="1199" fetchpriority="high" style="object-position:66% 45%"></div>
+   <div class="phone"><img src="/img/tel-deviz-v2.webp" alt="Devizul unei lucrări pe telefon: produsele citite din factura distribuitorului și din bonul magazinului, cu cantitate și valoare" width="780" height="1688"></div>
   </div>
  </div>
 </section>
 
-<section class="trades photo" aria-labelledby="h-meserii">
- <div class="bg"><img src="/img/foto-meserii.jpg" alt="" width="1410" height="1290" loading="lazy"></div>
+<section class="alt" id="cum-arata" aria-labelledby="h-pasi"><span id="video"></span>
  <div class="wrap">
-  <h2 id="h-meserii">Făcută pentru meseriile din construcții și instalații</h2>
-  <p class="lead">Butoane mari, text clar, merge și fără semnal. Ce începi pe telefon la client termini acasă, pe laptop.</p>
-  <ul class="tlist"><li>Instalații termice și sanitare</li><li>Electrice</li><li>Construcții</li><li>Finisaje</li><li>Zugrăveli</li><li>Tâmplărie</li><li>Climatizare</li><li>Acoperișuri</li><li>Fotovoltaice</li></ul>
+  <div class="sh"><h2 id="h-pasi">Un deviz în trei pași</h2><p class="lead">Pozezi bonurile pe șantier, iar devizul e gata până ajungi acasă.</p></div>
+  <ol class="steps">
+   <li><span class="n">1</span><h3>Faci poză sau încarci PDF-ul</h3><p>Bon, factură, fișierul din SPV sau o listă scrisă de mână. Un PDF poate avea până la 30 de pagini.</p></li>
+   <li><span class="n">2</span><h3>AI-ul citește documentul</h3><p>Produsele intră în deviz cu denumirea, cantitatea și prețul. La fiecare rând vezi de pe ce document vine.</p></li>
+   <li><span class="n">3</span><h3>Pui manopera și trimiți</h3><p>Pe ore, sumă fixă sau procent. PDF sau Excel cu sigla ta, pe e-mail sau WhatsApp.</p></li>
+  </ol>
  </div>
 </section>
 
-<section class="light" id="siguranta" aria-labelledby="h-date"><span class="anc" id="date"></span>
+<section id="functii" aria-labelledby="h-functii">
  <div class="wrap">
-  <div class="sh"><h2 id="h-date">Pe telefon la client, pe laptop acasă. Datele rămân ale tale.</h2><p class="lead">Pe laptop ai meniul în stânga și devizul alături, cum arată pe hârtie. Pe telefon, butoanele pe care le folosești cel mai des.</p></div>
-  <div class="dev">
-   <div class="laptop"><div class="scr"><img src="/img/lap-acasa.webp" alt="Ecranul Acasă pe laptop: butoanele pentru documente și unelte, programările următoare și lucrările recente" width="1920" height="1200" loading="lazy"></div><div class="base"></div></div>
-   <div class="phone"><img src="/img/tel-acasa.webp" alt="Ecranul Acasă pe telefon, cu butoanele Lucrări, Deviz / Ofertă, Devize și Facturi" width="780" height="1688" loading="lazy"></div>
+  <div class="sh"><h2 id="h-functii">De la bon până la bani încasați</h2><p class="lead">Fiecare parte are pagina ei, cu toate detaliile. Aici e pe scurt.</p></div>
+
+  <div class="feat" id="devize">
+   <div class="ftx">
+    <span class="tg">Devize și oferte</span>
+    <h3 style="font-size:clamp(22px,2.2vw,28px);margin-top:12px">Devizul arată cum vrei tu, pe telefon sau pe laptop</h3>
+    <ul>
+     <li><b>Materiale din bonuri și facturi,</b> citite cu AI, plus manopera și deplasarea.</li>
+     <li><b>Ofertă sau deviz,</b> cu sau fără TVA, în PDF și Excel cu sigla ta.</li>
+     <li><b>Profitul lucrării:</b> costul real al materialelor lângă valoarea devizului.</li>
+     <li><b>Semnătura clientului</b> direct pe ecranul telefonului.</li>
+    </ul>
+    <p class="more"><a class="tlink" href="/program-devize">Detalii despre devize →</a></p>
+   </div>
+   <div class="fmedia">
+    <div class="laptop"><div class="scr"><img src="/img/lap-deviz-v2.webp" alt="Devizul pe laptop: rândurile cu materiale în stânga și devizul gata de tipărit în dreapta" width="1920" height="1200" loading="lazy"></div><div class="base"></div></div>
+    <div class="phone over"><img src="/img/tel-total-v2.webp" alt="Totalurile devizului pe telefon și profitul lucrării" width="780" height="1688" loading="lazy"></div>
+   </div>
   </div>
-  <div class="grid3 g6" style="margin-top:96px">
-   <div><h3>Aceleași date pe telefon și laptop</h3><p>Cu un pachet plătit (Deviz, Meseriaș sau Firmă), ce salvezi pe telefon apare și pe laptop când îl deschizi, fără să faci nimic. Lucrezi și fără internet; datele se trimit când revine semnalul.</p></div>
-   <div><h3>Doar tu ai acces</h3><p>Datele tale se deschid numai cu codul tău și numai pe dispozitivele pe care l-ai activat. Un cod merge pe un număr limitat de dispozitive, pe care le vezi în <b>Cont → Dispozitivele mele</b> și le poți scoate oricând. Pe telefon poți pune și un PIN.</p></div>
-   <div><h3>Protejate prin Cloudflare</h3><p>Totul trece printr-o conexiune criptată (HTTPS) și stă pe serverele Cloudflare, unde datele sunt criptate și când sunt stocate (AES-256).</p></div>
-   <div><h3>Copie de siguranță în fiecare zi</h3><p>Inclusă în pachetele plătite, fără cost în plus: în fiecare zi în care lucrezi, păstrăm automat o copie a datelor, timp de 8 zile. Dacă ștergi ceva din greșeală, readuci singur datele de la ziua aleasă, din <b>Cont → Copii de siguranță</b>.</p></div>
-   <div><h3>Le ștergi oricând</h3><p>Din <b>Cont → Sincronizare → Șterge datele mele de pe server</b> se șterg de pe server datele și toate copiile. Pe dispozitiv rămân, iar oricând poți descărca un backup.</p></div>
-   <div><h3>Folosite doar pentru aplicație</h3><p>Nu le vindem, nu le dăm nimănui și nu le folosim pentru reclame. Ne uităm în ele doar dacă ne ceri tu ajutor, de exemplu ca să readucem o copie.</p></div>
+
+  <div class="feat rev" id="facturi-primite">
+   <div class="ftx">
+    <span class="tg">Facturi primite</span>
+    <h3 style="font-size:clamp(22px,2.2vw,28px);margin-top:12px">Facturile furnizorilor, din SPV direct în deviz</h3>
+    <ul>
+     <li><b>Toate facturile primite, într-un loc:</b> furnizor, număr, dată, total, produse și TVA.</li>
+     <li><b>Alegi lucrarea și bifezi produsele</b> care intră în devizul ei. Restul merge la altă lucrare sau în stoc.</li>
+     <li><b>Factura în euro</b> se trece în lei la cursul BNR din ziua ei.</li>
+    </ul>
+    <p class="more"><a class="tlink" href="/factura-din-deviz#facturi-primite">Detalii despre facturile din SPV →</a></p>
+   </div>
+   <div class="fmedia">
+    <div class="laptop"><div class="scr"><img src="/img/lap-spv-v2.webp" alt="Facturi primite din SPV pe laptop: factura deschisă cu produsele și butoanele Pune în deviz, Pune în stoc și Ascunde" width="1920" height="1200" loading="lazy"></div><div class="base"></div></div>
+    <div class="phone over"><img src="/img/tel-spv-v2.webp" alt="Pune în deviz pe telefon: lucrarea aleasă și produsele bifate din factură" width="780" height="1688" loading="lazy"></div>
+   </div>
   </div>
-  <p class="secnote"><b>Pe Gratuit și în demo, datele stau doar pe dispozitivul tău</b>, în browser: nu le păstrăm pe server și nu facem copii ale lor. Ca să nu le pierzi, îți descarci backup-ul din Cont; backup-ul automat pe e-mail, la 14 sau 7 zile, pornește odată cu lansarea. Detalii în paginile <a href="/siguranta">Siguranța datelor</a> și <a href="/confidentialitate">Confidențialitate</a>.</p>
+
+  <div class="feat" id="facturi"><span id="spv"></span>
+   <div class="ftx">
+    <span class="tg">Facturi și încasări</span>
+    <h3 style="font-size:clamp(22px,2.2vw,28px);margin-top:12px">Din deviz în factură, apoi știi cine nu ți-a plătit</h3>
+    <ul>
+     <li><b>Factură din deviz dintr-un click,</b> facturi de avans și facturi recurente.</li>
+     <li><b>RO e-Factura:</b> trimiți prin Oblio sau urci tu fișierul XML în SPV.</li>
+     <li><b>Restanțe:</b> mesajul de plată pe WhatsApp și reamintiri pe e-mail, singure.</li>
+     <li><b>Chitanțe, contract, proces-verbal</b> și certificat de garanție.</li>
+    </ul>
+    <p class="more"><a class="tlink" href="/factura-din-deviz">Detalii despre facturi și e-Factura →</a></p>
+   </div>
+   <div class="fmedia duo">
+    <div class="phone"><img src="/img/tel-restante-v2.webp" alt="Ecranul Restanțe: o factură cu scadența trecută și una de încasat în termen, fiecare cu butoanele WhatsApp și Încasat" width="780" height="1688" loading="lazy"></div>
+    <div class="phone"><img src="/img/tel-client-v2.webp" alt="Istoricul clientului: facturat, încasat și de plată, cu factura, contractul, devizul și lucrarea" width="780" height="1688" loading="lazy"></div>
+   </div>
+  </div>
+
+  <div class="feat rev" id="stoc"><span id="clienti"></span><span id="contabil"></span>
+   <div class="ftx">
+    <span class="tg">Clienți, stoc și rapoarte</span>
+    <h3 style="font-size:clamp(22px,2.2vw,28px);margin-top:12px">Clienții se adună singuri. Contabilul primește tot.</h3>
+    <ul>
+     <li><b>Fișa clientului</b> cu lucrări, devize, facturi și cât mai are de plată. Firmele, cu datele din ANAF după CUI.</li>
+     <li><b>Note de recepție</b> numerotate din fiecare bon și factură, plus stocul rămas pe material.</li>
+     <li><b>Rapoarte lunare</b> și export pentru contabil, în PDF și Excel.</li>
+    </ul>
+    <p class="more"><a class="tlink" href="/baza-de-date-clienti">Clienți →</a>&ensp;<a class="tlink" href="/note-de-receptie-si-stoc">Stoc și rapoarte →</a></p>
+   </div>
+   <div class="fmedia">
+    <div class="laptop"><div class="scr"><img src="/img/lap-rapoarte-v2.webp" alt="Rapoartele pe laptop: facturile lunii, rapoarte gata făcute și raportul lunar al firmei" width="1920" height="1200" loading="lazy"></div><div class="base"></div></div>
+   </div>
+  </div>
  </div>
 </section>
 
-<section class="paper" id="instalare" aria-labelledby="h-inst">
+<section class="alt" id="unelte" aria-labelledby="h-unelte">
  <div class="wrap">
-  <div class="sh"><h2 id="h-inst">Instalează pe telefon și pe laptop</h2><p class="lead">O pui pe ecran ca pe oricare aplicație: pornește din iconiță, pe tot ecranul, și merge și fără internet.</p></div>
-  <p class="inst-cta"><a class="btn btn-or" href="/app/?instalare=1">Instalează aplicația</a></p>
-  <div class="inst"><div><div class="instf"><img src="/img/inst-ios.webp" width="1600" height="733" loading="lazy" decoding="async" alt="Pașii pe iPhone în Safari: butonul ⋯, Partajează, Adaugă pe ecranul principal, Adaugă, apoi iconița Adevio pe ecran"></div><div><h3>iPhone și iPad</h3><ol><li>Deschide <a href="/app/">adevio.ro/app</a> în Safari sau Chrome.</li><li>Apasă <b>⋯</b> lângă adresă și alege <b>Partajează</b> (pe iOS mai vechi, butonul Share e direct în bara de jos; în Chrome e sus, lângă adresă).</li><li>Alege <b>Adaugă pe ecranul principal</b>, lasă pornit <b>Deschide ca aplicație web</b> și apasă <b>Adaugă</b>.</li></ol><p class="sm">Pe iPhone, Apple nu permite instalarea dintr-un buton, așa că se face din meniul Share.</p></div></div><div><div class="instf"><img src="/img/inst-and.webp" width="1300" height="742" loading="lazy" decoding="async" alt="Pașii pe Android în Chrome: meniul ⋮, Adaugă pe ecranul de pornire, Instalează, apoi iconița Adevio pe ecran"></div><div><h3>Android și Samsung</h3><ol><li>Apasă butonul de mai sus sau deschide <a href="/app/">adevio.ro/app</a> în Chrome.</li><li>Din meniul <b>⋮</b> alege <b>Adaugă pe ecranul de pornire</b>, apoi <b>Instalează</b>. În Samsung Internet: meniul ≡ → <b>Adaugă pagina la</b> → <b>Ecran de pornire</b>.</li></ol></div></div><div class="wide"><div class="instf"><img src="/img/inst-lap.webp" width="2000" height="657" loading="lazy" decoding="async" alt="Pașii pe laptop în Chrome: iconița de instalare din bara de adresă, Instalează, apoi Adevio în fereastra lui"></div><div><h3>Laptop cu Windows sau Mac</h3><ol><li>Deschide <a href="/app/">adevio.ro/app</a> în Chrome sau Edge.</li><li>Apasă iconița de instalare din bara de adresă sau meniul ⋮ → <b>Instalează Adevio</b>. Pornește apoi din meniul Start sau din Dock.</li></ol></div></div></div>
+  <div class="sh"><h2 id="h-unelte">Calculele de pe șantier, lângă deviz</h2><p class="lead">Nu mai cauți tabele pe internet. Din calculatorul electric, rezultatul merge direct în deviz.</p></div>
+  <div class="tools">
+   <a class="tool" href="/calculator-materiale"><span class="ic" style="background:#A8432F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/></svg></span><span><h3>Necesar de materiale</h3><p>Gresie, faianță, parchet, rigips, vopsea, tencuială, șapă, zidărie.</p></span></a>
+   <a class="tool" href="/app/"><span class="ic" style="background:#C98A1B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span><h3>Calculator electric</h3><p>Secțiunea cablului, siguranța, scheme și ghid de tablou.</p></span></a>
+   <a class="tool" href="/calcul-scara"><span class="ic" style="background:#5B7A4A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4v-4h4v-4h4V8h4"/></svg></span><span><h3>Scări și acoperiș</h3><p>Trepte după regula pasului; tablă, țiglă, coamă și jgheab.</p></span></a>
+   <a class="tool" href="/program-debitare"><span class="ic" style="background:#3E6A8A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><span><h3>Debitare</h3><p>Planul de tăiere pentru bare, țevi și plăci, cu rest cât mai mic.</p></span></a>
+   <a class="tool" href="/app/"><span class="ic" style="background:#7A6A5A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M9 21v-5h6v5"/></svg></span><span><h3>Rețete de beton</h3><p>Pe clase de beton, la sac și la metru cub.</p></span></a>
+   <a class="tool" href="/app/"><span class="ic" style="background:#B5543C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v16M10 4v16M14 4v16M18 4v16M4 20h16"/></svg></span><span><h3>Calcul calorifer</h3><p>Puterea necesară pentru fiecare cameră.</p></span></a>
+  </div>
  </div>
 </section>
 
-<section class="night team" id="echipa" aria-labelledby="h-echipa">
- <div class="wrap">
-  <div class="sh"><div><span class="tg">La lansarea conturilor</span><h2 id="h-echipa">Echipa ta în Adevio</h2></div><p class="lead">Îți faci cont cu e-mailul tău, te loghezi pe telefon și pe laptop și îți inviți oamenii prin e-mail. Fiecare intră cu contul lui și vede doar ce i-ai dat voie.</p></div>
-  <div class="roles"><div><h3>Administrator</h3><p>Tu, administratorul. Vezi și schimbi tot: lucrări, prețuri, facturi, rapoarte, abonament și cine are acces.</p></div><div><h3>Angajat</h3><p>Lucrează în lucrările lui: devize, poze, materiale, notițe, programări. Nu vede rapoartele cu bani, profitul și încasările firmei.</p></div><div><h3>Contabil</h3><p>Doar citire: intră singur, alege luna și descarcă note de recepție, facturi, bonuri și exporturile pentru program.</p></div></div>
-  <ul><li>Deviz și Meseriaș: un utilizator, pe telefonul și laptopul lui.</li><li>Firmă: colegi în echipă, fiecare cu rolul lui, la 3 € pe lună fiecare.</li><li>Fiecare cont merge pe un număr limitat de dispozitive, ca accesul să rămână doar la oamenii tăi.</li><li>Îi poți scoate accesul cuiva oricând, dintr-un click.</li></ul>
+<section id="siguranta" aria-labelledby="h-date"><span id="date"></span><span id="instalare"></span><span id="echipa"></span>
+ <div class="wrap dev">
+  <div class="media">
+   <div class="laptop"><div class="scr"><img src="/img/lap-acasa-v2.webp" alt="Ecranul Acasă pe laptop: toate butoanele pentru documente și unelte, programările și lucrările recente" width="1920" height="1200" loading="lazy"></div><div class="base"></div></div>
+   <div class="phone"><img src="/img/tel-acasa-v2.webp" alt="Ecranul Acasă pe telefon, cu butoanele Lucrări, Deviz / Ofertă, Devize și Facturi" width="780" height="1688" loading="lazy"></div>
+  </div>
+  <div>
+   <h2 id="h-date">Pe telefon la client, pe laptop acasă</h2>
+   <p class="lead" style="margin-top:14px">Merge în browser și se instalează pe ecran ca orice aplicație. Lucrezi și fără semnal.</p>
+   <div class="mini">
+    <div><h3>Aceleași date peste tot</h3><p>Cu un pachet plătit, ce salvezi pe telefon apare și pe laptop.</p></div>
+    <div><h3>Doar tu ai acces</h3><p>Datele se deschid numai cu codul tău, pe dispozitivele activate.</p></div>
+    <div><h3>Copie în fiecare zi</h3><p>Păstrată 8 zile, inclusă în pachetele plătite.</p></div>
+    <div><h3>Echipa, la lansarea conturilor</h3><p>Angajat și contabil, fiecare cu drepturile lui.</p></div>
+   </div>
+   <p class="more" style="margin-top:22px"><a class="tlink" href="/siguranta">Siguranța datelor →</a>&ensp;<a class="tlink" href="/instalare">Cum o instalezi →</a></p>
+  </div>
  </div>
 </section>
 
-<section class="paper" id="pret" aria-labelledby="h-preturi">
+<section class="alt" id="pret" aria-labelledby="h-preturi">
  <div class="wrap">
-  <div class="sh" id="preturi"><h2 id="h-preturi">Prețuri</h2><p class="lead">Un pachet gratuit pentru totdeauna și trei plătite, fără contract. Plătești lunar sau pe an, cu 2 luni gratuite.</p></div>
+  <div class="sh" id="preturi"><h2 id="h-preturi">Prețuri</h2><p class="lead">Un pachet gratuit pentru totdeauna și trei plătite, fără contract. Pe an ai 2 luni gratuite.</p></div>
   <div class="pertog" role="group" aria-label="Perioada de plată"><button type="button" class="on" data-per="m">Lunar</button><button type="button" data-per="y">Anual · 2 luni gratuite</button></div>
   <div class="plans">
-   <div class="plan"><h3>Gratuit</h3><p class="who">Pentru devize din când în când</p><div class="pr"><span class="num" data-m="0" data-y="0">0</span><small data-m="€ / lună" data-y="€ / an">€ / lună</small></div><p class="yr"><span data-m="Fără card, pentru totdeauna" data-y="Fără card, pentru totdeauna">Fără card, pentru totdeauna</span></p><p class="lim"><b>Nelimitat:</b> lucrări, devize și oferte<br><b>5</b> citiri automate cu AI pe lună (bonuri, facturi, PDF)</p>
-    <ul><li>Lucrări, devize, oferte și Deviz / Ofertă rapid, fără lucrare</li><li>PDF și Excel trimise pe WhatsApp sau e-mail, cu mențiunea „Document creat cu Adevio”</li><li>Semnătura clientului pe ecran</li><li>Calculator, suprafețe și volume, scări, acoperiș (tablă sau țiglă)</li><li>Necesar de materiale: gresie și faianță, parchet și rigips (pe m² sau în bucăți), vopsea, tencuială, șapă, beton, zidărie, polistiren</li><li>Rețete beton și calcul calorifer</li><li>Calculator electric: electrocasnice, secțiune cablu, putere și branșament, scheme, ghid tablou electric, iluminat, priză de pământ, culori</li><li>Debitare: plan de tăiere pentru plăci și bare</li><li>Notițe</li><li>Pe un dispozitiv, în alb sau negru</li></ul>
-    <a class="btn btn-line pbtn" href="/app/">Începe gratuit</a><p class="pn">Fără card și fără cont. Când salvezi primul deviz, îți cerem doar e-mailul, ca să-ți trimitem codul gratuit. Datele stau doar pe dispozitivul tău, fără copie pe server: le păstrezi cu backup-ul.</p></div>
-   <div class="plan"><h3>Deviz</h3><p class="who">Pentru meseriașul care face devize și oferte</p><div class="pr"><span class="num" data-m="4" data-y="40">4</span><small data-m="€ / lună" data-y="€ / an">€ / lună</small></div><p class="yr"><span data-m="sau 40 € pe an (2 luni gratuite)" data-y="adică 3,33 € pe lună, plătit o dată pe an">sau 40 € pe an (2 luni gratuite)</span></p><p class="lim"><b>Nelimitat:</b> lucrări, devize, oferte și clienți<br><b>50</b> de citiri automate cu AI pe lună (bonuri, facturi, PDF)</p>
-    <ul><li>Tot ce are Gratuit</li><li>PDF și Excel cu logo-ul tău, fără mențiunea Adevio</li><li>Clienți cu datele luate din ANAF după CUI</li><li>Listă devize, cu căutare după client, număr, lucrare și perioadă</li><li>Proces-verbal de recepție, certificat de garanție, fișă de intervenție</li><li>Calendar cu programări și mementouri</li><li>Mesaje pentru client: sunt pe drum, memento programare, cerere de recenzie Google</li><li>Aceleași date pe telefon și laptop, sincronizate singur, cu copie de siguranță zilnică păstrată 8 zile, inclusă în preț</li></ul>
+   <div class="plan"><h3>Gratuit</h3><p class="who">Pentru devize din când în când</p><div class="pr"><span class="num" data-m="0" data-y="0">0</span><small data-m="€ / lună" data-y="€ / an">€ / lună</small></div><p class="yr"><span data-m="Fără card, pentru totdeauna" data-y="Fără card, pentru totdeauna">Fără card, pentru totdeauna</span></p><p class="lim"><b>Nelimitat:</b> lucrări, devize și oferte<br><b>5</b> citiri cu AI pe lună</p>
+    <ul><li>PDF și Excel pe WhatsApp sau e-mail</li><li>Semnătura clientului pe ecran</li><li>Toate calculatoarele</li></ul>
+    <details><summary>Tot ce include</summary><ul><li>Lucrări, devize, oferte și Deviz / Ofertă rapid, fără lucrare</li><li>PDF și Excel cu mențiunea „Document creat cu Adevio”</li><li>Calculator, suprafețe și volume, scări, acoperiș (tablă sau țiglă)</li><li>Necesar de materiale: gresie și faianță, parchet și rigips, vopsea, tencuială, șapă, beton, zidărie, polistiren</li><li>Rețete beton și calcul calorifer</li><li>Calculator electric: electrocasnice, secțiune cablu, putere și branșament, scheme, ghid tablou electric, iluminat, priză de pământ, culori</li><li>Debitare: plan de tăiere pentru plăci și bare</li><li>Notițe</li><li>Pe un dispozitiv, în alb sau negru</li></ul></details>
+    <a class="btn btn-line pbtn" href="/app/">Începe gratuit</a><p class="pn">Fără card și fără cont. Datele stau doar pe dispozitivul tău: le păstrezi cu backup-ul.</p></div>
+   <div class="plan"><h3>Deviz</h3><p class="who">Pentru meseriașul care face devize și oferte</p><div class="pr"><span class="num" data-m="4" data-y="40">4</span><small data-m="€ / lună" data-y="€ / an">€ / lună</small></div><p class="yr"><span data-m="sau 40 € pe an" data-y="adică 3,33 € pe lună">sau 40 € pe an</span></p><p class="lim"><b>Nelimitat:</b> lucrări, devize, clienți<br><b>50</b> de citiri cu AI pe lună</p>
+    <ul><li>PDF cu logo-ul tău, fără mențiunea Adevio</li><li>Clienți cu datele din ANAF</li><li>Telefon și laptop sincronizate</li></ul>
+    <details><summary>Tot ce include</summary><ul><li>Tot ce are Gratuit</li><li>Listă devize, cu căutare după client, număr, lucrare și perioadă</li><li>Proces-verbal de recepție, certificat de garanție, fișă de intervenție</li><li>Calendar cu programări și mementouri</li><li>Mesaje pentru client: sunt pe drum, memento programare, cerere de recenzie Google</li><li>Copie de siguranță zilnică, păstrată 8 zile, inclusă în preț</li></ul></details>
     <a data-plan="deviz" class="btn btn-line pbtn" href="#wl">Anunță-mă la lansare</a></div>
-   <div class="plan rec"><h3>Meseriaș <span class="tag">recomandat</span></h3><p class="who">Pentru cine face devize și facturi</p><div class="pr"><span class="num" data-m="6" data-y="60">6</span><small data-m="€ / lună" data-y="€ / an">€ / lună</small></div><p class="yr"><span data-m="sau 60 € pe an (2 luni gratuite)" data-y="adică 5 € pe lună, plătit o dată pe an">sau 60 € pe an (2 luni gratuite)</span></p><p class="lim"><b>Nelimitat:</b> lucrări, devize, oferte și clienți<br><b>200</b> de citiri automate cu AI pe lună (bonuri, facturi, PDF)</p>
-    <ul><li>Tot ce are Deviz</li><li>Factură din deviz, facturi de avans și export XML pentru RO e-Factura</li><li>Listă facturi, cu căutare după client, număr și perioadă</li><li>Restanțe cu mesaj de plată pe WhatsApp și chitanțe pentru numerar</li><li>Contracte din lucrare</li><li>Borderou și debit note</li></ul>
+   <div class="plan rec"><h3>Meseriaș <span class="tag">recomandat</span></h3><p class="who">Pentru cine face devize și facturi</p><div class="pr"><span class="num" data-m="6" data-y="60">6</span><small data-m="€ / lună" data-y="€ / an">€ / lună</small></div><p class="yr"><span data-m="sau 60 € pe an" data-y="adică 5 € pe lună">sau 60 € pe an</span></p><p class="lim"><b>Nelimitat:</b> lucrări, devize, clienți<br><b>200</b> de citiri cu AI pe lună</p>
+    <ul><li>Factură din deviz și export XML e-Factura</li><li>Restanțe, mesaj de plată și chitanțe</li><li>Contracte din lucrare</li></ul>
+    <details><summary>Tot ce include</summary><ul><li>Tot ce are Deviz</li><li>Facturi de avans</li><li>Listă facturi, cu căutare după client, număr și perioadă</li><li>Borderou și debit note</li></ul></details>
     <a data-plan="meserias" class="btn btn-or pbtn" href="#wl">Anunță-mă la lansare</a></div>
-   <div class="plan"><h3>Firmă</h3><p class="who">Pentru stoc, profit, rapoarte și contabil</p><div class="pr"><span class="num" data-m="12" data-y="120">12</span><small data-m="€ / lună" data-y="€ / an">€ / lună</small></div><p class="yr"><span data-m="sau 120 € pe an (2 luni gratuite)" data-y="adică 10 € pe lună, plătit o dată pe an">sau 120 € pe an (2 luni gratuite)</span></p><p class="lim"><b>Nelimitat:</b> lucrări, devize, oferte și clienți<br><b>Citiri automate cu AI nelimitate</b> (utilizare corectă: până la 1.000 pe lună)</p>
-    <ul><li>Tot ce are Meseriaș</li><li>Stoc rămas, cu istoricul fiecărui material</li><li>Materialul rămas îl muți cu un click în altă lucrare</li><li>Note de recepție făcute singure și bonuri de consum</li><li>Cheltuieli și profit pe lucrare: costul real față de deviz</li><li>Rapoarte gata făcute: lunar, cheltuieli, materiale folosite, profit, stoc, în PDF și Excel</li><li>Mai multe firme în același cont, fiecare cu datele ei</li><li>Raportul lunar al firmei și export pentru contabil: Excel și arhivă XML e-Factura</li><li>Inventar valoric și stocuri pe perioadă</li><li>Contractul tău propriu, citit cu AI</li><li>Raport personalizat și devize tipărite în lot</li><li>Pe 3 dispozitive</li><li>La lansarea conturilor: cont pentru contabil, colegi în echipă (3 € / lună fiecare), ofertă trimisă ca link</li></ul>
+   <div class="plan"><h3>Firmă</h3><p class="who">Pentru stoc, profit, rapoarte și contabil</p><div class="pr"><span class="num" data-m="12" data-y="120">12</span><small data-m="€ / lună" data-y="€ / an">€ / lună</small></div><p class="yr"><span data-m="sau 120 € pe an" data-y="adică 10 € pe lună">sau 120 € pe an</span></p><p class="lim"><b>Nelimitat:</b> lucrări, devize, clienți<br><b>Citiri cu AI nelimitate</b> (până la 1.000 pe lună)</p>
+    <ul><li>Stoc și note de recepție</li><li>Profit pe lucrare și rapoarte</li><li>Export pentru contabil</li></ul>
+    <details><summary>Tot ce include</summary><ul><li>Tot ce are Meseriaș</li><li>Materialul rămas îl muți cu un click în altă lucrare</li><li>Bonuri de consum</li><li>Rapoarte gata făcute: lunar, cheltuieli, materiale folosite, profit, stoc, în PDF și Excel</li><li>Mai multe firme în același cont</li><li>Raportul lunar al firmei, Excel și arhivă XML e-Factura</li><li>Inventar valoric și stocuri pe perioadă</li><li>Contractul tău propriu, citit cu AI</li><li>Raport personalizat și devize tipărite în lot</li><li>Pe 3 dispozitive</li><li>La lansarea conturilor: cont pentru contabil, colegi în echipă (3 € / lună fiecare), ofertă trimisă ca link</li></ul></details>
     <a data-plan="firma" class="btn btn-line pbtn" href="#wl">Anunță-mă la lansare</a></div>
   </div>
   <p class="pnote" id="pproba" hidden><a href="/app/"><b>Cod gratuit pe e-mail</b></a>: primele 30 de zile ai tot ce are Firmă, cu 100 de citiri. Apoi rămâi pe Gratuit, fără card.</p>
-  <p class="pnote">O citire = o poză de bon sau factură, ori un PDF de până la 3 pagini, citit automat. Peste limită: un pachet de încă 100 de citiri la 4 €, valabile 12 luni, oricare ar fi pachetul (și la Gratuit), sau introduci manual / din fișierul SPV. Prețurile sunt în euro. La plată se convertesc în lei, la cursul BNR din ziua plății, și primești factura în lei. TVA se adaugă doar dacă se aplică.</p>
+  <p class="pnote">O citire = o poză de bon sau factură, ori un PDF de până la 3 pagini. Peste limită: încă 100 de citiri la 4 €, valabile 12 luni, la orice pachet. Prețurile sunt în euro; la plată se convertesc în lei la cursul BNR din ziua plății și primești factura în lei. TVA se adaugă doar dacă se aplică.</p>
   <div class="wlbox">
-   <div class="free"><span class="tg">Cod gratuit pe e-mail</span><h3>Gratuit pentru totdeauna</h3><p>Primești un cod pe e-mail, fără card, fără cont și fără parolă. Primele 30 de zile ai tot ce are Firmă, cu 100 de citiri automate. Apoi rămâi pe Gratuit și nu pierzi nimic.</p><ul><li>Toate funcțiile, pe telefon și pe laptop</li><li>Datele tale rămân la tine și nu se șterg</li><li>Fără contract, renunți oricând</li></ul></div>
+   <div class="free"><span class="tg">Cod gratuit pe e-mail</span><h3 style="margin-top:12px">Încerci tot, 30 de zile</h3><p>Primești un cod pe e-mail, fără card, fără cont și fără parolă. Primele 30 de zile ai tot ce are Firmă, cu 100 de citiri. Apoi rămâi pe Gratuit și nu pierzi nimic.</p><ul><li>Datele tale rămân la tine și nu se șterg</li><li>Fără contract, renunți oricând</li></ul></div>
    <form class="wl" id="wl">
-<h3>Anunță-mă la lansare</h3>
-<label>Nume<input name="nume" required autocomplete="name"></label>
-<label>Telefon sau e-mail<input name="tel" required></label>
-<label>Meseria<select name="meserie"><option>Instalator</option><option>Electrician</option><option>Constructor / finisaje</option><option>Zugrav</option><option>Tâmplar</option><option>Climatizare</option><option>Altă meserie</option></select></label>
-<label>Orașul<input name="oras"></label>
-<label class="full">Cu ce faci facturile acum?<select name="fact"><option>Oblio</option><option>SmartBill</option><option>FGO</option><option>Alt program</option><option>Le face contabilul</option><option>Nu emit facturi încă</option></select></label>
-<button class="btn btn-or full" type="submit">Trimite</button>
-<small class="full">Se deschide un e-mail gata completat către contact@adevio.ro. Datele le folosim doar ca să te anunțăm. <a href="/confidentialitate">Confidențialitate</a></small>
-</form>
+    <h3>Anunță-mă la lansare</h3>
+    <label>Nume<input name="nume" required autocomplete="name"></label>
+    <label>Telefon sau e-mail<input name="tel" required></label>
+    <label>Meseria<select name="meserie"><option>Instalator</option><option>Electrician</option><option>Constructor / finisaje</option><option>Zugrav</option><option>Tâmplar</option><option>Climatizare</option><option>Altă meserie</option></select></label>
+    <label>Orașul<input name="oras"></label>
+    <label class="full">Cu ce faci facturile acum?<select name="fact"><option>Oblio</option><option>SmartBill</option><option>FGO</option><option>Alt program</option><option>Le face contabilul</option><option>Nu emit facturi încă</option></select></label>
+    <button class="btn btn-or full" type="submit">Trimite</button>
+    <small class="full">Se deschide un e-mail gata completat către contact@adevio.ro. Datele le folosim doar ca să te anunțăm. <a href="/confidentialitate">Confidențialitate</a></small>
+   </form>
   </div>
  </div>
 </section>
 
-
-<section class="light" id="intrebari" aria-labelledby="h-faq">
+<section id="intrebari" aria-labelledby="h-faq">
  <div class="wrap">
-  <div class="sh"><h2 id="h-faq">Întrebări</h2><p class="lead">Ce ne întreabă meseriașii cel mai des. Pentru orice altceva, scrie-ne la <a class="tlink" href="mailto:contact@adevio.ro">contact@adevio.ro</a>.</p></div>
+  <div class="sh"><h2 id="h-faq">Întrebări</h2><p class="lead">Cele mai dese. Restul sunt pe <a class="tlink" href="/intrebari">pagina de întrebări</a>, iar pentru orice altceva scrie-ne la <a class="tlink" href="mailto:contact@adevio.ro">contact@adevio.ro</a>.</p></div>
   <div class="faq">
-   <details><summary>Trebuie să-mi fac cont ca să încerc?</summary><p>Nu. Apeși „Deschide aplicația demo” și lucrezi direct, cu date de exemplu. Le poți șterge din Cont și începi cu datele tale.</p></details>
-   <details><summary>Unde se păstrează datele?</summary><p>În demo, doar pe dispozitivul tău, în browser; nimic nu ajunge la noi. Pe Gratuit, doar pe dispozitivul tău: nu le păstrăm pe server și nu facem copii, așa că îți descarci din când în când un backup din Cont (backup-ul automat pe e-mail pornește odată cu lansarea). Cu un pachet plătit, datele stau pe dispozitiv și, în plus, se sincronizează pe serverele Cloudflare, criptate, ca să le ai pe toate dispozitivele tale. Le vezi doar tu, cu codul tău, și le poți șterge de pe server oricând din <b>Cont → Sincronizare</b>. Inclus în pachet, fără cost în plus: o copie de siguranță pe fiecare zi în care lucrezi, păstrată 8 zile. <a href="#siguranta">Pe larg</a>.</p></details>
-   <details><summary>Merge pe iPhone, Android și laptop?</summary><p>Da. Se deschide în browser și se poate <a href="#instalare">instala pe ecran</a>, pe telefon și pe laptop cu Windows sau Mac. Pe laptop ai meniul în stânga și devizul alături, cum arată pe hârtie.</p></details>
-   <details><summary>Pot lucra pe telefon și pe laptop cu aceleași date?</summary><p><b>Da, cu un pachet plătit (Deviz, Meseriaș sau Firmă).</b> Activezi același cod pe telefon și pe laptop și datele se sincronizează singure între ele: ce salvezi pe unul apare pe celălalt când îl deschizi (sau în cel mult două minute, dacă e deja deschis). Starea se vede sus, „Sincronizat”, și în <b>Cont → Sincronizare</b>. La lansarea conturilor te vei loga cu e-mailul tău și îți vei putea invita și echipa.</p><p>Pe Gratuit și în demo, datele stau doar pe dispozitivul pe care lucrezi. Ca să le muți: <b>Cont → Descarcă backup</b>, îți trimiți fișierul (pe e-mail sau WhatsApp), iar pe celălalt dispozitiv <b>Cont → Încarcă backup</b>. Pe laptop folosește mereu același browser (fiecare browser își ține datele lui), iar pe iPhone lucrează doar din iconița Adevio de pe ecran, care are datele separate de Safari.</p></details>
-   <details><summary>Merge dacă nu sunt plătitor de TVA?</summary><p>Da. Alegi „Nu, fără TVA” când pornești aplicația (sau scoți bifa „Firma este plătitoare de TVA” din Cont) și toate devizele, ofertele și rapoartele se fac fără TVA. Dacă devii plătitor, pui bifa la loc.</p></details>
-   <details><summary>Pot să-mi fac devizul cum vreau eu?</summary><p>Da. Alegi dacă apar materialele, manopera (pe ore, sumă fixă sau din valoarea finală) și deplasarea. Fiecare deviz se poate schimba separat.</p></details>
+   <details><summary>Trebuie să-mi fac cont ca să încerc?</summary><p>Nu. Deschizi aplicația și lucrezi direct, cu date de exemplu. Le poți șterge din Cont și începi cu datele tale.</p></details>
    <details><summary>Citește singură bonurile?</summary><p>Da: citește poze și PDF-uri (bonuri, facturi, până la 30 de pagini) și trece produsele, cantitățile și prețurile în deviz. În demo, citirea automată pornește la lansare. Până atunci încarci fișierul SPV (e-Factura) sau scrii produsele de mână.</p></details>
-   <details><summary>Cât costă?</summary><p>Pachetul Gratuit rămâne gratuit pentru totdeauna: devize și oferte nelimitate, calculatoarele și 5 citiri automate pe lună. Îți faci cont doar cu e-mailul și primele 30 de zile ai tot ce are Firmă. Pachetele plătite: Deviz 4 €, Meseriaș 6 € și Firmă 12 € pe lună (sau pe an, cu 2 luni gratuite). La plată, suma se convertește în lei la cursul BNR din ziua plății. Lasă-ne datele la „Anunță-mă la lansare” și te contactăm primul.</p></details>
-   <details><summary>Cum opresc abonamentul?</summary><p>Din aplicație, cu un clic: <b>Cont → Abonament → Oprește abonamentul</b> și confirmi. Nu se mai ia niciun ban de pe card, folosești aplicația până la sfârșitul perioadei deja plătite, iar datele tale rămân la tine. Primești imediat un e-mail de confirmare. <a href="/oprire-abonament.html">Pașii pe larg</a>.</p></details>
-   <details><summary>Pot să-mi văd în aplicație facturile primite în SPV?</summary><p>Da. În „Facturi din SPV” le vezi pe toate: furnizor, număr, dată, total și, când o deschizi, produsele cu prețuri și TVA. Alegi lucrarea și bifezi produsele care intră în devizul ei; restul le pui la altă lucrare, în stoc (pachetul Firmă) sau ascunzi factura. Acum le încarci tu, din fișierele .xml sau .zip descărcate din SPV, mai multe deodată. În curând vin singure, în fiecare dimineață, după ce te conectezi o dată cu certificatul digital.</p></details>
-   <details><summary>Pot muta clienții din alt program?</summary><p>Da. În Clienți apeși „Importă din Excel” și alegi fișierul exportat din SmartBill, FGO sau orice tabel cu nume, CIF, adresă, telefon și e-mail. Clienții pe care îi ai deja nu se dublează.</p></details>
-   <details><summary>Ce primește contabilul meu?</summary><p>Note de recepție, bonuri de consum, fișe de magazie, situația stocurilor, liste de inventariere și un export lunar în Excel cu intrări, devize și încasări. Acum i le trimiți tu din aplicație; în curând va avea cont propriu, doar cu drept de citire, ca să le descarce singur.</p></details>
-   <details><summary>Ce se întâmplă cu datele după perioada gratuită?</summary><p>Nu se șterge nimic. Le poți vedea și descărca oricând; ca să lucrezi mai departe, alegi un abonament.</p></details>
+   <details><summary>Merge pe iPhone, Android și laptop?</summary><p>Da. Se deschide în browser și se poate <a href="/instalare">instala pe ecran</a>, pe telefon și pe laptop cu Windows sau Mac.</p></details>
+   <details><summary>Merge dacă nu sunt plătitor de TVA?</summary><p>Da. Alegi „Nu, fără TVA” când pornești aplicația (sau scoți bifa din Cont) și toate devizele, ofertele și rapoartele se fac fără TVA.</p></details>
+   <details><summary>Unde se păstrează datele?</summary><p>Pe Gratuit și în demo, doar pe dispozitivul tău, în browser. Cu un pachet plătit, se sincronizează și pe serverele Cloudflare, criptate, ca să le ai pe toate dispozitivele tale, cu o copie de siguranță zilnică păstrată 8 zile. <a href="/siguranta">Pe larg</a>.</p></details>
   </div>
+  <p class="more" style="margin-top:20px"><a class="tlink" href="/intrebari">Toate întrebările →</a></p>
  </div>
 </section>
 
-<section class="end photo" aria-labelledby="h-end">
- <div class="bg"><img src="/img/foto-final.jpg" alt="" width="1920" height="1440" loading="lazy"></div>
- <div class="wrap">
-  <h2 id="h-end">Fă primul deviz în aplicația demo, cu date de exemplu</h2>
-  <p class="lead">Nu-ți faci cont și nu dai cardul. Când vrei să lucrezi cu datele tale, ștergi exemplele dintr-un click.</p>
-  <div class="cta"><a class="btn btn-or" href="/app/">Deschide aplicația <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-line" href="/app/?instalare=1">Instalează pe telefon</a></div>
- </div>
-</section>
-
-<section class="paper xmlpdf" id="factura-xml" aria-labelledby="h-xml">
- <div class="wrap">
-  <div class="tx">
-   <p class="tag"><span class="free">Gratuit</span> pentru oricine, fără cont</p>
-   <h2 id="h-xml">Factura XML din SPV, pe o pagină A4. <em>Simplu și gratuit.</em></h2>
-   <p class="lead">Încarci arhiva .zip sau fișierul XML descărcat din SPV și vezi factura așezată pe A4: furnizor, client, produse, TVA și totaluri. O printezi sau o salvezi ca PDF, de pe telefon sau de pe calculator.</p>
-   <ul class="ok">
-    <li>Fișierul se citește doar în browserul tău și nu se trimite nicăieri.</li>
-    <li>Facturi, facturi storno și note de credit, în lei sau în valută.</li>
-    <li>Mai multe facturi deodată, într-un singur PDF.</li>
-   </ul>
-   <div class="cta"><a class="btn btn-or" href="/factura-xml-pdf">Transformă o factură <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-line" href="/factura-xml-pdf#exemplu">Vezi un exemplu</a></div>
+<section class="alt" aria-labelledby="h-end">
+ <div class="wrap endgrid">
+  <div class="endcard main">
+   <h2 id="h-end">Fă primul deviz acum, cu date de exemplu</h2>
+   <p>Nu-ți faci cont și nu dai cardul. Când vrei să lucrezi cu datele tale, ștergi exemplele dintr-un click.</p>
+   <div class="cta"><a class="btn btn-or" href="/app/">Deschide aplicația</a><a class="btn btn-line" href="/instalare">Instalează pe telefon</a></div>
   </div>
-  <a class="sheet" href="/factura-xml-pdf" aria-label="Deschide unealta Factură XML în PDF"><img src="/img/factura-xml-a4.webp" alt="Factură din SPV așezată pe o pagină A4: furnizorul și cumpărătorul, șase produse cu cantități și prețuri, defalcarea TVA și totalul de plată de 2.880,60 lei" width="760" height="1076" loading="lazy"></a>
+  <div class="endcard xml" id="factura-xml">
+   <div>
+    <span class="tg">Gratuit, fără cont</span>
+    <h3 style="margin-top:12px;font-size:22px">Factura XML din SPV, pe o pagină A4</h3>
+    <p style="font-size:15px">Încarci fișierul .zip sau .xml și o printezi sau o salvezi ca PDF. Fișierul nu pleacă din browserul tău.</p>
+    <div class="cta"><a class="btn btn-line" href="/factura-xml-pdf">Transformă o factură</a></div>
+   </div>
+   <a href="/factura-xml-pdf" aria-label="Deschide unealta Factură XML în PDF"><img src="/img/factura-xml-a4.webp" alt="Factură din SPV așezată pe o pagină A4" width="760" height="1076" loading="lazy"></a>
+  </div>
  </div>
 </section>
 
 </main>
 
 <footer><div class="wrap">
- <div class="fcols"><div class="lg"><a class="logo" href="/" style="font-size:20px"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#2B2E35"/><path d="M20 7L33 33H26.5L20 19.5L13.5 33H7z" fill="#E2560B"/><path d="M12.5 27.5l3.6 3.4l9-9.8" fill="none" stroke="#F4F4F2" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Adevio</a><p>Tot ce ține de lucrare, într-o singură aplicație: deviz, ofertă, factură, contract, stoc și calculatoare.</p></div><div><b>Funcții</b><a href="/program-devize">Program de devize</a><a href="/aplicatie-oferte-de-pret">Oferte de preț</a><a href="/factura-din-deviz">Factură din deviz și e-Factura</a><a href="/note-de-receptie-si-stoc">Note de recepție și stoc</a><a href="/baza-de-date-clienti">Clienți și istoric</a></div><div><b>Calculatoare</b><a href="/calculator-materiale">Calculator de materiale</a><a href="/calcul-scara">Calcul scară</a><a href="/program-debitare">Program de debitare</a></div><div><b>Ghiduri</b><a href="/ghid/cum-faci-un-deviz">Cum faci un deviz</a><a href="/ghid/cum-calculezi-pretul-unei-lucrari">Cum calculezi prețul unei lucrări</a></div><div><b>Urmărește-ne</b><a href="https://www.instagram.com/adevio.app/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597418160161" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@AdevioRO" target="_blank" rel="noopener">YouTube</a></div><div><b>Gratuit</b><a href="/factura-xml-pdf">Factură XML în PDF</a></div></div>
+ <div class="fcols"><div class="lg"><a class="logo" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#2B2E35"/><path d="M20 7L33 33H26.5L20 19.5L13.5 33H7z" fill="#E2560B"/><path d="M12.5 27.5l3.6 3.4l9-9.8" fill="none" stroke="#F4F4F2" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Adevio</a><p>Deviz, ofertă, factură, contract, stoc și calculatoare, într-o singură aplicație.</p></div><div><b>Funcții</b><a href="/program-devize">Program de devize</a><a href="/aplicatie-oferte-de-pret">Oferte de preț</a><a href="/factura-din-deviz">Factură din deviz și e-Factura</a><a href="/note-de-receptie-si-stoc">Note de recepție și stoc</a><a href="/baza-de-date-clienti">Clienți și istoric</a></div><div><b>Calculatoare</b><a href="/calculator-materiale">Calculator de materiale</a><a href="/calcul-scara">Calcul scară</a><a href="/program-debitare">Program de debitare</a></div><div><b>Ajutor</b><a href="/intrebari">Întrebări</a><a href="/instalare">Instalare</a><a href="/ghid/cum-faci-un-deviz">Cum faci un deviz</a><a href="/ghid/cum-calculezi-pretul-unei-lucrari">Cum calculezi prețul</a></div><div><b>Urmărește-ne</b><a href="https://www.instagram.com/adevio.app/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597418160161" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@AdevioRO" target="_blank" rel="noopener">YouTube</a></div><div><b>Gratuit</b><a href="/factura-xml-pdf">Factură XML în PDF</a></div></div>
  <div class="fbot"><span>© 2026 Adevio</span><a href="mailto:contact@adevio.ro">contact@adevio.ro</a><span class="sp"><a href="/termeni">Termeni</a><a href="/confidentialitate">Confidențialitate</a><a href="/siguranta">Siguranța datelor</a><a href="/noutati">Ce e nou</a><a href="/oprire-abonament">Oprire abonament</a><a href="/retragere">Retrageți-vă din contract aici</a><a href="https://anpc.ro" rel="noopener" target="_blank">ANPC</a></span></div>
- <p class="cr" id="credite">Fotografii de pe Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Cameroon_male_plumbier_at_work_05.jpg">Gatien Titcho Seumo</a>, <a href="https://commons.wikimedia.org/wiki/File:Electrician_installing_socket.jpg">Santeri Viinamäki</a>, <a href="https://commons.wikimedia.org/wiki/File:Construction_worker_measuring_framing_at_hollywoodHUB,_Portland,_Oregon.jpg">PortlandAppraisalBlog</a> (decupată), licență <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ro">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:A_construction_worker_is_working_underground_during_the_renovation_of_Central_station_Amsterdam;_free_photo_Amsterdam_by_Fons_Heijnsbroek,_2012.jpg">Fons Heijnsbroek</a>, CC0.</p>
+ <p class="cr">Fotografie de pe Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Cameroon_male_plumbier_at_work_05.jpg">Gatien Titcho Seumo</a>, licență <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ro">CC BY-SA 4.0</a>.</p>
 </div></footer>
 
 <script>
-// antetul devine opac după primul ecran
-const hdr=document.getElementById('top');const onS=()=>hdr.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
-// diagrama clientului
-(()=>{const hub=document.querySelector('.hub');if(!hub)return;const g=hub.querySelector('.ln-g');
-const N=[['Lucrări','1 lucrare'],['Devize și oferte','deviz nr. 3'],['Contracte','contract nr. 1'],['Facturi','factura nr. 1'],['Încasări','de plată 24.800'],['Programări','în calendar'],['Notițe și poze','pe lucrare'],['Acte','PV, garanție']];
-const ns='http://www.w3.org/2000/svg';
-N.forEach(([t,s],i)=>{const a=-Math.PI/2+i*2*Math.PI/N.length,r=40,x=50+r*Math.cos(a),y=50+r*Math.sin(a);
- for(const c of['ln','pl']){const l=document.createElementNS(ns,'line');l.setAttribute('x1',50);l.setAttribute('y1',50);l.setAttribute('x2',x);l.setAttribute('y2',y);l.setAttribute('class',c);l.setAttribute('vector-effect','non-scaling-stroke');if(c==='pl')l.style.animationDelay=(-i*0.4)+'s';g.appendChild(l)}
- const d=document.createElement('div');d.className='nd';d.style.left=x+'%';d.style.top=y+'%';d.innerHTML=t+'<b>'+s+'</b>';hub.appendChild(d)})})();
-(function(){const f=document.getElementById('wl');if(!f)return;f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f);const b='Bună ziua! Vreau să fiu anunțat la lansarea Adevio.\nNume: '+d.get('nume')+'\nContact: '+d.get('tel')+'\nMeserie: '+d.get('meserie')+(d.get('oras')?'\nOraș: '+d.get('oras'):'')+'\nFacturare: '+d.get('fact');location.href='mailto:contact@adevio.ro?subject='+encodeURIComponent('Adevio - anunță-mă la lansare')+'&body='+encodeURIComponent(b)})})();
-</script>
-<script>(function(){var g=document.querySelector('.pertog');if(!g)return;g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.dataset.per;g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.plans [data-m]').forEach(function(el){el.textContent=el.dataset[k]})})})();</script>
-<script>(function(){var per=function(){var b=document.querySelector('.pertog button.on');return b&&b.dataset.per==='y'?'y':'m'};
+(function(){var f=document.getElementById('wl');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f);var b='Bună ziua! Vreau să fiu anunțat la lansarea Adevio.\nNume: '+d.get('nume')+'\nContact: '+d.get('tel')+'\nMeserie: '+d.get('meserie')+(d.get('oras')?'\nOraș: '+d.get('oras'):'')+'\nFacturare: '+d.get('fact');location.href='mailto:contact@adevio.ro?subject='+encodeURIComponent('Adevio - anunță-mă la lansare')+'&body='+encodeURIComponent(b)})})();
+(function(){var g=document.querySelector('.pertog');if(!g)return;g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.dataset.per;g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.plans [data-m]').forEach(function(el){el.textContent=el.dataset[k]})})})();
+(function(){var per=function(){var b=document.querySelector('.pertog button.on');return b&&b.dataset.per==='y'?'y':'m'};
 fetch('/api/plata/stare').then(function(r){return r.json()}).then(function(d){if(d.proba){var p=document.getElementById('pproba');if(p)p.hidden=false}if(!d.activ)return;
  var N={deviz:'Deviz',meserias:'Meseriaș',firma:'Firmă'};
  document.querySelectorAll('.pbtn[data-plan]').forEach(function(a){a.textContent='Alege '+N[a.dataset.plan];a.setAttribute('href','#preturi');a.setAttribute('role','button');
   a.addEventListener('click',function(e){e.preventDefault();if(a.dataset.busy)return;a.dataset.busy=1;var t=a.textContent;a.textContent='Se deschide plata…';
-   fetch('/api/plata/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({plan:a.dataset.plan,perioada:per()})}).then(function(r){return r.json()}).then(function(x){if(x.url){location.href=x.url}else{a.textContent=t;delete a.dataset.busy;alert('Plata nu a putut fi deschisă. Mai încearcă sau scrie-ne la contact@adevio.ro.')}}).catch(function(){a.textContent=t;delete a.dataset.busy;alert('Fără conexiune. Mai încearcă.')})})})}).catch(function(){})})();</script>
+   fetch('/api/plata/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({plan:a.dataset.plan,perioada:per()})}).then(function(r){return r.json()}).then(function(x){if(x.url){location.href=x.url}else{a.textContent=t;delete a.dataset.busy;alert('Plata nu a putut fi deschisă. Mai încearcă sau scrie-ne la contact@adevio.ro.')}}).catch(function(){a.textContent=t;delete a.dataset.busy;alert('Fără conexiune. Mai încearcă.')})})})}).catch(function(){})})();
+</script>
 <script>(function(){if(!location.hash||location.hash.length<2)return;var id=decodeURIComponent(location.hash.slice(1)),off=false;
 var go=function(){if(off)return;var e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'instant',block:'start'})};
 ['wheel','touchstart','keydown'].forEach(function(n){addEventListener(n,function(){off=true},{once:true,passive:true})});
