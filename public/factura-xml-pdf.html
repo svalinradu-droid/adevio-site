@@ -130,7 +130,7 @@ section{position:relative;padding:clamp(72px,9vw,120px) 0}
 .a4 .meta td{padding:.7mm 0 .7mm 6mm;text-align:right;white-space:nowrap}
 .a4 .meta td:first-child{color:#5B5750;padding-left:0;text-align:left}
 .a4 .meta b{font:500 9.4pt var(--mo)}
-.a4 .pt{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:5mm}
+.a4 .pt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5mm;margin-top:5mm}
 .a4 .pp{border:.75pt solid #D5CEC0;border-radius:2mm;padding:3.5mm 4mm;background:#FAF8F4;break-inside:avoid}
 .a4 .pp .lb{font:700 7.6pt/1 var(--hd);letter-spacing:.1em;text-transform:uppercase;color:#AE3F0A;margin-bottom:2mm}
 .a4 .pp .nm{font:700 11pt/1.25 var(--hd);font-stretch:90%;margin-bottom:1.6mm}
@@ -138,31 +138,39 @@ section{position:relative;padding:clamp(72px,9vw,120px) 0}
 .a4 .pp .k{color:#5B5750}
 .a4 .refs{display:flex;flex-wrap:wrap;gap:1mm 7mm;margin-top:4mm;font-size:8.8pt}
 .a4 .refs span{color:#5B5750}
-.a4 table.ln{width:100%;border-collapse:collapse;margin-top:5mm;font-size:8.9pt}
+.a4 table.ln{width:100%;border-collapse:collapse;margin-top:5mm;font-size:8.9pt;table-layout:fixed}
 .a4 .ln th{font:600 7.4pt/1.2 var(--bd);text-transform:uppercase;letter-spacing:.04em;color:#5B5750;text-align:right;padding:1.6mm 1.4mm;border-bottom:1pt solid #1A1915;vertical-align:bottom}
 .a4 .ln th:nth-child(2),.a4 .ln td:nth-child(2){text-align:left}
 .a4 .ln th:first-child,.a4 .ln td:first-child{text-align:left;padding-left:0;width:7mm}
 .a4 .ln th:last-child,.a4 .ln td:last-child{padding-right:0}
 .a4 .ln td{padding:1.9mm 1.4mm;border-bottom:.5pt solid #E3DDD1;text-align:right;vertical-align:top}
-.a4 .ln td.m{font-family:var(--mo);font-size:8.6pt;white-space:nowrap}
+.a4 .ln td.m{font-family:var(--mo);font-size:8.6pt;white-space:normal;overflow-wrap:anywhere}
+.a4 .ln th:nth-child(2){width:40%}
+.a4 .ln th:nth-child(3){width:7%}
+.a4 .ln th:nth-child(4){width:9%}
+.a4 .ln th:nth-child(5){width:14%}
+.a4 .ln th:nth-child(6){width:14%}
+.a4 .ln th:nth-child(7){width:12%}
+.a4 .ln .vat-rate{display:block;font:400 7pt/1.2 var(--bd);color:#5B5750;margin-top:.5mm;white-space:normal;overflow-wrap:anywhere}
 .a4 .ln tr{break-inside:avoid}
 .a4 .ln thead{display:table-header-group}
 .a4 .ln .d{font-weight:500;overflow-wrap:anywhere}
 .a4 .ln .s{display:block;color:#5B5750;font-size:8pt;margin-top:.5mm;overflow-wrap:anywhere}
 .a4 .ln .ac td{color:#5B5750;font-size:8.6pt}
 .a4 .bt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8mm;margin-top:5mm;align-items:start}
-.a4 .bt>div{break-inside:avoid}
+.a4 .bt>div{min-width:0}
+.a4 .tv,.a4 .tot{break-inside:avoid}
 .a4 .h{font:700 7.6pt/1 var(--hd);letter-spacing:.1em;text-transform:uppercase;color:#AE3F0A;margin:0 0 1.8mm}
 .a4 table.tv{border-collapse:collapse;width:100%;font-size:8.6pt;margin-bottom:4mm}
 .a4 .tv th{font:600 7.2pt var(--bd);color:#5B5750;text-transform:uppercase;letter-spacing:.04em;text-align:right;padding:1mm 1.2mm;border-bottom:.75pt solid #1A1915}
 .a4 .tv td{padding:1.1mm 1.2mm;text-align:right;border-bottom:.5pt solid #E3DDD1;font-family:var(--mo);font-size:8.4pt}
 .a4 .tv th:first-child,.a4 .tv td:first-child{text-align:left;padding-left:0;font-family:var(--bd);font-size:8.6pt}
 .a4 .tv .why{display:block;color:#5B5750;font-size:7.8pt}
-.a4 .pay{font-size:8.8pt;margin-bottom:4mm}
+.a4 .pay{break-inside:avoid;font-size:8.8pt;margin-bottom:4mm}
 .a4 .pay div{overflow-wrap:anywhere}
 .a4 .pay .k{color:#5B5750}
 .a4 .iban{font:500 9pt var(--mo);letter-spacing:.02em}
-.a4 .note{font-size:8.6pt;color:#3A372F;white-space:pre-line;overflow-wrap:anywhere}
+.a4 .note{break-inside:avoid;font-size:8.6pt;color:#3A372F;white-space:pre-line;overflow-wrap:anywhere}
 .a4 table.tot{width:100%;min-width:70mm;border-collapse:collapse;font-size:9.2pt}
 .a4 .tot td{padding:1.3mm 0;border-bottom:.5pt solid #E3DDD1}
 .a4 .tot td:last-child{text-align:right;font-family:var(--mo);white-space:nowrap;padding-left:3mm}
@@ -171,6 +179,7 @@ section{position:relative;padding:clamp(72px,9vw,120px) 0}
 .a4 .tot .pl td:last-child{font:600 12pt var(--mo);color:#1A1915}
 .a4 .tot .pl td:first-child{border-left:3pt solid var(--or);white-space:nowrap}
 .a4 .tot .ron td{font-size:8.2pt;color:#5B5750;border:0;padding-top:1.6mm}
+.a4 .vat-note{font-size:7.4pt;line-height:1.35;color:#5B5750;margin-top:2mm}
 .a4 .ft{margin-top:auto;padding-top:6mm}
 .a4 .ft .in{display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;border-top:.5pt solid #D5CEC0;padding-top:2.6mm;font-size:7.6pt;color:#5B5750}
 .a4 .ft .br{display:flex;align-items:center;gap:1.6mm;white-space:nowrap;font:700 8pt var(--hd);color:#3A372F}
@@ -215,6 +224,20 @@ footer .cr a{color:#B3AC9E}
 @media (prefers-reduced-motion:reduce){[data-enter]>*{animation:none}.drop,.btn{transition:none}}
 
 /* PDF: lățimea utilă a paginii, fără umbră și margini proprii */
+/* Compact invoice spacing keeps normal invoices readable on A4. */
+.a4{line-height:1.28}
+.a4 .hd{padding-bottom:3mm}
+.a4 .pt{margin-top:3mm}
+.a4 .pp{padding:2.5mm 3mm;font-size:8.6pt}
+.a4 .refs{margin-top:2.5mm}
+.a4 table.ln{margin-top:3mm}
+.a4 .ln td{padding-top:1mm;padding-bottom:1mm}
+.a4 .ln .s{font-size:7.4pt;margin-top:.2mm}
+.a4 .bt{margin-top:3mm;gap:5mm}
+.a4 .tv td{padding-top:.7mm;padding-bottom:.7mm}
+.a4 table.tv,.a4 .pay{margin-bottom:2.5mm}
+.a4 .ft{padding-top:3mm}
+
 .a4.pdfm{width:184mm;min-height:0;padding:0 2.5mm 0 0;box-shadow:none}
 .a4.pdfm::before{display:none}
 .pdfm.mic .ln td.m,.pdfm.mic .tv td{font-size:7.4pt}.pdfm.mic .ln th,.pdfm.mic .tv th{font-size:6.6pt;letter-spacing:0}.pdfm.mic .ln th,.pdfm.mic .ln td{padding-left:1mm;padding-right:1mm}
@@ -228,9 +251,9 @@ footer .cr a{color:#B3AC9E}
  .noprint,header,footer,.skip{display:none!important}
  .rez{padding:0;background:#fff}
  .foi{display:block;padding:0}
- .sc{display:block;height:auto!important}
+ .sc{display:block;height:auto!important;overflow:visible!important}
  .sc>.inner{transform:none!important;width:auto!important}
- .a4{width:auto;min-height:0;padding:3mm 0 0;box-shadow:none;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .a4{display:block;width:auto;min-height:0;padding:3mm 0 0;box-shadow:none;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .sc:last-child .a4{break-after:auto}
  .a4 .ft{margin-top:6mm}
 }
@@ -408,9 +431,11 @@ function citeste(xml,fis){
  const linii=all(r,cn?'CreditNoteLine':'InvoiceLine').map(l=>{
   const q=one(l,cn?'CreditedQuantity':'InvoicedQuantity'),it=one(l,'Item'),pr=one(l,'Price');
   const bq=pr?one(pr,'BaseQuantity'):null;
+  const lineTax=all(l,'TaxTotal').find(t=>(one(t,'TaxAmount')?.getAttribute('currencyID')||cur)===cur);
   return{id:tx(l,'ID'),cant:q?Number(q.textContent):null,um:q?.getAttribute('unitCode')||'',val:num(l,'LineExtensionAmount'),
    nume:tx(it,'Name'),desc:tx(it,'Description'),cod:tx(it,'SellersItemIdentification/ID'),codc:tx(it,'BuyersItemIdentification/ID'),ean:tx(it,'StandardItemIdentification/ID'),
    cota:num(it,'ClassifiedTaxCategory/Percent'),cat:tx(it,'ClassifiedTaxCategory/ID'),
+   tva:lineTax?num(lineTax,'TaxAmount'):null,
    pret:pr?num(pr,'PriceAmount'):null,bq:bq?Number(bq.textContent):null,bqum:bq?.getAttribute('unitCode')||'',
    red:ac(l),redPret:pr?ac(pr):[],nota:all(l,'Note').map(n=>n.textContent.trim()).filter(Boolean),
    prop:all(it,'AdditionalItemProperty').map(p=>[tx(p,'Name'),tx(p,'Value')]).filter(p=>p[0]&&p[1]),
@@ -440,6 +465,18 @@ const cant=v=>fm(v,0,3);
 const zi=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?m[3]+'.'+m[2]+'.'+m[1]:esc(s)};
 const um=c=>UM[c]||c||'';
 const proc=v=>v==null?'':fm(v,0,2)+'%';
+/* TVA pe rând: suma explicită în moneda facturii, altfel baza netă după
+   reducerile/majorările liniei × cota proprie. Nu modificăm totalurile din XML;
+   rotunjirea pe rând poate diferi de rotunjirea pe categorie a emitentului. */
+const tvaLinie=l=>{
+ if(Number.isFinite(l.tva))return l.tva;
+ if(['Z','E','AE','K','G','O'].includes(l.cat))return 0;
+ if(!Number.isFinite(l.val)||!Number.isFinite(l.cota))return null;
+ const cents=l.val*l.cota;
+ return Math.sign(cents)*Math.round(Math.abs(cents)+Number.EPSILON*Math.abs(cents))/100;
+};
+const etichetaTVA=l=>['AE','E','O','K','G'].includes(l.cat)?(CAT[l.cat]||l.cat):proc(l.cota);
+
 const nul=s=>!s||/^0+$/.test(s.replace(/\D/g,''))&&!/[A-Z]{2}/.test(s);
 const LOGO='<svg viewBox="0 0 40 40" width="16" height="16" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#2B2E35"/><path d="M20 7L33 33H26.5L20 19.5L13.5 33H7z" fill="#E2560B"/><path d="M12.5 27.5l3.6 3.4l9-9.8" fill="none" stroke="#F4F4F2" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -471,15 +508,15 @@ function foaie(f){
   for(const n of l.nota)s.push(esc(n));
   for(const a of l.redPret)if(a.suma)s.push(`Preț de listă redus cu ${bani(a.suma)} ${c}`+(a.baza?` (din ${pretU(a.baza)})`:''));
   const bq=l.bq&&l.bq!==1?` / ${cant(l.bq)} ${esc(um(l.bqum||l.um))}`:'';
-  let h=`<tr><td>${esc(l.id||i+1)}</td><td><span class="d">${esc(l.nume||l.desc||'—')}</span>${s.map(x=>`<span class="s">${x}</span>`).join('')}</td><td>${esc(um(l.um))}</td><td class="m">${cant(l.cant)}</td><td class="m">${pretU(l.pret)}${bq}</td><td class="m">${bani(l.val)}</td><td class="m">${l.cat==='AE'?'TI':l.cat==='E'||l.cat==='O'||l.cat==='K'||l.cat==='G'?esc(l.cat):proc(l.cota)}</td></tr>`;
+  let h=`<tr><td>${esc(l.id||i+1)}</td><td><span class="d">${esc(l.nume||l.desc||'—')}</span>${s.map(x=>`<span class="s">${x}</span>`).join('')}</td><td>${esc(um(l.um))}</td><td class="m">${cant(l.cant)}</td><td class="m">${pretU(l.pret)}${bq}</td><td class="m">${bani(l.val)}</td><td class="m">${tvaLinie(l)==null?'—':bani(tvaLinie(l))}${etichetaTVA(l)?`<span class="vat-rate">${esc(etichetaTVA(l))}</span>`:''}</td></tr>`;
   for(const a of l.red)h+=`<tr class="ac"><td></td><td>${a.maj?'Majorare':'Reducere'}${a.motiv?': '+esc(a.motiv):''}${a.proc?` (${fm(a.proc,0,2)}%)`:''}</td><td></td><td></td><td></td><td class="m">${a.maj?'':'−'}${bani(a.suma)}</td><td></td></tr>`;
   return h}).join('');
  const acd=f.acDoc.map(a=>`<tr><td>${a.maj?'Majorare':'Reducere'}${a.motiv?': '+esc(a.motiv):''}${a.cota!=null?` · TVA ${proc(a.cota)}`:''}</td><td>${a.maj?'':'−'}${bani(a.suma)} ${c}</td></tr>`).join('');
  const tva=f.tva.length?`<div class="h">Defalcare TVA</div><table class="tv"><thead><tr><th>Categoria</th><th>Cota</th><th>Baza</th><th>TVA</th></tr></thead><tbody>${f.tva.map(t=>`<tr><td>${esc(CAT[t.cat]||t.cat)}${t.motiv||t.motivCod?`<span class="why">${esc(t.motiv||t.motivCod)}</span>`:''}</td><td>${proc(t.cota)}</td><td>${bani(t.baza)}</td><td>${bani(t.tva)}</td></tr>`).join('')}</tbody></table>`:'';
  const pl=f.plati.map(p=>{const z=[p.text||PLATA[p.cod]||p.cod];if(p.ref)z.push('referință plată: '+p.ref);return`<div>${esc(z.filter(Boolean).join(' · '))}</div>`}).join('');
- const pay=pl||f.termen.length?`<div class="h">Plata</div><div class="pay">${pl}${f.termen.map(t=>`<div><span class="k">Termen:</span> ${esc(t)}</div>`).join('')}${f.benef?`<div><span class="k">Beneficiarul plății:</span> ${esc(f.benef.nume)}</div>`:''}</div>`:'';
- const livr=f.livrLa?`<div class="h">Livrare</div><div class="pay"><div>${esc(f.livrLa)}</div></div>`:'';
- const note=f.note.length?`<div class="h">Mențiuni</div><div class="note">${f.note.map(esc).join('\n')}</div>`:'';
+ const pay=pl||f.termen.length?`<div class="pay"><div class="h">Plata</div>${pl}${f.termen.map(t=>`<div><span class="k">Termen:</span> ${esc(t)}</div>`).join('')}${f.benef?`<div><span class="k">Beneficiarul plății:</span> ${esc(f.benef.nume)}</div>`:''}</div>`:'';
+ const livr=f.livrLa?`<div class="pay"><div class="h">Livrare</div><div>${esc(f.livrLa)}</div></div>`:'';
+ const note=f.note.length?`<div class="note"><div class="h">Mențiuni</div>${f.note.map(esc).join('\n')}</div>`:'';
  const tr=(k,v,cls='')=>v==null||v===''?'':`<tr${cls?` class="${cls}"`:''}><td>${k}</td><td>${v}</td></tr>`;
  const tot=`<table class="tot"><tbody>
   ${T.red||T.maj?tr('Total linii',bani(T.linii)):''}${T.red?tr('Reduceri',neg(T.red)):''}${T.maj?tr('Majorări',bani(T.maj)):''}
@@ -492,7 +529,8 @@ function foaie(f){
  <table class="meta"><tbody>${meta.map(m=>`<tr><td>${m[0]}</td><td><b>${m[1]}</b></td></tr>`).join('')}</tbody></table></div>
  <div class="pt">${blocParte('Furnizor',f.furn,f,true)}${blocParte('Cumpărător',f.cump,f,false)}</div>
  ${f.refs.length?`<div class="refs">${f.refs.map(r=>`<div><span>${r[0]}:</span> ${esc(r[1])}</div>`).join('')}</div>`:''}
- <table class="ln"><thead><tr><th>Nr.</th><th>Denumirea produselor sau a serviciilor</th><th>U.M.</th><th>Cant.</th><th>Preț unitar<br>fără TVA</th><th>Valoare<br>fără TVA</th><th>TVA</th></tr></thead><tbody>${rows||'<tr><td></td><td colspan="6">Factura nu are linii.</td></tr>'}</tbody></table>
+ <table class="ln"><thead><tr><th>Nr.</th><th>Denumirea produselor sau a serviciilor</th><th>U.M.</th><th>Cant.</th><th>Preț unitar<br>fără TVA</th><th>Valoare<br>fără TVA</th><th>Valoare TVA<br>(${c})</th></tr></thead><tbody>${rows||'<tr><td></td><td colspan="6">Factura nu are linii.</td></tr>'}</tbody></table>
+ <p class="vat-note">TVA pe rând este preluată din XML sau calculată din valoarea netă și cota produsului. Totalurile și defalcarea TVA rămân cele din XML; pot exista diferențe de rotunjire.</p>
  ${acd?`<table class="tot" style="margin-top:3mm">${acd}</table>`:''}
  <div class="bt"><div>${tva}${pay}${livr}${note}</div><div>${tot}</div></div>
  <div class="ft"><div class="in"><span>Reprezentare a facturii electronice${f.spv?`, index de încărcare SPV <b>${esc(f.spv)}</b>`:''}. Factura originală este fișierul XML din sistemul RO e-Factura.</span><span class="br">${LOGO}Făcut cu Adevio · adevio.ro</span></div></div>
@@ -570,10 +608,10 @@ $('#pdf').addEventListener('click',async()=>{const b=$('#pdf'),t=b.innerHTML;b.d
   try{await Promise.all(['400 10px Plex','500 10px Plex','600 10px Plex','500 10px PlexMono','700 10px Archivo'].map(f=>document.fonts.load(f,'ĂÂÎȘȚăâîșț0123456789')))}catch(e){}await document.fonts.ready;
   box.querySelectorAll('.pdfm').forEach(a=>{const lat=()=>{const L=a.getBoundingClientRect().left;let m=0;a.querySelectorAll('*').forEach(e=>{const r=e.getBoundingClientRect();if(r.width)m=Math.max(m,r.right-L)});return Math.max(m,a.scrollWidth)};
    if(lat()>a.clientWidth+.5)a.classList.add('mic')});
-  try{await html2pdf().set({margin:[12,13,11,13],filename:FACT.length===1?numeFis(FACT[0].f):'Facturi_'+FACT.length+'.pdf',image:{type:'jpeg',quality:.96},html2canvas:{scale:2.4,backgroundColor:'#ffffff',useCORS:true,scrollX:0,scrollY:0},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['tr','.pp','.bt>div','.ft']}}).from(box).save()}finally{scrollTo(0,sy)}
-  hold.remove()}catch(x){console.error(x);alert('Nu am putut face PDF-ul. Folosește „Printează” și alege „Salvează ca PDF”.')}
+  try{await html2pdf().set({margin:[12,13,11,13],filename:FACT.length===1?numeFis(FACT[0].f):'Facturi_'+FACT.length+'.pdf',image:{type:'jpeg',quality:.96},html2canvas:{scale:2.4,backgroundColor:'#ffffff',useCORS:true,scrollX:0,scrollY:0},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['tr','.pp','.tv','.tot','.pay','.note','.ft']}}).from(box).save()}finally{scrollTo(0,sy);hold.remove()}}catch(x){console.error(x);alert('Nu am putut face PDF-ul. Folosește „Printează” și alege „Salvează ca PDF”.')}
  finally{b.disabled=false;b.innerHTML=t}});
 })();
 </script>
 </body>
 </html>
+
