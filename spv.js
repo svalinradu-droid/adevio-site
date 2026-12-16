@@ -8,6 +8,7 @@
 //            GET https://api.anaf.ro/prod/FCTEL/rest/descarcare?id= (arhivă .zip: <id>.xml + semnătura MF)
 // Activ doar când în Cloudflare sunt puse ANAF_CLIENT_ID și ANAF_CLIENT_SECRET (aplicația înregistrată la ANAF, vezi LANSARE.md).
 // Token-urile se păstrează în KV „spv:<cont>”, criptate cu OBLIO_ENC_KEY (aceeași cheie ca la Oblio), dacă e pusă.
+import {buget,ordine,tine,numarator} from './cron.js';
 import {auth,normCod,getLic,planEfectiv,finalAcces} from './plata.js';
 import {cripteaza,decripteaza} from './oblio.js';
 
@@ -201,11 +202,14 @@ async function callback(url,env,f){
 /* ---------- zilnic (cron) ---------- */
 export async function zilnic(env){
  if(!env.LIC||!env.SYNC||!configurat(env))return{n:0};
- let cursor,n=0,noi=0;
- do{const l=await env.LIC.list({prefix:'spv:',cursor,limit:1000});cursor=l.list_complete?null:l.cursor;
-  for(const x of l.keys){if(n>=PE_RULARE)return{n,noi};const k=x.name.slice(4);
-   const cod=k.split('~')[0];const lic=await getLic(env,cod);
-   if(!lic||lic.stare==='blocat'||!(finalAcces(lic)>Date.now())||!PLANURI.includes(planEfectiv(lic)))continue;
-   n++;try{const r=await importa(env,k);noi+=r.noi||0}catch(e){console.log('spv cron',k,String(e))}}}
- while(cursor);
- return{n,noi}}
+ let chei=[],cursor;
+ do{const l=await env.LIC.list({prefix:'spv:',cursor,limit:1000});cursor=l.list_complete?null:l.cursor;for(const x of l.keys)chei.push(x.name.slice(4))}while(cursor);
+ chei=await ordine(env,'spv',chei);
+ // cereri externe (ANAF) numărate; un cont are nevoie de cel puțin 3 (cheie de acces, listă, o descărcare)
+ const B=buget(env),C=numarator();let n=0,noi=0,ultim=null;
+ for(const k of chei){if(n>=PE_RULARE)break;const ram=B-C.n-2;if(ram<3)break;
+  const cod=k.split('~')[0];const lic=await getLic(env,cod);
+  if(!lic||lic.stare==='blocat'||!(finalAcces(lic)>Date.now())||!PLANURI.includes(planEfectiv(lic))){ultim=k;continue}
+  n++;try{const r=await importa(env,k,{f:C.f,max:Math.min(PE_CONT,ram)});noi+=r.noi||0;if(!r.ramase)ultim=k}catch(e){console.log('spv cron',k,String(e));ultim=k}}
+ await tine(env,'spv',ultim);
+ return{n,noi,cereri:C.n}}

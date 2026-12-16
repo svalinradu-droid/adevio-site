@@ -1,7 +1,7 @@
 # De făcut înainte de lansare (plăți live)
 
 Listă ținută în repo, ca să nu depindă de memoria unei conversații. Bifează `[x]` ce ai terminat.
-Ultima actualizare: 15 decembrie 2026.
+Ultima actualizare: 16 decembrie 2026.
 
 ## Pe scurt: ce ai de făcut tu, în ordine
 
@@ -12,7 +12,8 @@ Ultima actualizare: 15 decembrie 2026.
 5. **Stripe**: cont pe firmă, chei live, webhook, `STRIPE_TERMENI=1`, opțional `CURS_EUR_REZERVA`, la final `PLATI_ACTIVE=1` după o plată de probă.
 6. **Oblio**: cont și variabile; `OBLIO_SPV=1` după legarea de SPV.
 7. **`OBLIO_ENC_KEY`**: memento programat pe 16 decembrie 2026, 18:40.
-8. **Workers Paid** (5 $/lună) la primii clienți plătitori.
+8. **Workers Paid** (5 $/lună): **obligatoriu înainte de lansare**, nu doar „la primii clienți” (motivele: secțiunea 5, „Ce ai de făcut tu după auditul din 16 decembrie”).
+9. După Workers Paid: variabila `CRON_BUGET` = `800` în Cloudflare (detalii tot acolo).
 
 Detaliile fiecărui pas sunt mai jos.
 
@@ -90,12 +91,21 @@ Pași:
 - [ ] **Datele după probă / după abonament** (hotărât și făcut, v6.75): zilnic la 9:17 (ora României; cron `17 7 * * *` UTC, `arhiva.js`), conturile care au date pe server și accesul încheiat de 15 zile primesc pe e-mail toate datele (zip, atașat sau link) cu un mesaj de mulțumire și invitație să revină; apoi datele se șterg de pe server. Nu se ating codurile manuale / de test. Cel mult 5 conturi pe zi.
   - Pornește doar cu e-mailul configurat. Pe Workers Free o rulare are 10 ms de procesor: pentru conturi mari (arhivare + zip) trebuie **Workers Paid**; până atunci, dacă o rulare pică, contul rămâne pe server și se reîncearcă a doua zi.
   - Test după lansare: un cod de probă cu `probaPana` mutat în trecut cu 16 zile (din admin sau KV) și o înregistrare sincronizată; a doua zi verifici e-mailul și că datele au dispărut de pe server.
+- [ ] **Ce ai de făcut tu după auditul din 16 decembrie 2026** (partea de cod e reparată și publicată, v6.83):
+  1. **Treci pe Workers Paid (5 $/lună) înainte de lansare.** În Cloudflare: Workers & Pages → Plans → Workers Paid. Dacă meniul s-a schimbat, caută „Workers Paid” sau mergi pe Manage Account → Billing. De ce e obligatoriu:
+     - **KV: 1.000 de scrieri pe zi pe tot site-ul.** Am redus scrierile (rezumatul contului cel mult o dată pe oră, nu la 5 minute; „ultima folosire” a dispozitivului o dată pe zi, nu pe oră). Rămân totuși scrieri care cresc cu numărul de clienți: numărătoarea citirilor AI, copiile zilnice, starea legăturii SPV (una pe cont, pe zi) și codurile noi. Peste limită, scrierile eșuează până a doua zi. Asta înseamnă coduri noi care nu se salvează, dispozitive care nu se înregistrează și citiri nenumărate. Pe Paid limita practic dispare.
+     - **50 de cereri externe la o rulare** (fetch către ANAF, Oblio, Brevo). Am despărțit rulările de dimineață în 4 (9:17 curs + arhivă, 9:27 reamintiri, 9:37 facturi primite din SPV, 9:47 stare SPV prin Oblio). Fiecare are un buget de 40 de cereri și o rotație: dacă nu ajunge bugetul, a doua zi începe de unde a rămas. Pe Free asta înseamnă, de exemplu, cel mult ~40 de e-mailuri de reamintire pe zi. Pe Paid limita e 10.000.
+     - **10 ms de procesor la o rulare** pe Free: arhivarea conturilor mari și citirea datelor unui cont mare pot depăși.
+  2. **După Workers Paid**, în Cloudflare → Worker-ul adevio → Settings → Variables and Secrets, adaugă variabila text `CRON_BUGET` = `800`. Rulările de dimineață procesează atunci toate conturile într-o zi (plafoanele din cod rămân: 200 de e-mailuri pe zi, 150 de conturi SPV, 40 de facturi pe cont). Fără variabilă, bugetul rămâne 40, sigur pentru Free.
+  3. **Verificare după primul cron cu 4 rulări** (17 decembrie, după 9:50): Cloudflare → Worker → Logs / Cron Events. Ar trebui să vezi 4 rulări fără erori. Cheile `rot:rem`, `rot:spv`, `rot:oblio` din KV apar doar când există conturi de procesat.
+  4. `https://adevio.ro/api/ai/stare` cere acum codul de test: `/api/ai/stare?cod=<COD_TEST>`. Fără cod răspunde 401, ca să nu arate nimănui setările serverului.
+  - Testele serverului: `node --test tests/` (9 teste: semnătura Stripe, sfârșitul zilei în ora României, citirile plătite fără dublare, dispozitive, rotația cron, SPV prin Oblio și bugetul, îmbinarea datelor în Durable Object). Le rulez eu înainte de publicări mari.
 - [ ] Planul Cloudflare: pe Free, KV are 1.000 de scrieri și 100.000 de citiri pe zi, iar Worker-ul 100.000 de cereri pe zi. La primii clienți plătitori, trecerea pe **Workers Paid (5 $/lună)** e recomandată. Durable Objects (sincronizarea) merg și pe Free, în limitele planului.
 - [ ] Pagina de administrare, „Coduri” / „Conturi”: citește toate codurile din KV la fiecare deschidere. Merge pentru zeci–câteva sute de coduri; peste asta trebuie un index (de refăcut când ajungi acolo).
 
 ## 6. După fiecare publicare
 
-- [ ] `https://adevio.ro/api/plata/stare` și `https://adevio.ro/api/ai/stare` răspund.
+- [ ] `https://adevio.ro/api/plata/stare` și `https://adevio.ro/api/ai/stare?cod=<COD_TEST>` răspund.
 - [ ] Aplicația se deschide, sincronizarea merge pe două dispozitive (Durable Object `ContSync`, migrarea `v1`).
 - [ ] Cloudflare → Worker → Logs: fără erori noi.
 

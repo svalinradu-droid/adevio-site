@@ -37,9 +37,12 @@ export class ContSync extends DurableObject{
   // „rem” = contul a pornit reamintirile automate (Restanțe); scris ca metadata, ca rularea zilnică să găsească conturile fără să citească fiecare valoare
   // „spvo” = contul trimite în SPV prin Oblio (Cont → Încărcare în SPV); verificarea zilnică a stării SPV îl caută după acest semn
   const set=Object.values(this.D.recs).find(r=>r&&r.kind==='set')||{};const meta={};if(set.remAuto)meta.rem=1;if(set.spvCale==='oblio')meta.spvo=1;
+  // KV gratuit = 1000 scrieri/zi pe tot site-ul: rezumatul se scrie doar când se schimbă semnele, altfel cel mult o dată pe oră.
+  // Ultima scriere se ține și în memoria DO (storage), ca să nu se rescrie la fiecare trezire a obiectului.
+  if(this.remScris===undefined){const r=await this.ctx.storage.get('rez');this.remScris=r?.sem;this.rezumatLa=r?.la||0}
   const sem=JSON.stringify(meta);if(sem!==this.remScris)fortat=true;
-  if(!fortat&&now-this.rezumatLa<5*60e3)return;this.rezumatLa=now;
-  try{await this.env.LIC.put('synci:'+this.cod,JSON.stringify({marime:txt.length,inregistrari:Object.keys(this.D.recs).length,ultima:this.D.t}),sem!=='{}'?{metadata:meta}:undefined);this.remScris=sem}catch(e){console.log('rezumat',String(e))}}
+  if(!fortat&&now-this.rezumatLa<60*60e3)return;this.rezumatLa=now;
+  try{await this.env.LIC.put('synci:'+this.cod,JSON.stringify({marime:txt.length,inregistrari:Object.keys(this.D.recs).length,ultima:this.D.t}),sem!=='{}'?{metadata:meta}:undefined);this.remScris=sem;await this.ctx.storage.put('rez',{la:now,sem})}catch(e){console.log('rezumat',String(e))}}
  // copia zilei = cum erau datele la începutul zilei, înainte de prima modificare de azi
  async copieZi(txtVechi){if(!txtVechi)return;const z=zi();if((await this.ctx.storage.get('snapd'))===z)return;
   await this.env.LIC.put('snap:'+this.cod+':'+z,txtVechi,{expirationTtl:8*86400});await this.ctx.storage.put('snapd',z)}
@@ -66,7 +69,7 @@ export class ContSync extends DurableObject{
  // textul complet al datelor (pentru arhivarea după încheierea accesului); din KV dacă obiectul n-a fost folosit încă
  exporta(cod){return this.rand(async()=>{const t=await this.citesteTxt();if(t!=null)return t;return await this.env.LIC.get('sync:'+cod)||''})}
  sterge(cod){return this.rand(async()=>{this.cod=cod;
-  await this.ctx.storage.deleteAll();this.D=gol();await this.scrieTxt(JSON.stringify(this.D));
+  await this.ctx.storage.deleteAll();this.D=gol();this.remScris=undefined;this.rezumatLa=0;await this.scrieTxt(JSON.stringify(this.D));
   await this.env.LIC.delete('sync:'+cod);await this.env.LIC.delete('synci:'+cod);await this.env.LIC.delete('snapd:'+cod);
   const l=await this.env.LIC.list({prefix:'snap:'+cod+':'});for(const k of l.keys)await this.env.LIC.delete(k.name);
   return{ok:true}})}

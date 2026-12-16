@@ -633,7 +633,7 @@ const byId=(k,id)=>S[k].find(x=>x.id===id);
 
 
 /* ---------- AI prin serverul adevio.ro (cheia stă pe server; până la lansare cere codul de test) ---------- */
-const APPV='6.82';
+const APPV='6.83';
 /* TEST Sonnet / Haiku: pornești cu adevio.ro/app/?compara=1 (doar cu codul de test); oprești cu ?compara=0 */
 let CMP=null;try{const qt=new URLSearchParams(location.search).get('testcont');if(qt==='1'||qt==='0'){qt==='1'?localStorage.setItem('adevio.testcont','1'):localStorage.removeItem('adevio.testcont');history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast(qt==='1'?'Testul pentru codul gratuit e pornit.':'Testul pentru codul gratuit e oprit.'),900)}}catch(e){}try{const q=new URLSearchParams(location.search).get('compara');if(q==='1'||q==='0'){q==='1'?localStorage.setItem('adevio.compara','1'):localStorage.removeItem('adevio.compara');history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast(q==='1'?'Testul Sonnet / Haiku e pornit: la fiecare bon citit vezi ambele rezultate.':'Testul Sonnet / Haiku e oprit.'),800)}}catch(e){}
 function cmpArata(C){const lei=u=>(u*4.4).toLocaleString('ro-RO',{minimumFractionDigits:3,maximumFractionDigits:3});
@@ -646,7 +646,7 @@ const SRVAI={async json(prompt,o={}){try{return await SRVAI._json(prompt,o)}catc
  if(!code){code=(window.prompt('Codul Adevio (din e-mailul primit) sau codul de test. Îl pui o singură dată pe acest dispozitiv:')||'').trim().toUpperCase();if(!code)throw new Error('Fără cod Adevio');try{localStorage.setItem('adevio.cod',code)}catch(e){}}
  const images=[];for(const f of (o.images||[])){const u=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(f)});const m=/^data:([^;]+);base64,(.*)$/.exec(u);if(m)images.push({media_type:m[1],data:m[2]})}
  let compara=false;try{compara=localStorage.getItem('adevio.compara')==='1'}catch(e){}
- const r=await fetch('/api/ai',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code,...(o.sarcina?{sarcina:o.sarcina,text:o.text,rubrici:o.rubrici}:{prompt}),images,tip:o.tip||'',compara:compara&&o.tip==='bon'})});
+ const r=await fetch('/api/ai',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code,sarcina:o.sarcina,text:o.text,rubrici:o.rubrici,images,tip:o.tip||'',compara:compara&&o.tip==='bon'})});
  let d={};try{d=await r.json()}catch(e){}
  const E=(m)=>{const e=new Error(m);e.msg=m;return e};
  if(r.status===401){try{localStorage.removeItem('adevio.cod')}catch(e){}throw E('Cod greșit. La următoarea încercare îl scrii din nou.')}

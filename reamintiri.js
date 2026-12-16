@@ -1,8 +1,9 @@
 // Adevio: reamintiri automate pe e-mail pentru facturile neîncasate.
 // Le pornește meseriașul din aplicație (Restanțe → Reamintiri automate); setarea ajunge pe server prin sincronizare.
-// Rulează zilnic (același cron ca arhivarea). Pentru fiecare factură cu rest de plată și e-mailul clientului:
+// Rulează zilnic (cron-ul „27 7”, cu bugetul de cereri din cron.js). Pentru fiecare factură cu rest de plată și e-mailul clientului:
 // prima reamintire la 3 zile după termenul de plată, a doua la 10 zile; facturile mai vechi de 60 de zile de la termen nu mai primesc nimic.
 // Ce s-a trimis se scrie în datele contului (înregistrarea „rml_<factură>”), ca aplicația să arate și ca să nu se trimită de două ori.
+import {buget,ordine,tine} from './cron.js';
 import {getLic,planEfectiv,finalAcces,trimiteEmail,emailOn,esc} from './plata.js';
 
 export const NIVELE=[3,10];          // zile după termenul de plată
@@ -68,10 +69,14 @@ export async function cont(env,k,{azi=ziRo(Date.now()),max=PE_CONT,trimite=trimi
 // rularea zilnică: conturile care au pornit reamintirile (semnul „rem” din rezumatul synci:, scris de Durable Object)
 export async function zilnic(env,opt={}){
  if(!env.LIC||!env.SYNC||!emailOn(env))return{oprit:true};
- const chei=[];let c;do{const r=await env.LIC.list({prefix:'synci:',cursor:c});for(const k of r.keys)if(k.metadata?.rem)chei.push(k.name.slice(6));c=r.list_complete?null:r.cursor}while(c);
- const rez=[],activ={};let total=0;
- for(const k of chei){if(total>=(opt.max||PE_RULARE))break;const cod=k.split('~')[0];
-  if(activ[cod]===undefined)activ[cod]=await contActiv(env,cod);if(!activ[cod])continue;
-  try{const r=await cont(env,k,{...opt,max:Math.min(PE_CONT,(opt.max||PE_RULARE)-total)});total+=r.n;if(r.de)rez.push({k,...r})}catch(e){console.log('reamintiri',k,String(e));rez.push({k,e:String(e)})}}
+ let chei=[];let c;do{const r=await env.LIC.list({prefix:'synci:',cursor:c});for(const k of r.keys)if(k.metadata?.rem)chei.push(k.name.slice(6));c=r.list_complete?null:r.cursor}while(c);
+ chei=await ordine(env,'rem',chei);
+ // un e-mail = o cerere externă (Brevo); bugetul rulării (cron.js) e și plafonul de e-mailuri
+ const max=Math.min(opt.max||PE_RULARE,buget(env));
+ const rez=[],activ={};let total=0,ultim=null;
+ for(const k of chei){if(total>=max)break;const cod=k.split('~')[0];
+  if(activ[cod]===undefined)activ[cod]=await contActiv(env,cod);if(!activ[cod]){ultim=k;continue}
+  try{const r=await cont(env,k,{...opt,max:Math.min(PE_CONT,max-total)});total+=r.n;if(r.de)rez.push({k,...r});if(total<max)ultim=k}catch(e){console.log('reamintiri',k,String(e));rez.push({k,e:String(e)});ultim=k}}
+ await tine(env,'rem',ultim);
  if(rez.length)console.log('reamintiri',JSON.stringify(rez));
  return{rez,total}}

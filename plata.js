@@ -75,7 +75,9 @@ export const putLic=(env,l)=>kv.put(env,'lic:'+l.cod,l);
 
 // Ce poate face un cod: test (COD_TEST), abonament plătit, probă. Folosit de /api/ai, /api/anaf și /api/licenta.
 const ziRo=iso=>new Date(iso).toLocaleDateString('en-CA',{timeZone:'Europe/Bucharest'}); // AAAA-LL-ZZ
-const sfZi=iso=>{const z=ziRo(iso);const t=Date.parse(z+'T23:59:59+02:00');return isNaN(t)?new Date(iso).getTime():t};
+// diferența ora României − UTC la momentul t (2 h iarna, 3 h vara)
+const offRo=t=>{const d=new Date(t);return new Date(d.toLocaleString('en-US',{timeZone:'Europe/Bucharest'}))-new Date(d.toLocaleString('en-US',{timeZone:'UTC'}))};
+const sfZi=iso=>{const z=ziRo(iso);const u=Date.parse(z+'T23:59:59Z');return isNaN(u)?new Date(iso).getTime():u-offRo(u-3*3600e3)};
 export const oprit=l=>!!l&&(l.stare==='anulat'||!!l.anulareLa);
 export const finalAcces=l=>oprit(l)?sfZi(l.expira):new Date(l.expira).getTime()+GRATIE;
 const ziDupa=iso=>new Date(sfZi(iso)+1000).toISOString();
@@ -99,7 +101,7 @@ const cheieCitiri=(l,p=planEfectiv(l))=>'use:'+l.cod+':'+(p==='proba'?'total':lu
 const azi=()=>new Date().toISOString().slice(0,10);
 async function pool(env,cod){let P=[];try{P=JSON.parse(await env.LIC.get('pool:'+cod)||'[]')}catch(e){}return P.filter(x=>x&&x.n>0&&x.exp>=azi()).sort((a,b)=>a.exp.localeCompare(b.exp))}
 const poolSave=(env,cod,P)=>env.LIC.put('pool:'+cod,JSON.stringify(P),{expirationTtl:400*86400});
-export async function adaugaCitiri(env,cod,n){const P=await pool(env,cod);const d=new Date();d.setFullYear(d.getFullYear()+1);P.push({n,exp:d.toISOString().slice(0,10),cump:azi()});await poolSave(env,cod,P)}
+export async function adaugaCitiri(env,cod,n,ref){const P=await pool(env,cod);if(ref&&P.some(x=>x.ref===ref))return;const d=new Date();d.setFullYear(d.getFullYear()+1);P.push({n,exp:d.toISOString().slice(0,10),cump:azi(),...(ref?{ref}:{})});await poolSave(env,cod,P)}
 const cheiePool=(l,p)=>'pooluse:'+l.cod+':'+(p==='proba'?'total':luna());
 export async function citiri(env,a){
  if(!a.lic)return{folosite:0,limita:null,extra:0};
@@ -237,8 +239,10 @@ async function onCheckoutGata(env,ses){
  }
  if(ses.mode==='payment'&&md.tip==='citiri'&&ses.payment_status==='paid'){
   const l=await getLic(env,cod);if(!l)return;
-  if(await env.LIC.get('plcit:'+ses.id))return;await env.LIC.put('plcit:'+ses.id,'1',{expirationTtl:90*86400});
-  await adaugaCitiri(env,cod,EXTRA.citiri);
+  // semnul plcit: se scrie DUPĂ ce citirile au intrat în cont: dacă adăugarea eșuează, Stripe reîncearcă și nu se pierde plata;
+  // adaugaCitiri nu pune de două ori aceeași plată (ref = sesiunea Stripe)
+  if(await env.LIC.get('plcit:'+ses.id))return;
+  await adaugaCitiri(env,cod,EXTRA.citiri,ses.id);await env.LIC.put('plcit:'+ses.id,'1',{expirationTtl:90*86400});
   const suma=(ses.amount_total||0)/100;let f=null;
   try{f=await factura(env,{...l,client:l.client||client},{suma,denumire:'Pachet '+EXTRA.citiri+' citiri automate Adevio',um:'buc',cheie:ses.id})}catch(e){console.log('factura extra',String(e));await alerta(env,'Factura NU s-a emis în Oblio','Plată '+suma+' lei (citiri) pe codul '+cod+', sesiunea '+ses.id+'. Eroare: '+String(e).slice(0,300))}
   l.plati=[...(l.plati||[]),{data:nowIso(),suma,tip:'citiri',factura:f,ref:ses.id}].slice(-60);await putLic(env,l);
@@ -374,7 +378,7 @@ export async function licenta(req,env){
  if(l){const dev=String(b.dev||'').slice(0,40);if(dev){l.dev=Array.isArray(l.dev)?l.dev:[];const max=maxDev(l,a.plan);let d=l.dev.find(x=>x.id===dev);const now=nowIso();
   if(d&&l.dev.indexOf(d)>=max)return J({ok:false,motiv:'dispozitive',max,plati,plan:a.plan},403);
   if(!d){if(l.dev.length>=max)return J({ok:false,motiv:'dispozitive',max,plati,plan:a.plan},403);d={id:dev,nume:String(b.devNume||'').slice(0,80),prim:now,ultim:now};l.dev.push(d);await putLic(env,l)}
-  else if(Date.now()-Date.parse(d.ultim||0)>3600e3){d.ultim=now;if(b.devNume)d.nume=String(b.devNume).slice(0,80);await putLic(env,l)}}}
+  else if(Date.now()-Date.parse(d.ultim||0)>864e5){/* o dată pe zi (KV gratuit: 1000 scrieri/zi) */d.ultim=now;if(b.devNume)d.nume=String(b.devNume).slice(0,80);await putLic(env,l)}}}
  const u=await citiri(env,a);
  return J({ok:true,plati,oblio:!!l?.oblio,nume:l?.nume||'',bunVenit:!!l?.manual,maxDev:l?maxDev(l,a.plan):null,probaPana:l?.plan==='gratuit'?(l.probaPana||null):null,plan:a.plan,perioada:l?.perioada||null,expira:l?.expira||null,ultimaZi:l?.expira?ziRo(l.expira):null,poateOpri:!!(l?.sub&&l.stare==='activ'),stare:l?.stare||'activ',anulareLa:l?.anulareLa||null,poatePortal:!!l?.customer,citiri:u,lucrari:null,email:l?.email?l.email.replace(/^(.).*(@.*)$/,'$1…$2'):''});
 }

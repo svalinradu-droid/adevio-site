@@ -1,7 +1,7 @@
 // Legătura cu Oblio (API oficial https://www.oblio.eu/api): trimiterea facturilor din Adevio în Oblio și, de acolo, în SPV.
 // Activă doar pentru codurile cu „oblio” pornit din pagina de administrare.
 import {auth,getLic} from './plata.js';
-import {contActiv} from './reamintiri.js';
+import {contActiv} from './reamintiri.js';import {buget,ordine,tine} from './cron.js';
 const J=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'}});
 const API='https://www.oblio.eu/api';
 const curat=(s,n=200)=>String(s==null?'':s).trim().slice(0,n);
@@ -158,10 +158,14 @@ export async function contSpv(env,k,{azi=ziRo(Date.now()),max=PE_CONT_SPV,pas=35
 
 export async function zilnic(env,opt={}){
  if(!env.LIC||!env.SYNC)return{oprit:true};
- const chei=[];let cur;do{const r=await env.LIC.list({prefix:'synci:',cursor:cur});for(const k of r.keys)if(k.metadata?.spvo)chei.push(k.name.slice(6));cur=r.list_complete?null:r.cursor}while(cur);
- const rez=[],activ={};let total=0;const max=opt.max||PE_RULARE_SPV;
- for(const k of chei){if(total>=max)break;const cod=k.split('~')[0];
-  if(activ[cod]===undefined)activ[cod]=await contActiv(env,cod);if(!activ[cod])continue;
-  try{const r=await contSpv(env,k,{...opt,max:Math.min(PE_CONT_SPV,max-total)});total+=r.n||0;if(r.n)rez.push({k,...r})}catch(e){console.log('spv oblio',k,String(e));rez.push({k,e:String(e)})}}
+ let chei=[];let cur;do{const r=await env.LIC.list({prefix:'synci:',cursor:cur});for(const k of r.keys)if(k.metadata?.spvo)chei.push(k.name.slice(6));cur=r.list_complete?null:r.cursor}while(cur);
+ chei=await ordine(env,'oblio',chei);
+ // cereri externe pe cont: n (stare + trimitere) + 2 pentru cheia de acces Oblio (și reîncercarea ei)
+ const B=opt.max||Math.min(PE_RULARE_SPV*2,buget(env));
+ const rez=[],activ={};let total=0,ultim=null;
+ for(const k of chei){const ram=B-total-2;if(ram<2)break;const cod=k.split('~')[0];
+  if(activ[cod]===undefined)activ[cod]=await contActiv(env,cod);if(!activ[cod]){ultim=k;continue}
+  try{const r=await contSpv(env,k,{...opt,max:Math.min(PE_CONT_SPV,ram)});total+=(r.n||0)+(r.n?2:0);if(r.n)rez.push({k,...r});if(!r.n||r.n<Math.min(PE_CONT_SPV,ram))ultim=k}catch(e){console.log('spv oblio',k,String(e));rez.push({k,e:String(e)});ultim=k}}
+ await tine(env,'oblio',ultim);
  if(rez.length)console.log('spv oblio',JSON.stringify(rez));
  return{rez,total}}

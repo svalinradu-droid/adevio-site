@@ -20,7 +20,13 @@ function verificaBon(text){let o=null;try{const t=String(text||'').replace(/```j
  const cu=o.preturi_cu_tva!==false;const suma=L.reduce((s,l)=>{const v=(Number(l.cantitate)||1)*(Number(l.pret_unitar)||0);return s+(cu?v:v*(1+(Number(l.cota_tva)||21)/100))},0);
  const dif=Math.abs(suma-tot);return{bun:dif<=Math.max(1,tot*0.01),motiv:'total',linii:L.length,suma:+suma.toFixed(2),total:tot,dif:+dif.toFixed(2)}}
 export default{
- async scheduled(ev,env,ctx){if(ev.cron==='47 7 * * *'){ctx.waitUntil(oblioZilnic(env).catch(e=>console.log('cron oblio',String(e))));return}ctx.waitUntil(cursZilnic(env));ctx.waitUntil(A.zilnic(env).catch(e=>console.log('cron',String(e))));ctx.waitUntil(R.zilnic(env).catch(e=>console.log('cron rem',String(e))));ctx.waitUntil(SPV.zilnic(env).catch(e=>console.log('cron spv',String(e))))},
+ // fiecare rulare zilnică are cron-ul ei: o rulare = o limită de cereri externe (50 pe planul gratuit); vezi cron.js
+ async scheduled(ev,env,ctx){const L=(n,p)=>ctx.waitUntil(p.catch(e=>console.log('cron '+n,String(e))));
+  switch(ev.cron){
+   case'27 7 * * *':return L('rem',R.zilnic(env));
+   case'37 7 * * *':return L('spv',SPV.zilnic(env));
+   case'47 7 * * *':return L('oblio',oblioZilnic(env));
+   default:L('curs',Promise.resolve(cursZilnic(env)));L('arhiva',A.zilnic(env))}},
  async email(message,env){try{await P.emailPrimit(message,env)}catch(e){console.log('email',String(e))}},
  async fetch(req,env){
   const url=new URL(req.url);
@@ -34,7 +40,7 @@ export default{
    else if(/^\/(?:ghid\/)?[a-z0-9-]+\.html$/.test(cale)&&!/^\/(404|admin)\.html$/.test(cale))cale=cale.slice(0,-5);
    if(!ok||cale!==url.pathname||(gazda==='adevio.ro'&&url.protocol==='http:')){const dest=(ok?url.origin.replace(/^http:/,'https:'):'https://adevio.ro')+cale+url.search;return Response.redirect(dest,301)}
   }
-  if(url.pathname==='/api/ai/stare')return J({server:true,cod_test_setat:!!env.COD_TEST,cheie_setata:!!env.ANTHROPIC_API_KEY,model:MODEL,ieftin:MODEL_IEFTIN,mod:String(env.AI_MOD||'sonnet')});
+  if(url.pathname==='/api/ai/stare'){if(!env.COD_TEST||String(url.searchParams.get('cod')||'').trim()!==String(env.COD_TEST).trim())return J({error:'cod'},401);return J({server:true,cod_test_setat:!!env.COD_TEST,cheie_setata:!!env.ANTHROPIC_API_KEY,model:MODEL,ieftin:MODEL_IEFTIN,mod:String(env.AI_MOD||'sonnet')})}
   if(url.pathname==='/api/ai/test'){
    if(!env.COD_TEST||String(url.searchParams.get('cod')||'').trim()!==String(env.COD_TEST).trim())return J({ok:false,pas:'cod',mesaj:'Codul din adresă nu se potrivește cu COD_TEST.'},401);
    try{const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'x-api-key':env.ANTHROPIC_API_KEY||'','anthropic-version':'2023-06-01','content-type':'application/json'},body:JSON.stringify({model:MODEL,max_tokens:10,messages:[{role:'user',content:'Răspunde doar: OK'}]})});
@@ -108,7 +114,7 @@ export default{
    // textul pentru AI îl alege serverul după „sarcina” (prompts.js); aplicația nu mai poate trimite orice text
    const SC=SARCINI[b.sarcina];let prompt,maxT;
    if(SC){prompt=SC.prompt(b);maxT=SC.max;if(!prompt||(SC.img&&!imgs.length))return J({error:'cerere'},400)}
-   else{prompt=String(b.prompt||'');maxT=8000;if(!imgs.length||prompt.length>3000)return J({error:'versiune'},400)} // versiunile vechi ale aplicației, până se reîncarcă: doar cu fișier și text scurt
+   else return J({error:'versiune'},400) // fără sarcină cunoscută nu trimitem nimic la AI (versiunile vechi ale aplicației primesc „reîncarcă”)
    const content=[...imgs.map(i=>i.media_type==='application/pdf'?({type:'document',source:{type:'base64',media_type:'application/pdf',data:String(i.data||'')}}):({type:'image',source:{type:'base64',media_type:/^image\/(jpeg|png|webp|gif)$/.test(i.media_type)?i.media_type:'image/jpeg',data:String(i.data||'')}})),{type:'text',text:prompt}];
    const bon=b.sarcina==='bon'||(!SC&&b.tip==='bon');
    const R=await P.rezerva(env,A,U,nCit);
