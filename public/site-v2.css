@@ -256,3 +256,5 @@ header.top nav a.nxml,header.top .btn{white-space:nowrap}
 .heromedia .phone{left:12px;right:auto;bottom:0;width:110px}
 @media(min-width:901px){.heromedia{padding:0 0 70px 0}.heromedia .phone{left:-20px;width:clamp(120px,10vw,145px)}}
 @media(min-width:1280px){.heromedia .phone{left:-72px}}
+
+.wlmsg:empty{display:none}.wlmsg{margin:0;font-size:15px;font-weight:600}.wlmsg.ok{color:#2E7D4F}.wlmsg.err{color:var(--accD)}

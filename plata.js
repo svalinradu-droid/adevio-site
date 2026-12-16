@@ -487,6 +487,8 @@ export async function admin(req,env){
   case'probleme':{if(!env.LIC)return J({error:'fara_kv'},503);const out=[];for(const k of await ultimele(env,'pb',150))out.push({id:k.name,...JSON.parse(await env.LIC.get(k.name)||'{}')});return J({ok:true,probleme:out})}
   case'problemaRezolvata':{const t=await env.LIC.get(String(b.id||''));if(!t)return J({ok:false});const o=JSON.parse(t);o.stare=b.redeschide?'nou':'rezolvat';await env.LIC.put(String(b.id),JSON.stringify(o),{expirationTtl:730*86400});return J({ok:true})}
   case'feedback':{if(!env.LIC)return J({error:'fara_kv'},503);const out=[];for(const k of await ultimele(env,'fb',150))out.push(JSON.parse(await env.LIC.get(k.name)||'{}'));return J({ok:true,feedback:out})}
+  case'lansare':{if(!env.LIC)return J({error:'fara_kv'},503);const out=[];for(const k of await ultimele(env,'wl',1000))out.push({id:k.name,...JSON.parse(await env.LIC.get(k.name)||'{}')});return J({ok:true,lansare:out})}
+  case'lansareSterge':{const id=String(b.id||'');if(!id.startsWith('wl:'))return J({ok:false});await env.LIC.delete(id);return J({ok:true})}
   case'copii':return J({ok:true,copii:await SY.copii(env,normCod(b.cod))});
   case'copie':{const t=await SY.copie(env,normCod(b.cod),String(b.zi||''));return t?new Response(t,{headers:{'content-type':'application/json; charset=utf-8','content-disposition':'attachment; filename="adevio-'+normCod(b.cod)+'-'+String(b.zi||'')+'.json"'}}):J({ok:false},404)}
   case'restaureaza':return J({ok:await SY.restaureaza(env,normCod(b.cod),String(b.zi||''))});
@@ -501,6 +503,24 @@ export async function admin(req,env){
 }
 
 // ---------- feedback (site + aplicație) → e-mail la contact@adevio.ro, cu Reply-To pe clientul care a scris ----------
+// „Anunță-mă la lansare” de pe site: se salvează în KV (wl:...) și, cu e-mailul configurat, îți vine pe FEEDBACK_TO.
+export async function anunta(req,env){
+ let b={};try{b=await req.json()}catch(e){}
+ if(String(b.web||''))return J({ok:true}); // capcană pentru roboți
+ const c=v=>String(v||'').trim();
+ const nume=c(b.nume).slice(0,80),contact=c(b.contact).slice(0,120),meserie=c(b.meserie).slice(0,60),oras=c(b.oras).slice(0,60),fact=c(b.fact).slice(0,60);
+ if(!nume||!contact)return J({error:'lipsa'},400);
+ const email=/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(contact),tel=/^[+0-9 ().-]{8,20}$/.test(contact);
+ if(!email&&!tel)return J({error:'contact'},400);
+ if(!env.LIC)return J({error:'neconfigurat'},503);
+ const ip=req.headers.get('cf-connecting-ip')||'?';const ki='ipw:'+ip+':'+new Date().toISOString().slice(0,10);const n=+(await env.LIC.get(ki)||0);if(n>=5)return J({error:'prea_multe'},429);await env.LIC.put(ki,String(n+1),{expirationTtl:2*86400});
+ const rec={data:nowIso(),nume,contact,meserie,oras,fact};
+ await env.LIC.put(cheieNoua('wl'),JSON.stringify(rec),{expirationTtl:365*86400}); // confidențialitate: cel mult 12 luni
+ if(emailOn(env)){const rand=(t,v)=>v?`<tr><td style="padding:4px 12px 4px 0;color:#666">${t}</td><td><b>${esc(v)}</b></td></tr>`:'';
+  const ok=await trimiteEmail(env,{to:env.FEEDBACK_TO||'contact@adevio.ro',replyTo:email?contact:undefined,subiect:'Anunță-mă la lansare – '+nume,html:cadru('Înscriere nouă pentru lansare',`<table>${rand('Nume',nume)}${rand('Contact',contact)}${rand('Meserie',meserie)}${rand('Oraș',oras)}${rand('Facturează cu',fact)}</table>`),text:`Nume: ${nume}\nContact: ${contact}\nMeserie: ${meserie}\nOraș: ${oras}\nFacturează cu: ${fact}`});
+  if(!ok)console.log('anunta email')}
+ return J({ok:true});
+}
 export async function feedback(req,env){
  let b={};try{b=await req.json()}catch(e){}
  const stele=Math.round(+b.stele||0);if(stele<1||stele>5)return J({error:'stele'},400);

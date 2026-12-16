@@ -47,7 +47,7 @@ table.tc{width:100%;border-collapse:collapse;font-size:13.5px}table.tc th{text-a
 </div>
 <div id="app" class="hide">
  <div class="tabs">
-  <button data-t="conturi">Conturi</button><button data-t="nou" class="on">Cod nou</button><button data-t="coduri">Coduri</button><button data-t="probleme">Probleme</button><button data-t="feedback">Păreri</button><button data-t="copii">Copii</button>
+  <button data-t="conturi">Conturi</button><button data-t="nou" class="on">Cod nou</button><button data-t="coduri">Coduri</button><button data-t="probleme">Probleme</button><button data-t="feedback">Păreri</button><button data-t="lansare">Lansare</button><button data-t="copii">Copii</button>
  </div>
 
  <div id="t-conturi" class="card hide">
@@ -83,7 +83,8 @@ table.tc{width:100%;border-collapse:collapse;font-size:13.5px}table.tc th{text-a
  </div>
 
  <div id="t-probleme" class="card hide"><h2>Probleme raportate</h2><div class="acts"><button class="g sm" data-r="probleme">Reîncarcă</button></div><div id="p-list"></div></div>
- <div id="t-feedback" class="card hide"><h2>Păreri</h2><div class="acts"><button class="g sm" data-r="feedback">Reîncarcă</button></div><div id="f-list"></div></div>
+ <div id="t-lansare" class="card hide"><h2>Anunță-mă la lansare</h2><div class="acts"><button class="g sm" id="w-re">Reîncarcă</button> <button class="g sm" id="w-csv">Descarcă CSV</button></div><div id="w-list"></div></div>
+<div id="t-feedback" class="card hide"><h2>Păreri</h2><div class="acts"><button class="g sm" data-r="feedback">Reîncarcă</button></div><div id="f-list"></div></div>
  <div id="t-copii" class="card hide">
   <h2>Copii de siguranță (zilnice, ultimele 8 zile)</h2>
   <p class="mut">Pentru fiecare cod sincronizat se păstrează o copie pe zi, 8 zile. Poți descărca o copie (fișier JSON) sau poți readuce datele pe server la ziua aleasă; dispozitivele o primesc la următoarea sincronizare.</p>
@@ -106,8 +107,8 @@ function arata(on){$('#login').classList.toggle('hide',on);$('#app').classList.t
 $('#intra').onclick=async()=>{PW=$('#pw').value.trim();if(!PW)return;try{const r=await api('lista',{doarManuale:true});if(r.ok){sessionStorage.setItem('adv.adm',PW);arata(true);COD=r.coduri;document.querySelector('.tabs [data-t="conturi"]').click()}}catch(e){}};
 $('#pw').onkeydown=e=>{if(e.key==='Enter')$('#intra').click()};
 $('#iesi').onclick=()=>{sessionStorage.removeItem('adv.adm');PW='';arata(false)};
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['conturi','nou','coduri','probleme','feedback','copii'].forEach(t=>$('#t-'+t).classList.toggle('hide',t!==b.dataset.t));
- if(b.dataset.t==='conturi')incarcaConturi();if(b.dataset.t==='coduri')incarcaCoduri();if(b.dataset.t==='probleme')incarcaPb();if(b.dataset.t==='feedback')incarcaFb()});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['conturi','nou','coduri','probleme','feedback','lansare','copii'].forEach(t=>$('#t-'+t).classList.toggle('hide',t!==b.dataset.t));
+ if(b.dataset.t==='conturi')incarcaConturi();if(b.dataset.t==='coduri')incarcaCoduri();if(b.dataset.t==='probleme')incarcaPb();if(b.dataset.t==='feedback')incarcaFb();if(b.dataset.t==='lansare')incarcaWl()});
 document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>b.dataset.r==='probleme'?incarcaPb():incarcaFb());
 
 $('#creeaza').onclick=async()=>{const nume=$('#n-nume').value.trim();if(!nume){toast('Scrie numele');return}
@@ -166,6 +167,11 @@ async function incarcaPb(){$('#p-list').innerHTML='<p class="mut">Se încarcă�
  <div class="acts"><button class="g sm" data-id="${esc(p.id)}" data-re="${p.stare==='rezolvat'?1:''}">${p.stare==='rezolvat'?'Redeschide':'Marchează rezolvat'}</button></div></div>`).join(''):'<p class="mut">Nicio problemă raportată.</p>'}
 $('#p-list').onclick=async e=>{const b=e.target.closest('button[data-id]');if(!b)return;await api('problemaRezolvata',{id:b.dataset.id,redeschide:!!b.dataset.re});incarcaPb()};
 
+let WL=[];async function incarcaWl(){$('#w-list').innerHTML='<p class="mut">Se încarcă…</p>';const r=await api('lansare');WL=r.lansare||[];
+ $('#w-list').innerHTML=WL.length?'<p class="mut">'+WL.length+' înscrieri</p>'+WL.map(w=>`<div class="it"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(w.nume)}</b><span class="mut">${dt(w.data)}</span></div><div>${esc(w.contact)}</div><div class="mut">${[w.meserie,w.oras,w.fact&&'facturează cu: '+w.fact].filter(Boolean).map(esc).join(' · ')}</div><div class="acts"><button class="sm r" data-wl="${esc(w.id)}">Șterge</button></div></div>`).join(''):'<p class="mut">Nicio înscriere încă.</p>'}
+$('#w-re').onclick=incarcaWl;
+$('#w-list').onclick=async e=>{const b=e.target.closest('button[data-wl]');if(!b||!confirm('Ștergi înscrierea?'))return;await api('lansareSterge',{id:b.dataset.wl});incarcaWl()};
+$('#w-csv').onclick=()=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const t='\ufeff'+['Data','Nume','Contact','Meserie','Oraș','Facturează cu'].map(q).join(';')+'\n'+WL.map(w=>[w.data,w.nume,w.contact,w.meserie,w.oras,w.fact].map(q).join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download='adevio-lansare.csv';a.click()};
 async function incarcaFb(){$('#f-list').innerHTML='<p class="mut">Se încarcă…</p>';const r=await api('feedback');const L=r.feedback||[];
  $('#f-list').innerHTML=L.length?L.map(f=>`<div class="it"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${'★'.repeat(f.stele||0)}${'☆'.repeat(5-(f.stele||0))} ${esc(f.nume||'anonim')}</b><span class="mut">${dt(f.data)} · ${esc(f.sursa||'')}${f.plan?' · '+esc(f.plan):''}${f.ver?' · v'+esc(f.ver):''}</span></div>
  ${f.pro?'<pre><b>Îi place:</b> '+esc(f.pro)+'</pre>':''}${f.contra?'<pre><b>Nu îi place:</b> '+esc(f.contra)+'</pre>':''}${f.idei?'<pre><b>Idei:</b> '+esc(f.idei)+'</pre>':''}${f.email?'<div class="mut">'+esc(f.email)+'</div>':''}</div>`).join(''):'<p class="mut">Nicio părere încă.</p>'}

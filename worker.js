@@ -53,7 +53,7 @@ export default{
    try{if(url.pathname==='/api/sync')return await S.sync(req,env);if(url.pathname==='/api/sync/sterge')return await S.sterge(req,env);if(url.pathname==='/api/cont')return await S.cont(req,env);if(url.pathname==='/api/oblio')return await oblio(req,env);return await S.problema(req,env)}catch(e){console.log('sync',String(e));return J({error:'server',detail:String(e.message||e).slice(0,200)},502)}
   }
   if(url.pathname.startsWith('/api/backup/')&&(req.method==='GET'||req.method==='HEAD'))return await P.descarcaBackup(env,url.pathname.slice(12));
-  if(url.pathname.startsWith('/api/plata/')||url.pathname==='/api/licenta'||url.pathname==='/api/proba'||url.pathname.startsWith('/api/feedback')){
+  if(url.pathname.startsWith('/api/plata/')||url.pathname==='/api/licenta'||url.pathname==='/api/proba'||url.pathname.startsWith('/api/feedback')||url.pathname==='/api/anunta'){
    const r=url.pathname;
    try{
     if(r==='/api/plata/stare')return P.stare(env);
@@ -70,6 +70,7 @@ export default{
     if(r==='/api/licenta')return await P.licenta(req,env);
     if(r==='/api/proba')return await P.proba(req,env);
     if(r==='/api/feedback')return await P.feedback(req,env);
+    if(r==='/api/anunta')return await P.anunta(req,env);
    }catch(e){console.log('plata',r,String(e));return J({error:'server',detail:String(e.message||e).slice(0,200)},502)}
    return J({error:'necunoscut'},404);
   }
