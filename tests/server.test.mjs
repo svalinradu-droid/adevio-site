@@ -127,3 +127,27 @@ test('ContSync: îmbinare corectă (cel mai nou câștigă, ștergerile nu reîn
  const o2=new ContSync({storage:o.ctx.storage},env);const w1=env.LIC.scrieri;
  await o2.sync('ADV1',{recs:[{id:'z',kind:'cli',_t:9000}],del:[]});assert.equal(env.LIC.scrieri-w1,0);
 });
+
+test('mutarea codului: e-mail cu link, alegi dispozitivul vechi, cel nou îi ia locul; Gratuit merge pe 2 dispozitive', async()=>{
+ const cod='ADV-MUTA-TEST-0001';const LIC=kv({['lic:'+cod]:{cod,plan:'gratuit',stare:'activ',email:'om@exemplu.ro',expira:'2099-12-31T21:00:00.000Z',dev:[],plati:[]}});
+ const trimise=[];const vechi=globalThis.fetch;globalThis.fetch=async(u,o)=>{trimise.push({u:String(u),b:JSON.parse(o.body)});return new Response('{}',{status:201})};
+ const env={LIC,BREVO_API_KEY:'x'};const post=(o)=>new Request('https://adevio.ro/x',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o)});
+ try{
+  // telefon și laptop intră; al treilea e refuzat
+  for(const d of ['tel','lap'])assert.equal((await (await P.licenta(post({code:cod,dev:d,devNume:d}),env)).json()).ok,true);
+  const r3=await P.licenta(post({code:cod,dev:'nou',devNume:'Laptop nou'}),env);assert.equal(r3.status,403);
+  // cererea de mutare trimite e-mail cu link
+  const m=await (await P.muta(post({code:cod,dev:'nou',devNume:'Laptop nou'}),env)).json();assert.equal(m.trimis,true);assert.equal(m.email,'o*@exemplu.ro');
+  const link=trimise.at(-1).b.htmlContent.match(/https:\/\/adevio\.ro\/api\/licenta\/confirma\?t=([0-9a-f]+)/);assert.ok(link);
+  const url=new URL(link[0]);
+  // pagina arată cele 2 dispozitive; alegem „lap”
+  const pag=await (await P.confirma(new Request(url),env,url)).text();assert.match(pag,/Scoate-l/);assert.match(pag,/lap/);
+  const fd=new FormData();fd.set('t',link[1]);fd.set('i','1');
+  const gata=await (await P.confirma(new Request(url,{method:'POST',body:fd}),env,url)).text();assert.match(gata,/Gata/);
+  const l=JSON.parse(LIC.m.get('lic:'+cod).v);assert.deepEqual(l.dev.map(x=>x.id),['tel','nou']);
+  assert.equal((await (await P.licenta(post({code:cod,dev:'nou'}),env)).json()).ok,true);
+  assert.equal((await P.licenta(post({code:cod,dev:'lap'}),env)).status,403);
+  // linkul merge o singură dată
+  assert.match(await (await P.confirma(new Request(url),env,url)).text(),/expirat/);
+ }finally{globalThis.fetch=vechi}
+});

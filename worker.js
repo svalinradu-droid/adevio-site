@@ -53,11 +53,12 @@ export default{
    try{if(url.pathname==='/api/sync')return await S.sync(req,env);if(url.pathname==='/api/sync/sterge')return await S.sterge(req,env);if(url.pathname==='/api/cont')return await S.cont(req,env);if(url.pathname==='/api/oblio')return await oblio(req,env);return await S.problema(req,env)}catch(e){console.log('sync',String(e));return J({error:'server',detail:String(e.message||e).slice(0,200)},502)}
   }
   if(url.pathname.startsWith('/api/backup/')&&(req.method==='GET'||req.method==='HEAD'))return await P.descarcaBackup(env,url.pathname.slice(12));
-  if(url.pathname.startsWith('/api/plata/')||url.pathname==='/api/licenta'||url.pathname==='/api/proba'||url.pathname.startsWith('/api/feedback')||url.pathname==='/api/anunta'){
+  if(url.pathname.startsWith('/api/plata/')||url.pathname==='/api/licenta'||url.pathname==='/api/licenta/muta'||url.pathname==='/api/licenta/confirma'||url.pathname==='/api/proba'||url.pathname.startsWith('/api/feedback')||url.pathname==='/api/anunta'){
    const r=url.pathname;
    try{
     if(r==='/api/plata/stare')return P.stare(env);
     if(r==='/api/feedback/lista'){let b={};try{b=await req.json()}catch(e){}if(!env.COD_TEST||String(b.code||'').trim()!==String(env.COD_TEST).trim()||!env.LIC)return J({error:'cod'},401);const out=[];for(const k of await P.ultimele(env,'fb',100))out.push(JSON.parse(await env.LIC.get(k.name)||'{}'));return J({feedback:out})}
+    if(r==='/api/licenta/confirma')return await P.confirma(req,env,url);
     if(req.method!=='POST'&&r!=='/api/plata/sesiune')return J({error:'metoda'},405);
     if(r==='/api/plata/webhook')return await P.webhook(req,env);
     if(r==='/api/plata/checkout')return await P.checkout(req,env);
@@ -68,6 +69,7 @@ export default{
     if(r==='/api/plata/admin')return await P.admin(req,env);
     if(r==='/api/plata/retragere')return await P.retragere(req,env);if(r==='/api/plata/backup')return await P.backupEmail(req,env);
     if(r==='/api/licenta')return await P.licenta(req,env);
+    if(r==='/api/licenta/muta')return await P.muta(req,env);
     if(r==='/api/proba')return await P.proba(req,env);
     if(r==='/api/feedback')return await P.feedback(req,env);
     if(r==='/api/anunta')return await P.anunta(req,env);
