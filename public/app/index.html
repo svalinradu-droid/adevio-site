@@ -646,7 +646,7 @@ const byId=(k,id)=>S[k].find(x=>x.id===id);
 
 
 /* ---------- AI prin serverul adevio.ro (cheia stă pe server; până la lansare cere codul de test) ---------- */
-const APPV='6.94';
+const APPV='6.95';
 /* TEST Sonnet / Haiku: pornești cu adevio.ro/app/?compara=1 (doar cu codul de test); oprești cu ?compara=0 */
 let CMP=null;try{const qt=new URLSearchParams(location.search).get('testcont');if(qt==='1'||qt==='0'){qt==='1'?localStorage.setItem('adevio.testcont','1'):localStorage.removeItem('adevio.testcont');history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast(qt==='1'?'Testul pentru codul gratuit e pornit.':'Testul pentru codul gratuit e oprit.'),900)}}catch(e){}try{const q=new URLSearchParams(location.search).get('compara');if(q==='1'||q==='0'){q==='1'?localStorage.setItem('adevio.compara','1'):localStorage.removeItem('adevio.compara');history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast(q==='1'?'Testul Sonnet / Haiku e pornit: la fiecare bon citit vezi ambele rezultate.':'Testul Sonnet / Haiku e oprit.'),800)}}catch(e){}
 function cmpArata(C){const lei=u=>(u*4.4).toLocaleString('ro-RO',{minimumFractionDigits:3,maximumFractionDigits:3});
@@ -2604,7 +2604,15 @@ Art. 4. Dispoziții finale
 const CTAUTO=['Număr contract','Data contractului','Număr act adițional','Data actului adițional','Contractul','Firma mea','CUI firma mea','Nr. Reg. Com. firma mea','Sediul firmei mele','IBAN firma mea','Banca firmei mele','Telefon firma mea','E-mail firma mea','Nume client','CUI/CNP client','Nr. Reg. Com. client','Adresa client','Telefon client','E-mail client','Identificare client','Reprezentare client','Lucrarea','Adresa lucrării','Valoare totală','Valoare fără TVA','Echipament','Echipamentul sau instalația','Obiectul contractului','Tabel tranșe','Acorduri opționale'];
 const CTHTML=new Set(['Obiectul contractului','Tabel tranșe','Acorduri opționale']);
 const ctKeys=t=>[...new Set([...String(t||'').matchAll(/\[\[([^\[\]]{1,60})\]\]/g)].map(m=>m[1].trim()))];
-function ctLucVal(L){if(!L)return{tot:'',fara:''};let tot=0;if(L.deviz?.nr||devCalc(L).val>0)tot=devCalc(L).val;if(!tot&&L.oferta)try{tot=ofCalc(L).tot}catch(e){}tot=r2(tot);const k=tvaOn()?1+num(S.set.tva)/100:1;return{tot:tot?lei(tot):'',fara:tot?lei(tot/k):''}}
+function ctLucVal(L){
+ if(!L)return{tot:'',fara:''};
+ const dev=devCalc(L);
+ // Devizul are deja baza calculată pe cote. Oferta are doar prețul final.
+ if(dev.val>0||(L.deviz?.nr&&dev.val))return{tot:lei(dev.val),fara:lei(dev.totF)};
+ const total=L.oferta?r2(ofCalc(L).tot):0;
+ const k=tvaOn()?1+num(S.set.tva)/100:1;
+ return{tot:total?lei(total):'',fara:total?lei(total/k):''}
+}
 
 const CTECH=/(pomp[ăa] de c[ăa]ldur|central[ăa]|boiler|cazan|aer condi|climatiz|split|unitate (interioar|exterioar)|calorifer|radiator|panou(ri)? (fotovolt|solar)|invertor|acumulator|baterie de stocare|vas de expansiune|hot[ăa]|aparat|echipament|ventiloconvector|recuperator)/i;
 function ctLines(L){if(!L)return[];let ls=[];try{ls=devCalc(L).ls||[]}catch(e){}if(!ls.length&&L.oferta?.linii)ls=L.oferta.linii.filter(l=>String(l.den||'').trim()).map(l=>({den:l.den,cant:num(l.cant)||1,um:l.um||'buc',pu:num(l.pu)}));
@@ -2618,8 +2626,18 @@ function ctObjHtml(c){const L=c.lucId&&byId('luc',c.lucId);const R=ctLines(L);co
  const it=[];if(o.ex)it.push('execuția lucrărilor (manopera), cu sculele și utilajele Prestatorului');if(o.ec)it.push('echipamentele'+(E.length?': '+lst(E):'')+', '+de(o.ecDe,1));if(o.mt)it.push('materialele'+(M.length?': '+lst(M):' necesare lucrării')+', '+de(o.mtDe,0));
  if(!it.length)return '';const lit='abcdefgh';return `<p style="margin:0 0 5px;text-align:justify">2.2. Contractul cuprinde:</p>`+it.map((t,i)=>`<p style="margin:0 0 5px 14px;text-align:justify">${lit[i]}) ${t}${i<it.length-1?';':'.'}</p>`).join('')}
 function ctTranse(c){const L=c.lucId&&byId('luc',c.lucId);if(Array.isArray(c.transe)&&c.transe.length)return c.transe;const P=(L?.plati||[]).filter(p=>String(p.den||'').trim());return P.length?P.map(p=>({den:p.den,proc:p.proc??'',suma:p.suma??'',scad:p.scad||''})):[{den:'Avans la semnare',proc:30,suma:'',scad:''},{den:'La livrarea materialelor',proc:40,suma:'',scad:''},{den:'La recepție',proc:30,suma:'',scad:''}]}
-function ctTrHtml(c){const L=c.lucId&&byId('luc',c.lucId);let tot=0;try{tot=L?(ofTotal(L)||devCalc(L).val):0}catch(e){}if(!tot){const v=num(String(ctVal(c,'Valoare totală')).replace(/\./g,'').replace(',','.'));if(v)tot=v}
- const T=ctTranse(c);let sum=0;const rows=T.map((p,i)=>{const s=num(p.suma)||(num(p.proc)&&tot?tot*num(p.proc)/100:0);sum+=s;return `<tr><td class="c">${i+1}</td><td>${esc(p.den||'')}</td><td class="n">${p.proc!==''&&p.proc!=null?esc(String(p.proc))+'%':''}</td><td class="n">${s?lei(s):'..........'}</td><td>${p.scad?fd(p.scad):'..........'}</td></tr>`}).join('');
+function ctTrHtml(c){
+ const tot=r2(numRo(ctVal(c,'Valoare totală')));
+ const T=ctTranse(c);
+ // Dacă tranșele sunt doar procentuale și însumează 100%, distribuim
+ // diferențele de rotunjire astfel încât totalul să fie exact cel din contract.
+ const full=T.every(p=>!numRo(p.suma)&&num(p.proc)>=0)&&Math.abs(T.reduce((s,p)=>s+num(p.proc),0)-100)<1e-8;
+ let sum=0,pct=0;
+ const rows=T.map((p,i)=>{
+  pct+=num(p.proc);
+  const s=full?r2(r2(tot*pct/100)-sum):r2(numRo(p.suma)||tot*num(p.proc)/100);
+  sum=r2(sum+s);
+  return `<tr><td class="c">${i+1}</td><td>${esc(p.den||'')}</td><td class="n">${p.proc!==''&&p.proc!=null?esc(String(p.proc))+'%':''}</td><td class="n">${s?lei(s):'..........'}</td><td>${p.scad?fd(p.scad):'..........'}</td></tr>`}).join('');
  return `<table style="margin:4px 0 8px"><tr><th style="width:7%">Nr.</th><th>Tranșa</th><th style="width:12%">Procent</th><th style="width:20%">Suma (lei)</th><th style="width:20%">Termen</th></tr>${rows}${sum?`<tr><td></td><td><b>Total</b></td><td></td><td class="n"><b>${lei(sum)}</b></td><td></td></tr>`:''}</table>`}
 const CTACORD=[['rev','să primesc mesaje (SMS, WhatsApp sau e-mail) pentru revizii și mementouri legate de lucrare'],['rec','să fiu rugat să las o recenzie despre lucrare'],['poze','ca Prestatorul să folosească poze cu lucrarea, fără date personale (fără nume, adresă sau persoane), pentru prezentarea activității']];
 const CTACS={rev:'mesaje pentru revizii și mementouri',rec:'cererea unei recenzii',poze:'poze cu lucrarea, fără date personale'};
@@ -3929,7 +3947,7 @@ const SH={drept:['Suprafață dreptunghi',[['a','Lungime'],['b','Lățime']]],ca
 const f3=v=>isFinite(v)?v.toLocaleString('ro-RO',{maximumFractionDigits:3}):'—',f1=v=>isFinite(v)?v.toLocaleString('ro-RO',{maximumFractionDigits:1}):'—';
 function vCalc(){return `<div class="head"><h1>Calculator</h1></div><div class="tabs">${[['calc','Calculator'],['sv','Suprafețe și volume'],['scara','Scări'],['acop','Acoperiș']].map(([k,t])=>`<button class="${CT===k?'on':''}" data-a="ct" data-k="${k}">${t}</button>`).join('')}</div>${CT==='calc'?calcBasic():CT==='sv'?calcSV():CT==='acop'?calcAcop():calcScara()}`}
 function calcBasic(){return `<div class="card cbox"><input id="cx" inputmode="decimal" placeholder="ex. 12*3,5+20%" autocomplete="off"><p id="cr" class="cres"></p><div class="calc">${['7','8','9','/','4','5','6','*','1','2','3','-','0',',','%','+','(',')','⌫','C'].map(k=>`<button class="btn" data-ck="${k}">${k}</button>`).join('')}<button class="btn pri wide" data-ck="=">=</button></div><p class="hint" style="margin-top:8px">„1500+19%” adună 19% la 1500. Pe laptop poți tasta direct și apăsa Enter.</p></div>`}
-function calcUp(){const x=$('#cx'),r=$('#cr');if(!x||!r)return;const v=evalc(x.value);r.textContent=v===null?'':'= '+v.toLocaleString('ro-RO',{maximumFractionDigits:4})}
+function calcUp(confirm=false){const x=$('#cx'),r=$('#cr');if(!x||!r)return;const v=evalc(x.value);r.textContent=v===null?(x.value.trim()&&(confirm||!/[+*/(,.-]$/.test(x.value.trim()))?'Expresie invalidă':''):'= '+v.toLocaleString('ro-RO',{maximumFractionDigits:4})}
 function calcSV(){const sh=SH[CV.sh]||SH.drept;return `<div class="split2"><div class="card"><label>Ce calculezi<select data-cv="sh">${Object.entries(SH).map(([k,v])=>`<option value="${k}" ${CV.sh===k?'selected':''}>${v[0]}</option>`).join('')}</select></label>
  <label style="margin-top:8px">Introduc dimensiunile în<select data-cv="u"><option value="m" ${CV.u==='m'?'selected':''}>metri</option><option value="cm" ${CV.u==='cm'?'selected':''}>centimetri</option></select></label>
  <div class="g2 kk" style="margin-top:8px">${sh[1].map(([k,t])=>`<label>${t}${k==='d'?'':' ('+CV.u+')'}<input data-cv="${k}" inputmode="decimal" value="${esc(CV[k])}"></label>`).join('')}</div></div>
@@ -3998,8 +4016,16 @@ function scaraSVG(r){const n=r.n,h=r.h,g=r.g,Lt=r.Lt,H=n*h,t=Math.max(0,num(CV.t
  s+=`<text x="${(+X(0))-6}" y="${((+Y(0))+(+Y(h)))/2+4}" text-anchor="end" font-size="12" fill="#111">h ${f1(h)}</text>`;
  if(n>1)s+=`<text x="${((+X(0))+(+X(g)))/2}" y="${(+Y(h))-7}" text-anchor="middle" font-size="12" fill="#111">g ${f1(g)}</text>`;
  if(gol>0)s+=dimH(X(Math.max(-40,sl)),X(Lt),(+Y(H))-14,`gol în placă ${f1(gol)} cm`);return s+'</svg>'}
-function evalc(s){s=String(s).replace(/\s/g,'').replace(/,/g,'.');if(!s||/[^0-9.+\-*/()%]/.test(s))return null;let i=0;const peek=()=>s[i];
- function num_(){let st=i;while(/[0-9.]/.test(s[i]||''))i++;if(st===i)throw 0;let v=parseFloat(s.slice(st,i));if(s[i]==='%'){i++;v=v/100}return v}
+function evalc(s){if(/[0-9.,]\s+[0-9.,]/.test(s))return null;s=String(s).replace(/\s/g,'').replace(/,/g,'.');if(!s||/[^0-9.+\-*/()%]/.test(s))return null;let i=0;const peek=()=>s[i];
+ function num_(){
+  const start=i;
+  while(/[0-9.]/.test(s[i]||''))i++;
+  const token=s.slice(start,i);
+  if(!/^(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)$/.test(token))throw 0;
+  const v=Number(token);
+  if(s[i]==='%'){i++;return v/100}
+  return v
+ }
  function fac(){if(peek()==='-'){i++;return -fac()}if(peek()==='('){i++;const v=ex();if(s[i++]!==')')throw 0;return v}return num_()}
  function term(){let v=fac();while(peek()==='*'||peek()==='/'){const o=s[i++];const w=fac();v=o==='*'?v*w:v/w}return v}
  function ex(){let v=term();while(peek()==='+'||peek()==='-'){const o=s[i++];const st=i;let w=term();if(s[i-1]==='%'&&/^[0-9.]+%$/.test(s.slice(st,i)))w=v*w;v=o==='+'?v+w:v-w}return v}
@@ -4098,8 +4124,8 @@ document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.tagName==='INPU
 document.addEventListener('input',e=>{e.target?.classList?.remove('miss')},true);
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();if(NE){$('[data-a="ne-done"]')?.click();return}const b=document.querySelector('.savebar [data-a^="save"]');if(b)b.click();return}
  if(e.key==='Escape'&&$('#modal').classList.contains('on')&&$('#mbox [data-a="modal-x"]')){closeModal();return}
- if(e.key==='Enter'&&!e.shiftKey){const t=e.target;if(t.id==='cx'){e.preventDefault();const v=evalc(t.value);if(v!==null){t.value=String(r2(v)).replace('.',',');calcUp()}}else if(t.id==='dv-sq'||t.id==='dv-stoc'){e.preventDefault();$('[data-a="dv-addstoc"]')?.click()}}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)return;const x=$('#cx');if(!x)return;const k=b.dataset.ck;if(k==='C')x.value='';else if(k==='⌫')x.value=x.value.slice(0,-1);else if(k==='='){const v=evalc(x.value);if(v!==null)x.value=String(r2(v)).replace('.',',')}else x.value+=k;calcUp()});
+ if(e.key==='Enter'&&!e.shiftKey){const t=e.target;if(t.id==='cx'){e.preventDefault();const v=evalc(t.value);if(v!==null){t.value=String(r2(v)).replace('.',',')}calcUp(true)}else if(t.id==='dv-sq'||t.id==='dv-stoc'){e.preventDefault();$('[data-a="dv-addstoc"]')?.click()}}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)return;const x=$('#cx');if(!x)return;const k=b.dataset.ck;if(k==='C')x.value='';else if(k==='⌫')x.value=x.value.slice(0,-1);else if(k==='='){const v=evalc(x.value);if(v!==null)x.value=String(r2(v)).replace('.',',')}else x.value+=k;calcUp(k==='=')});
 /* DATA ZZ.LL.AAAA: câmpurile de dată/oră/lună arată mereu formatul românesc (zi.lună.an, ora 24h), oricare ar fi limba telefonului sau a browserului. Valoarea internă rămâne AAAA-LL-ZZ. */
 (function(){const LN=['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie'];const PH={date:'zz.ll.aaaa',time:'--:--',month:'luna anul'};
 const txt=(t,v)=>{if(!v)return'';if(t==='date'){const p=v.split('-');return p.length===3?`${p[2]}.${p[1]}.${p[0]}`:v}if(t==='month'){const p=v.split('-');return p.length===2?`${LN[+p[1]-1]||p[1]} ${p[0]}`:v}if(t==='time')return v.slice(0,5);return v};

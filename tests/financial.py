@@ -101,6 +101,12 @@ with sync_playwright() as pw:
         const plain=html=>new DOMParser().parseFromString(html,'text/html').body.innerText;
         const summary={offer:ofCalc(job).tot,offerDoc:plain(docOfertaBody(job,false)).includes('500,00'),
             contract:plain(docContract(contract)).slice(0,200),instalments:plain(ctTrHtml(contract))};
+        const table=(total,parts)=>plain(ctTrHtml({...contract,vals:{'Valoare totală':total},
+            transe:parts.map((proc,i)=>({den:'Tranșa '+i,proc}))}));
+        summary.custom=table('1.234,56',[25,75]);
+        summary.odd=table('100,01',[50,50]);
+        summary.fixed=plain(ctTrHtml({...contract,transe:[{den:'Fix',suma:'50,00'}]}));
+        summary.fallback=ctLucVal({...job,deviz:{},id:'offer-only'});
         job.deviz.manual[0].tva=11;
         summary.mixed=[devCalc(job).totF,devCalc(job).val,ctLucVal(job)];
         Object.assign(CV,{H:280,L:420,h:17.5,t:20});
@@ -111,7 +117,7 @@ with sync_playwright() as pw:
         Object.assign(AC,{tip:'2',L:10,l:8,s:0,h:3,pier:10});
         const roof=acCalc();
         summary.roof=[roof.area,roof.ar,roof.raf];
-        summary.math=['2+3*4','(2+3)*4','100+21%','2,5*4','1/0','1,2,3+1'].map(evalc);
+        summary.math=['2+3*4','(2+3)*4','100+21%','2,5*4','1/0','1,2,3+1','1..2','2,3.4','1 2','2 + 3','0,5 + ,5','-1,2*5'].map(evalc);
         return summary;
     }""")
     assert extra["offer"] == 500 and extra["offerDoc"]
@@ -120,10 +126,26 @@ with sync_playwright() as pw:
     assert [round(v, 2) for v in extra["roof"]] == [100, 110, 5]
     assert extra["math"][:5] == [14, 20, 121, 10, None]
     print("OK: ofertă, scară, cameră, acoperiș, operații de bază")
-    if "423,50" not in extra["instalments"]:
-        print("Tranșe de verificat:", extra["contract"])
-    if extra["mixed"][2]["fara"] != "350,00":
-        print("Baza contractului cu TVA mixt:", extra["mixed"])
-    if extra["math"][-1] is not None:
-        print("Expresie invalidă acceptată:", extra["math"][-1])
+    assert "423,50" in extra["contract"]
+    assert extra["instalments"].count("211,75") == 2 and "423,50" in extra["instalments"]
+    assert "308,64" in extra["custom"] and "925,92" in extra["custom"]
+    assert "50,01" in extra["odd"] and "50,00" in extra["odd"] and "100,01" in extra["odd"]
+    assert "50,00" in extra["fixed"]
+    assert extra["fallback"]["tot"] == "500,00"
+    assert extra["mixed"] == [350, 413.5, {"tot": "413,50", "fara": "350,00"}]
+    assert extra["math"][5:] == [None, None, None, None, 5, 1, -6]
+    print("OK: tranșe procentuale și fixe, cote mixte, expresii invalide")
+    p.goto(origin + "app/index.html#calc")
+    p.reload()
+    p.get_by_text("Am înțeles", exact=True).first.click()
+    field = p.locator("#cx")
+    field.fill("1,2,3+1")
+    field.press("Enter")
+    assert p.locator("#cr").inner_text() == "Expresie invalidă"
+    field.fill("12+")
+    p.locator('[data-ck="="]').click()
+    assert p.locator("#cr").inner_text() == "Expresie invalidă"
+    field.fill("2,5*4")
+    field.press("Enter")
+    assert field.input_value() == "10"
     browser.close()
