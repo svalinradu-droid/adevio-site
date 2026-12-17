@@ -646,7 +646,7 @@ const byId=(k,id)=>S[k].find(x=>x.id===id);
 
 
 /* ---------- AI prin serverul adevio.ro (cheia stă pe server; până la lansare cere codul de test) ---------- */
-const APPV='6.93';
+const APPV='6.94';
 /* TEST Sonnet / Haiku: pornești cu adevio.ro/app/?compara=1 (doar cu codul de test); oprești cu ?compara=0 */
 let CMP=null;try{const qt=new URLSearchParams(location.search).get('testcont');if(qt==='1'||qt==='0'){qt==='1'?localStorage.setItem('adevio.testcont','1'):localStorage.removeItem('adevio.testcont');history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast(qt==='1'?'Testul pentru codul gratuit e pornit.':'Testul pentru codul gratuit e oprit.'),900)}}catch(e){}try{const q=new URLSearchParams(location.search).get('compara');if(q==='1'||q==='0'){q==='1'?localStorage.setItem('adevio.compara','1'):localStorage.removeItem('adevio.compara');history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast(q==='1'?'Testul Sonnet / Haiku e pornit: la fiecare bon citit vezi ambele rezultate.':'Testul Sonnet / Haiku e oprit.'),800)}}catch(e){}
 function cmpArata(C){const lei=u=>(u*4.4).toLocaleString('ro-RO',{minimumFractionDigits:3,maximumFractionDigits:3});
@@ -716,14 +716,36 @@ function devLines(L){const dv=L.deviz||{};const ad=num(dv.adaos??S.set.adaos)/10
  (dv.manual||[]).forEach((m,i)=>{const fara=num(m.pu),t=num(m.tva??S.set.tva);out.push({k:'m'+i,src:'man',idx:i,den:m.den,um:m.um,cant:num(m.cant),pu:(on?fara:fara*(1+t/100))*(1+ad),tva:on?t:0})});
  return out}
 function dvOpt(L){return {mat:true,man:true,manMod:'dif',depl:false,deplMod:'km',...(S.set.devOpt||{}),...(((L||{}).deviz||{}).opt||{})}}
+// Diferența dintre două subtotaluri consecutive repartizează TVA pe rânduri
+// fără a pierde bani la rotunjire. Fiecare cotă are propriul subtotal.
+function vatAllocator(){
+ const bases=new Map();
+ return (base,rate)=>{
+  const prev=bases.get(rate)||0,next=prev+base;
+  bases.set(rate,next);
+  return r2(r2(next*rate/100)-r2(prev*rate/100))
+ }
+}
 function devCalc(L){const dv=L.deviz||{};const O=dvOpt(L);const on=tvaOn();const tm=num(dv.tvaMan??S.set.tvaMan);const k=on?1+tm/100:1;
  const ls=O.mat?devLines(L).filter(l=>l.cant>0&&(l.src!=='man'||String(l.den||'').trim()||l.pu)):[];
- const matF=ls.reduce((s,l)=>s+l.cant*l.pu,0),matT=ls.reduce((s,l)=>s+l.cant*l.pu*l.tva/100,0),matC=matF+matT;
- const tarifOra=num(dv.tarifOra??S.set.tarifOra),ore=num(dv.ore),deplKm=num(dv.deplKm),deplTarif=num(dv.deplTarif??S.set.deplTarif);
- const deplF=O.depl?(O.deplMod==='suma'?num(dv.deplSuma):deplKm*deplTarif):0,deplT=on?deplF*tm/100:0,deplC=deplF+deplT;
+ const vat=vatAllocator();
+ let matF=0,matT=0;
+ for(const l of ls){
+  l.pu=r2(l.pu);l.cant=r2(l.cant);
+  const base=r2(l.cant*l.pu);
+  l.vat=vat(base,l.tva);
+  matF+=base;matT+=l.vat
+ }
+ const matC=r2(matF+matT);
+ const tarifOra=r2(dv.tarifOra??S.set.tarifOra),ore=r2(dv.ore),deplKm=r2(dv.deplKm),deplTarif=r2(dv.deplTarif??S.set.deplTarif);
+ const deplF=O.depl?r2(O.deplMod==='suma'?dv.deplSuma:deplKm*deplTarif):0;
+ let deplT=on?r2(deplF*tm/100):0,deplC=r2(deplF+deplT);
  const dif=O.man&&O.manMod==='dif';let val=num(dv.val),manF=0;
  if(dif)manF=(val-matC-deplC)/k;else if(O.man)manF=O.manMod==='ore'?ore*tarifOra:num(dv.manSuma);
- const manT=on?manF*tm/100:0,manC=manF+manT;const valIn=val;if(!dif)val=matC+manC+deplC;const mism=!dif&&valIn>0&&Math.abs(valIn-val)>0.5;
+ if(!dif)manF=r2(manF);
+ const manT=on?(dif?manF*tm/100:vat(manF,tm)):0,manC=manF+manT;const valIn=val;
+ if(!dif){deplT=on?vat(deplF,tm):0;deplC=r2(deplF+deplT);val=matC+manC+deplC}
+ const mism=!dif&&valIn>0&&Math.abs(valIn-val)>0.5;
  return{O,ls,matF:r2(matF),matT:r2(matT),matC:r2(matC),manF:r2(manF),manT:r2(manT),manC:r2(manC),deplF:r2(deplF),deplT:r2(deplT),deplC:r2(deplC),ore,tarifOra,deplKm,deplTarif,val:r2(val),totF:r2(matF+manF+deplF),totT:r2(matT+manT+deplT),tm,neg:dif&&manC<0&&val>0,mism,valIn:r2(valIn)}}
 const nrLbl=(se,nr)=>nr?(String(se||'').trim()?esc(se)+' nr. '+esc(nr):esc(nr)):'';
 /* Numărul de factură: cu sincronizarea pornită (mai multe dispozitive pe același cod), îl luăm doar după o sincronizare reușită,
@@ -1803,7 +1825,7 @@ function fcFurn(){const s=S.set;return{capital:s.capital||'',tvaInc:!!(s.tvaOn&&
 function fcLines(L,mod){const c=devCalc(L),on=tvaOn(),tm=on?num(c.tm):0;const det=[];
  c.ls.forEach(l=>det.push({den:String(l.den),um:l.um||'buc',cant:r2(l.cant),pu:r2(l.pu),tva:on?num(l.tva):0}));
  devSv(c).forEach(x=>{if(!r2(x[4]))return;const one=x[1]!=='ore'&&x[1]!=='km';det.push({den:x[0],um:one?'serv.':x[1],cant:one?1:r2(x[2]),pu:one?r2(x[4]):r2(x[3]),tva:tm})});
- if(c.O.man&&c.O.manMod==='dif'&&det.length){const mi=det.findIndex(l=>l.den==='Manoperă'&&l.um==='serv.');if(mi>=0){const tot=ls=>{const G={};ls.forEach(l=>G[l.tva]=(G[l.tva]||0)+r2(l.cant*l.pu));return r2(Object.entries(G).reduce((s,[k,v])=>s+v+(on?r2(v*num(k)/100):0),0))};const b0=det[mi].pu;let best=b0,bd=1e9;for(let d=-5;d<=5;d++){const pu=r2(b0+d/100);det[mi].pu=pu;const e=Math.abs(tot(det)-r2(c.val));if(e<bd-1e-9){bd=e;best=pu}}det[mi].pu=best}}
+ if(c.O.man&&c.O.manMod==='dif'&&det.length){const mi=det.findIndex(l=>l.den==='Manoperă'&&l.um==='serv.');if(mi>=0){const tot=ls=>fcTot({furn:{tvaOn:on},linii:ls}).tot;const b0=det[mi].pu;let best=b0,bd=1e9;for(let d=-5;d<=5;d++){const pu=r2(b0+d/100);det[mi].pu=pu;const e=Math.abs(tot(det)-r2(c.val));if(e<bd-1e-9){bd=e;best=pu}}det[mi].pu=best}}
  if(mod!=='rand')return det;
  const g={};det.forEach(l=>{g[l.tva]=(g[l.tva]||0)+r2(l.cant*l.pu)});const ks=Object.keys(g);const dn='Lucrări conform devizului '+(String(L.deviz.serie||'').trim()?L.deviz.serie+' ':'')+'nr. '+(L.deviz.nr||'')+' din '+fd(L.deviz.data);
  return ks.map(k=>({den:dn+(ks.length>1?' (cota TVA '+k+'%)':''),um:'serv.',cant:1,pu:r2(g[k]),tva:num(k)}))}
@@ -1830,7 +1852,7 @@ function fcCheck(f){const p=[],F=f.furn,C=f.cli;
  return p}
 function docFactura(f){const t=fcTot(f),on=f.furn.tvaOn,F=f.furn,C=f.cli;const cote=[...new Set(f.linii.map(l=>num(l.tva)))];
  const ln=(k,v)=>v&&String(v).trim()?`<div>${k}: <b>${esc(v)}</b></div>`:'';const tdS='border:1px solid #333;padding:4px 6px';const th=`style="${tdS};background:#EFEFEF;font-size:8.5pt;text-align:center"`;
- const rows=f.linii.map((l,i)=>`<tr><td style="${tdS};text-align:center">${i+1}</td><td style="${tdS}">${esc(l.den)}</td><td style="${tdS};text-align:center">${esc(l.um)}</td><td style="${tdS};text-align:right">${qt(l.cant)}</td><td style="${tdS};text-align:right">${lei(l.pu)}</td><td style="${tdS};text-align:right">${lei(r2(l.cant*l.pu))}</td>${on?`<td style="${tdS};text-align:right">${lei(r2(r2(l.cant*l.pu)*l.tva/100))}</td>`:''}</tr>`).join('');
+ const vat=vatAllocator();const rows=f.linii.map((l,i)=>`<tr><td style="${tdS};text-align:center">${i+1}</td><td style="${tdS}">${esc(l.den)}</td><td style="${tdS};text-align:center">${esc(l.um)}</td><td style="${tdS};text-align:right">${qt(l.cant)}</td><td style="${tdS};text-align:right">${lei(l.pu)}</td><td style="${tdS};text-align:right">${lei(r2(l.cant*l.pu))}</td>${on?`<td style="${tdS};text-align:right">${lei(vat(r2(l.cant*l.pu),num(l.tva)))}</td>`:''}</tr>`).join('');
  const ment=[f.tip==='avans'?'Avans '+(f.avNr||1)+' pentru lucrarea conform devizului '+((String(f.devSerie||'').trim()?f.devSerie+' ':'')+'nr. '+(f.devNr||''))+' din '+fd(f.devData)+'.':f.devNr?'Conform '+(f.devLbl||'devizului')+' '+((String(f.devSerie||'').trim()?f.devSerie+' ':'')+'nr. '+(f.devNr||''))+' din '+fd(f.devData)+'.':'',f.tip==='finala'&&f.linii.some(l=>l.avId)?'Factură finală: valoarea totală a lucrării, din care se scad avansurile facturate anterior.':'',F.tvaInc?'TVA la încasare.':'',f.ment||'',f.eur?.arata&&f.eur.curs?'Echivalent: '+lei(r2(t.tot/f.eur.curs))+' EUR, la cursul BNR de '+String(f.eur.curs).replace('.',',')+' lei/EUR din '+fd(f.eur.data)+'.':''].filter(Boolean);
  return `<div style="font-size:9.5pt;line-height:1.35">
  <div style="text-align:center;margin-bottom:12px"><div style="font-size:20pt;font-weight:bold;letter-spacing:.04em">${f.tip==='storno'?'FACTURĂ STORNO':f.tip==='avans'?'FACTURĂ DE AVANS':'FACTURĂ'}</div>
@@ -1847,8 +1869,15 @@ function docFactura(f){const t=fcTot(f),on=f.furn.tvaOn,F=f.furn,C=f.cli;const c
  <tr><td colspan="${on?3:2}" style="padding:4px 6px;font-size:8.5pt">Semnătura de primire<br><br>........................</td></tr>
  <tr><td colspan="${on?3:2}" style="padding:6px;border-top:1px solid #333;background:#EFEFEF">Total de plată${on?' (col. 5 + col. 6)':''}<div style="font-size:14pt;font-weight:bold;text-align:right">${lei(t.tot)} Lei</div></td></tr></table></td></tr></table>
  <div style="margin-top:8px;font-size:7.5pt;color:#555">Factura circulă fără semnătură și ștampilă conform art. V alin. (2) din O.G. nr. 17/2015 și art. 319 alin. (29) din Legea nr. 227/2015 privind Codul fiscal.</div></div>`}
-function xFactura(f){const t=fcTot(f),on=f.furn.tvaOn;const R=[[(f.tip==='storno'?'FACTURĂ STORNO ':'FACTURĂ ')+fcNr(f),'','','Data:',fd(f.data)],['Furnizor:',f.furn.nume,'CIF:',f.furn.cif],['Cumpărător:',f.cli.nume,f.cli.tip==='pj'?'CUI:':'',f.cli.tip==='pj'?f.cli.cui:''],[],on?['Nr. crt.','Denumire','U.M.','Cantitate','Preț unitar fără TVA','Valoare fără TVA','Cota TVA %','Valoare TVA']:['Nr. crt.','Denumire','U.M.','Cantitate','Preț unitar','Valoare']];
- const a=R.length+1;f.linii.forEach((l,i)=>{const r=R.length+1;R.push([xI(i+1),l.den,l.um,xQ(l.cant),r2(l.pu),{f:`ROUND(D${r}*E${r},2)`,v:r2(l.cant*l.pu)},...(on?[xI(l.tva),{f:`ROUND(F${r}*G${r}/100,2)`,v:r2(r2(l.cant*l.pu)*l.tva/100)}]:[])])});const b=R.length;
+// Excel recalculează aceeași diferență pe cotă, inclusiv după editarea prețului.
+function xVat(a,r,v,materials){
+ const sum=(start,end)=>`SUMIF(G${start}:G${end},G${r},F${start}:F${end})`;
+ const prior=materials?sum(...materials)+'+':'';
+ const tax=end=>`ROUND((${prior}${end<a?'0':sum(a,end)})*G${r}/100,2)`;
+ return {f:tax(r)+'-'+tax(r-1),v}
+}
+function xFactura(f){const vat=vatAllocator();const t=fcTot(f),on=f.furn.tvaOn;const R=[[(f.tip==='storno'?'FACTURĂ STORNO ':'FACTURĂ ')+fcNr(f),'','','Data:',fd(f.data)],['Furnizor:',f.furn.nume,'CIF:',f.furn.cif],['Cumpărător:',f.cli.nume,f.cli.tip==='pj'?'CUI:':'',f.cli.tip==='pj'?f.cli.cui:''],[],on?['Nr. crt.','Denumire','U.M.','Cantitate','Preț unitar fără TVA','Valoare fără TVA','Cota TVA %','Valoare TVA']:['Nr. crt.','Denumire','U.M.','Cantitate','Preț unitar','Valoare']];
+ const a=R.length+1;f.linii.forEach((l,i)=>{const r=R.length+1;R.push([xI(i+1),l.den,l.um,xQ(l.cant),r2(l.pu),{f:`ROUND(D${r}*E${r},2)`,v:r2(l.cant*l.pu)},...(on?[xI(l.tva),xVat(a,r,vat(r2(l.cant*l.pu),num(l.tva)))]:[])])});const b=R.length;
  if(on){const r=R.length+1;R.push([],['','Total fără TVA','','','',{f:`SUM(F${a}:F${b})`,v:t.F}],['','TVA','','','',{f:`SUM(H${a}:H${b})`,v:t.T}],['','TOTAL DE PLATĂ','','','',{f:`F${r+1}+F${r+2}`,v:t.tot}])}else R.push([],['','TOTAL DE PLATĂ','','','',{f:`SUM(F${a}:F${b})`,v:t.tot}]);
  return ['Factura '+fcId(f),R,[16,46,8,11,16,16,10,14]]}
 function fcXml(f){const t=fcTot(f),F=f.furn,C=f.cli,on=F.tvaOn;const x=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');const a2=v=>r2(v).toFixed(2);
@@ -1877,7 +1906,10 @@ function feFromDof(d){const on=tvaOn(),c=dofCalc(d);const f=newFcMan();const{kin
 function feFromFct(x){const on=tvaOn();const f=newFcMan();const{tva,...cl}=x.cli||{};f.cli={...f.cli,...cl};
  f.linii=(x.linii||[]).filter(l=>!l.avId&&(String(l.den||'').trim()||num(l.pu))).map(l=>({den:String(l.den||''),um:l.um||'buc',cant:Math.abs(num(l.cant))||1,pu:r2(Math.abs(num(l.pu))),tva:on?num(l.tva):0}));if(!f.linii.length)f.linii=[feLine()];
  if(String(x.ment||'').trim())f.ment=x.ment;f.dupOf=fcNr(x);f.mod='det';return f}
-function feTot(f){const on=tvaOn();let F=0,T=0;(f.linii||[]).forEach(l=>{const v=r2(numRo(l.cant)*numRo(l.pu));F+=v;if(on)T+=r2(v*num(l.tva)/100)});return{F:r2(F),T:r2(T),tot:r2(F+T)}}
+function feLines(f,on){
+ return (f.linii||[]).filter(l=>String(l.den||'').trim()||numRo(l.pu)).map(l=>({den:String(l.den||'').trim(),um:String(l.um||'buc').trim()||'buc',cant:r2(numRo(l.cant)||1),pu:r2(numRo(l.pu)),tva:on?num(l.tva):0}))
+}
+function feTot(f){const on=tvaOn();return fcTot({furn:{tvaOn:on},linii:feLines(f,on)})}
 /* prețuri în euro: factura rămâne în lei; cursul BNR al zilei facturii transformă prețurile scrise „150 eur” și poate apărea pe factură */
 function feEurH(f){const e=f.eur;const vechi=e?.curs&&e.ceruta!==(f.data||today());
  return `<div class="card"><h2>Preț stabilit în euro?</h2>${e?.curs?`<p style="margin:4px 0"><b>1 EUR = ${String(e.curs).replace('.',',')} lei</b> <span class="m">· curs BNR din ${fd(e.data)}${e.manual?', scris de tine':''}</span></p>${vechi?'<p class="hint" style="color:var(--danger)">Ai schimbat data facturii: ia din nou cursul.</p>':''}<p class="hint">La preț scrii suma cu „eur” după ea (ex. <b>150 eur</b>) și se transformă singură în lei.</p><label class="tog ${e.arata?'on':''}" style="margin-top:6px"><input type="checkbox" data-f="eur.arata" ${e.arata?'checked':''}> Scrie pe factură totalul și în euro</label><div class="row" style="margin-top:8px"><button class="btn sm" data-a="fe-curs">Ia din nou cursul</button><button class="btn sm ghost" data-a="fe-curs-x">Scoate cursul</button></div>`:`<p class="hint" style="margin-bottom:8px">Factura se face în lei. Dacă ai stabilit prețul în euro, ia cursul BNR din ziua facturii, apoi scrie prețurile cu „eur” după ele (ex. 150 eur): se transformă singure în lei.</p><button class="btn sm" data-a="fe-curs">Ia cursul BNR</button>`}</div>`}
@@ -1899,9 +1931,9 @@ function vFeEd(){const f=FE,on=tvaOn(),nxt=num(S.set.next.fc)||1;
  <div class="row" style="justify-content:flex-end;gap:6px;margin:4px 0 20px"><button class="btn ghost" data-a="back">Anulează</button><button class="btn pri" data-a="fe-emit">${ST?'Emite factura storno':'Emite factura'}</button></div>
  </div></div></div>`}
 async function feEmit(){if(!rwCheck('fe'))return;const on=tvaOn();const f=clone(FE);delete f.dupOf;const recOf=f.recOf;delete f.recOf;delete f.rep;
- f.linii=f.linii.filter(l=>String(l.den||'').trim()||numRo(l.pu)).map(l=>({den:String(l.den||'').trim(),um:String(l.um||'buc').trim()||'buc',cant:r2(numRo(l.cant)||1),pu:r2(numRo(l.pu)),tva:on?num(l.tva):0}));
+ f.linii=feLines(f,on);
  if(!f.linii.length){toast('Adaugă cel puțin un rând');return}
- if(f.tip==='storno'&&feTot(f).tot>=0){toast('La storno, totalul trebuie să fie cu minus. Pune cantitățile cu minus în față.');return}
+ if(f.tip==='storno'&&fcTot({furn:{tvaOn:on},linii:f.linii}).tot>=0){toast('La storno, totalul trebuie să fie cu minus. Pune cantitățile cu minus în față.');return}
  const c=f.cli||{};f.cli={tip:c.tip==='pj'?'pj':'pf',nume:String(c.nume||'').trim(),cui:String(c.cui||'').trim(),cnp:String(c.cnp||'').trim(),regcom:String(c.regcom||'').trim(),adresa:String(c.adresa||'').trim(),localitate:String(c.localitate||'').trim(),judet:String(c.judet||'').trim(),tel:c.tel||'',email:c.email||'',tva:c.tva!=null?!!c.tva:/^ro/i.test(String(c.cui||'').trim())};
  f.furn=fcFurn();f.data=f.data||today();
  const Pb=fcCheck(f);if(Pb.length&&!await ask('Pentru o factură completă și un fișier e-Factura valid lipsesc: '+Pb.join('; ')+'. Emiți totuși factura?','Emite oricum','Completează întâi'))return;
@@ -2032,12 +2064,12 @@ function docChit(c){const s=S.set,on=tvaOn();const F=[s.nume,s.regcom?'Nr. Reg. 
 function chitDin(f,x){const C=f.cli||{};return {serie:x.ch.serie,nr:x.ch.nr,data:x.data,suma:x.suma,cli:{nume:C.nume,cod:C.tip==='pj'?(C.cui?'CIF '+C.cui:''):(C.cnp?'CNP '+C.cnp:''),adresa:[C.adresa,C.localitate].filter(y=>String(y||'').trim()).join(', ')},ce:'contravaloarea facturii '+fcNr(f)+' din '+fd(f.data)}}
 function chitDinTr(L,p,t){const C={...(L.client||{}),...(byId('cli',L.clientId)||{})};return {serie:p.ch.serie,nr:p.ch.nr,data:p.ch.data,suma:plSum(p,t),cli:{nume:C.nume,cod:C.tip==='pj'?(C.cui?'CIF '+C.cui:''):(C.cnp?'CNP '+C.cnp:''),adresa:[C.adresa,C.localitate].filter(y=>String(y||'').trim()).join(', ')},ce:(p.den||'tranșă de plată')+(L.deviz?.nr?', conform devizului nr. '+L.deviz.nr:'')+(L.titlu?' · '+L.titlu:'')}}
 function chitOpen(c){const nm='Chitanta-'+fname(((String(c.serie||'').trim()?c.serie+'-':'')+c.nr));preview(shell(nm,docChit(c)),nm,false,'Chitanța nr. '+c.nr+' · '+(c.cli.nume||''))}
-function incForm(f){return new Promise(res=>{const tot=fcTot(f).tot,inc=fcInc(f),rest=r2(tot-inc);let md='numerar';
- const draw=()=>modal(`<h2>Încasări · factura ${esc(fcNr(f))}</h2><p class="hint" style="margin-bottom:8px">${esc(f.cli.nume)} · total ${lei(tot)} lei · încasat ${lei(inc)} lei · <b>rest ${lei(rest)} lei</b></p>
+function incForm(f){return new Promise(res=>{const tot=fcTot(f).tot,inc=fcInc(f),rest=fcRest(f),stornat=r2(tot-inc-rest);let md='numerar';
+ const draw=()=>modal(`<h2>Încasări · factura ${esc(fcNr(f))}</h2><p class="hint" style="margin-bottom:8px">${esc(f.cli.nume)} · total ${lei(tot)} lei${stornat>0?` · stornat ${lei(stornat)} lei`:''} · încasat ${lei(inc)} lei · <b>rest ${lei(rest)} lei</b></p>
  ${(f.inc||[]).map((x,i)=>`<div class="it"><div><div class="t">${lei(x.suma)} lei · ${MODINC[x.mod]||x.mod}</div><div class="m">${fd(x.data)}${x.ch?' · chitanța nr. '+esc(x.ch.nr):''}</div></div><div class="row" style="gap:4px">${x.ch?`<button class="btn sm" data-m="ch" data-i="${i}">Chitanța</button>`:''}<button class="ib" data-m="rm" data-i="${i}" aria-label="Șterge încasarea">✕</button></div></div>`).join('')}
  ${rest>0.004?`<div class="g2 kk" style="margin-top:8px"><label>Suma încasată (lei)<input id="in-s" inputmode="decimal" value="${String(rest).replace('.',',')}"></label><label>Data<input id="in-d" type="date" value="${today()}"></label></div>
  <div class="tgs t3" style="margin-top:8px;grid-template-columns:repeat(3,minmax(0,1fr))">${Object.entries(MODINC).map(([k,t])=>`<label class="tog ${md===k?'on':''}"><input type="radio" name="in-m" value="${k}" ${md===k?'checked':''}> ${t}</label>`).join('')}</div>
- <label class="chk" id="in-chw" style="margin-top:8px;${md==='numerar'?'':'display:none'}"><input type="checkbox" id="in-ch" checked> Emite chitanță (seria ${esc((S.set.serie||{}).ch||'—')}, nr. ${num(S.set.next.ch)||1})</label>`:'<p class="hint" style="margin-top:8px">Factura e încasată integral.</p>'}
+ <label class="chk" id="in-chw" style="margin-top:8px;${md==='numerar'?'':'display:none'}"><input type="checkbox" id="in-ch" checked> Emite chitanță (seria ${esc((S.set.serie||{}).ch||'—')}, nr. ${num(S.set.next.ch)||1})</label>`:rest<0?`<p class="hint">Încasat în plus: ${lei(-rest)} lei.</p>`:'<p class="hint" style="margin-top:8px">Factura e încasată integral.</p>'}
  <div class="row" style="justify-content:flex-end;margin-top:12px;gap:6px"><button class="btn ghost" data-m="x">Închide</button>${rest>0.004?'<button class="btn pri" data-m="ok">Salvează încasarea</button>':''}</div>`);
  draw();
  $('#mbox').onchange=ev=>{if(ev.target.name==='in-m'){md=ev.target.value;document.querySelectorAll('#mbox .tog').forEach(l=>l.classList.toggle('on',l.querySelector('input').checked));const w=$('#in-chw');if(w)w.style.display=md==='numerar'?'':'none'}};
@@ -2683,7 +2715,7 @@ async function ctmAI(){const m=CRM;if(!m?.text?.trim()){toast('Modelul nu are te
  try{const r=await AI.json(`Mai jos e un contract din România. Înlocuiește în el TOATE datele care se schimbă de la un contract la altul (numele și datele părților, CUI, CNP, adrese, telefoane, IBAN, numărul și data contractului, valori, avans, termene, date calendaristice, denumirea și adresa lucrării, perioade de garanție) cu rubrici între paranteze duble. Folosește, unde se potrivesc, EXACT aceste rubrici: ${CTAUTO.map(k=>'[['+k+']]').join(', ')}, [[Avans]], [[Data începerii]], [[Termen de execuție]], [[Garanție (luni)]], [[Termen de plată (zile)]], [[Reprezentant firma mea]]. Pentru alte date, inventează rubrici scurte în română. Locurile goale de tip „.......” le transformi tot în rubrici. Nu schimba restul textului, nu rezuma, păstrează rândurile. Prestatorul / executantul / vânzătorul e „firma mea”, beneficiarul / clientul e „client”. Răspunde DOAR cu JSON valid: {"text":"contractul cu rubrici"}\n\nCONTRACT:\n`+m.text.slice(0,60000),{modelTier:'default',sarcina:'ctr_rubrici',text:m.text.slice(0,60000),rubrici:CTAUTO});
   const t=String(r?.text||'').trim();if(!t){toast('AI-ul nu a întors textul. Mai încearcă.');return}m.text=t;dirty=true;render.keep=true;render();toast('Am marcat '+ctKeys(t).length+' rubrici. Verifică-le.')}catch(e){toast(e.msg||'AI-ul nu a putut procesa contractul.')}}
 
-function docDeviz(L){const c=devCalc(L),on=tvaOn(),O=c.O;const rows=c.ls.map((l,i)=>`<tr><td class="c">${i+1}</td><td>${esc(l.den)}</td><td class="c">${esc(l.um)}</td><td class="n">${lei(l.cant)}</td><td class="n">${lei(l.pu)}</td><td class="n">${lei(l.cant*l.pu)}</td>${on?`<td class="n">${lei(l.cant*l.pu*l.tva/100)}</td>`:''}</tr>`).join('');
+function docDeviz(L){const c=devCalc(L),on=tvaOn(),O=c.O;const rows=c.ls.map((l,i)=>`<tr><td class="c">${i+1}</td><td>${esc(l.den)}</td><td class="c">${esc(l.um)}</td><td class="n">${lei(l.cant)}</td><td class="n">${lei(l.pu)}</td><td class="n">${lei(l.cant*l.pu)}</td>${on?`<td class="n">${lei(l.vat)}</td>`:''}</tr>`).join('');
  const rates=[...new Set(c.ls.map(l=>l.tva))];const hdr=t=>`<tr><th>Nr. Crt.</th><th>${t}</th><th>U.M.</th><th>Cantitatea</th><th>Prețul unitar${on?' (fără TVA)':''} - lei -</th><th>Valoarea - lei -</th>${on?'<th>Valoarea TVA - lei -</th>':''}</tr>`;
  const sv=devSv(c);const ttl=O.man&&O.depl?'Manoperă și deplasare':O.man?'Manopera':'Deplasare';
  return `<table><tr><td class="box">${furnBox()}</td><td class="c"><h1>DEVIZ</h1>${String(L.deviz.serie||'').trim()?'Seria: <b>'+esc(L.deviz.serie)+'</b><br>':''}Număr deviz: <b>${esc(L.deviz.nr??'')}</b><br>Data: <b>${fd(L.deviz.data)}</b></td><td class="box">${cliBox(L)}</td></tr>${on?`<tr><td colspan="3">Cota T.V.A.: ${rates.length===1?rates[0]+'%':rates.length?'conform fiecărui rând':esc(String(c.tm))+'%'}</td></tr>`:''}</table><br>
@@ -2994,10 +3026,10 @@ const xI=v=>({v,z:'0'}),xQ=v=>({v:r2(v),z:'#,##0.###'});
 function xFirm(){const s=S.set;return [['Furnizor:',s.nume||''],['Nr. Reg. Com.:',s.regcom||''],['CIF:',s.cif||''],['Sediul:',(s.sediu||'')+(s.judet?', jud. '+s.judet:'')],['Cont (IBAN):',s.iban||''],['Banca:',s.banca||'']]}
 function xCli(L,t){const c=byId('cli',L.clientId)||L.client||{};return [[(t||'Cumpărător')+':',c.nume||''],c.tip==='pj'?['CUI:',c.cui||'']:['CNP:',c.cnp||''],...(c.tip==='pj'&&c.regcom?[['Nr. Reg. Com.:',c.regcom]]:[]),['Adresa:',[c.adresa||L.adresa,c.localitate,c.judet?'jud. '+c.judet:''].filter(x=>String(x||'').trim()).join(', ')]]}
 function xDeviz(L){const c=devCalc(L),on=tvaOn(),O=c.O;const hd=t=>on?['Nr. crt.',t,'U.M.','Cantitate','Preț unitar fără TVA','Valoare fără TVA','Cota TVA %','Valoare TVA']:['Nr. crt.',t,'U.M.','Cantitate','Preț unitar','Valoare'];
- const R=[['DEVIZ nr. '+(L.deviz.nr||''),'','','Data:',fd(L.deviz.data)],[],...xFirm(),[],...xCli(L),[]];let rm=null,s1=null,s2=null;
- if(O.mat){R.push(['MATERIALE'],hd('Denumire'));const a=R.length+1;c.ls.forEach((l,i)=>{const r=R.length+1;R.push([xI(i+1),l.den,l.um,xQ(l.cant),r2(l.pu),{f:`D${r}*E${r}`,v:r2(l.cant*l.pu)},...(on?[xI(l.tva),{f:`F${r}*G${r}/100`,v:r2(l.cant*l.pu*l.tva/100)}]:[])])});if(!c.ls.length)R.push(['','(fără materiale)']);const b=R.length;
-  rm=R.length+1;R.push(['','Total materiale','','','',{f:`SUM(F${a}:F${b})`,v:c.matF},...(on?['',{f:`SUM(H${a}:H${b})`,v:c.matT}]:[])],[])}
- const sv=devSv(c);if(sv.length){const ttl=O.man&&O.depl?'MANOPERĂ ȘI DEPLASARE':O.man?'MANOPERĂ':'DEPLASARE';R.push([ttl],hd('Denumire'));s1=R.length+1;sv.forEach((x,i)=>{const r=R.length+1;R.push([xI(i+1),x[0],x[1],xQ(x[2]),r2(x[3]),{f:`D${r}*E${r}`,v:x[4]},...(on?[xI(c.tm),{f:`F${r}*G${r}/100`,v:x[5]}]:[])])});s2=R.length;R.push([])}
+ const R=[['DEVIZ nr. '+(L.deviz.nr||''),'','','Data:',fd(L.deviz.data)],[],...xFirm(),[],...xCli(L),[]];let rm=null,s1=null,s2=null,materials=null;
+ if(O.mat){R.push(['MATERIALE'],hd('Denumire'));const a=R.length+1;c.ls.forEach((l,i)=>{const r=R.length+1;R.push([xI(i+1),l.den,l.um,xQ(l.cant),r2(l.pu),{f:`ROUND(D${r}*E${r},2)`,v:r2(l.cant*l.pu)},...(on?[xI(l.tva),xVat(a,r,l.vat)]:[])])});if(!c.ls.length)R.push(['','(fără materiale)']);const b=R.length;
+  materials=[a,b];rm=R.length+1;R.push(['','Total materiale','','','',{f:`SUM(F${a}:F${b})`,v:c.matF},...(on?['',{f:`SUM(H${a}:H${b})`,v:c.matT}]:[])],[])}
+ const sv=devSv(c);if(sv.length){const ttl=O.man&&O.depl?'MANOPERĂ ȘI DEPLASARE':O.man?'MANOPERĂ':'DEPLASARE';R.push([ttl],hd('Denumire'));s1=R.length+1;sv.forEach((x,i)=>{const r=R.length+1;R.push([xI(i+1),x[0],x[1],xQ(x[2]),r2(x[3]),{f:`ROUND(D${r}*E${r},2)`,v:x[4]},...(on?[xI(c.tm),O.man&&O.manMod==='dif'?{f:`F${r}*G${r}/100`,v:x[5]}:xVat(s1,r,x[5],materials)]:[])])});s2=R.length;R.push([])}
  const pF=[rm&&`F${rm}`,s1&&`SUM(F${s1}:F${s2})`].filter(Boolean).join('+')||'0',pH=[rm&&`H${rm}`,s1&&`SUM(H${s1}:H${s2})`].filter(Boolean).join('+')||'0';
  if(on){const rt=R.length+1;R.push(['','Total fără TVA','','','',{f:pF,v:c.totF}],['','TVA','','','',{f:pH,v:c.totT}],['','TOTAL de plată','','','',{f:`F${rt}+F${rt+1}`,v:c.val}])}else R.push(['','TOTAL de plată','','','',{f:pF,v:c.val}]);
  if(modBr()&&String(L.deviz.hash||'').trim())R.push([],['Nr. comandă:',L.deviz.hash]);
