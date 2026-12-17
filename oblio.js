@@ -82,7 +82,12 @@ export async function oblio(req,env){
    const r=await cere(env,c,'POST','/docs/invoice',corp);
    if(!r.ok)return J({ok:false,mesaj:mesaj(r)},400);
    const d=r.d.data||{};let spv=null;
-   if(c.spvAuto){const s=await cere(env,c,'POST','/docs/einvoice',{cif:c.cif,seriesName:d.seriesName,number:d.number});spv=s.ok?(s.d.data||{}):{eroare:mesaj(s)}}
+   if(c.spvAuto){
+    // După creare trebuie păstrate seria și numărul chiar dacă trimiterea eșuează.
+    try{const s=await cere(env,c,'POST','/docs/einvoice',{cif:c.cif,seriesName:d.seriesName,number:d.number});
+     spv=s.ok&&s.d.data?.code!=null?s.d.data:{eroare:s.ok?'Verifică starea în Oblio.':mesaj(s)}}
+    catch{spv={eroare:'Trimitere neconfirmată. Verifică în Oblio.'}}
+   }
    return J({ok:true,serie:d.seriesName,numar:d.number,link:d.link,spv})}
   case'stareSpv':{
    const c=await cfg(env,l);if(!c)return J({ok:false,mesaj:'Oblio nu e conectat.'},400);
@@ -91,9 +96,12 @@ export async function oblio(req,env){
    return J({ok:true,stari})}
   case'spv':{
    const c=await cfg(env,l);if(!c)return J({ok:false,mesaj:'Oblio nu e conectat.'},400);
+   const actual=await stareDoc(env,c,curat(b.serie,20),curat(b.numar,20));
+   if(actual.eroare||actual.anulata)return J({ok:false,mesaj:actual.eroare||actual.text},409);
+   if(actual.code!==-1)return J({ok:true,spv:actual});
    const s=await cere(env,c,'POST','/docs/einvoice',{cif:c.cif,seriesName:curat(b.serie,20),number:curat(b.numar,20)});
    if(!s.ok)return J({ok:false,mesaj:mesaj(s)},400);
-   return J({ok:true,spv:s.d.data||{}})}
+   return J({ok:true,spv:s.d.data?.code!=null?s.d.data:{eroare:'Verifică starea în Oblio.'}})}
  }
  }catch(e){return J({ok:false,mesaj:'Nu am putut vorbi cu Oblio acum. Încearcă din nou.'},502)}
  return J({error:'actiune'},400);
@@ -115,10 +123,14 @@ const nrN=x=>String(x||'').replace(/^0+/,'');
 export async function stareDoc(env,c,serie,numar){
  const r=await cere(env,c,'GET','/docs/invoice/list?'+new URLSearchParams({cif:c.cif,seriesName:serie,number:numar,withEinvoiceStatus:'1'}));
  if(!r.ok)return{eroare:mesaj(r)};
- const L=r.d.data||[],d=L.find(x=>nrN(x.number)===nrN(numar)&&(!x.seriesName||x.seriesName===serie))||(L.length===1?L[0]:null);
+ const L=r.d.data||[],d=L.find(x=>nrN(x.number)===nrN(numar)&&String(x.seriesName||'')===String(serie));
  if(!d)return{eroare:'Factura '+serie+' '+numar+' nu mai apare în Oblio.'};
  if(String(d.canceled)==='1')return{anulata:true,text:'Anulată în Oblio'};
- const s=d.einvoiceStatus||{};return{code:Number.isFinite(+s.code)?+s.code:-1,text:curat(s.text,300),sent:!!s.sent}}
+ const s=d.einvoiceStatus||{};
+ if(!['-1','0','1','2'].includes(String(s.code)))return{eroare:'Stare SPV necunoscută. Verifică factura în Oblio.'};
+ const sent=[true,1,'1','true'].includes(s.sent);
+ if(+s.code===-1&&!sent&&![false,0,'0','false'].includes(s.sent))return{eroare:'Trimitere neconfirmată. Verifică în Oblio.'};
+ return{code:+s.code===-1&&sent?0:+s.code,text:curat(s.text,300),sent}}
 
 // ce facturi sunt de verificat azi (fără efecte)
 export function deVerificat(recs,azi){
@@ -128,7 +140,11 @@ export function deVerificat(recs,azi){
  for(const f of recs){if(f.kind!=='fct'||!f.oblio?.numar)continue;
   const s=st[f.id]||(f.oblio.spv?{code:f.oblio.spv.code}:null);if(s&&(s.code===1||s.anulata))continue;
   const zile=Math.round((Date.parse(azi)-Date.parse(f.data||azi))/864e5);if(zile>MAX_ZILE)continue;
-  const auto=!!set.spvAuto4&&zile>=AUTO_ZILE&&!(st[f.id]?.auto);
+  const v=st[f.id],initial=f.oblio.spv;
+  const reluare=!!v?.retry&&v.auto<azi&&v.incercari<3;
+  const auto=!!set.spvAuto4&&zile>=AUTO_ZILE&&!f.spv?.trimis&&!f.spv?.respinsa&&
+   (!v?.auto||reluare)&&s?.code!==0&&!v?.transmis&&
+   !['0','1','2'].includes(String(initial?.code))&&![true,1,'1','true'].includes(initial?.sent);
   lista.push({f,s:st[f.id]||null,zile,auto})}
  // întâi cele de trimis automat, apoi cele mai vechi
  lista.sort((a,b)=>(b.auto-a.auto)||(b.zile-a.zile));
@@ -144,14 +160,39 @@ export async function contSpv(env,k,{azi=ziRo(Date.now()),max=PE_CONT_SPV,pas=35
  if(cifN(set.cif)&&cifN(set.cif)!==cifN(c.cif))return{n:0,motiv:'alt CIF în Oblio'};
  let n=0,trimise=0;const note=[];
  for(const x of lista){if(n>=max)break;
-  let s=await stareDoc(env,c,x.f.oblio.serie,x.f.oblio.numar);n++;let auto='';
-  if(x.auto&&!s.eroare&&!s.anulata&&s.code===-1&&n<max){await pauza(pas);
-   const r=await cere(env,c,'POST','/docs/einvoice',{cif:c.cif,seriesName:x.f.oblio.serie,number:x.f.oblio.numar});n++;auto=azi;
-   if(r.ok){const d=r.d.data||{};s={code:Number.isFinite(+d.code)?+d.code:0,text:curat(d.text,300),sent:!!d.sent};trimise++}
-   else s={code:2,text:mesaj(r),eroare:mesaj(r)}}
-  const v=x.s||{};
-  if(auto||v.code!==s.code||(v.text||'')!==(s.text||'')||(v.eroare||'')!==(s.eroare||'')||!!v.anulata!==!!s.anulata)
-   note.push({kind:'spvs',id:'spvs_'+x.f.id,fct:x.f.id,code:s.code,text:s.text||'',eroare:s.eroare||'',anulata:!!s.anulata,verif:azi,auto:auto||v.auto||'',_t:Date.now()});
+  const v=x.s||{},doc=x.f.oblio;
+  let s,auto=v.auto||'',incercari=v.incercari||0,retry=!!v.retry,transmis=!!v.transmis;
+  try{s=await stareDoc(env,c,doc.serie,doc.numar)}
+  catch{s={eroare:'Nu am putut verifica starea în Oblio.'}}
+  n++;
+  if(s.eroare){
+   s={...s,code:v.code??-1,text:v.text||''};
+  }else if(s.anulata||s.code!==-1){
+   retry=false;
+   if(s.code===0||s.code===1)transmis=true;
+  }else if(x.auto&&n<max){
+   await pauza(pas);
+   let r;
+   try{r=await cere(env,c,'POST','/docs/einvoice',{cif:c.cif,seriesName:doc.serie,number:doc.numar})}
+   catch{r={ok:false,status:503,d:{message:'Legătura cu Oblio s-a întrerupt.'}}}
+   n++;auto=azi;incercari++;retry=false;
+   const d=r.d.data||{};
+   if(r.ok&&['0','1'].includes(String(d.code))){
+    s={code:+d.code,text:curat(d.text,300),sent:true};transmis=true;trimise++;
+   }else{
+    const status=r.ok?0:(r.status>=400?r.status:+r.d.status);
+    retry=incercari<3&&(status===408||status===429||status>=500);
+    const eroare=r.ok?curat(d.text,300)||'Răspuns neconfirmat. Verifică în Oblio.':mesaj(r);
+    s={code:2,text:eroare,eroare};
+   }
+  }else if(v.auto&&v.eroare&&v.code===2){
+   s={code:2,text:v.text,eroare:v.eroare};
+  }else if(transmis||v.code===0){
+   transmis=true;s={code:0,eroare:'Stare neclară după trimitere. Verifică în Oblio.'};
+  }
+  const noteSpv={kind:'spvs',id:'spvs_'+x.f.id,fct:x.f.id,code:s.code,text:s.text||'',eroare:s.eroare||'',anulata:!!s.anulata,auto,incercari,retry,transmis};
+  if(Object.keys(noteSpv).some(k=>noteSpv[k]!==v[k]))
+   note.push({...noteSpv,verif:azi,_t:Date.now()});
   await pauza(pas)}
  if(note.length)await obiectSync(env,k).sync(k,{recs:note,del:[],since:Date.now()});
  return{n,trimise,schimbate:note.length}}

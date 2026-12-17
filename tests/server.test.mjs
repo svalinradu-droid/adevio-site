@@ -245,3 +245,42 @@ test('Perioadele Stripe achitate păstrează limita veche până la reînnoire',
   assert.equal((await P.auth(env,lic.cod)).limita,noua);
  }
 });
+
+test('SPV: termenul plafonat, sărbători și schimbarea orei',()=>{
+ const html=readFileSync(join(RAD,'public/app/index.html'),'utf8');
+ const fragment=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)));
+ const termen=Function(fragment('function pasteOrt(y)','let CAL=')+fragment('function zileLucr(ds,n)','function spvCamp(')+';return spvTermen')();
+ assert.equal(termen({data:'2026-12-18',termenLegalEmitere:'2026-12-15'}),'2026-12-22');
+ assert.equal(termen({data:'2026-12-18'}),'2026-12-28');
+ assert.equal(termen({data:'2026-12-15',termenLegalEmitere:'2027-01-15'}),'2026-12-22');
+ assert.equal(termen({data:'2026-03-27'}),'2026-04-03');
+});
+
+test('Oblio: reverificare după 503, oprire la confirmare, limite și prevenirea dublurilor',async t=>{
+ const initial=globalThis.fetch;t.after(()=>{globalThis.fetch=initial});
+ async function sim(status,stari,manual=false){
+  const {env}=envOblio(['ADV1']),mock=oblioFetch([]);
+  const f={...fct('a','2026-12-18',{serie:'AD',numar:'1'}),spv:{trimis:manual}};
+  const rec={set,f};let posts=0,code=-1;
+  env.SYNC.get=()=>({exporta:async()=>JSON.stringify({recs:rec}),sync:async(k,b)=>{for(const r of b.recs)rec[r.id]=r}});
+  globalThis.fetch=async(u,o)=>{
+   if(u.includes('/docs/invoice/list'))return Response.json({status:200,data:[{seriesName:'AD',number:'1',einvoiceStatus:{code,sent:code!==-1}}]});
+   if(u.includes('/docs/einvoice')){
+    const n=status[posts++]||200;
+    if(n===200)return mock(u,o);
+    return Response.json({message:'Test'},{status:n});
+   }
+   return mock(u,o)
+  };
+  const out=[];
+  for(const [jour,c] of stari){code=c;await O.contSpv(env,'ADV1',{azi:'2026-12-'+jour,pas:0});out.push([posts,rec.spvs_a?.code,rec.spvs_a?.retry])}
+  return out
+ }
+ const zile=[[22,-1],[23,-1],[24,-1],[25,-1]];
+ assert.deepEqual(await sim([503],[[22,-1],[22,-1],[23,-1],[24,1]]),[[1,2,true],[1,2,true],[2,0,false],[2,1,false]]);
+ assert.deepEqual(await sim([503],[[22,-1],[23,0],[24,1]]),[[1,2,true],[1,0,false],[1,1,false]]);
+ assert.deepEqual((await sim([503,503,503],zile)).at(-1),[3,2,false]);
+ assert.deepEqual((await sim([400],zile)).at(-1),[1,2,false]);
+ assert.equal((await sim([],zile,true)).at(-1)[0],0);
+ assert.equal((await sim([],[[22,null],[23,0],[24,-1]])).at(-1)[0],0);
+});

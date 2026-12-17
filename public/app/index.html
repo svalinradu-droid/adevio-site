@@ -81,7 +81,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{t
 .backtop{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--accT);font-weight:600;font-size:16px;padding:0;min-height:44px;cursor:pointer;margin-bottom:4px}
 .topbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}.topbar .ltabs{flex:1 1 210px;min-width:0}.ltabs{display:flex;gap:4px;overflow-x:auto;flex:1}.ltabs button{flex:none;min-height:34px;padding:0 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:13px;font-weight:500}.ltabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.cnt{display:inline-block;min-width:16px;padding:0 4px;border-radius:99px;background:var(--acc);color:#fff;font-size:11px}
 .tbl td,.tbl th{padding:6px 5px}.ofl label{margin-bottom:6px}.ofh{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}.g2.kk,.g3.kk{gap:6px}.om{display:none}.m{font-size:12px;color:var(--mute)}tr.ex{opacity:.45}.topbar input{flex:1;margin:0}
-.tbl{min-width:640px;font-size:14px}.tbl tbody tr{cursor:pointer}.tbl tbody tr:hover td{background:var(--acc2)}
+.tbl{min-width:640px;font-size:14px}.tbl tbody tr{cursor:pointer}@media(hover:hover){.tbl tbody tr:hover td{background:var(--acc2)}}
 .pvw{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:auto;padding:10px;margin-top:10px}
 .lacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}.lacts .btn{min-height:40px;white-space:normal;line-height:1.2;font-size:13.5px}
 .savebar{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--card);border-top:1px solid var(--line);padding:6px max(3vw,10px) calc(6px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:flex-end}
@@ -136,6 +136,25 @@ td.click{cursor:pointer}td.click:hover{color:var(--accT)}
  table.st thead{display:none}table.st tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}table.st td{border:0;padding:2px 0;display:flex;justify-content:space-between;gap:10px;text-align:right}table.st td::before{content:attr(data-l);color:var(--mute);font-size:13px;text-align:left}
 }
 
+.spv-open{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;white-space:normal;overflow-wrap:anywhere}
+.spv-mark{display:inline-flex;gap:5px;align-items:center;font:600 12px/1.35 system-ui;padding:4px 8px;border-radius:12px;background:#edf0f4;color:#384455;white-space:normal;text-align:left;letter-spacing:normal;max-width:100%;margin:3px 0}
+.spv-mark svg{flex:none;width:16px;height:16px}
+.spv-mark.ok{background:#d9f6e5;color:#106138}
+.spv-mark.proc{background:#ddebff;color:#154e98}
+.spv-mark.err{background:#ffe5e1;color:#98251b}
+.spv-detail{display:block;font-size:12px;line-height:1.4;overflow-wrap:anywhere;white-space:normal}
+@media(max-width:640px){
+ .spv-list,.spv-list tbody{display:block;width:100%}
+ .spv-list thead,.spv-list td:first-child{display:none}
+ .spv-list tr{touch-action:manipulation;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;padding:12px 4px;border-bottom:1px solid var(--line)}
+ .spv-list tr td{border:0;padding:0;white-space:normal;overflow-wrap:anywhere}
+ .spv-list td:nth-child(2){grid-row:1/4;grid-column:1}
+ .spv-list td:nth-child(n+3){text-align:right;grid-column:2;max-width:118px}
+ .spv-list td:nth-child(3):before{content:'Nr. '}
+ .spv-list td:nth-child(4){font-weight:600}
+ .spv-list td:last-child{font-size:12px;color:var(--mute)}
+}
+.pvspv>span{min-width:0;flex:1 1 220px}
 .pvspv{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 4px;padding:8px 12px;border-radius:10px;background:var(--card2,rgba(127,127,127,.08));font-size:14px}.pvspv.ok{background:rgba(22,163,74,.1)}.pvspv.bad{background:rgba(214,59,59,.1)}.tog{min-height:28px;padding:2px 10px;font-size:13px!important;gap:5px}.tog input{transform:scale(.85)}
 @media(max-width:560px){.dvadd{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.dvadd{gap:6px}.dvb{gap:4px}.dvadd .btn{padding:0 4px;font-size:12px}}
 .row .btn,.g2 .btn{white-space:normal;line-height:1.15;padding-top:4px;padding-bottom:4px}
@@ -229,7 +248,7 @@ a.btn{text-decoration:none;color:inherit}.dbrow{display:grid;grid-template-colum
 .lfg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.lfg .lfq,.lfg .lfo{grid-column:1/-1}@media(min-width:800px){.lfg{grid-template-columns:2fr 1fr 1fr 1.3fr}.lfg .lfq,.lfg .lfo{grid-column:auto}}
 .lfg label{display:flex;flex-direction:column;justify-content:flex-end;min-width:0;margin:0}
 .lfsum{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);margin-bottom:6px}
-.lft td,.lft th{font-size:13px}.lft tr.click:hover td{background:var(--acc2)}.lft td:first-child,.lft th:first-child{width:28px}
+.lft td,.lft th{font-size:13px}@media(hover:hover){.lft tr.click:hover td{background:var(--acc2)}}.lft td:first-child,.lft th:first-child{width:28px}
 .lhead{font-size:18px;margin:2px 0 10px}
 .ftabs,.tabs{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:4px!important;margin:0 0 14px!important;border-bottom:3px solid var(--acc)!important;overflow:visible!important;padding:0!important}
 .ftabs button,.tabs button{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:46px!important;padding:8px 6px!important;border:1px solid #e5c0b9!important;border-bottom:0!important;border-radius:12px 12px 0 0!important;font-size:15px!important;font-weight:600!important;line-height:1.15;text-align:center;cursor:pointer;color:#692f23!important;background:#f8e6e2!important;transition:background .15s}
@@ -648,7 +667,7 @@ const byId=(k,id)=>S[k].find(x=>x.id===id);
 
 
 /* ---------- AI prin serverul adevio.ro (cheia stă pe server; până la lansare cere codul de test) ---------- */
-const APPV='6.97';
+const APPV='6.98';
 /* TEST Sonnet / Haiku: pornești cu adevio.ro/app/?compara=1 (doar cu codul de test); oprești cu ?compara=0 */
 let CMP=null;try{const qt=new URLSearchParams(location.search).get('testcont');if(qt==='1'||qt==='0'){qt==='1'?localStorage.setItem('adevio.testcont','1'):localStorage.removeItem('adevio.testcont');history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast(qt==='1'?'Testul pentru codul gratuit e pornit.':'Testul pentru codul gratuit e oprit.'),900)}}catch(e){}try{const q=new URLSearchParams(location.search).get('compara');if(q==='1'||q==='0'){q==='1'?localStorage.setItem('adevio.compara','1'):localStorage.removeItem('adevio.compara');history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast(q==='1'?'Testul Sonnet / Haiku e pornit: la fiecare bon citit vezi ambele rezultate.':'Testul Sonnet / Haiku e oprit.'),800)}}catch(e){}
 function cmpArata(C){const lei=u=>(u*4.4).toLocaleString('ro-RO',{minimumFractionDigits:3,maximumFractionDigits:3});
@@ -852,8 +871,7 @@ function satinDate(){
  <path d="M234 98v44M325 88v60M368 113v35M220 141h192" stroke-width=".5"/><path d="m229 144 10-6m81 6 10-6m33 6 10-6"/></g>
 </g></svg></div>`
 }
-function vSpvSoon(f){const s=spvSt(f),au=spvAutoOn()&&f.oblio?.numar&&s.k==='nu';const tm=spvTermen(f);
- return `<div class="it click" data-a="fc-open" data-i="${esc(f.id)}"><div><div class="t">${s.k==='err'?'Factura '+esc(fcNr(f))+' nu a ajuns în SPV':'Încarcă în SPV factura '+esc(fcNr(f))}</div><div class="m">${esc(f.cli?.nume||'')}${s.k==='err'?' · '+esc(s.t.replace(/^✗ netrimisă: /,'')):au?' · pleacă automat prin Oblio':''}</div></div><span class="pill" style="background:rgba(214,59,59,.12);color:var(--danger)">${s.k==='err'?'eroare':tm<today()?'termen depășit':tm===today()?'termen azi':'termen '+fd(tm)}</span></div>`}
+function vSpvSoon(f){return `<div class="it click" data-a="fc-open" data-i="${esc(f.id)}"><div><div class="t">Factura ${esc(fcNr(f))} · ${esc(f.cli?.nume||'')}</div>${spvBadge(spvSt(f))}</div></div>`}
 function vAcasa(){if(!S.set.onb||onbEdit){if(!SD)SD=clone(S.set);return vOnb()}
  const soon=[];S.luc.forEach(L=>(L.mem||[]).forEach((m,i)=>{if(!m.done&&m.d<=addDays(today(),14))soon.push({L,m,i})}));genDoc().mem.forEach((m,i)=>{if(!m.done&&m.d<=addDays(today(),14))soon.push({G:1,m,i})});S.prg.forEach(p=>{if(!p.done&&p.d>=today()&&p.d<=addDays(today(),2))soon.push({P:p,m:{t:p.t,d:p.d+' '+(p.ora||'')}})});fcRecs().forEach(f=>{if(f.rep.next<=addDays(today(),3))soon.push({R:f,m:{t:'Factura recurentă pentru '+(f.cli?.nume||'client'),d:f.rep.next}})});{const n=fprNoi().length;if(n)soon.push({F:n,m:{t:'',d:today()}})}spvUrgente().forEach(f=>soon.push({V:f,m:{t:'',d:spvTermen(f)}}));soon.sort((a,b)=>a.m.d.localeCompare(b.m.d));
  const rec=S.luc.filter(L=>L.status!=='anulata').slice(0,5);
@@ -1847,7 +1865,7 @@ function fcLines(L,mod){const c=devCalc(L),on=tvaOn(),tm=on?num(c.tm):0;const de
 function fcLuc(L){return S.fct.filter(f=>f.lucId===L.id).sort((a,b)=>(a.data||'').localeCompare(b.data||'')||num(a.nr)-num(b.nr))}
 const fcTip=f=>f.tip==='storno'?'Factura storno':f.tip==='avans'?'Factura de avans':f.tip==='finala'?'Factura finală':'Factura';
 function fcLucHtml(L){const F=fcLuc(L);const fin=F.find(f=>f.tip!=='avans');const avs=F.filter(f=>f.tip==='avans');const avT=r2(avs.reduce((a,f)=>a+fcTot(f).tot,0));
- const rows=F.map(f=>`<div class="row" style="margin-top:8px;gap:6px"><button class="btn dark" data-a="fc-open" data-i="${esc(f.id)}" style="flex:1;text-align:left">${fcTip(f)}${f.tip==='avans'?' '+(f.avNr||''):''} ${esc(fcNr(f))} · ${lei(fcTot(f).tot)} lei · PDF · XML</button><button class="btn sm ${fcRest(f)<=0.004?'ghost':''}" data-a="fc-inc" data-i="${esc(f.id)}">${fcRest(f)<=0.004?'✓ Încasată':(f.inc||[]).length?'Rest '+lei(fcRest(f)):'Încasare'}</button>${obOn()&&obCon()?`<button class="btn sm ${f.oblio?.numar?'ghost':''}" data-a="fc-oblio" data-i="${esc(f.id)}">${f.oblio?.numar?'✓ Oblio '+esc(f.oblio.serie+' '+f.oblio.numar):'Oblio'}</button>`:''}<button class="btn sm ghost" data-a="fc-edit" data-i="${esc(f.id)}">Modifică</button><button class="btn sm ghost danger" data-a="fc-del" data-i="${esc(f.id)}" aria-label="Șterge factura">🗑</button></div>`).join('');
+ const rows=F.map(f=>`<div class="row" style="margin-top:8px;gap:6px"><button class="btn dark" data-a="fc-open" data-i="${esc(f.id)}" style="flex:1;text-align:left">${fcTip(f)}${f.tip==='avans'?' '+(f.avNr||''):''} ${esc(fcNr(f))} · ${lei(fcTot(f).tot)} lei · PDF · XML</button><button class="btn sm ${fcRest(f)<=0.004?'ghost':''}" data-a="fc-inc" data-i="${esc(f.id)}">${fcRest(f)<=0.004?'✓ Încasată':(f.inc||[]).length?'Rest '+lei(fcRest(f)):'Încasare'}</button>${obOn()&&obCon()?`<button class="btn sm ${f.oblio?.numar?'ghost':''}" data-a="fc-oblio" data-i="${esc(f.id)}">${f.oblio?.numar?'✓ Oblio '+esc(f.oblio.serie+' '+f.oblio.numar):'Oblio'}</button>`:''}<button class="btn sm ghost" data-a="fc-edit" data-i="${esc(f.id)}">Modifică</button><button class="btn sm ghost danger" data-a="fc-del" data-i="${esc(f.id)}" aria-label="Șterge factura">🗑</button></div>${spvBadge(spvSt(f))}`).join('');
  const add=fin?'':`<div class="row" style="margin-top:8px;gap:6px;flex-wrap:wrap">${avs.length?`<button class="btn dark" data-a="fc-fin" style="flex:1">Emite factura finală (stornează ${avs.length===1?'avansul':'cele '+avs.length+' avansuri'})</button>`:`<button class="btn dark" data-a="fc-new" style="flex:1">Emite factura din acest deviz</button>`}<button class="btn sm" data-a="fc-av">+ Factură de avans${avs.length?' '+(avs.length+1):''}</button></div>${avs.length?`<p class="hint" style="margin:6px 0 0">Avansuri facturate: ${lei(avT)} lei din ${lei(devCalc(L).val)} lei. Factura finală are toată lucrarea și stornează avansurile, deci rămâne de plată doar diferența.</p>`:''}`;
  return rows+add}
 const numRo=v=>{const t=String(v??'').trim().replace(/\s/g,'');return num(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)?t.replace(/\./g,''):t)};
@@ -1938,7 +1956,7 @@ function vFeEd(){const f=FE,on=tvaOn(),nxt=num(S.set.next.fc)||1;
  const row=(l,i)=>`<div class="dofr"><label class="dd">Denumire<input data-f="linii.${i}.den" value="${esc(l.den)}" list="dl-nom"></label><label>Cant.<input data-f="linii.${i}.cant" inputmode="decimal" value="${esc(l.cant)}"></label><label>UM<input data-f="linii.${i}.um" value="${esc(l.um)}" list="dl-um"></label><label>Preț${on?' fără TVA':''}<input data-f="linii.${i}.pu" inputmode="decimal" value="${esc(l.pu)}"></label>${on?`<label>TVA %<input data-f="linii.${i}.tva" inputmode="decimal" value="${esc(l.tva)}"></label>`:''}<button class="ib x" data-a="fe-rm" data-i="${i}" aria-label="Elimină rândul">✕</button></div>`;
  const ST=f.tip==='storno';return `<div data-ctx="fe"><div class="head"><div><h1>${ST?'Factură storno':'Factură nouă'}</h1>${ST?`<div class="m">Stornează factura ${esc(f.stOf.nr)} din ${fd(f.stOf.data)}. Datele clientului și rândurile sunt preluate, cu cantitățile cu minus. Pentru stornare parțială, schimbă cantitățile sau scoate rândurile care rămân facturate. Apoi apasă „Emite factura storno”.</div>`:f.dofId?`<div class="m">Din ${esc(f.devNom||'devizul')} ${esc((String(f.devSerie||'').trim()?f.devSerie+' ':'')+'nr. '+(f.devNr||'—'))} din ${fd(f.devData)}. Verifică datele și apasă „Emite factura”.</div>`:f.recOf?`<div class="m">Factura recurentă (${esc(REPL[byId('fct',f.recOf)?.rep?.la]?.[0]||'lunar')}) pentru ${esc(f.cli.nume||'client')}, după factura ${esc(fcNr(byId('fct',f.recOf)||{}))}. Are data de azi și număr nou; schimbă ce e diferit luna aceasta și apasă „Emite factura”.</div>`:f.dupOf?`<div class="m">Copie după factura ${esc(f.dupOf)}, cu data de azi și număr nou. Schimbă ce e diferit și apasă „Emite factura”.</div>`:'<div class="m">Scrii clientul și rândurile, apoi apeși „Emite factura”.</div>'}</div></div>
  <div class="split"><div>
- <div class="card"><div class="g2 kk"><label>Serie<input data-f="serie" value="${esc(f.serie)}" placeholder="opțional" autocapitalize="characters"></label><label>Număr<input data-f="nr" inputmode="numeric" value="${esc(f.nr)}" placeholder="automat: ${nxt}"></label><label>Data emiterii<input type="date" data-f="data" value="${esc(f.data)}"></label><label>Termen de plată<input type="date" data-f="scad" value="${esc(f.scad)}"></label></div></div>
+ <div class="card"><div class="g2 kk"><label>Serie<input data-f="serie" value="${esc(f.serie)}" placeholder="opțional" autocapitalize="characters"></label><label>Număr<input data-f="nr" inputmode="numeric" value="${esc(f.nr)}" placeholder="automat: ${nxt}"></label><label>Data emiterii<input type="date" data-f="data" value="${esc(f.data)}"></label><label>Termen de plată<input type="date" data-f="scad" value="${esc(f.scad)}"></label></div>${spvCamp(f,true)}</div>
  <div class="card"><h2>Client</h2>${cliForm(f.cli,'cli.','anaf-fe',true)}</div>
  <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:4px"><h2 style="margin:0">Produse și servicii</h2><button class="btn sm pri" data-a="fe-add">+ Rând</button></div>${f.linii.map(row).join('')}<div id="fe-tot" class="doft">${feTotH()}</div></div>
  ${ST?'':feEurH(f)}
@@ -1981,10 +1999,10 @@ function fcForm(L,f0){return new Promise(res=>{const f={...f0};const nxt=num(S.s
  ${isFin?`<div class="hint" style="background:var(--bg,#f4f4f2);border-radius:10px;padding:8px 10px;margin-bottom:6px">Factura finală cuprinde toată lucrarea (${lei(dv)} lei) și stornează: ${avs.map(a=>'factura '+esc(fcNr(a))+' ('+lei(fcTot(a).tot)+' lei)').join(', ')}. Rămâne de plată: <b>${lei(r2(dv-avT))} lei</b>.</div>`:''}
  <div class="g2 kk"><label>Serie<input id="fc-se" value="${esc(f.serie)}" placeholder="opțional"></label><label>Număr<input id="fc-nr" inputmode="numeric" value="${esc(f.nr)}" placeholder="automat: ${nxt}"></label><label>Data emiterii<input id="fc-da" type="date" value="${esc(f.data)}"></label><label>Termen de plată<input id="fc-sc" type="date" value="${esc(f.scad)}"></label></div>
  ${isAv?'':`<label style="margin-top:8px">Cum apar rândurile<select id="fc-mo"><option value="det" ${f.mod!=='rand'?'selected':''}>Detaliat: materiale, manoperă, deplasare (ca în deviz)</option><option value="rand" ${f.mod==='rand'?'selected':''}>Un singur rând: „Lucrări conform devizului nr. …”</option></select></label>`}
- <label style="margin-top:8px">Mențiuni pe factură<textarea id="fc-me" rows="2">${esc(f.ment||'')}</textarea></label>
+ ${spvCamp(f)}<label style="margin-top:8px">Mențiuni pe factură<textarea id="fc-me" rows="2">${esc(f.ment||'')}</textarea></label>
  <div class="row" style="justify-content:flex-end;margin-top:12px;gap:6px"><button class="btn ghost" data-m="0">Anulează</button><button class="btn pri" data-m="1">${f.id?'Salvează factura':'Emite factura'}</button></div>`);
- $('#mbox').onclick=ev=>{const ap=ev.target.closest('[data-avp]');if(ap){const vv=ap.dataset.avp==='rest'?r2(dv-avT):r2(dv*num(ap.dataset.avp)/100);$('#fc-av').value=vv.toFixed(2).replace('.',',');return}const m=ev.target.closest('[data-m]');if(!m)return;if(m.dataset.m==='1'&&isAv&&!(numRo($('#fc-av').value)>0)){toast('Scrie suma avansului');return}const v={serie:$('#fc-se').value.trim(),nr:$('#fc-nr').value.trim(),data:$('#fc-da').value||today(),scad:$('#fc-sc').value,mod:$('#fc-mo')?$('#fc-mo').value:'rand',ment:$('#fc-me').value.trim(),...(isAv?{avSuma:$('#fc-av').value.trim()}:{})};$('#mbox').onclick=null;closeModal();res(m.dataset.m==='1'?{...f,...v}:null)}})}
-async function fcEmit(L,id,tip){const old=id&&byId('fct',id);if(old?.spv?.trimis){toast('Factura e marcată ca trimisă în SPV și nu se mai modifică.');fcOpen(id);return}
+ $('#mbox').onclick=ev=>{const ap=ev.target.closest('[data-avp]');if(ap){const vv=ap.dataset.avp==='rest'?r2(dv-avT):r2(dv*num(ap.dataset.avp)/100);$('#fc-av').value=vv.toFixed(2).replace('.',',');return}const m=ev.target.closest('[data-m]');if(!m)return;if(m.dataset.m==='1'&&isAv&&!(numRo($('#fc-av').value)>0)){toast('Scrie suma avansului');return}const v={serie:$('#fc-se').value.trim(),nr:$('#fc-nr').value.trim(),data:$('#fc-da').value||today(),scad:$('#fc-sc').value,termenLegalEmitere:$('#fc-legal').value,mod:$('#fc-mo')?$('#fc-mo').value:'rand',ment:$('#fc-me').value.trim(),...(isAv?{avSuma:$('#fc-av').value.trim()}:{})};$('#mbox').onclick=null;closeModal();res(m.dataset.m==='1'?{...f,...v}:null)}})}
+async function fcEmit(L,id,tip){const old=id&&byId('fct',id);if(old&&spvGata(old)){toast('Factura e marcată ca trimisă în SPV și nu se mai modifică.');fcOpen(id);return}
  if(old&&old.tip==='avans'&&fcLuc(L).some(x=>x.tip==='finala')){toast('Lucrarea are deja factura finală, care stornează acest avans. Modifică întâi factura finală.');fcOpen(id);return}
  let f0=old;if(!f0){f0=newFc(L);f0.tip=tip||'full';if(f0.tip==='avans'){f0.avNr=fcLuc(L).filter(a=>a.tip==='avans').length+1;f0.mod='rand'}}
  const f=await fcForm(L,f0);if(!f)return;
@@ -2028,7 +2046,7 @@ async function fcVal(f){if(!onSrv()){toast('Verificarea la ANAF merge în aplica
   anafModal(f,(d.mesaje||[]).length?d.mesaje:['ANAF nu a trimis detalii despre problemă.'])}
  catch(e){toast('Nu am putut contacta ANAF.')}}
 function vFacturi(){const F=S.fct.slice().sort((a,b)=>(b.data||'').localeCompare(a.data||'')||num(b.nr)-num(a.nr));
- return `<div class="card"><h2>Facturi</h2><p class="hint" style="margin-bottom:6px">Le emiți din butonul Facturi (factură nouă, din deviz sau din deviz ofertă) sau din lucrare → Deviz. Fiecare are PDF, Excel și fișierul XML pentru e-Factura.</p>${F.map(f=>{const t=fcTot(f);return `<div class="it"><div class="click" data-a="fc-open" data-i="${esc(f.id)}"><div class="t">${fcTip(f)} ${esc(fcNr(f))} · ${fd(f.data)}</div><div class="m">${esc(f.cli.nume)} · ${leiL(t.tot)} · ${fcRest(f)<=0.004?'încasată':'rest '+leiL(fcRest(f))} · ${esc(spvSt(f).t)}</div></div><div class="row"><button class="btn sm" data-a="fc-open" data-i="${esc(f.id)}">Deschide</button>${['ok','proc','anul'].includes(spvSt(f).k)?'':`<button class="btn sm ghost" data-a="fc-spv" data-i="${esc(f.id)}">${f.spv?.trimis?'Anulez marcajul SPV':'Am încărcat-o în SPV'}</button>`}</div></div>`}).join('')||'<p class="empty">Nicio factură încă.</p>'}</div>`}
+ return `<div class="card"><h2>Facturi</h2><p class="hint" style="margin-bottom:6px">Le emiți din butonul Facturi (factură nouă, din deviz sau din deviz ofertă) sau din lucrare → Deviz. Fiecare are PDF, Excel și fișierul XML pentru e-Factura.</p>${F.map(f=>{const t=fcTot(f);return `<div class="it"><div class="click" data-a="fc-open" data-i="${esc(f.id)}"><div class="t">${fcTip(f)} ${esc(fcNr(f))} · ${fd(f.data)}</div><div class="m">${esc(f.cli.nume)} · ${leiL(t.tot)} · ${fcRest(f)<=0.004?'încasată':'rest '+leiL(fcRest(f))}</div>${spvBadge(spvSt(f))}</div><div class="row"><button class="btn sm" data-a="fc-open" data-i="${esc(f.id)}">Deschide</button>${['ok','proc','anul'].includes(spvSt(f).k)?'':`<button class="btn sm ghost" data-a="fc-spv" data-i="${esc(f.id)}">${f.spv?.trimis?'Actualizează starea SPV':'SPV · stare și termen'}</button>`}</div></div>`}).join('')||'<p class="empty">Nicio factură încă.</p>'}</div>`}
 
 
 /* ---------- MESAJE CĂTRE CLIENT (WhatsApp) ---------- */
@@ -2162,7 +2180,7 @@ async function remToggle(){if(S.set.remAuto){await put({...S.set,remAuto:false})
  const v=await ask(`Pornești reamintirile automate? Pentru fiecare factură emisă în aplicație care nu e încasată, clientul primește pe e-mail, la 3 și apoi la 10 zile după termenul de plată, un mesaj în numele firmei ${S.set.nume||'tale'}: factura, suma de plată${S.set.iban?', contul tău':''} și rugămintea să o ignore dacă a plătit. Răspunsul lui vine la ${S.set.email}. Pleacă doar la clienții care au e-mail; la un client anume le poți opri din fișa lui. Bifează „Încasat” când primești banii, ca să nu mai plece.`,'Pornește','Anulează');
  if(v!==1)return;await put({...S.set,remAuto:true});toast('Reamintirile automate sunt pornite');render.keep=true;render()}
 function vRestante(){const R=restRows(),A=R.filter(r=>r.intarz),B=R.filter(r=>!r.intarz),sA=r2(A.reduce((s,r)=>s+r.rest,0)),sB=r2(B.reduce((s,r)=>s+r.rest,0));
- const row=r=>`<div class="it"><div class="click" ${r.k==='f'?`data-a="fc-open" data-i="${esc(r.id)}"`:`data-a="rs-edit" data-i="${esc(r.id)}"`}><div class="t">${esc(r.cli)} · ${lei(r.rest)} lei${r.k==='m'?' <span class="m">· pusă de tine</span>':''}</div><div class="m">${esc(r.doc)} · scadență ${fd(r.scad)}${r.rest<r.tot-0.004?' · rest din '+lei(r.tot):''}</div>${r.k==='f'?remInfo(r.id):''}${r.intarz?`<span class="pill" style="background:rgba(214,59,59,.12);color:var(--danger);margin-top:3px;display:inline-block">${r.zile} ${r.zile===1?'zi':'zile'} întârziere</span>`:''}</div><div class="row" style="gap:4px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sm" data-a="rs-wa" data-k="${r.k}" data-i="${esc(r.id)}" data-j="${r.i??''}">WhatsApp</button><button class="btn sm pri" data-a="rs-inc" data-k="${r.k}" data-i="${esc(r.id)}" data-j="${r.i??''}">Încasat</button></div></div>`;
+ const row=r=>`<div class="it"><div class="click" ${r.k==='f'?`data-a="fc-open" data-i="${esc(r.id)}"`:`data-a="rs-edit" data-i="${esc(r.id)}"`}><div class="t">${esc(r.cli)} · ${lei(r.rest)} lei${r.k==='m'?' <span class="m">· pusă de tine</span>':''}</div><div class="m">${esc(r.doc)} · scadență ${fd(r.scad)}${r.rest<r.tot-0.004?' · rest din '+lei(r.tot):''}</div>${r.k==='f'?spvBadge(spvSt(byId('fct',r.id)))+remInfo(r.id):''}${r.intarz?`<span class="pill" style="background:rgba(214,59,59,.12);color:var(--danger);margin-top:3px;display:inline-block">${r.zile} ${r.zile===1?'zi':'zile'} întârziere</span>`:''}</div><div class="row" style="gap:4px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sm" data-a="rs-wa" data-k="${r.k}" data-i="${esc(r.id)}" data-j="${r.i??''}">WhatsApp</button><button class="btn sm pri" data-a="rs-inc" data-k="${r.k}" data-i="${esc(r.id)}" data-j="${r.i??''}">Încasat</button></div></div>`;
  return `<div class="head"><div><h1>Restanțe</h1><div class="m">Facturile neîncasate și restanțele puse de tine. Trimiți mesajul de plată pe WhatsApp dintr-un apăsat, iar când primești banii, pe orice cale, apeși „Încasat”.</div></div><button class="btn pri" data-a="rs-nou">+ Restanță</button></div>
  ${vRemCard()}<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px"><div class="card" style="margin:0;padding:12px"><div class="m">Scadența a trecut</div><div style="font-size:19px;white-space:nowrap;font-weight:700;color:${sA?'var(--danger)':'inherit'}">${lei(sA)} lei</div><div class="m">${A.length} ${A.length===1?'document':'documente'}</div></div><div class="card" style="margin:0;padding:12px"><div class="m">De încasat, în termen</div><div style="font-size:19px;white-space:nowrap;font-weight:700">${lei(sB)} lei</div><div class="m">${B.length} ${B.length===1?'document':'documente'}</div></div></div>
  <div class="card"><h2>Scadența a trecut</h2>${A.map(row).join('')||'<p class="empty">Nicio restanță. 👍</p>'}</div>
@@ -2222,41 +2240,64 @@ async function pinNou(){const a=await pinAsk('Alege un PIN de 4 cifre');if(!a)re
 async function pinVerif(){const a=await pinAsk('Scrie PIN-ul de acum');if(!a)return false;if((await pinHash(a))!==localStorage.getItem(PINK)){toast('PIN greșit');return false}return true}
 
 /* ---------- STAREA FACTURII ÎN SPV ---------- */
-/* termenul legal: 5 zile lucrătoare de la emitere (fără weekend și sărbători legale), pentru firme și persoane fizice (OUG 120/2021, modificată prin OUG 89/2025) */
-function zileLucr(ds,n){let d=ds,k=0;while(k<n){d=addDays(d,1);const w=new Date(d+'T12:00:00').getDay();if(w&&w!==6&&!sarb(d))k++}return d}
-const spvTermen=f=>zileLucr(f.data||today(),5);
+// OUG 120/2021 art. 10 (7). Numărăm zile civile în UTC, inclusiv la trecerea la ora de vară.
+function zileLucr(ds,n){
+ const d=new Date(ds+'T12:00:00Z');
+ while(n>0){d.setUTCDate(d.getUTCDate()+1);const w=d.getUTCDay();if(w&&w!==6&&!sarb(d.toISOString().slice(0,10)))n--}
+ return d.toISOString().slice(0,10)
+}
+const spvCalendar=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Bucharest'});
+const spvAzi=()=>spvCalendar.format(new Date());
+const spvData=d=>/^\d{4}-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
+function spvTermen(f){
+ const em=spvData(f.data)?f.data:spvAzi(),lim=f.termenLegalEmitere;
+ return zileLucr(spvData(lim)&&lim<em?lim:em,5)
+}
+function spvCamp(f,fe=false){return `<label style="margin-top:8px">Data-limită legală de emitere (opțional) <input type="date" ${fe?'data-f="termenLegalEmitere"':'id="fc-legal"'} value="${esc(f.termenLegalEmitere||'')}"><span class="hint">Completează dacă factura a fost emisă târziu. Fără această dată, termenul SPV este estimat doar de la emitere.</span></label>`}
 const SPV_AUTO_ZILE=4;
 const spvCale=()=>S.set.spvCale||(obOn()&&obCon()?'oblio':'manual');
 const spvAutoOn=()=>spvCale()==='oblio'&&!!S.set.spvAuto4&&obOn();
-function spvRec(f){const x=S.spvs.find(r=>r.fct===f.id),o=f.oblio?.spv;const a=o?{code:o.eroare?2:+o.code,text:o.text||'',eroare:o.eroare||'',la:+o.la||0}:null;
+function spvRec(f){const x=S.spvs.find(r=>r.fct===f.id),o=f.oblio?.spv;const a=o?{code:o.eroare?2:o.code==null?-1:+o.code,text:o.text||'',eroare:o.eroare||'',la:+o.la||0}:null;
  if(x&&a)return (+x._t||0)>=a.la?x:a;return x||a}
-function spvSt(f){const s=spvRec(f),au=S.spvs.find(r=>r.fct===f.id)?.auto,aut=au?' · trimisă automat '+fd(au):'';
- if(s?.anulata)return{k:'anul',t:'anulată în Oblio'};
- if(s&&s.code===1)return{k:'ok',t:'✓ acceptată în SPV'+aut};
- if(s&&s.code===0)return{k:'proc',t:'în SPV, la verificare ANAF'+aut};
- if(f.spv?.trimis)return{k:'man',t:'✓ în SPV '+fd(f.spv.data)};
- if(s&&s.code===2)return{k:'err',t:'✗ netrimisă: '+(s.eroare||s.text||'e-Factura are erori')};
- const tm=spvTermen(f),late=tm<today();
- const ob=spvCale()==='oblio'&&obOn()?(f.oblio?.numar?'în Oblio, netrimisă în SPV':'netrimisă în Oblio'):'netrimisă în SPV';
- const auto=spvAutoOn()&&f.oblio?.numar?' · pleacă automat '+(addDays(f.data||today(),SPV_AUTO_ZILE)<=today()?'la următoarea verificare':fd(addDays(f.data||today(),SPV_AUTO_ZILE))):'';
- return{k:'nu',t:ob+' · termen '+(late?'depășit, ':'')+fd(tm)+auto,late,tm}}
+function spvSt(f){
+ const s=spvRec(f),m=f.spv||{},tm=spvTermen(f),azi=spvAzi(),late=tm<azi;
+ const termen=(late?'Termen depășit':tm===azi?'Termen azi':'Termen')+(spvData(f.termenLegalEmitere)&&spvData(f.data)?'':' (estimat)')+' · '+fd(tm);
+ const stare=(k,label,info='',dep=false)=>({k,label,info,tm,late:dep,t:label+(info?' · '+info:'')});
+ if(s?.anulata)return stare('anul','Anulată în Oblio');
+ if(s?.code===1)return stare('ok','Acceptată în SPV','Confirmare ANAF prin Oblio');
+ if(m.acceptata&&m.trimis)return stare('ok','Acceptată în SPV','Recipisă confirmată manual');
+ if(m.respinsa)return stare('err','Respinsă în SPV','Rezultat notat manual · '+termen,late);
+ if(m.trimis)return stare('man','Încărcată manual','Așteaptă confirmarea · Verifică recipisa ANAF');
+ if(s?.eroare||s?.code===2)return stare('err','Verifică SPV',(s.eroare||s.text||'Eroare Oblio')+' · '+termen+(s.retry&&spvAutoOn()&&!late&&tm>azi?' · Reîncercare posibilă după verificare.':''),late);
+ if(s?.code===0)return stare('proc','În verificare','Se așteaptă confirmarea ANAF');
+ const atentie=s?.auto||s?.transmis||f.oblio?.spv?.sent;
+ if(atentie)return stare('err','Trimitere neconfirmată','Verifică în Oblio · '+termen,late);
+ return stare('nu','Netrimisă în SPV',termen,late)
+}
+function spvBadge(s){
+ const tone=s.late||s.k==='err'?'err':s.k==='ok'?'ok':['man','proc'].includes(s.k)?'proc':'nu';
+ const path={ok:'M5 12l4 4 10-10',proc:'M12 6v6l4 2',err:'M12 6v7m0 4h.01',nu:'M7 12h10'}[tone];
+ return `<span class="spv-mark ${tone}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="${path}"/></svg>${esc(s.label)}</span>${s.info?`<span class="spv-detail">${esc(s.info)}</span>`:''}`
+}
 const spvGata=f=>['ok','proc','man','anul'].includes(spvSt(f).k);
-// facturile care trebuie încărcate în curând (pentru Acasă): netrimise, cu termenul în cel mult 2 zile lucrătoare sau depășit de cel mult 7 zile (ca să nu rămână pe Acasă la nesfârșit); cele cu eroare, din ultimele 45 de zile
-function spvUrgente(){const lim=zileLucr(today(),2),de=addDays(today(),-45);return S.fct.filter(f=>{if((f.data||'')<de)return false;const k=spvSt(f).k;if(k==='err')return true;const tm=spvTermen(f);return k==='nu'&&tm<=lim&&tm>=addDays(today(),-7)})}
-async function spvVerifOblio(tacut){const F=S.fct.filter(f=>f.oblio?.numar&&!['ok','anul'].includes(spvSt(f).k)&&(f.data||'')>=addDays(today(),-60)).slice(0,25);
+function spvUrgente(){const azi=spvAzi(),lim=zileLucr(azi,2),de=addDays(azi,-45);return S.fct.filter(f=>{
+ const s=spvSt(f);return (f.data||'')>=de&&(s.k==='err'||s.k==='man'||s.k==='proc'||s.k==='nu'&&s.tm<=lim)
+})}
+async function spvVerifOblio(tacut,id){const F=S.fct.filter(f=>(!id||id===f.id)&&f.oblio?.numar&&!['ok','anul'].includes(spvSt(f).k)&&(id||(f.data||'')>=addDays(today(),-60))).slice(0,25);
  if(!F.length){if(!tacut)toast('Nicio factură din Oblio de verificat');return}
  if(!tacut)toast('Verific în Oblio…');let r;try{r=await obApi('stareSpv',{facturi:F.map(f=>({id:f.id,serie:f.oblio.serie,numar:f.oblio.numar}))})}catch(e){if(!tacut)toast('Nu am putut verifica. Verifică internetul.');return}
  if(!r.ok){if(!tacut)toast(r.mesaj||'Nu am putut verifica');return}
  let ok=0,n=0;for(const f of F){const x=r.stari?.[f.id];if(!x)continue;n++;const v=S.spvs.find(q=>q.fct===f.id)||{};
-  if(x.code===1)ok++;await put({kind:'spvs',id:'spvs_'+f.id,fct:f.id,code:x.eroare?(v.code??-1):x.code,text:x.text||v.text||'',eroare:x.eroare||'',anulata:!!x.anulata,verif:today(),auto:v.auto||''})}
+  if(x.code===1)ok++;const past=spvRec(f),failed=x.code===-1&&v.code===2;
+  await put({...v,kind:'spvs',id:'spvs_'+f.id,fct:f.id,code:x.eroare||failed?(past?.code??-1):x.code,text:x.text||v.text||'',eroare:x.eroare||(failed?v.eroare:''),anulata:!!x.anulata,verif:spvAzi(),transmis:!!v.transmis||past?.code===0||x.code===0||x.code===1,retry:!!v.retry&&(failed||!!x.eroare)})}
  if(!tacut)toast(`Am verificat ${n} ${n===1?'factură':'facturi'}${ok?' · '+ok+' acceptate în SPV':''}`);render.keep=true;render()}
 function vSpvCard(){const c=spvCale(),ob=obOn();
  const op=(k,t,d,dis)=>`<label class="chk" style="align-items:flex-start;${dis?'opacity:.55':''}"><input type="radio" name="spvc" data-spvc="${k}" ${c===k?'checked':''} ${dis?'disabled':''} style="margin-top:2px;width:20px;height:20px;flex:0 0 20px;transform:none;accent-color:var(--acc,#aa4430)"> <span><b>${t}</b><span class="m" style="display:block">${d}</span></span></label>`;
- return `<div class="card" id="spvc"><h2>Încărcare în SPV</h2><p class="hint" style="margin-bottom:8px">Orice factură se încarcă în SPV (RO e-Factura) în cel mult 5 zile lucrătoare de la emitere, și pentru firme, și pentru persoane fizice. Alege cum le încarci:</p>
- ${op('manual','Eu, cu fișierul XML sau din alt program','Din factură descarci XML-ul și îl urci în SPV. După ce ai urcat-o, apeși „Am încărcat-o în SPV”. Adevio nu poate confirma singur încărcarea făcută din altă parte.')}
+ return `<div class="card" id="spvc"><h2>Încărcare în SPV</h2><p class="hint" style="margin-bottom:8px">Pentru facturile supuse transmiterii, termenul este de 5 zile lucrătoare de la emitere, fără a depăși 5 zile lucrătoare de la data-limită legală de emitere. Dacă ai emis târziu, completează acea dată în factură.</p>
+ ${op('manual','Eu, cu fișierul XML sau din alt program','Din factură descarci XML-ul și îl urci în SPV. În „SPV · stare și termen” notezi încărcarea, apoi rezultatul din recipisa ANAF. Adevio nu poate confirma singur încărcarea făcută din altă parte.')}
  ${op('oblio','Prin Oblio',ob?'Factura pleacă din Adevio în contul tău Oblio și de acolo în SPV. Adevio citește din Oblio dacă a ajuns în SPV.':'Legătura cu Oblio nu este pornită pentru contul tău.',!ob)}
  ${op('adevio','Direct din Adevio · în curând','Adevio le va trimite singur la ANAF, cu autorizarea dată o dată din certificatul tău digital, și îți va arăta dacă au fost acceptate.',true)}
- ${c==='oblio'&&ob?`<div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px;margin-top:12px;border-top:1px solid var(--line);padding-top:10px"><div><b>Trimitere automată după ${SPV_AUTO_ZILE} zile ${S.set.spvAuto4?'<span class="pill" style="background:rgba(22,163,74,.14);color:#15803d">pornită</span>':''}</b><div class="m">În fiecare dimineață, Adevio verifică facturile din Oblio. Ce n-a ajuns în SPV în ${SPV_AUTO_ZILE} zile de la emitere pleacă singur, ca să nu treacă termenul. Facturile pe care nu le-ai trimis în Oblio nu pleacă automat, pentru că Oblio le-ar da alt număr.</div></div><button class="btn sm ${S.set.spvAuto4?'':'pri'}" data-a="spv-auto4">${S.set.spvAuto4?'Oprește':'Pornește'}</button></div>
+ ${c==='oblio'&&ob?`<div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px;margin-top:12px;border-top:1px solid var(--line);padding-top:10px"><div><b>Trimitere automată după ${SPV_AUTO_ZILE} zile ${S.set.spvAuto4?'<span class="pill" style="background:rgba(22,163,74,.14);color:#15803d">pornită</span>':''}</b><div class="m">În fiecare dimineață, Adevio verifică facturile din Oblio. După 4 zile de la emitere, poate încerca trimiterea facturilor netrimise. La erori temporare, poate reîncerca de cel mult două ori, în zile diferite. Verifică starea și termenul, mai ales dacă ai emis târziu. Facturile pe care nu le-ai trimis în Oblio nu pleacă automat, pentru că Oblio le-ar da alt număr.</div></div><button class="btn sm ${S.set.spvAuto4?'':'pri'}" data-a="spv-auto4">${S.set.spvAuto4?'Oprește':'Pornește'}</button></div>
  <div class="row" style="margin-top:8px;gap:6px;flex-wrap:wrap"><button class="btn sm" data-a="spv-ob-ver">Verifică acum starea în SPV</button></div>`:''}</div>`}
 
 /* ---------- OBLIO (doar pentru codurile cu Oblio pornit) ---------- */
@@ -2278,16 +2319,21 @@ function obFactura(f){const C=f.cli||{},on=!!(f.furn&&f.furn.tvaOn);
   products:(f.linii||[]).filter(l=>num(l.cant)&&String(l.den||'').trim()).map(l=>({name:String(l.den),measuringUnit:l.um||'buc',quantity:num(l.cant),price:num(l.pu),vatPercentage:on?num(l.tva):0,serviciu:['serv.','ore','km','h'].includes(String(l.um||''))}))}}
 function obSpvTxt(s){if(!s)return'';if(s.eroare)return 'SPV: '+s.eroare;return ({'-1':'netrimisă în SPV','2':'SPV: e-Factura are erori și nu a fost trimisă','0':'primită de SPV, în procesare','1':'trimisă în SPV'})[String(s.code)]||String(s.text||'')}
 async function obTrimite(f){
- if(f.oblio&&f.oblio.numar){const v=await ask(`Factura e deja în Oblio: ${f.oblio.serie} ${f.oblio.numar}${f.oblio.spv?' · '+obSpvTxt(f.oblio.spv):''}.`,'Deschide în Oblio','Închide','Trimite în SPV');
+ if(f.spv?.trimis||f.spv?.respinsa){toast('Verifică întâi marcajul manual SPV pentru a evita o dublură.');return}
+ if(f.oblio&&f.oblio.numar){if(spvGata(f)){toast(spvSt(f).t);if(f.oblio.link)window.open(f.oblio.link,'_blank');return}const v=await ask(`Factura e deja în Oblio: ${f.oblio.serie} ${f.oblio.numar}${f.oblio.spv?' · '+obSpvTxt(f.oblio.spv):''}.`,'Deschide în Oblio','Închide','Trimite în SPV');
   if(v===1&&f.oblio.link)window.open(f.oblio.link,'_blank');
-  if(v===2){toast('Trimit în SPV…');const r=await obApi('spv',{serie:f.oblio.serie,numar:f.oblio.numar});if(!r.ok){toast(r.mesaj||'Nu am putut trimite în SPV');return}f.oblio={...f.oblio,spv:{...r.spv,la:Date.now()}};await put({...f});toast(obSpvTxt(r.spv)||'Trimisă');if(!PV){render.keep=true;render()}}
+  if(v===2){
+   toast('Verific și trimit în SPV…');let r;
+   try{r=await obApi('spv',{serie:f.oblio.serie,numar:f.oblio.numar})}catch{r={mesaj:'Trimitere neconfirmată. Verifică în Oblio.'}}
+   const spv=r.ok?r.spv:{eroare:r.mesaj||'Verifică în Oblio'};
+   f.oblio={...f.oblio,spv:{...spv,la:Date.now()}};await put({...f});toast(obSpvTxt(spv)||'Verifică în Oblio');render.keep=true;render()}
   return}
  const d=obFactura(f);if(!d.products.length){toast('Factura nu are rânduri de trimis');return}
  if(!(await ask(`Trimiți factura către ${f.cli?.nume||'client'} (${lei(fcTot(f).tot)} lei) în Oblio? Oblio îi dă numărul din seria ta de acolo.`,'Trimite în Oblio','Anulează')))return;
  toast('Trimit în Oblio…');let r;try{r=await obApi('trimite',{factura:d})}catch(e){toast('Nu am putut trimite. Verifică internetul.');return}
  if(!r.ok){modal(`<h2>Oblio nu a creat factura</h2><p>${esc(r.mesaj||'Eroare necunoscută')}</p><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn pri" data-a="modal-x">Am înțeles</button></div>`);return}
  f.oblio={serie:r.serie,numar:r.numar,link:r.link,data:new Date().toISOString(),spv:r.spv?{...r.spv,la:Date.now()}:null};await put({...f});
- toast(`✓ În Oblio: ${r.serie} ${r.numar}${r.spv?' · '+obSpvTxt(r.spv):''}`);if(!PV){render.keep=true;render()}}
+ toast(`✓ În Oblio: ${r.serie} ${r.numar}${r.spv?' · '+obSpvTxt(r.spv):''}`);render.keep=true;render()}
 document.addEventListener('change',async e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.spvc)return;const k=t.dataset.spvc;if(k===spvCale())return;
  await put({...S.set,spvCale:k,...(k!=='oblio'?{spvAuto4:false}:{})});toast(k==='oblio'?'Facturile le încarci prin Oblio':'Facturile le încarci tu în SPV');render.keep=true;render()});
 document.addEventListener('change',async e=>{const t=e.target;if(!t||!t.id||!/^ob-(ser|spv)$/.test(t.id))return;const r=await obApi('seteaza',t.id==='ob-ser'?{serie:t.value}:{spvAuto:t.value==='1'});toast(r.ok?'Salvat':'Nu am putut salva')});
@@ -2335,13 +2381,13 @@ const LF={facturi:{q:'',de:'',pana:'',ord:'dn'},ldev:{q:'',de:'',pana:'',ord:'dn
 const ORD=[['dn','Data, cele noi întâi'],['dv','Data, cele vechi întâi'],['vm','Valoare, cele mari întâi'],['nr','Număr, descrescător'],['al','Beneficiar, A–Z']];
 function lfRows(k){const F=LF[k],qq=norm(F.q);let R;
  if(k==='ldev')R=S.luc.filter(L=>L.deviz?.nr).map(L=>({id:L.id,nr:(String(L.deviz.serie||'').trim()?L.deviz.serie+' nr. ':'')+L.deviz.nr,n:num(L.deviz.nr),cli:cliName(L)||'—',ob:String(L.titlu||'').replace(new RegExp('\\s*·\\s*'+String(cliName(L)||'').replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*$'),''),val:devCalc(L).val,data:L.deviz.data||''}));
- else if(k==='facturi')R=S.fct.map(f=>({id:f.id,nr:fcNr(f).replace(/^nr\. /,''),n:num(f.nr),cli:f.cli?.nume||'—',ob:fcTip(f)+' · '+spvSt(f).t,val:fcTot(f).tot,data:f.data||''}));
+ else if(k==='facturi')R=S.fct.map(f=>({id:f.id,nr:fcNr(f).replace(/^nr\. /,''),n:num(f.nr),cli:f.cli?.nume||'—',spv:spvSt(f),ob:fcTip(f),val:fcTot(f).tot,data:f.data||''}));
  else R=S.ctr.map(c=>({id:c.id,nr:(c.tip==='aa'?'AA ':'')+(String(c.serie||'').trim()?c.serie+' ':'')+c.nr,n:num(c.nr),cli:c.client?.nume||'—',ob:ctVal(c,'Lucrarea')||c.titlu||'',val:numRo(ctVal(c,'Valoare totală')),data:c.data||'',aa:c.tip==='aa'}));
- R=R.filter(r=>(!qq||norm(r.cli+' '+r.ob+' '+r.nr).includes(qq))&&(!F.de||r.data>=F.de)&&(!F.pana||r.data<=F.pana));
+ R=R.filter(r=>(!qq||norm(r.cli+' '+r.ob+' '+(r.spv?.t||'')+' '+r.nr).includes(qq))&&(!F.de||r.data>=F.de)&&(!F.pana||r.data<=F.pana));
  const o=F.ord;R.sort((a,b)=>o==='dv'?String(a.data).localeCompare(String(b.data)):o==='vm'?b.val-a.val:o==='nr'?b.n-a.n:o==='al'?String(a.cli).localeCompare(String(b.cli),'ro'):String(b.data).localeCompare(String(a.data))||b.n-a.n);return R}
 function lfRes(k){const R=lfRows(k),FC=k==='facturi',D=k==='ldev'||FC;const tot=r2(R.reduce((s,r)=>s+(num(r.val)||0),0));
  if(!R.length)return `<p class="empty">${(FC?S.fct.length:k==='ldev'?S.luc.some(L=>L.deviz?.nr):S.ctr.length)?'Nimic nu se potrivește cu ce ai căutat.':FC?'Nicio factură încă. O emiți din lucrare → tabul Deviz, după ce generezi devizul.':k==='ldev'?'Niciun deviz încă. Devizul se face din lucrare.':'Niciun contract încă.'}</p>`;
- return `<div class="lfsum"><span>${R.length} ${FC?(R.length===1?'factură':'facturi'):D?(R.length===1?'deviz':'devize'):(R.length===1?'contract':'contracte')}</span><span>Total: <b>${lei(tot)}</b></span></div><div class="scroll"><table class="tbl lft"><thead><tr><th>Nr.</th>${D?`<th>Beneficiar</th><th>${FC?'Nr. factură':'Nr. deviz'}</th>`:'<th>Nr. contract</th><th>Beneficiar · obiect</th>'}<th class="n">Valoare</th><th class="n">Data</th></tr></thead><tbody>${R.map((r,i)=>`<tr class="click" data-a="${FC?'fc-open':D?'open-luc':'lc-open'}" data-i="${esc(r.id)}"${k==='ldev'?' data-t="deviz"':''}><td>${i+1}</td>${D?`<td><b>${esc(r.cli)}</b><div class="m">${esc(r.ob)}</div></td><td>${esc(r.nr)}</td>`:`<td>${esc(r.nr)}</td><td><b>${esc(r.cli)}</b><div class="m">${esc(r.ob)}</div></td>`}<td class="n">${r.val?lei(r.val):'—'}</td><td class="n">${fd(r.data)}</td></tr>`).join('')}</tbody></table></div>`}
+ return `<div class="lfsum"><span>${R.length} ${FC?(R.length===1?'factură':'facturi'):D?(R.length===1?'deviz':'devize'):(R.length===1?'contract':'contracte')}</span><span>Total: <b>${lei(tot)}</b></span></div><div class="scroll"><table class="tbl lft ${FC?'spv-list':''}"><thead><tr><th>Nr.</th>${D?`<th>Beneficiar</th><th>${FC?'Nr. factură':'Nr. deviz'}</th>`:'<th>Nr. contract</th><th>Beneficiar · obiect</th>'}<th class="n">Valoare</th><th class="n">Data</th></tr></thead><tbody>${R.map((r,i)=>`<tr class="click" data-a="${FC?'fc-open':D?'open-luc':'lc-open'}" data-i="${esc(r.id)}"${k==='ldev'?' data-t="deviz"':''}><td>${i+1}</td>${D?`<td>${FC?`<button type="button" class="spv-open" data-a="fc-open" data-i="${esc(r.id)}"><b>${esc(r.cli)}</b><span class="m" style="display:block">${esc(r.ob)}</span>${spvBadge(r.spv)}</button>`:`<b>${esc(r.cli)}</b><div class="m">${esc(r.ob)}</div>`}</td><td>${esc(r.nr)}</td>`:`<td>${esc(r.nr)}</td><td><b>${esc(r.cli)}</b><div class="m">${esc(r.ob)}</div></td>`}<td class="n">${r.val?lei(r.val):'—'}</td><td class="n">${fd(r.data)}</td></tr>`).join('')}</tbody></table></div>`}
 function vLista(k){const F=LF[k],D=k==='ldev',FC=k==='facturi';
  return `<div class="head"><div><h1>${FC?'Facturi':D?'Listă devize':'Listă contracte'}</h1><div class="m">${FC?'Toate facturile emise. Apeși pe un rând și se deschide factura, cu PDF, Excel și XML e-Factura.':D?'Toate devizele din lucrări. Apeși pe un rând și se deschide devizul.':'Toate contractele și actele adiționale. Apeși pe un rând și se deschide contractul.'}</div></div></div>
  ${FC?'<div class="fcnew"><button class="btn pri" data-a="fe-new">+ Factură nouă</button><button class="btn" data-a="fc-from-dev">Factură din deviz</button><button class="btn" data-a="fc-from-dof">Factură din deviz ofertă</button></div>':''}${FC?vFcRec():''}<div class="card lf-card"><div class="lfg"><label class="lfq">Caută<input type="search" data-lf="q" value="${esc(F.q)}" placeholder="${FC?'nume client, număr factură':D?'nume client, număr deviz, lucrare':'nume client, număr contract, obiect'}"></label><label>De la<input type="date" data-lf="de" value="${esc(F.de)}"></label><label>Până la<input type="date" data-lf="pana" value="${esc(F.pana)}"></label><label class="lfo">Ordonează<select data-lf="ord">${ORD.map(([v,t])=>`<option value="${v}" ${F.ord===v?'selected':''}>${t}</option>`).join('')}</select></label></div>${F.q||F.de||F.pana?'<button class="btn sm ghost" data-a="lf-clr" style="margin-top:8px">Șterge filtrele</button>':''}</div>
@@ -2874,8 +2920,26 @@ function sigPad(titlu,sub,euOpt){return new Promise(res=>{modal(`<h2>${titlu}</h
    const pad=8,x0=Math.max(0,minx-pad),y0=Math.max(0,miny-pad),w=Math.min(W,maxx+pad)-x0,h=Math.min(H,maxy+pad)-y0;const sc=Math.min(1,400/w,140/h)*1.6;const o=document.createElement('canvas');o.width=Math.round(w*sc);o.height=Math.round(h*sc);o.getContext('2d').drawImage(c,x0*dpr,y0*dpr,w*dpr,h*dpr,0,0,o.width,o.height);
    closeModal();res({img:o.toDataURL('image/png'),eu})}})}
 
-function vPvSpv(f){const s=spvSt(f),bad=s.k==='err'||s.late;return `<div class="pvspv${bad?' bad':s.k==='ok'||s.k==='man'?' ok':''}"><span><b>SPV:</b> ${esc(s.t)}</span>${['ok','proc','anul'].includes(s.k)?'':`<button class="btn sm ghost" data-a="fc-spv" data-i="${esc(f.id)}">${f.spv?.trimis?'Anulez marcajul':'Am încărcat-o în SPV'}</button>`}${f.oblio?.numar&&obOn()&&!['ok','anul'].includes(s.k)?'<button class="btn sm ghost" data-a="spv-ob-ver">Verifică în Oblio</button>':''}</div>`}
-function vPreview(){return `<div class="head"><h1>Previzualizare</h1></div><div class="bgrid"><button class="btn sm pri" data-a="pv-pdf">Salvează PDF</button>${PV.xf?'<button class="btn sm" data-a="pv-xls">Excel</button>':''}${PV.fct&&obOn()&&obCon()?'<button class="btn sm" data-a="fc-oblio" data-i="'+esc(PV.fct)+'">Oblio</button>':''}${PV.fct?'<button class="btn sm" data-a="fc-inc" data-i="'+esc(PV.fct)+'">Încasare</button><button class="btn sm" data-a="fc-xml">XML e-Factura</button><button class="btn sm" data-a="fc-val">Verifică la ANAF</button>'+(byId('fct',PV.fct)?.tip!=='storno'?(fcRepOk(byId('fct',PV.fct))?'<button class="btn sm" data-a="fc-rep" data-i="'+esc(PV.fct)+'">'+(byId('fct',PV.fct)?.rep?.on?'Se repetă '+REPL[byId('fct',PV.fct).rep.la]?.[0]+' ✓':'Se repetă?')+'</button>':'')+'<button class="btn sm" data-a="fc-dup" data-i="'+esc(PV.fct)+'">Duplică</button><button class="btn sm" data-a="fc-sto" data-i="'+esc(PV.fct)+'">Stornează</button>':''):''}${/^(Deviz|Oferta|Contract|Act-aditional)/i.test(PV.name)?'<button class="btn sm" data-a="pv-info">Notă de informare</button>':''}<button class="btn sm" data-a="pv-wa">WhatsApp</button><button class="btn sm" data-a="pv-mail">E-mail</button>${sgnOk(PV.name)?(sgnRec(PV.name)?'<button class="btn sm" data-a="pv-sign">✍ Semnat · refă</button><button class="btn sm ghost" data-a="pv-unsign">Scoate semnătura</button>':'<button class="btn sm" data-a="pv-sign">✍ Semnătură client</button>'):''}<button class="btn sm ghost" data-a="back">Închide</button></div>${PV.fct&&byId('fct',PV.fct)?vPvSpv(byId('fct',PV.fct)):''}
+function vPvSpv(f){
+ const s=spvSt(f),id=esc(f.id);
+ return `<div class="pvspv"><span>${spvBadge(s)}</span>
+ ${s.k!=='anul'&&(!['ok','proc'].includes(s.k)||f.spv?.trimis)?`<button class="btn sm" data-a="fc-spv" data-i="${id}">SPV · stare și termen</button>`:''}
+ ${f.oblio?.numar&&obOn()&&!['ok','anul'].includes(s.k)?'<button class="btn sm ghost" data-a="spv-ob-ver">Verifică în Oblio</button>':''}</div>`
+}
+function spvEdit(f){
+ const m=f.spv||{};
+ modal(`<h2>SPV · Factura ${esc(fcNr(f))}</h2>${spvBadge(spvSt(f))}${spvCamp(f)}
+ <label style="margin-top:12px">Încărcare direct în SPV sau prin alt program
+ <select id="spv-manual">
+ <option value="nu">Fără marcaj manual</option>
+ <option value="man">Am încărcat XML-ul, aștept recipisa</option>
+ <option value="ok">Am verificat recipisa de acceptare ANAF</option>
+ <option value="err">Am primit o respingere ANAF</option></select></label>
+ <p class="hint">Alege acceptarea doar după verificarea recipisei pentru această factură. Validarea XML nu confirmă transmiterea. Un marcaj manual oprește trimiterea automată prin Oblio după sincronizare.</p>
+ <div class="row"><button class="btn pri" data-a="spv-save" data-i="${esc(f.id)}">Salvează</button><button class="btn" data-a="modal-x">Anulează</button></div>`);
+ $('#spv-manual').value=m.respinsa?'err':m.trimis?(m.acceptata?'ok':'man'):'nu'
+}
+function vPreview(){return `<div class="head"><h1>Previzualizare</h1></div><div class="bgrid"><button class="btn sm pri" data-a="pv-pdf">Salvează PDF</button>${PV.xf?'<button class="btn sm" data-a="pv-xls">Excel</button>':''}${PV.fct&&obOn()&&obCon()?'<button class="btn sm" data-a="fc-oblio" data-i="'+esc(PV.fct)+'">Oblio</button>':''}${PV.fct?'<button class="btn sm" data-a="fc-inc" data-i="'+esc(PV.fct)+'">Încasare</button><button class="btn sm" data-a="fc-xml">XML e-Factura</button><button class="btn sm" data-a="fc-val">Validează XML la ANAF</button>'+(byId('fct',PV.fct)?.tip!=='storno'?(fcRepOk(byId('fct',PV.fct))?'<button class="btn sm" data-a="fc-rep" data-i="'+esc(PV.fct)+'">'+(byId('fct',PV.fct)?.rep?.on?'Se repetă '+REPL[byId('fct',PV.fct).rep.la]?.[0]+' ✓':'Se repetă?')+'</button>':'')+'<button class="btn sm" data-a="fc-dup" data-i="'+esc(PV.fct)+'">Duplică</button><button class="btn sm" data-a="fc-sto" data-i="'+esc(PV.fct)+'">Stornează</button>':''):''}${/^(Deviz|Oferta|Contract|Act-aditional)/i.test(PV.name)?'<button class="btn sm" data-a="pv-info">Notă de informare</button>':''}<button class="btn sm" data-a="pv-wa">WhatsApp</button><button class="btn sm" data-a="pv-mail">E-mail</button>${sgnOk(PV.name)?(sgnRec(PV.name)?'<button class="btn sm" data-a="pv-sign">✍ Semnat · refă</button><button class="btn sm ghost" data-a="pv-unsign">Scoate semnătura</button>':'<button class="btn sm" data-a="pv-sign">✍ Semnătură client</button>'):''}<button class="btn sm ghost" data-a="back">Închide</button></div>${PV.fct&&byId('fct',PV.fct)?vPvSpv(byId('fct',PV.fct)):''}
  <div class="pvw${pvFeat()?' pvlock':''}" data-wm="Doar vizualizare – pachetul ${pvFeat()?PLN[FEAT[pvFeat()]||'firma']:''}"><div id="pv" class="P" style="width:${PV.land?1060:740}px;padding:12px"><style>${PCSS}</style>${PV.body}</div></div><p class="hint" style="margin-top:8px">Pe telefon, glisează stânga-dreapta ca să vezi tot documentul.</p>`}
 async function pvSave(){const blob=await pdfBlob();if(!blob)return false;await dl(PV.name+'.pdf',blob);return true}
 async function pdfBlob(){const el=$('#pv');if(!el)return null;if(!window.html2pdf){toast('Modulul PDF nu s-a încărcat. Reîncarcă pagina și încearcă din nou.');return null}toast('Pregătesc PDF-ul…');
@@ -3745,9 +3809,9 @@ case'ms-drum':case'ms-mem':case'ms-rev':{if(!planOk('mesaje')){upsell('mesaje');
  case'fe-emit':if(FE)await feEmit();break;
  case'rem-auto':await remToggle();break;
  case'spv-auto4':{if(S.set.spvAuto4){await put({...S.set,spvAuto4:false});toast('Trimiterea automată în SPV e oprită');render.keep=true;render();break}
-  const v=await ask(`Pornești trimiterea automată? Facturile din Oblio care nu sunt în SPV la ${SPV_AUTO_ZILE} zile de la emitere pleacă singure în SPV. Atenție: dacă încarci o factură în SPV din altă parte (de pe site-ul ANAF sau din alt program), trimite-o întâi în Oblio și de acolo în SPV, altfel ajunge în SPV de două ori. O factură ajunsă în SPV nu se mai poate șterge, doar storna.`,'Pornește','Anulează');
+  const v=await ask(`Pornești trimiterea automată? După 4 zile de la emitere, Adevio poate încerca transmiterea prin Oblio. Verifică termenul și confirmarea ANAF. Nu încărca aceeași factură prin două metode. Dacă ai trimis-o separat, marcheaz-o în aplicație și verifică sincronizarea înainte de activare.`,'Pornește','Anulează');
   if(v!==1)break;await put({...S.set,spvAuto4:true});toast('Trimiterea automată în SPV e pornită');render.keep=true;render();break}
- case'spv-ob-ver':await spvVerifOblio(false);if(PV)render();break;
+ case'spv-ob-ver':await spvVerifOblio(false,PV?.fct);if(PV)render();break;
  case'fc-rep':{const f=byId('fct',id);if(!f)break;const r=await fcRepForm(f);if(!r)break;await put({...byId('fct',id),rep:r.on?r:{on:false}});toast(r.on?'Se repetă '+REPL[r.la][0]+'. Următoarea: '+fd(r.next):'Factura nu se mai repetă');if(PV)render();break}
  case'fc-rec-go':{if(!planOk('facturi')){upsell('facturi');break}const x=byId('fct',id);if(!x)break;PV=null;if(view!=='facturi'){await go('facturi');if(view!=='facturi')break}else if(!await leaveOk())break;FE=feFromFct(x);FE.dupOf=null;FE.recOf=x.id;dirty=true;render();window.scrollTo(0,0);break}
  case'cli-imp':{const i=document.createElement('input');i.type='file';i.accept='.xlsx,.xls,.csv,.ods';i.onchange=()=>{const f=i.files[0];if(f)impCli(f)};i.click();break}
@@ -3763,9 +3827,16 @@ case'ms-drum':case'ms-mem':case'ms-rev':{if(!planOk('mesaje')){upsell('mesaje');
   if(!pick)break;const d=byId('dof',pick);if(!d)break;const fx=S.fct.find(f=>f.dofId===d.id);if(fx){const r=await ask('Din acest deviz ofertă ai emis deja factura '+fcNr(fx)+'.','Deschide factura','Fac alta','Anulează');if(r===2)break;if(r===1){fcOpen(fx.id);break}}FE=feFromDof(d);dirty=true;render();window.scrollTo(0,0);break}
  case'fc-dup':{if(!planOk('facturi')){upsell('facturi');break}const x=byId('fct',id);if(!x)break;PV=null;if(view!=='facturi'){await go('facturi');if(view!=='facturi')break}else if(!await leaveOk())break;FE=feFromFct(x);dirty=true;render();window.scrollTo(0,0);toast('Copie a facturii '+fcNr(x)+': verifică rândurile și emite-o');break}
  case'fc-open':fcOpen(id);break;
- case'fc-xml':{if(docLock()){docLockHit();break}const f=byId('fct',PV?.fct);if(!f)break;await dl('Factura-'+fname(fcId(f))+'.xml',new Blob([fcXml(f)],{type:'application/xml'}));if(f.cli.tip==='pj')toast('Fișier salvat. Îl încarci în SPV în cel mult 5 zile lucrătoare de la emitere.');break}
+ case'fc-xml':{if(docLock()){docLockHit();break}const f=byId('fct',PV?.fct);if(!f)break;await dl('Factura-'+fname(fcId(f))+'.xml',new Blob([fcXml(f)],{type:'application/xml'}));if(f.cli.tip==='pj')toast('XML salvat. Încarcă-l în SPV și verifică recipisa ANAF.');break}
  case'fc-val':{if(docLock()){docLockHit();break}const f=byId('fct',PV?.fct);if(f)await fcVal(f);break}
- case'fc-spv':{const f=byId('fct',id);if(!f)break;const on=!f.spv?.trimis;await put({...f,spv:{trimis:on,data:on?today():''}});toast(on?'Marcată ca încărcată în SPV':'Marcaj SPV anulat');render();break}
+ case'fc-spv':{const f=byId('fct',id);if(f)spvEdit(f);break}
+ case'spv-save':{
+  const f=byId('fct',id);if(!f)break;
+  const k=$('#spv-manual').value,legal=$('#fc-legal');
+  if(!legal.reportValidity())break;
+  const trimis=k==='ok'||k==='man';
+  await put({...f,termenLegalEmitere:legal.value,spv:{...f.spv,trimis,acceptata:k==='ok',respinsa:k==='err',data:trimis?(f.spv?.data||spvAzi()):''}});
+  closeModal();render.keep=true;render();toast('Starea și termenul SPV au fost actualizate');break}
  case'pv-xls':{if(docLock()){docLockHit();break}if(contNecesar())break;if(!PV?.xf)break;const bl=xlsBook(PV.xf());if(bl)await dl(PV.name+'.xlsx',bl);break}
  case'pv-sign':{if(docLock()){docLockHit();break}if(!PV)break;const r=await sigPad('Semnătura clientului','Clientul semnează pe ecran. Semnătura apare pe document, în locul pentru beneficiar. Nu e obligatorie.',true);if(!r)break;const nm=PV.name;const ex=sgnRec(nm);const rec={kind:'sgn',id:ex?.id||nid('sgn'),nm,cli:r.img,eu:r.eu,data:today()};await put(rec);const P0=PV;preview(P0.raw||P0.html,P0.name,P0.land,P0.subj,P0.xf);Object.assign(PV,{fct:P0.fct,retLuc:P0.retLuc});render();toast('Semnătura a fost pusă pe document');break}
  case'pv-unsign':{if(!PV)break;const ex=sgnRec(PV.name);if(!ex||!await ask('Scoți semnătura clientului de pe acest document?','Scoate','Anulează'))break;await del(ex.id);const P0=PV;preview(P0.raw||P0.html,P0.name,P0.land,P0.subj,P0.xf);Object.assign(PV,{fct:P0.fct,retLuc:P0.retLuc});render();break}
