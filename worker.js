@@ -28,7 +28,7 @@ export default{
    case'47 7 * * *':return L('oblio',oblioZilnic(env));
    default:L('curs',Promise.resolve(cursZilnic(env)));L('arhiva',A.zilnic(env));L('brevo',P.brevoViu(env))}},
  async email(message,env){try{await P.emailPrimit(message,env)}catch(e){console.log('email',String(e))}},
- async fetch(req,env){
+ async fetch(req,env,ctx){
   const url=new URL(req.url);
   // o singură adresă pentru Google: https://adevio.ro (fără www, fără workers.dev, fără .html)
   if(!url.pathname.startsWith('/api/')&&(req.method==='GET'||req.method==='HEAD')){
@@ -70,7 +70,7 @@ export default{
     if(r==='/api/plata/retragere')return await P.retragere(req,env);if(r==='/api/plata/backup')return await P.backupEmail(req,env);
     if(r==='/api/licenta')return await P.licenta(req,env);
     if(r==='/api/licenta/muta')return await P.muta(req,env);
-    if(r==='/api/proba')return await P.proba(req,env);
+    if(r==='/api/proba')return await P.proba(req,env,ctx);
     if(r==='/api/feedback')return await P.feedback(req,env);
     if(r==='/api/anunta')return await P.anunta(req,env);
    }catch(e){console.log('plata',r,String(e));return J({error:'server',detail:String(e.message||e).slice(0,200)},502)}

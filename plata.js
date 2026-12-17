@@ -427,23 +427,76 @@ export async function confirma(req,env,url){
 
 // Codul gratuit pe e-mail (din aplicație, la primul deviz salvat sau trimis): e-mail → cod. Un singur cod pe e-mail.
 // Cu e-mailul configurat (BREVO_API_KEY sau RESEND_API_KEY), codul pleacă doar pe e-mail (așa verificăm adresa); fără, îl arătăm pe ecran (înainte de lansare).
-export async function proba(req,env){
- if(!probaActiva(env))return J({error:'inchis'},403);
+// Un obiect separat pentru fiecare adresă, fără a stoca adresa în clar.
+// Toate formularele folosesc aceeași fereastră mobilă, inclusiv de pe alte dispozitive.
+async function limitaCod(env,email,nou=false){
+ const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(email));
+ const key='cod-email:'+Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('');
+ const sec=await env.SYNC.get(env.SYNC.idFromName(key)).rezervaEmail(nou);
+ return sec?J({error:'asteapta',sec},429):null
+}
+const emailNormal=v=>String(v||'').trim().toLowerCase();
+function mailRecuperare(l){
+ const gratuit=l.plan==='gratuit'||l.plan==='proba';
+ const nota=gratuit?'Pe planul Gratuit, lucrările rămân pe dispozitiv. Pe un dispozitiv nou, restaurează copia de siguranță din Cont → Date → Încarcă backup.':'';
+ const mesaj='Ai deja un cod Adevio. Îți retrimitem același cod. Perioada de probă și abonamentul rămân neschimbate.';
+ const url=SITE+'/app/?cod='+encodeURIComponent(l.cod);
+ return {subiect:'Codul tău Adevio: '+l.cod,
+  html:cadru('Codul tău Adevio',`<p>${mesaj}</p>${cutieCod(l.cod)}${btn(url,'Deschide Adevio')}<p>Sau introdu codul în Cont → Abonament și apasă „Activează”.</p>${nota?'<p>'+nota+'</p>':''}<p>Nu comunica acest cod altor persoane. Dacă nu ai solicitat mesajul, îl poți ignora.</p>`),
+  text:[mesaj,l.cod,url,'Introdu codul în Cont → Abonament și apasă „Activează”.',nota,'Nu comunica acest cod altor persoane. Dacă nu ai solicitat mesajul, îl poți ignora.'].filter(Boolean).join('\n\n')}
+}
+async function recupereaza(env,email){
+ const cod=await kv.get(env,'prb:'+email);
+ if(!cod)return;
+ const a=await auth(env,cod);
+ if(!a.ok||emailNormal(a.lic?.email)!==email)return;
+ if(!await trimiteEmail(env,{to:email,...mailRecuperare(a.lic)}))console.log('Recuperare: furnizorul a refuzat mesajul')
+}
+export async function proba(req,env,ctx){
  let b={};try{b=await req.json()}catch(e){}
- const email=String(b.email||'').trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)||email.length>120)return J({error:'email'},400);
+ const recuperare=b.mod==='recuperare',activ=b.mod==='activ';
+ if(!env.LIC||(!recuperare&&!activ&&!probaActiva(env)))return J({error:'inchis'},403);
+ if(!emailOn(env))return J({error:'email_oprit'},503);
  const ip=req.headers.get('cf-connecting-ip')||'?';const ki='ipp:'+ip+':'+new Date().toISOString().slice(0,10);const n=+(await env.LIC.get(ki)||0);if(n>=5)return J({error:'prea_multe'},429);
- await env.LIC.put(ki,String(n+1),{expirationTtl:2*86400});
- const ex=await kv.get(env,'prb:'+email);
- // un singur cod gratuit pe dispozitiv: dacă pe dispozitivul acesta s-a folosit deja un cod cu alt e-mail, nu facem altul
+ const a=activ?await auth(env,b.code):null;
+ if(activ&&(!a.ok||!a.lic?.email))return J({error:'cod'},401);
+ const email=emailNormal(activ?a.lic.email:b.email);
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)||email.length>120)return J({error:'email'},400);
+ if(activ||recuperare){
+  const limit=await limitaCod(env,email);
+  if(limit)return limit;
+  await env.LIC.put(ki,String(n+1),{expirationTtl:2*86400});
+  if(activ){
+   const ok=await trimiteEmail(env,{to:email,...mailRecuperare(a.lic)});
+   return ok?J({ok:true,trimis:true}):J({error:'trimitere'},502)
+  }
+  // Nu expunem nici prin răspuns, nici prin durata trimiterii dacă adresa există.
+  const task=recupereaza(env,email).catch(()=>console.log('Recuperare: trimitere eșuată'));
+  if(ctx)ctx.waitUntil(task);else await task;
+  return J({ok:true},202)
+ }
  const dev=String(b.dev||'').slice(0,40);
- if(dev){const cv=await env.LIC.get('dv:'+dev);const lv=cv?await getLic(env,cv):null;
-  if(lv&&lv.email!==email&&lv.stare!=='blocat'){let retrimis=false;if(lv.email&&emailOn(env)&&lv.plan==='gratuit')retrimis=await trimiteEmail(env,{to:lv.email,...mail.proba(lv)});return J({error:'dispozitiv',email:lv.email?mascaEmail(lv.email):'',retrimis},409)}}
+ if(dev){
+  const cv=await env.LIC.get('dv:'+dev),lv=cv?await getLic(env,cv):null;
+  if(lv&&emailNormal(lv.email)!==email&&lv.stare!=='blocat'){
+   const vechi=emailNormal(lv.email);
+   let retrimis=false;
+   if(vechi&&lv.plan==='gratuit'&&lv.stare==='activ'&&!await limitaCod(env,vechi))
+    retrimis=await trimiteEmail(env,{to:vechi,...mailRecuperare(lv)});
+   await env.LIC.put(ki,String(n+1),{expirationTtl:2*86400});
+   return J({error:'dispozitiv',email:vechi?mascaEmail(vechi):'',retrimis},409)
+  }
+ }
+ const ex=await kv.get(env,'prb:'+email);
+ const limit=await limitaCod(env,email,!ex);
+ if(limit)return limit;
+ await env.LIC.put(ki,String(n+1),{expirationTtl:2*86400});
  let l=ex?await getLic(env,ex):null;
+ if(ex&&(!l||emailNormal(l.email)!==email||l.stare!=='activ'))return J({ok:true,trimis:true});
  if(!l){const cod=codNou();l={cod,plan:'gratuit',perioada:null,stare:'activ',email,nume:String(b.nume||'').slice(0,80),noutati:!!b.noutati,creat:nowIso(),probaPana:platiActive(env)?new Date(Date.now()+PROBA.zile*864e5).toISOString():null,expira:'2099-12-31T21:00:00.000Z',dev:[],plati:[]};await putLic(env,l);await kv.put(env,'prb:'+email,cod);if(dev)await env.LIC.put('dv:'+dev,cod)}
  else if(b.noutati&&!l.noutati){l.noutati=true;await putLic(env,l)}
- if(emailOn(env)){const ok=await trimiteEmail(env,{to:email,...mail.proba(l)});return J({ok,trimis:true,retrimis:!!ex})}
- if(ex)return J({error:'exista'},409);
- return J({ok:true,trimis:false,retrimis:false,cod:l.cod});
+ const ok=await trimiteEmail(env,{to:email,...(ex?mailRecuperare(l):mail.proba(l))});
+ return ok?J({ok:true,trimis:true}):J({error:'trimitere'},502);
 }
 
 // ---------- retragere din contract (OUG 34/2014 cu modificările din OUG 18/2026; art. 11a din Directiva 2011/83/UE) ----------

@@ -152,16 +152,62 @@ test('mutarea codului: e-mail cu link, alegi dispozitivul vechi, cel nou îi ia 
  }finally{globalThis.fetch=vechi}
 });
 
+async function codSync(){
+ const {ContSync}=await contDo(),objects=new Map();
+ return {idFromName:k=>k,get(k){if(!objects.has(k))objects.set(k,new ContSync({storage:{...stocare(),setAlarm:async()=>{}}},{}));return objects.get(k)}}
+}
 test('un singur cod gratuit pe dispozitiv: alt e-mail de pe același dispozitiv e refuzat, iar /api/licenta întoarce e-mailul', async()=>{
  const LIC=kv();const trimise=[];const vechi=globalThis.fetch;globalThis.fetch=async(u,o)=>{trimise.push(JSON.parse(o.body));return new Response('{}',{status:201})};
- const env={LIC,BREVO_API_KEY:'x',CONT_GRATUIT:'1'};let ip=0;
+ const env={LIC,SYNC:await codSync(),BREVO_API_KEY:'x',CONT_GRATUIT:'1'};let ip=0;
+ const clock=Date.now;let time=clock();Date.now=()=>time;
  const post=o=>new Request('https://adevio.ro/x',{method:'POST',headers:{'content-type':'application/json','cf-connecting-ip':'1.1.1.'+(ip++)},body:JSON.stringify(o)});
  try{
   const a=await (await P.proba(post({email:'ion@exemplu.ro',dev:'D1'}),env)).json();assert.equal(a.trimis,true);
   const cod=trimise.at(-1).subject.split(': ')[1];assert.match(cod,/^ADV-/);
+  time+=60000;
   const b=await P.proba(post({email:'altul@exemplu.ro',dev:'D1'}),env);assert.equal(b.status,409);const bj=await b.json();assert.equal(bj.error,'dispozitiv');assert.equal(bj.retrimis,true);assert.equal(trimise.at(-1).to[0].email,'ion@exemplu.ro');
+  time+=60000;
   assert.equal((await (await P.proba(post({email:'ion@exemplu.ro',dev:'D1'}),env)).json()).trimis,true);
   assert.equal((await (await P.proba(post({email:'altul@exemplu.ro',dev:'D2'}),env)).json()).trimis,true);
   const r=await (await P.licenta(post({code:cod,dev:'D1'}),env)).json();assert.equal(r.ok,true);assert.equal(r.email,'ion@exemplu.ro');
- }finally{globalThis.fetch=vechi}
+ }finally{globalThis.fetch=vechi;Date.now=clock}
+});
+
+test('recuperare: răspuns neutru, fără cont nou, același cod și aceleași date',async()=>{
+ const LIC=kv(),SYNC=await codSync(),env={LIC,SYNC,BREVO_API_KEY:'mock',CONT_GRATUIT:'1'};
+ const original=globalThis.fetch,clock=Date.now;let now=clock(),ip=0;
+ const sent=[],email='ana@example.invalid';
+ const post=body=>P.proba(new Request('https://adevio.ro/api/proba',{method:'POST',
+  headers:{'cf-connecting-ip':'192.0.2.'+(++ip)},body:JSON.stringify(body)}),env);
+ try{
+  Date.now=()=>now;
+  globalThis.fetch=async(_,o)=>{sent.push(JSON.parse(o.body));return new Response('{}',{status:201})};
+  const empty=await post({mod:'recuperare',email:'other@example.invalid'});
+  assert.equal(empty.status,202);assert.equal(sent.length,0);assert.equal(await LIC.get('prb:other@example.invalid'),null);
+  const first=await (await post({email,dev:'tel'})).json();
+  const code=JSON.parse(await LIC.get('prb:'+email)),initial=await LIC.get('lic:'+code);
+  const recover=()=>post({mod:'recuperare',email:email.toUpperCase(),noutati:true});
+  now+=59000;
+  assert.equal((await recover()).status,429);
+  now+=1000;
+  const two=await Promise.all([recover(),recover()]);
+  assert.deepEqual(two.map(r=>r.status).sort(),[202,429]);
+  assert.deepEqual(await two.find(r=>r.status===202).json(),await empty.json());
+  assert.equal(sent.length,2);
+  assert.match(sent[1].textContent,/același cod/);
+  assert.equal(sent[1].subject,sent[0].subject);
+  now+=60000;
+  assert.deepEqual(await (await post({email})).json(),first);
+  now+=60000;
+  assert.equal((await post({mod:'activ',code,email:'other@example.invalid'})).status,200);
+  assert.equal(sent.at(-1).to[0].email,email);
+  now+=60000;
+  assert.equal((await recover()).status,429);
+  assert.equal(sent.length,4);
+  now+=3420000;
+  assert.equal((await recover()).status,202);
+  assert.equal(sent.length,5);
+  assert.equal(await LIC.get('lic:'+code),initial);
+  assert.equal((await post({mod:'activ',code:'inexistent'})).status,401)
+ }finally{globalThis.fetch=original;Date.now=clock}
 });

@@ -15,6 +15,28 @@ export class ContSync extends DurableObject{
  // toate operațiile unui cont trec pe rând
  rand(fn){const p=this.coada.then(fn,fn);this.coada=p.catch(()=>{});return p}
 
+ // Aceste instanțe au numele cod-email:<hash> și nu conțin date de sincronizare.
+ rezervaEmail(nou){
+  return this.rand(async()=>{
+   const now=Date.now(),ora=3600000;
+   const history=(await this.ctx.storage.get('cereriCod')||[]).filter(x=>x.t>now-ora);
+   const retrimiteri=history.filter(x=>!x.nou);
+   const next=Math.max(history.length?history.at(-1).t+60000:0,
+    retrimiteri.length>=3?retrimiteri[0].t+ora:0);
+   if(next>now)return Math.ceil((next-now)/1000);
+   history.push({t:now,nou});
+   await this.ctx.storage.put('cereriCod',history);
+   await this.ctx.storage.setAlarm(now+ora);
+   return 0
+  })
+ }
+ async alarm(){
+  return this.rand(async()=>{
+   const last=(await this.ctx.storage.get('cereriCod'))?.at(-1);
+   if(last&&last.t+3600000>Date.now())await this.ctx.storage.setAlarm(last.t+3600000);
+   else await this.ctx.storage.delete('cereriCod')
+  })
+ }
  async citesteTxt(){const n=await this.ctx.storage.get('n');if(n==null)return null;if(!n)return '';
   const keys=Array.from({length:n},(_,i)=>'d'+i);let txt='';
   for(let i=0;i<keys.length;i+=100){const m=await this.ctx.storage.get(keys.slice(i,i+100));for(const k of keys.slice(i,i+100))txt+=m.get(k)||''}
