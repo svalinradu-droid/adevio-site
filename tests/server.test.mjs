@@ -211,3 +211,37 @@ test('recuperare: răspuns neutru, fără cont nou, același cod și aceleași d
   assert.equal((await post({mod:'activ',code:'inexistent'})).status,401)
  }finally{globalThis.fetch=original;Date.now=clock}
 });
+
+test('Oferta lunară și anuală corespunde limitelor din site și din aplicație',async()=>{
+ const pagina=readFileSync(join(RAD,'public/index.html'),'utf8');
+ const oferta=await P.stare({}).json();
+ const env={LIC:kv()};
+ for(const [plan,m,y,citiri] of [['deviz',4,40,50],['meserias',6,60,150],['firma',12,120,300]]){
+  assert.deepEqual(oferta.preturi[plan],{m,y,citiri});
+  const card=pagina.split('<h3>'+P.PLANS[plan].nume)[1].split('</p>\n')[0];
+  assert.ok(card.includes('<b>'+citiri+'</b> de citiri cu AI pe lună'));
+  assert.ok(card.includes('data-m="'+m+'" data-y="'+y+'"'));
+  const lic={cod:'TEST',plan,expira:'2099-01-01',stare:'activ'};
+  await P.putLic(env,lic);
+  const a=await P.auth(env,lic.cod);
+  assert.equal((await P.citiri(env,a)).limita,citiri);
+  const u={folosite:citiri-1,extra:0};
+  assert.equal((await P.rezerva(env,a,u,1)).ok,true);
+  assert.equal((await P.rezerva(env,a,u,2)).ok,false);
+  assert.equal((await P.rezerva(env,a,{...u,extra:100},2)).ok,true);
+ }
+ assert.equal(P.GRATUIT.citiri,0);
+ assert.equal(P.PROBA.citiri,0);
+ assert.deepEqual(P.EXTRA,{citiri:100,pret:4});
+});
+
+test('Perioadele Stripe achitate păstrează limita veche până la reînnoire',async()=>{
+ const env={LIC:kv()};
+ for(const [plan,veche,noua] of [['meserias',200,150],['firma',1000,300],['basic',200,150],['pro',1000,300],['business',1000,300]]){
+  const lic={cod:'TEST',sub:'sub_test',plan,expira:'2099-01-01',stare:'activ'};
+  await P.putLic(env,lic);
+  assert.equal((await P.auth(env,lic.cod)).limita,veche);
+  await P.putLic(env,{...lic,citiriLunare:P.PLANS[plan].citiri});
+  assert.equal((await P.auth(env,lic.cod)).limita,noua);
+ }
+});

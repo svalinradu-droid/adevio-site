@@ -19,16 +19,16 @@
 import {b64} from './zip.js';import*as SY from './sync.js';
 export const SITE='https://adevio.ro';
 // Pachetele plătite (decembrie 2026): Deviz, Meseriaș, Firmă. „dev” = câte dispozitive pot folosi același cod.
-// Planul Firmă include 1.000 de citiri pe lună.
+// Limitele de citiri sunt lunare și la abonamentele anuale.
 export const PLANS={
  // prețurile sunt în EURO, fără TVA; la plată se convertesc în lei la cursul BNR al zilei (vezi cursEur)
  deviz:{nume:'Deviz',m:4,y:40,citiri:50,dev:2},
- meserias:{nume:'Meseriaș',m:6,y:60,citiri:200,dev:2},
- firma:{nume:'Firmă',m:12,y:120,citiri:1000,dev:3},
+ meserias:{nume:'Meseriaș',m:6,y:60,citiri:150,dev:2},
+ firma:{nume:'Firmă',m:12,y:120,citiri:300,dev:3},
  // codurile vechi (Basic / Pro / Business) merg mai departe, pe pachetul nou echivalent; nu se mai vând
- basic:{nume:'Meseriaș',m:6,y:60,citiri:200,dev:2,vechi:'meserias'},
- pro:{nume:'Firmă',m:12,y:120,citiri:1000,dev:3,vechi:'firma'},
- business:{nume:'Firmă',m:12,y:120,citiri:1000,dev:3,vechi:'firma'},
+ basic:{nume:'Meseriaș',m:6,y:60,citiri:150,dev:2,vechi:'meserias'},
+ pro:{nume:'Firmă',m:12,y:120,citiri:300,dev:3,vechi:'firma'},
+ business:{nume:'Firmă',m:12,y:120,citiri:300,dev:3,vechi:'firma'},
 };
 export const planNou=p=>PLANS[p]?.vechi||p;
 // Codul gratuit pe e-mail: primele 30 de zile are tot ce are Firmă (proba), apoi rămâne pe Gratuit, fără să expire.
@@ -93,8 +93,15 @@ export async function auth(env,code){
 }
 // gratuit în primele 30 de zile = probă (tot ce are Firmă); codurile vechi Basic/Pro/Business = pachetul nou echivalent
 export function planEfectiv(l){if(l.plan==='gratuit')return l.probaPana&&Date.parse(l.probaPana)>Date.now()?'proba':'gratuit';return planNou(l.plan)}
-const limita=(l,p=planEfectiv(l))=>l.nelimitat?null:p==='proba'?PROBA.citiri:p==='gratuit'?GRATIE_CIT():(PLANS[p]?.citiri||0);
-const GRATIE_CIT=()=>GRATUIT.citiri;
+// Abonamentele Stripe existente păstrează oferta achitată până la reînnoire.
+const limiteAnterioare={meserias:200,firma:1000};
+function limita(l,p=planEfectiv(l)){
+ if(l.nelimitat)return null;
+ if(p==='proba')return PROBA.citiri;
+ if(p==='gratuit')return GRATUIT.citiri;
+ const curenta=PLANS[p]?.citiri||0;
+ return l.sub ? (l.citiriLunare??limiteAnterioare[p]??curenta) : curenta;
+}
 // proba numără citirile pe toată perioada (cheia „total”), restul pe luna curentă
 const cheieCitiri=(l,p=planEfectiv(l))=>'use:'+l.cod+':'+(p==='proba'?'total':luna());
 // citiri cumpărate: pachete de câte 100, valabile 12 luni de la plată; se folosesc după cele din abonament, întâi cele care expiră mai devreme
@@ -199,7 +206,7 @@ const linieFactura=f=>f?.link?`<p>Factura <b>${esc(f.serie||'')} ${esc(f.nr||'')
 const atasFact=f=>f?.link?{filename:'Factura-'+(f.serie||'')+'-'+(f.nr||'')+'.pdf',path:f.link}:null;
 
 export const mail={
- bunVenit:(l,suma,f)=>({subiect:'Mulțumim! Codul tău Adevio '+PLANS[l.plan].nume,html:cadru('Mulțumim pentru abonament!',`<p>Bună${l.nume?', '+esc(l.nume.split(' ')[0]):''},</p><p>Plata de <b>${fmtLei(suma)}</b> pentru <b>Adevio ${PLANS[l.plan].nume}</b> (${l.perioada==='y'?'anual':'lunar'}) a fost primită. Abonamentul e activ până pe <b>${fmtData(l.expira)}</b> și se reînnoiește automat.</p><p>Codul tău de utilizare:</p>${cutieCod(l.cod)}${pasiActivare(l.cod)}${linieFactura(f)}<p>Ai inclus <b>${PLANS[l.plan].citiri}</b> de citiri automate pe lună (bonuri, facturi, PDF).</p><p style="font-size:13px;color:#7a7268">Te poți retrage din contract în 14 zile de la plată, fără motiv: <a href="${SITE}/retragere">Retrageți-vă din contract aici</a>. Dacă vrei doar să nu se mai reînnoiască, folosește <a href="${SITE}/oprire-abonament">oprirea abonamentului</a>.</p>`),text:`Mulțumim! Plata de ${fmtLei(suma)} pentru Adevio ${PLANS[l.plan].nume} a fost primită. Codul tău: ${l.cod}. Îl pui în aplicație la Cont → Abonament sau deschizi ${SITE}/app/?cod=${l.cod}. Activ până pe ${fmtData(l.expira)}.${f?.link?' Factura: '+f.link:''}`,atasament:atasFact(f)}),
+ bunVenit:(l,suma,f)=>({subiect:'Mulțumim! Codul tău Adevio '+PLANS[l.plan].nume,html:cadru('Mulțumim pentru abonament!',`<p>Bună${l.nume?', '+esc(l.nume.split(' ')[0]):''},</p><p>Plata de <b>${fmtLei(suma)}</b> pentru <b>Adevio ${PLANS[l.plan].nume}</b> (${l.perioada==='y'?'anual':'lunar'}) a fost primită. Abonamentul e activ până pe <b>${fmtData(l.expira)}</b> și se reînnoiește automat.</p><p>Codul tău de utilizare:</p>${cutieCod(l.cod)}${pasiActivare(l.cod)}${linieFactura(f)}<p>Ai incluse <b>${limita(l)}</b> de citiri automate pe lună (bonuri, facturi, PDF).</p><p style="font-size:13px;color:#7a7268">Te poți retrage din contract în 14 zile de la plată, fără motiv: <a href="${SITE}/retragere">Retrageți-vă din contract aici</a>. Dacă vrei doar să nu se mai reînnoiască, folosește <a href="${SITE}/oprire-abonament">oprirea abonamentului</a>.</p>`),text:`Mulțumim! Plata de ${fmtLei(suma)} pentru Adevio ${PLANS[l.plan].nume} a fost primită. Codul tău: ${l.cod}. Îl pui în aplicație la Cont → Abonament sau deschizi ${SITE}/app/?cod=${l.cod}. Activ până pe ${fmtData(l.expira)}.${f?.link?' Factura: '+f.link:''}`,atasament:atasFact(f)}),
  reinnoire:(l,suma,f)=>({subiect:'Abonamentul Adevio a fost reînnoit',html:cadru('Abonament reînnoit',`<p>Am primit plata de <b>${fmtLei(suma)}</b> pentru <b>Adevio ${PLANS[l.plan].nume}</b>. Abonamentul e activ până pe <b>${fmtData(l.expira)}</b>.</p><p>Codul tău rămâne același: <b>${esc(l.cod)}</b>.</p>${linieFactura(f)}`),text:`Am primit plata de ${fmtLei(suma)} pentru Adevio ${PLANS[l.plan].nume}. Activ până pe ${fmtData(l.expira)}. Codul rămâne ${l.cod}.${f?.link?' Factura: '+f.link:''}`,atasament:atasFact(f)}),
  extra:(l,suma,f)=>({subiect:'Ai primit 100 de citiri în plus',html:cadru('100 de citiri în plus',`<p>Am primit plata de <b>${fmtLei(suma)}</b>. Pe codul <b>${esc(l.cod)}</b> ai acum <b>${EXTRA.citiri}</b> de citiri automate în plus, valabile 12 luni. Se folosesc după ce termini citirile din pachetul tău.</p>${linieFactura(f)}`),text:`Am primit plata de ${fmtLei(suma)}. Ai 100 de citiri în plus pe codul ${l.cod}, valabile 12 luni.${f?.link?' Factura: '+f.link:''}`,atasament:atasFact(f)}),
  esuat:l=>({subiect:'Plata pentru Adevio nu a trecut',html:cadru('Plata nu a trecut',`<p>Nu am putut încasa reînnoirea abonamentului <b>Adevio ${PLANS[l.plan]?.nume||''}</b>. Banca mai încearcă automat în zilele următoare.</p><p>Ca să nu rămâi fără acces, verifică sau schimbă cardul din aplicație: <b>Cont → Abonament → Cardul și facturile</b>.</p>${btn(SITE+'/app/#setari','Deschide contul')}<p style="font-size:13px;color:#7a7268">Datele tale nu se pierd. Abonamentul rămâne activ până pe ${fmtData(l.expira)}.</p>`),text:`Plata pentru reînnoirea Adevio nu a trecut. Verifică cardul în aplicație: Cont → Abonament. Activ până pe ${fmtData(l.expira)}.`}),
@@ -266,6 +273,7 @@ async function onFacturaPlatita(env,inv){
  l.plan=md.plan||l.plan;l.perioada=md.perioada||l.perioada;if(!PLANS[l.plan])throw new Error('plan necunoscut '+l.plan);
  const end=Math.max(...(inv.lines?.data||[]).map(x=>+x.period?.end||0),0);
  l.expira=new Date((end||Date.now()/1000+(l.perioada==='y'?366:31)*86400)*1000).toISOString();
+ l.citiriLunare=PLANS[l.plan].citiri;
  l.stare='activ';l.sub=sub;l.customer=inv.customer||l.customer;l.email=l.email||inv.customer_email||'';l.nume=l.nume||inv.customer_name||'';
  await asiguraClient(env,l);
  await kv.put(env,'sub:'+sub,cod);
