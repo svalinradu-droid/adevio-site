@@ -368,9 +368,8 @@ body:has(.sat-home) #nav svg{stroke-linecap:round;stroke-linejoin:round;stroke-w
 @media(max-width:640px){
  .sat-modules .apps:not(.sat-docs):has(>.app:nth-child(7):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
  .sat-modules .apps:not(.sat-docs):has(>.app:nth-child(7):last-child)>.app{grid-column:span 2}
- .sat-modules .apps:not(.sat-docs):has(>.app:nth-child(7):last-child)>.app:nth-child(n+4){grid-column:span 3;flex-direction:row;justify-content:center;min-height:78px;gap:8px}
+ .sat-modules .apps:not(.sat-docs):has(>.app:nth-child(7):last-child)>.app:nth-child(n+4){grid-column:span 3;flex-direction:row;justify-content:center;min-height:58.5px;padding:7px 9px;gap:8px}
 }
-@media(max-width:360px){.sat-modules .apps:not(.sat-docs):has(>.app:nth-child(7):last-child) .app:nth-child(n+4) .ai{--size:34px}}
 .sat-activity{display:grid;align-items:start;gap:20px}
 .sat-activity>.card{border-radius:21px;overflow:hidden;padding:0 var(--sat-side) 9px;margin:0}
 .sat-activity h2{font-size:17.5px;font-weight:650;letter-spacing:-.035em;margin:21px 0 10px}
@@ -439,19 +438,24 @@ body:has(.sat-home) #nav svg{stroke-linecap:round;stroke-linejoin:round;stroke-w
  #view:has(.sat-home){padding:14px 16px 115px}
  #view:has(.sat-home)>.demobar{font-size:12px;margin-bottom:12px}
  .sat-home{--sat-gap:9px}
- .sat-heading{margin-bottom:18px;gap:9px}
+ .sat-heading{margin-bottom:12px;gap:9px}
+ .sat-home>.sat-date{margin:0 0 15px;min-height:62px;padding:6px 15px;gap:1px;overflow:hidden;border-radius:15px;border:1px solid var(--sat-edge)}
+ .sat-home>.sat-date span{font-size:13px}
+ .sat-home>.sat-date b{font-size:18px}
+ .sat-home>.sat-date svg{width:55%;mask-image:linear-gradient(to right,transparent,black 35%)}
+ .sat-home>.sat-date:after{content:'›';font:22px/23px system-ui;text-align:center;position:absolute;right:11px;width:25px;height:25px;background:#ffffffdc;border-radius:50%;color:#573521}
  .sat-heading h1{font-size:28px}
  .sat-heading .btn{padding:0 11px;font-size:13px;min-height:42px}
  .sat-modules .tgrp{margin-bottom:10px}
  .sat-modules .apps+.tgrp{margin-top:21px}
  .sat-modules .tgrp span{font-size:17px}
  .sat-modules .apps{grid-template-columns:repeat(3,minmax(0,1fr))}
- .sat-home .app{padding:13px 3px 11px;gap:9px;min-height:108px;justify-content:flex-start;text-align:center;flex-direction:column;border-radius:16px;font-size:14px;letter-spacing:-.03em}
- .sat-home .app .ai{--size:46px}
+ .sat-home .app{padding:6px 3px;gap:5px;min-height:81px;justify-content:flex-start;text-align:center;flex-direction:column;border-radius:14px;font-size:14px;letter-spacing:-.03em}
+ .sat-home .app .ai{--size:34.5px}
  .sat-home .app .tsub{font-size:12px;line-height:1.1;margin-top:2px}
  .sat-modules .apps:not(.sat-docs):has(>.app:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
  .sat-modules .apps:not(.sat-docs):has(>.app:nth-child(5):last-child)>.app{grid-column:span 2}
- .sat-modules .apps:not(.sat-docs):has(>.app:nth-child(5):last-child)>.app:nth-child(n+4){grid-column:span 3;flex-direction:row;justify-content:center;min-height:78px;gap:8px}
+ .sat-modules .apps:not(.sat-docs):has(>.app:nth-child(5):last-child)>.app:nth-child(n+4){grid-column:span 3;flex-direction:row;justify-content:center;min-height:58.5px;padding:7px 9px;gap:8px}
  .sat-activity h2{font-size:17px}
  .sat-activity>.card{border-radius:18px}
  .sat-feedback{gap:0}
@@ -470,13 +474,11 @@ body:has(.sat-home) #nav svg{stroke-linecap:round;stroke-linejoin:round;stroke-w
  #view:has(.sat-home){padding-inline:12px}
  body:has(.sat-home) header{padding-inline:10px;column-gap:4px}
  .sat-home{--sat-gap:7px;--sat-side:14px}
- .sat-home .app{font-size:13.5px;min-height:103px}
- .sat-home .app .ai{--size:42px}
- .sat-date{min-height:109px}
- .sat-date b{font-size:18px}
+ .sat-home .app{font-size:13.5px;min-height:77.25px}
+ .sat-home .app .ai{--size:31.5px}
 }
 @media(max-width:359px){body:has(.sat-home) .brand{grid-row:1/3}}
-@media(max-width:360px){.sat-modules .apps:not(.sat-docs) .app:nth-child(n+4) .ai{--size:34px}}
+@media(max-width:360px){.sat-modules .apps:not(.sat-docs) .app:nth-child(n+4) .ai{--size:25.5px}}
 @media(min-width:1200px) and (max-height:820px){
  .sat-home{--sat-gap:11px}
  .sat-home .app{min-height:101px;gap:9px;padding-block:12px}
@@ -646,7 +648,7 @@ const byId=(k,id)=>S[k].find(x=>x.id===id);
 
 
 /* ---------- AI prin serverul adevio.ro (cheia stă pe server; până la lansare cere codul de test) ---------- */
-const APPV='6.96';
+const APPV='6.97';
 /* TEST Sonnet / Haiku: pornești cu adevio.ro/app/?compara=1 (doar cu codul de test); oprești cu ?compara=0 */
 let CMP=null;try{const qt=new URLSearchParams(location.search).get('testcont');if(qt==='1'||qt==='0'){qt==='1'?localStorage.setItem('adevio.testcont','1'):localStorage.removeItem('adevio.testcont');history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast(qt==='1'?'Testul pentru codul gratuit e pornit.':'Testul pentru codul gratuit e oprit.'),900)}}catch(e){}try{const q=new URLSearchParams(location.search).get('compara');if(q==='1'||q==='0'){q==='1'?localStorage.setItem('adevio.compara','1'):localStorage.removeItem('adevio.compara');history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast(q==='1'?'Testul Sonnet / Haiku e pornit: la fiecare bon citit vezi ambele rezultate.':'Testul Sonnet / Haiku e oprit.'),800)}}catch(e){}
 function cmpArata(C){const lei=u=>(u*4.4).toLocaleString('ro-RO',{minimumFractionDigits:3,maximumFractionDigits:3});
@@ -778,9 +780,22 @@ function tGroups(keys){const used=new Set(),G=[];TGRP.forEach(([t,ks])=>{const L
 function homeGroups(){const on=S.set.tiles.filter(k=>TILES[k]&&(k!=='debit'||modBr()));const tile=k=>`<button class="app" data-a="tile" data-k="${k}" title="${esc(TILES[k])}"><span class="ai">${appIco(k)}</span><span>${esc(TSHORT[k]||TILES[k])}${TSUB[k]?`<small class="tsub">${TSUB[k]}</small>`:''}</span></button>`;
  return tGroups(on).map(([t,L])=>`<div class="tgrp"><span>${t}</span></div><div class="apps grp${t===TGRP[0][0]?' sat-docs':''}">${L.map(tile).join('')}</div>`).join('')}
 // Ilustrația este decorativă. Calendarul rămâne în grupa și poziția alese de utilizator.
+const homeMobile=matchMedia('(max-width:640px)');
+homeMobile.addEventListener('change',placeHomeDate);
+function placeHomeDate(){
+ const date=$('.sat-home .sat-date');
+ if(!date)return;
+ if(homeMobile.matches){
+  if(!date.parentElement.classList.contains('sat-home'))$('.sat-heading').after(date);
+ }else if(date.parentElement.classList.contains('sat-home'))$('.sat-activity>.card').prepend(date);
+}
+document.addEventListener('visibilitychange',()=>{
+ const date=$('.sat-home .sat-date');
+ if(!document.hidden&&date&&date.dataset.day!==new Date().toDateString())render();
+});
 function satinDate(){
  const d=new Date();
- return `<div class="sat-date click" data-a="go" data-v="calendar" role="link" tabindex="0" title="Deschide calendarul" aria-label="Deschide calendarul"><span>${d.toLocaleDateString('ro-RO',{weekday:'long'})}</span><b>${d.toLocaleDateString('ro-RO',{day:'numeric',month:'long'})}</b>
+ return `<div class="sat-date click" data-day="${d.toDateString()}" data-a="go" data-v="calendar" role="link" tabindex="0" title="Deschide calendarul" aria-label="Deschide calendarul"><span>${d.toLocaleDateString('ro-RO',{weekday:'long'})}</span><b>${d.toLocaleDateString('ro-RO',{day:'numeric',month:'long'})}</b>
  <svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" viewBox="0 0 424 148" fill="none">
 <defs>
  <linearGradient id="sat-sun" x2="0" y2="1"><stop stop-color="#ffac59"/><stop offset="1" stop-color="#ffdfb8"/></linearGradient>
@@ -3532,6 +3547,7 @@ document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.datas
 const V={spv:vSpv,restante:vRestante,facturi:()=>FE?vFeEd():vLista('facturi'),ldev:()=>vLista('ldev'),lctr:()=>vLista('lctr'),materiale:vMateriale,electric:vElectric,calorifer:vCalorifer,beton:vBeton,bconsum:vBc,fmag:vFmag,sitstoc:vStocPer,inventar:vInv,rlunar:vRLunar,expcont:vExpCont,calendar:vCalendar,debitare:vDebitare,receptii:vReceptii,notite:vNotite,calc:vCalc,devize:vDevize,oferte:vOferte,acasa:vAcasa,lucrari:vLucrari,documente:vDocumente,stoc:vStoc,clienti:vClienti,rapoarte:vRapoarte,borderou:vBorderou,contracte:vContracte,setari:vSetari};
 function render(){setTimeout(totopUI,0);setTimeout(codgUI,0);setTimeout(turTry,0);if(TURI>=0&&view!=='acasa')turEnd();thmIcon();document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));{const nb=$('#nav-br');if(nb)nb.style.display=modBr()?'':'none'}modeLbl();
  if(!ready)return;const y=window.scrollY;const showBack=view!=='acasa'||onbEdit||PV;const sq=!PV&&!cur&&!SV&&!FD&&!DD&&!MD&&!CD&&SQ[view];const lt=!PV&&cur?.t==='luc'&&view==='lucrari';$('#view').innerHTML=(SA&&!licOk()?`<div class="demobar">Versiune demo · datele rămân doar pe acest dispozitiv · <a href="/">adevio.ro</a></div>`:'')+(showBack?`<div class="topbar"><button class="backtop" data-a="back" style="margin:0" aria-label="Înapoi">←<span class="${lt?'backlbl':''}"> Înapoi</span></button>${sq?`<input data-q="${sq[0]}" value="${esc(q[sq[0]])}" placeholder="${sq[1]}" type="search">`:''}</div>`:'')+((PV?docLock():lockView())?vLockBar(pvFeat()||VFEAT[view]):'')+(PV?vPreview():V[view]())+`<datalist id="dl-nom">${nomen().slice(0,400).map(n=>`<option value="${esc(n.den)}">`).join('')}</datalist><datalist id="dl-jud">${Object.values(JUD).map(j=>`<option value="${j}">`).join('')}</datalist><datalist id="dl-cli">${S.cli.filter(c=>!c.arhivat).map(c=>`<option value="${esc(c.nume)}">`).join('')}</datalist>`;
+ if(view==='acasa')placeHomeDate();
  const fpi=$('#f-fpr');if(fpi)fpi.onchange=()=>{const fs=[...fpi.files];fpi.value='';if(fs.length)fprFisiere(fs)};const fi=$('#f-img');if(fi)fi.onchange=()=>{const fs=[...fi.files];if(!fs.length)return;startImgs(fs)};const lgi=$('#logo-in');if(lgi)lgi.onchange=async()=>{const f=lgi.files[0];lgi.value='';if(!f)return;if(!planOk('logo')){upsell('logo');return}try{const src=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(f)});const im=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=src});const k=Math.min(1,480/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);let u=c.toDataURL('image/png');if(u.length>180000)u=c.toDataURL('image/webp',.9);if(u.length>180000||!/^data:image\/webp/.test(u)&&u.length>180000)u=c.toDataURL('image/jpeg',.88);SD.logo=u;dirty=true;render.keep=true;render();toast('Logo încărcat. Apasă „Salvează setările”.')}catch(e){toast('Nu am putut citi imaginea')}};const cmi=$('#ctm-in');if(cmi)cmi.onchange=()=>{if(!planOk('ctai')){cmi.value='';upsell('ctai');return}const f=cmi.files[0];cmi.value='';if(f)ctImport(f)};const fint=$('#f-int');if(fint)fint.onchange=()=>{const fl=[...fint.files];fint.value='';if(fl.length)brReadForms(fl)};const fs=$('#f-spv');if(fs)fs.onchange=()=>fs.files[0]&&readSPV(fs.files[0]);
  const fr=$('#f-rest');if(fr)fr.onchange=()=>fr.files[0]&&restore(fr.files[0]);if(render.keep)window.scrollTo(0,y);render.keep=false;fitLive();calcUp();helpUI()}
 window.addEventListener('resize',()=>{fitLive();setHdrH()});
