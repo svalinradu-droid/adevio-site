@@ -1,0 +1,32 @@
+/* Navigarea comună paginilor publice. */
+header.adv-top{padding:0;background:rgba(255,255,255,.97);color:#1B1A17;border-bottom:1px solid #E2DCD2;font:16px/1.5 Plex,system-ui,sans-serif}
+header.adv-top>div{box-sizing:border-box;display:flex;align-items:center;gap:18px;width:100%;height:64px;max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+header.adv-top .logo{display:flex;align-items:center;gap:8px;flex:none;color:#1B1A17;text-decoration:none;font:800 21px/1 Archivo,system-ui,sans-serif;font-stretch:88%}
+header.adv-top .logo svg{flex:none;width:30px;height:30px}
+header.adv-top nav{margin-left:auto;display:flex;align-items:center;gap:4px}
+header.adv-top nav a{font:400 15px/1.5 Plex,system-ui,sans-serif;color:#3D3A34;text-decoration:none;padding:8px 10px;border-radius:10px;white-space:nowrap}
+header.adv-top nav a:hover{color:#1B1A17;background:#EFEBE4}
+header.adv-top .btn,header.adv-top nav a.nxml{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:40px;width:auto;white-space:nowrap;text-decoration:none;padding:0 15px;font:600 14.5px/1.3 Plex,system-ui,sans-serif;color:white;background:#A8432F;border:none;border-radius:12px}
+header.adv-top .btn:hover{background:#8C3624}
+header.adv-top nav a.nxml{background:#2E7D4F}
+header.adv-top nav a.nxml:hover{background:#246640}
+@media(max-width:1000px){
+ header.adv-top nav a:not(.nxml){display:none}
+ header.adv-top nav a.nxml,header.adv-top .btn{margin-left:0}
+}
+@media(max-width:500px){
+ header.adv-top>div{gap:7px;padding:0 12px}
+ header.adv-top .logo{font-size:18px;gap:5px}
+ header.adv-top .logo svg{width:25px;height:25px}
+ header.adv-top .btn,header.adv-top nav a.nxml{padding:0 9px;font-size:13px;border-radius:10px}
+}
+@media(max-width:370px){
+ header.adv-top>div{gap:6px;padding:0 10px}
+ header.adv-top .verb{display:none}
+ header.adv-top .btn{text-transform:capitalize}
+}
+@media(max-width:305px){
+ header.adv-top>div{height:auto;min-height:64px;flex-wrap:wrap;padding-block:8px}
+}
+@media print{header.adv-top,.afb-b{display:none!important}}
+header.adv-top .btn{gap:0}

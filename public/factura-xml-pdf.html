@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Adevio">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
-<meta name="theme-color" content="#14130F">
+<meta name="theme-color" content="#F7F5F1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -258,13 +258,41 @@ footer .cr a{color:#B3AC9E}
  .a4 .ft{margin-top:6mm}
 }
 </style>
+<link href="/common-ui.css" rel="stylesheet">
+<style>
+@media screen{
+ :root{--paper:#F7F5F1;--card:#fff;--ink:#1B1A17;--ink2:#3D3A34;--mute:#666158;--line:#E2DCD2;--orT:#A8432F;--w:1160px;--gut:clamp(18px,4vw,40px);--r:12px}
+ .tool{background:var(--paper);color:var(--ink);padding:clamp(40px,6vw,80px) 0}
+ .tool h1{font-size:clamp(36px,4.6vw,58px);font-stretch:84%;font-weight:800;line-height:1.08}
+ .tool h1 em,.tool .fact svg,.drop svg,.tbtn{color:#A8432F}
+ .tool .lead,.fact,.fact b{color:var(--ink2)}
+ .eyebrow,.drop .t2{color:var(--mute)}
+ .free{color:#8C3624;background:#F5E8E3;border-radius:20px}
+ .drop{background:#fff;border:2px dashed #C89E90;border-radius:18px;min-width:0;padding:24px 16px}
+ .drop:is(:hover,.on){background:#FCF6F3;border-color:#A8432F}
+ .drop .t1,.btn-or{background:#A8432F;color:#fff}
+ .drop .t1{font-size:16px;padding:8px 18px;min-height:46px}
+ .drop:hover .t1,.btn-or:hover{background:#8C3624}
+ .tbtn:hover{color:#8C3624}
+ .err{color:#862B1B;background:#F5E8E3;border-color:#E4BCAE}
+ .rez{background:#EFEBE4}
+ .bar{background:#fff;top:65px;border-block:1px solid var(--line);color:var(--ink)}
+ .bar .nume,.bar .nume b,.btn-ln{color:var(--ink)}
+ .btn-ln{border-color:var(--line)}
+ footer{background:white;border-top:1px solid var(--line)}
+ footer,.fcols a,.fcols .lg p,footer .cr,footer .cr a{color:var(--mute)}
+ .fcols b,.fcols .logo,.fbot a,.fcols a:hover{color:var(--ink)}
+ .fcols,footer .cr{border-color:var(--line)}
+}
+@media screen and (max-width:700px){.bar{top:0}}
+</style>
 </head>
 <body>
 <a class="skip" href="#continut">Sari la conținut</a>
-<header class="top solid noprint" id="top"><div class="wrap">
+<header class="adv-top top solid noprint" id="top"><div class="wrap">
  <a class="logo" href="/"><svg viewBox="0 0 40 40" role="img" aria-label="Sigla Adevio"><rect width="40" height="40" rx="10" fill="#2B2E35"/><path d="M20 7L33 33H26.5L20 19.5L13.5 33H7z" fill="#E2560B" stroke="#E2560B" stroke-width="1" stroke-linejoin="round"/><path d="M12.5 27.5l3.6 3.4l9-9.8" fill="none" stroke="#F4F4F2" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Adevio</a>
  <nav aria-label="Pagină"><a href="#cum">Cum merge</a><a href="#intrebari">Întrebări</a><a href="/">Aplicația Adevio</a></nav>
- <a class="btn btn-or" href="/app/">Deschide aplicația</a>
+ <a class="btn btn-or" href="/app/" aria-label="Deschide aplicația"><span class="verb">Deschide&nbsp;</span>aplicația</a>
 </div></header>
 
 <main id="continut">

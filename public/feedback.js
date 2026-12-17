@@ -1,13 +1,13 @@
-/* Adevio · fereastra de feedback (site și aplicație). Pe site pune și butonul plutitor „Părerea ta”. */
+/* Adevio · fereastra de feedback (site și aplicație). Pe site pune și butonul „Părerea ta”. */
 (function(){
  if(window.adevioFeedback)return;
- var css='.afb-b{position:fixed;right:14px;bottom:14px;z-index:9998;border:0;border-radius:999px;background:#16181C;color:#fff;font:600 14px/1 Inter,system-ui,sans-serif;padding:12px 16px;box-shadow:0 8px 24px -8px rgba(0,0,0,.45);cursor:pointer;display:flex;gap:6px;align-items:center}.afb-b span{color:#F26B1D}'+
+ var css='.afb-b{position:relative;margin:24px auto;min-height:44px;border:0;border-radius:999px;background:#16181C;color:#fff;font:600 14px/1 Plex,Inter,system-ui,sans-serif;padding:12px 16px;box-shadow:0 8px 24px -8px rgba(0,0,0,.45);cursor:pointer;display:flex;gap:6px;align-items:center}.afb-b span{color:#F26B1D}'+
  '.afb-o{position:fixed;inset:0;z-index:9999;background:rgba(10,12,16,.55);display:flex;align-items:flex-end;justify-content:center;padding:0}@media(min-width:600px){.afb-o{align-items:center;padding:20px}}'+
- '.afb-d{background:#fff;color:#16181C;width:100%;max-width:480px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 18px 20px;font:15px/1.5 Inter,system-ui,sans-serif;box-sizing:border-box}@media(min-width:600px){.afb-d{border-radius:18px}}'+
+ '.afb-d{background:#fff;color:#16181C;width:100%;max-width:480px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 18px 20px;font:15px/1.5 Plex,Inter,system-ui,sans-serif;box-sizing:border-box}@media(min-width:600px){.afb-d{border-radius:18px}}'+
  '.afb-d h2{margin:0 0 4px;font-size:20px}.afb-d p{margin:0 0 10px;color:#5C6068;font-size:14px}.afb-x{float:right;border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:#5C6068}'+
  '.afb-s{display:flex;gap:4px;margin:6px 0 4px}.afb-s button{border:0;background:none;font-size:36px;line-height:1;cursor:pointer;color:#D6D3CC;padding:0 2px}.afb-s button.on{color:#F26B1D}.afb-sl{font-size:13px;color:#5C6068;min-height:18px;margin-bottom:8px}'+
  '.afb-d label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}.afb-d textarea,.afb-d input{width:100%;box-sizing:border-box;font:inherit;border:1px solid #D6D3CC;border-radius:10px;padding:10px;background:#fff;color:#16181C}.afb-d textarea{min-height:70px;resize:vertical}'+
- '.afb-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:420px){.afb-g{grid-template-columns:1fr}}.afb-send{margin-top:14px;width:100%;min-height:46px;border:0;border-radius:12px;background:#A8432F;color:#fff;font:700 16px Inter,system-ui,sans-serif;cursor:pointer}.afb-send:disabled{opacity:.6}.afb-m{margin-top:10px;font-size:14px;min-height:20px}.afb-err{color:#B3261E}.afb-hp{position:absolute;left:-9999px}';
+ '.afb-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:420px){.afb-g{grid-template-columns:1fr}}.afb-send{margin-top:14px;width:100%;min-height:46px;border:0;border-radius:12px;background:#A8432F;color:#fff;font:700 16px Plex,Inter,system-ui,sans-serif;cursor:pointer}.afb-send:disabled{opacity:.6}.afb-m{margin-top:10px;font-size:14px;min-height:20px}.afb-err{color:#B3261E}.afb-hp{position:absolute;left:-9999px}';
  var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
  var TXT=['','Deloc mulțumit','Puțin mulțumit','Așa și așa','Mulțumit','Foarte mulțumit'];
  function open(o){o=o||{};var ov=document.createElement('div');ov.className='afb-o';
@@ -31,5 +31,5 @@
   setTimeout(function(){var f=d.querySelector('.afb-s button');if(f)f.focus()},50)}
  window.adevioFeedback=open;
  try{if(/[?&]feedback=1/.test(location.search))setTimeout(function(){open({sursa:'site'})},400)}catch(e){}
- var sc=document.currentScript;if(sc&&sc.dataset.buton==='1'){var b=document.createElement('button');b.className='afb-b';b.type='button';b.innerHTML='<span>★</span> Părerea ta';b.onclick=function(){open({sursa:'site'})};document.body.appendChild(b)}
+ var sc=document.currentScript;if(sc&&sc.dataset.buton==='1'){var b=document.createElement('button');b.className='afb-b';b.type='button';b.innerHTML='<span>★</span> Părerea ta';b.onclick=function(){open({sursa:'site'})};var foot=document.querySelector('body>footer');document.body.insertBefore(b,foot)}
 })();
