@@ -1,4 +1,6 @@
 """Run with python tests/contracts.py (Playwright and Chromium). No network or real data."""
+import base64
+import os
 from pathlib import Path
 from shutil import which
 from playwright.sync_api import sync_playwright
@@ -13,7 +15,7 @@ def serve(route):
         return route.abort()
     if path == root / "app/index.html":
         # Expose only in this isolated test page, inside the app's closure.
-        hook = "window.exportTest=()=>({S,xDeviz,xFactura,docDeviz,docFactura,devCalc,fcTot,fcXml,fcLines,dvContract,go});"
+        hook = "window.exportTest=()=>({S,xDeviz,xFactura,docDeviz,docFactura,devCalc,fcTot,fcXml,fcLines,dvContract,go,put,newDof,pdfBlob,xlsBook,current:PV?.fct,feFromDof,dofContractSource,dofInvoiceRefs});"
         return route.fulfill(content_type="text/html", body=path.read_text().replace(
             "const tvaOn=", hook + "const tvaOn=", 1))
     route.fulfill(path=path)
@@ -102,10 +104,85 @@ with sync_playwright() as pw:
         for(const out of [fcXml(f),docFactura(f),JSON.stringify(xFactura(f)),JSON.stringify(xDeviz(L))])
             if(!out.includes(ref))throw Error('missing reference');
     }""",ref)
+    def export(label):
+        if not os.getenv('PRINT_FOLDER'):
+            return
+        files=p.evaluate("""async()=>{
+            const {S,pdfBlob,xlsBook,xFactura,current}=exportTest();
+            const f=S.fct.find(x=>x.id===current);
+            const read=b=>new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.readAsDataURL(b)});
+            return [await read(await pdfBlob()),await read(await xlsBook([xFactura(f)]))];
+        }""")
+        for ext,data in zip(['pdf','xlsx'],files):
+            (Path(os.environ['PRINT_FOLDER'])/(label+'.'+ext)).write_bytes(base64.b64decode(data))
+    export('total')
     go('facturi')
     p.click('[data-a=fc-from-total]')
     p.click('[data-m=ex-luc-4]')
     p.wait_for_selector('#mbox:has-text("deja factura")')
     p.click('#mbox [data-m="0"]')
     assert p.evaluate("exportTest().S.fct.filter(f=>f.lucId==='ex-luc-4').length")==1
+    def emit():
+        p.wait_for_selector('#mbox [data-m="1"]:visible,[data-a=pv-pdf]')
+        if p.get_by_text('Emite oricum',exact=True).count():
+            p.get_by_text('Emite oricum',exact=True).click()
+        p.wait_for_selector('[data-a=pv-pdf]')
+    p.evaluate("""async()=>{
+        const {S,put,newDof}=exportTest();
+        const L=S.luc.find(l=>l.id==='ex-luc-5');
+        const ct=S.ctr.find(c=>c.lucId===L.id&&c.tip!=='aa');
+        await put({...ct,serie:'PRESTARI',nr:'2026-123456789-ABCDEF',data:'2026-02-01'});
+        await put({...L,deviz:{...L.deviz,serie:'DV-EXEMPLU-2026',nr:123456,data:'2026-02-10'}});
+        const d={...newDof(),id:'test-offer',serie:'OFERTA-2026',nr:987654,data:'2026-03-01',
+            clientId:L.clientId,client:S.cli.find(c=>c.id===L.clientId),lucId:L.id,
+            linii:[{den:'Radiator din oțel',um:'buc',cant:4,pu:280,tva:21}],valTot:2500};
+        await put(d);
+    }""")
+    go('facturi')
+    p.click('[data-a=fc-from-dev]')
+    p.click('[data-m=ex-luc-5]')
+    p.click('#mbox [data-m="1"]')
+    emit()
+    def verify(dev,ct):
+        p.evaluate("""([dev,ct])=>{
+            const {S,current,xFactura,fcXml,docFactura}=exportTest();
+            const f=S.fct.find(x=>x.id===current);
+            for(const out of [docFactura(f),fcXml(f),JSON.stringify(xFactura(f))])
+                if(!out.includes(ct)||!out.includes(dev))throw Error(out.slice(-450));
+        }""",[dev,ct])
+    contract='nr. PRESTARI 2026-123456789-ABCDEF din 01.02.2026'
+    verify('DV-EXEMPLU-2026 123456',contract)
+    export('detaliata')
+    go('facturi')
+    p.click('[data-a=fc-from-dof]')
+    p.click('[data-m=test-offer]')
+    assert contract in p.inner_text('#dv-contract-info')
+    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    p.click('[data-a=fe-emit]')
+    emit()
+    verify('OFERTA-2026 987654',contract)
+    assert p.evaluate("exportTest().fcTot(exportTest().S.fct.find(f=>f.dofId==='test-offer')).tot")==2500
+    export('oferta')
+    # Standalone offer, materials only. Never assign a contract by client name alone.
+    p.evaluate("""()=>{
+        const {S,feFromDof,dofContractSource,dofInvoiceRefs,dvContract,xFactura,docFactura,fcXml}=exportTest();
+        const d={...S.dof.find(d=>d.id==='test-offer'),id:'standalone',lucId:null,valTot:0};
+        S.dof.push(d);
+        const f=feFromDof(d),link=dvContract(dofContractSource(f));
+        if(!link.contracts.length||link.ref||!link.error)throw Error('Ambiguous contract');
+        for(const key of ['none','manual',link.contracts[0].id]){
+            const bill=structuredClone(f);
+            Object.assign(bill.deviz,{contractId:key,contractNr:'EXT-12',contractData:'2026-03-04'});
+            const {ref,error}=dvContract(dofContractSource(bill));
+            if(error||!!ref!==(key!=='none'))throw Error(key);
+            dofInvoiceRefs(bill);
+            bill.furn=S.fct[0].furn;bill.nr=100;
+            if(bill.linii[0].den!=='Radiator din oțel'||bill.linii.length!==1)throw Error('Item changed');
+            for(const out of [docFactura(bill),JSON.stringify(xFactura(bill)),fcXml(bill)]){
+                if(!out.includes('987654')||(ref&&!out.includes(ref)))throw Error('Missing document');
+                if(!ref&&out.includes('Contract nr.'))throw Error('Unexpected contract');
+            }
+        }
+        S.dof.pop();
+    }""")
     browser.close()
