@@ -37,6 +37,7 @@ with sync_playwright() as pw:
     assert messages[0]['mesaj'] == 'Mesaj de probă'
     p.goto(origin+'app/index.html')
     p.click('[data-a=tile][data-k=spv]')
+    p.click('#hb .hok')
     with p.expect_file_chooser() as picker:
         p.click('[data-a=fpr-up]')
     xml = p.evaluate("""() => {
