@@ -16,7 +16,7 @@ def serve(route):
         hook = """window.financeTest = () => ({
             S, newLuc, devCalc, fcLines, fcTot, fcRest, feTot, fcXml, xFactura,
             xDeviz, fcFurn, fcCli, incForm, put, nid, ofCalc, ctLucVal,
-            evalc, scaraCalc, CV, docOfertaBody, docContract, ctTrHtml, acCalc, AC, svOut
+            evalc, scaraCalc, CV, docOfertaBody, fcAjust, ajSig, feLines, feFromFct, fcAvLine, docFactura, docContract, ctTrHtml, acCalc, AC, svOut
         });"""
         return route.fulfill(content_type="text/html", body=path.read_text().replace(
             "const tvaOn=", hook + "const tvaOn=", 1))
@@ -87,6 +87,40 @@ with sync_playwright() as pw:
     p.locator('#mbox [data-m=ok]').click()
     p.wait_for_function('financeTest().fcRest(testBill)===0')
     print("OK: deviz, TVA, Excel, XML, storno, încasări")
+    # Factura trebuie să aibă exact totalul devizului, și când totalul nu se poate obține dintr-o bază cu 2 zecimale.
+    adjusted = p.evaluate("""() => {
+        const {S,newLuc,devCalc,fcLines,fcTot,fcXml,xFactura,fcFurn,fcCli,feLines,feFromFct,
+               fcAjust,ajSig,fcAvLine,docFactura}=financeTest();
+        const eq=(x,y,m)=>{if(x!==y)throw Error(m+': '+x+' != '+y)},r2=n=>Math.round(n*100)/100;
+        S.set.tvaOn=true;
+        const job=newLuc();job.client.nume='Client fictiv';let n=0;
+        const manual=[{den:'Gresie',um:'mp',cant:8,pu:65.29,tva:21},{den:'Faianță',um:'mp',cant:22,pu:49.17,tva:21},
+            {den:'Adeziv',um:'sac',cant:8,pu:38.02,tva:21},{den:'Chit',um:'buc',cant:3,pu:33.74,tva:21}];
+        for(const rows of [manual,[...manual,{den:'Carte',um:'buc',cant:3,pu:10.02,tva:11}],[]])
+        for(let val=3000;val<=9000;val+=rows.length?7:13)for(const b of [0,.37]){
+            const v=r2(val+b);Object.assign(job.deviz,{opt:{man:true,manMod:'dif'},val:v,nr:1,manual:rows});
+            const c=devCalc(job);eq(c.val,v,'deviz');
+            for(const mod of ['det','rand']){
+                const f={...S.fct[0],nr:1,tip:'normal',cli:fcCli(job),furn:fcFurn(),linii:fcLines(job,mod)},t=fcTot(f);
+                eq(t.tot,v,'factura '+mod);
+                const aj=f.linii.filter(l=>l.tvaAj);if(aj.length)n++;
+                // TVA-ul pe cotă rămâne la cel mult 2 bani de baza × cota
+                for(const g of t.grp)if(Math.abs(g.tva-g.baza*g.cota/100)>.0251)throw Error('TVA prea departe '+v);
+                const X=new DOMParser().parseFromString(fcXml(f),'application/xml'),q=k=>[...X.getElementsByTagNameNS('*',k)].map(e=>Number(e.textContent));
+                eq(q('PayableAmount')[0],v,'XML');eq(q('TaxAmount')[0],r2(q('TaxAmount').slice(1).reduce((a,x)=>a+x,0)),'XML TVA');
+                eq(r2(q('TaxExclusiveAmount')[0]+q('TaxAmount')[0]),v,'XML sumă');
+                const R=xFactura(f)[1];eq(R.at(-1)[5].v,v,'Excel');
+                eq(r2(R.filter(x=>x[7]&&x[7].f).reduce((a,x)=>a+x[7].v,0)),t.T,'Excel TVA pe rânduri');
+                // stornare completă, în oglindă, și duplicat
+                const st={...f,tip:'storno',linii:fcAjust(f.linii.map(l=>({...l,cant:-l.cant})),true,-t.tot)};eq(fcTot(st).tot,r2(-v),'storno');
+                const d=feFromFct(f);eq(fcTot({...f,linii:feLines(d,true)}).tot,v,'duplicat');
+                d.linii[0].pu=r2(d.linii[0].pu+10);if(feLines(d,true).some(l=>l.tvaAj))throw Error('ajustare rămasă după modificare');
+            }
+            const av=fcAvLine(job,{avNr:1},String(v).replace('.',','));eq(fcTot({furn:fcFurn(),linii:av}).tot,v,'avans');
+        }
+        return n}""")
+    assert adjusted > 0
+    print("OK: factura = devizul la ban;", adjusted, "cazuri cu ajustare de TVA")
     extra = p.evaluate("""async () => {
         const {S,evalc,scaraCalc,CV,docOfertaBody,docContract,ctTrHtml,acCalc,
                AC,svOut,ofCalc,ctLucVal,devCalc,put}=financeTest();

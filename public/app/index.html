@@ -101,7 +101,7 @@ nav a.dk{display:none}.dko{display:none}
 .lhead{margin:0 0 8px;font-size:14px}
 .split,.split2{display:grid;grid-template-columns:minmax(0,1fr);gap:0 14px}.side{display:none}.mlive tr.sel td{background:var(--acc2)}
 .live{padding:10px}.live .P{transform-origin:0 0}
-.dvb2{display:flex;gap:6px}.fpri{gap:10px}.dvb2 .btn{flex:1}@media(max-width:560px){.fpri{flex-wrap:wrap}.fpri>.row{width:100%;justify-content:space-between}}.dvadd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin-top:8px;align-items:end}.dvl{display:block;font-size:11.5px;color:var(--mute);margin:0 0 3px 2px}.dvb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.dvadd .btn{white-space:nowrap;min-height:32px;padding:0 9px;font-size:13px;width:100%;justify-content:center}
+.dvb2{display:flex;gap:6px}.fpri{gap:10px}.dvb2 .btn{flex:1 0 auto}.dvadd .dvb2 .btn{width:auto}@media(max-width:560px){.fpri{flex-wrap:wrap}.fpri>.row{width:100%;justify-content:space-between}}.dvadd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin-top:8px;align-items:end}.dvl{display:block;font-size:11.5px;color:var(--mute);margin:0 0 3px 2px}.dvb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.dvadd .btn{white-space:nowrap;min-height:32px;padding:0 9px;font-size:13px;width:100%;justify-content:center}
 details.more{margin-top:8px;border-top:1px solid var(--line);padding-top:6px}details.more summary{cursor:pointer;color:var(--accT);font-weight:600;font-size:13px;min-height:32px;display:flex;align-items:center}
 .addf.editing{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc2)}
 .bri{padding:8px 0;border-bottom:1px solid var(--line)}.bri.on{background:var(--acc2);margin:0 -12px;padding:8px 12px}
@@ -156,7 +156,7 @@ td.click{cursor:pointer}td.click:hover{color:var(--accT)}
 }
 .pvspv>span{min-width:0;flex:1 1 220px}
 .pvspv{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 4px;padding:8px 12px;border-radius:10px;background:var(--card2,rgba(127,127,127,.08));font-size:14px}.pvspv.ok{background:rgba(22,163,74,.1)}.pvspv.bad{background:rgba(214,59,59,.1)}.tog{min-height:28px;padding:2px 10px;font-size:13px!important;gap:5px}.tog input{transform:scale(.85)}
-@media(max-width:560px){.dvadd{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.dvadd{gap:6px}.dvb{gap:4px}.dvadd .btn{padding:0 4px;font-size:12px}}
+@media(max-width:560px){.dvadd{grid-template-columns:minmax(0,1fr)}}@media(min-width:1024px) and (max-width:1199px){.dvadd{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.dvadd{gap:6px}.dvb{gap:4px}.dvadd .btn{padding:0 4px;font-size:12px}}
 .row .btn,.g2 .btn{white-space:normal;line-height:1.15;padding-top:4px;padding-bottom:4px}
 
 .g2>label:not(.chk):not(.btn):not(.tog),.g3>label:not(.chk):not(.btn):not(.tog){display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
@@ -667,7 +667,7 @@ const byId=(k,id)=>S[k].find(x=>x.id===id);
 
 
 /* ---------- AI prin serverul adevio.ro (cheia stă pe server; până la lansare cere codul de test) ---------- */
-const APPV='6.98';
+const APPV='6.99';
 /* TEST Sonnet / Haiku: pornești cu adevio.ro/app/?compara=1 (doar cu codul de test); oprești cu ?compara=0 */
 let CMP=null;try{const qt=new URLSearchParams(location.search).get('testcont');if(qt==='1'||qt==='0'){qt==='1'?localStorage.setItem('adevio.testcont','1'):localStorage.removeItem('adevio.testcont');history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast(qt==='1'?'Testul pentru codul gratuit e pornit.':'Testul pentru codul gratuit e oprit.'),900)}}catch(e){}try{const q=new URLSearchParams(location.search).get('compara');if(q==='1'||q==='0'){q==='1'?localStorage.setItem('adevio.compara','1'):localStorage.removeItem('adevio.compara');history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast(q==='1'?'Testul Sonnet / Haiku e pornit: la fiecare bon citit vezi ambele rezultate.':'Testul Sonnet / Haiku e oprit.'),800)}}catch(e){}
 function cmpArata(C){const lei=u=>(u*4.4).toLocaleString('ro-RO',{minimumFractionDigits:3,maximumFractionDigits:3});
@@ -1895,10 +1895,10 @@ function fcFurn(){const s=S.set;return{capital:s.capital||'',tvaInc:!!(s.tvaOn&&
 function fcLines(L,mod){const c=devCalc(L),on=tvaOn(),tm=on?num(c.tm):0;const det=[];
  c.ls.forEach(l=>det.push({den:String(l.den),um:l.um||'buc',cant:r2(l.cant),pu:r2(l.pu),tva:on?num(l.tva):0}));
  devSv(c).forEach(x=>{if(!r2(x[4]))return;const one=x[1]!=='ore'&&x[1]!=='km';det.push({den:x[0],um:one?'serv.':x[1],cant:one?1:r2(x[2]),pu:one?r2(x[4]):r2(x[3]),tva:tm})});
- if(c.O.man&&c.O.manMod==='dif'&&det.length){const mi=det.findIndex(l=>l.den==='Manoperă'&&l.um==='serv.');if(mi>=0){const tot=ls=>fcTot({furn:{tvaOn:on},linii:ls}).tot;const b0=det[mi].pu;let best=b0,bd=1e9;for(let d=-5;d<=5;d++){const pu=r2(b0+d/100);det[mi].pu=pu;const e=Math.abs(tot(det)-r2(c.val));if(e<bd-1e-9){bd=e;best=pu}}det[mi].pu=best}}
- if(mod!=='rand')return det;
+ if(c.O.man&&c.O.manMod==='dif'&&det.length){const mi=det.findIndex(l=>l.den==='Manoperă'&&l.um==='serv.');if(mi>=0){const tot=ls=>fcTot({furn:{tvaOn:on},linii:ls}).tot;const b0=det[mi].pu;let best=b0,bd=1e9;for(const d of [0,1,-1,2,-2,3,-3,4,-4,5,-5]){const pu=r2(b0+d/100);det[mi].pu=pu;const e=Math.abs(tot(det)-r2(c.val));if(e<bd-1e-9){bd=e;best=pu}}det[mi].pu=best}}
+ if(mod!=='rand')return fcAjust(det,on,c.val);
  const g={};det.forEach(l=>{g[l.tva]=(g[l.tva]||0)+r2(l.cant*l.pu)});const ks=Object.keys(g);const dn='Lucrări conform devizului '+(String(L.deviz.serie||'').trim()?L.deviz.serie+' ':'')+'nr. '+(L.deviz.nr||'')+' din '+fd(L.deviz.data);
- return ks.map(k=>({den:dn+(ks.length>1?' (cota TVA '+k+'%)':''),um:'serv.',cant:1,pu:r2(g[k]),tva:num(k)}))}
+ return fcAjust(ks.map(k=>({den:dn+(ks.length>1?' (cota TVA '+k+'%)':''),um:'serv.',cant:1,pu:r2(g[k]),tva:num(k)})),on,c.val)}
 function fcLuc(L){return S.fct.filter(f=>f.lucId===L.id).sort((a,b)=>(a.data||'').localeCompare(b.data||'')||num(a.nr)-num(b.nr))}
 const fcTip=f=>f.tip==='storno'?'Factura storno':f.tip==='avans'?'Factura de avans':f.tip==='finala'?'Factura finală':'Factura';
 function fcLucHtml(L){const F=fcLuc(L);const fin=F.find(f=>f.tip!=='avans');const avs=F.filter(f=>f.tip==='avans');const avT=r2(avs.reduce((a,f)=>a+fcTot(f).tot,0));
@@ -1907,9 +1907,16 @@ function fcLucHtml(L){const F=fcLuc(L);const fin=F.find(f=>f.tip!=='avans');cons
  return rows+add}
 const numRo=v=>{const t=String(v??'').trim().replace(/\s/g,'');return num(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)?t.replace(/\./g,''):t)};
 function fcAvLine(L,f,suma){const on=tvaOn(),c=on?(num(S.set.tva)||21):0;const s=r2(numRo(suma));const baza=on?r2(s/(1+c/100)):s;
- return[{den:'Avans '+(f.avNr||1)+' conform devizului '+((String(L.deviz.serie||'').trim()?L.deviz.serie+' ':'')+'nr. '+(L.deviz.nr||''))+' din '+fd(L.deviz.data),um:'serv.',cant:1,pu:baza,tva:c}]}
+ return fcAjust([{den:'Avans '+(f.avNr||1)+' conform devizului '+((String(L.deviz.serie||'').trim()?L.deviz.serie+' ':'')+'nr. '+(L.deviz.nr||''))+' din '+fd(L.deviz.data),um:'serv.',cant:1,pu:baza,tva:c}],on,s)}
 function fcStorno(L,excl){return fcLuc(L).filter(a=>a.tip==='avans'&&a.id!==excl).flatMap(a=>a.linii.map(l=>({den:'Stornare avans - factura '+fcNr(a)+' din '+fd(a.data),um:l.um||'serv.',cant:-1,pu:r2(num(l.cant)*num(l.pu)),tva:l.tva,avId:a.id})))}
-function fcTot(f){const G={};let F=0;f.linii.forEach(l=>{const v=r2(num(l.cant)*num(l.pu));F+=v;G[l.tva]=(G[l.tva]||0)+v});const grp=Object.keys(G).map(k=>({cota:num(k),baza:r2(G[k]),tva:f.furn.tvaOn?r2(G[k]*num(k)/100):0}));const T=grp.reduce((s,x)=>s+x.tva,0);return{F:r2(F),T:r2(T),tot:r2(F+T),grp}}
+/* Unele totaluri cu TVA nu se pot obține din nicio bază cu 2 zecimale (ex. 6.800 lei la 21% dă 6.799,99 sau 6.800,01).
+   Diferența de 1-2 bani se pune în TVA-ul unui rând (tvaAj), ca factura să aibă exact totalul stabilit. Pe documente, în Excel și în XML iese același TVA.
+   Validarea EN 16931 (BR-S-09, BR-CO-17) acceptă diferențe de rotunjire la TVA. */
+function fcAjust(ls,on,tinta){ls.forEach(l=>delete l.tvaAj);if(!on||!ls.length)return ls;const d=r2(num(tinta)-fcTot({furn:{tvaOn:on},linii:ls}).tot);if(!d||Math.abs(d)>0.02)return ls;
+ const C=ls.filter(l=>num(l.tva)>0&&!l.avId);const l=C.find(x=>x.den==='Manoperă')||C.sort((a,b)=>Math.abs(b.cant*b.pu)-Math.abs(a.cant*a.pu))[0];if(l)l.tvaAj=d;return ls}
+// în formularul de factură, ajustarea rămâne doar cât timp cantitățile, prețurile și cotele sunt cele preluate
+const ajSig=ls=>ls.map(l=>[r2(numRo(l.cant)),r2(numRo(l.pu)),num(l.tva)].join('|')).join(';');
+function fcTot(f){const G={},A={};let F=0;f.linii.forEach(l=>{const v=r2(num(l.cant)*num(l.pu));F+=v;G[l.tva]=(G[l.tva]||0)+v;A[l.tva]=(A[l.tva]||0)+num(l.tvaAj)});const grp=Object.keys(G).map(k=>({cota:num(k),baza:r2(G[k]),tva:f.furn.tvaOn?r2(r2(G[k]*num(k)/100)+A[k]):0}));const T=grp.reduce((s,x)=>s+x.tva,0);return{F:r2(F),T:r2(T),tot:r2(F+T),grp}}
 function newFc(L){const sc=new Date();sc.setDate(sc.getDate()+(num(S.set.fcZile)||15));const tvaNo=!tvaOn();
  return{kind:'fct',tip:'full',id:null,lucId:L.id,serie:(S.set.serie||{}).fc||'',nr:'',data:today(),scad:sc.toISOString().slice(0,10),mod:'det',ment:S.set.fcMent||(tvaNo?'Neplătitor de TVA - regim special de scutire pentru întreprinderile mici (art. 310 Cod fiscal).':''),devNr:L.deviz.nr,devSerie:L.deviz.serie||'',devData:L.deviz.data,spv:{trimis:false,data:''}}}
 function fcCheck(f){const p=[],F=f.furn,C=f.cli;
@@ -1922,7 +1929,7 @@ function fcCheck(f){const p=[],F=f.furn,C=f.cli;
  return p}
 function docFactura(f){const t=fcTot(f),on=f.furn.tvaOn,F=f.furn,C=f.cli;const cote=[...new Set(f.linii.map(l=>num(l.tva)))];
  const ln=(k,v)=>v&&String(v).trim()?`<div>${k}: <b>${esc(v)}</b></div>`:'';const tdS='border:1px solid #333;padding:4px 6px';const th=`style="${tdS};background:#EFEFEF;font-size:8.5pt;text-align:center"`;
- const vat=vatAllocator();const rows=f.linii.map((l,i)=>`<tr><td style="${tdS};text-align:center">${i+1}</td><td style="${tdS}">${esc(l.den)}</td><td style="${tdS};text-align:center">${esc(l.um)}</td><td style="${tdS};text-align:right">${qt(l.cant)}</td><td style="${tdS};text-align:right">${lei(l.pu)}</td><td style="${tdS};text-align:right">${lei(r2(l.cant*l.pu))}</td>${on?`<td style="${tdS};text-align:right">${lei(vat(r2(l.cant*l.pu),num(l.tva)))}</td>`:''}</tr>`).join('');
+ const vat=vatAllocator();const rows=f.linii.map((l,i)=>`<tr><td style="${tdS};text-align:center">${i+1}</td><td style="${tdS}">${esc(l.den)}</td><td style="${tdS};text-align:center">${esc(l.um)}</td><td style="${tdS};text-align:right">${qt(l.cant)}</td><td style="${tdS};text-align:right">${lei(l.pu)}</td><td style="${tdS};text-align:right">${lei(r2(l.cant*l.pu))}</td>${on?`<td style="${tdS};text-align:right">${lei(r2(vat(r2(l.cant*l.pu),num(l.tva))+num(l.tvaAj)))}</td>`:''}</tr>`).join('');
  const ment=[f.tip==='avans'?'Avans '+(f.avNr||1)+' pentru lucrarea conform devizului '+((String(f.devSerie||'').trim()?f.devSerie+' ':'')+'nr. '+(f.devNr||''))+' din '+fd(f.devData)+'.':f.devNr?'Conform '+(f.devLbl||'devizului')+' '+((String(f.devSerie||'').trim()?f.devSerie+' ':'')+'nr. '+(f.devNr||''))+' din '+fd(f.devData)+'.':'',f.tip==='finala'&&f.linii.some(l=>l.avId)?'Factură finală: valoarea totală a lucrării, din care se scad avansurile facturate anterior.':'',F.tvaInc?'TVA la încasare.':'',f.ment||'',f.eur?.arata&&f.eur.curs?'Echivalent: '+lei(r2(t.tot/f.eur.curs))+' EUR, la cursul BNR de '+String(f.eur.curs).replace('.',',')+' lei/EUR din '+fd(f.eur.data)+'.':''].filter(Boolean);
  return `<div style="font-size:9.5pt;line-height:1.35">
  <div style="text-align:center;margin-bottom:12px"><div style="font-size:20pt;font-weight:bold;letter-spacing:.04em">${f.tip==='storno'?'FACTURĂ STORNO':f.tip==='avans'?'FACTURĂ DE AVANS':'FACTURĂ'}</div>
@@ -1946,8 +1953,9 @@ function xVat(a,r,v,materials){
  const tax=end=>`ROUND((${prior}${end<a?'0':sum(a,end)})*G${r}/100,2)`;
  return {f:tax(r)+'-'+tax(r-1),v}
 }
+const xAj=(c,aj)=>num(aj)?{f:c.f+(aj>0?'+':'')+r2(aj),v:r2(c.v+aj)}:c;
 function xFactura(f){const vat=vatAllocator();const t=fcTot(f),on=f.furn.tvaOn;const R=[[(f.tip==='storno'?'FACTURĂ STORNO ':'FACTURĂ ')+fcNr(f),'','','Data:',fd(f.data)],['Furnizor:',f.furn.nume,'CIF:',f.furn.cif],['Cumpărător:',f.cli.nume,f.cli.tip==='pj'?'CUI:':'',f.cli.tip==='pj'?f.cli.cui:''],[],on?['Nr. crt.','Denumire','U.M.','Cantitate','Preț unitar fără TVA','Valoare fără TVA','Cota TVA %','Valoare TVA']:['Nr. crt.','Denumire','U.M.','Cantitate','Preț unitar','Valoare']];
- const a=R.length+1;f.linii.forEach((l,i)=>{const r=R.length+1;R.push([xI(i+1),l.den,l.um,xQ(l.cant),r2(l.pu),{f:`ROUND(D${r}*E${r},2)`,v:r2(l.cant*l.pu)},...(on?[xI(l.tva),xVat(a,r,vat(r2(l.cant*l.pu),num(l.tva)))]:[])])});const b=R.length;
+ const a=R.length+1;f.linii.forEach((l,i)=>{const r=R.length+1;R.push([xI(i+1),l.den,l.um,xQ(l.cant),r2(l.pu),{f:`ROUND(D${r}*E${r},2)`,v:r2(l.cant*l.pu)},...(on?[xI(l.tva),xAj(xVat(a,r,vat(r2(l.cant*l.pu),num(l.tva))),l.tvaAj)]:[])])});const b=R.length;
  if(on){const r=R.length+1;R.push([],['','Total fără TVA','','','',{f:`SUM(F${a}:F${b})`,v:t.F}],['','TVA','','','',{f:`SUM(H${a}:H${b})`,v:t.T}],['','TOTAL DE PLATĂ','','','',{f:`F${r+1}+F${r+2}`,v:t.tot}])}else R.push([],['','TOTAL DE PLATĂ','','','',{f:`SUM(F${a}:F${b})`,v:t.tot}]);
  return ['Factura '+fcId(f),R,[16,46,8,11,16,16,10,14]]}
 function fcXml(f){const t=fcTot(f),F=f.furn,C=f.cli,on=F.tvaOn;const x=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');const a2=v=>r2(v).toFixed(2);
@@ -1971,13 +1979,14 @@ function feLine(){return{den:'',um:'buc',cant:1,pu:'',tva:tvaOn()?num(S.set.tva)
 function newFcMan(){const f=newFc({id:null,deviz:{}});return{...f,lucId:null,devNr:'',devSerie:'',devData:'',cli:{tip:'pf',nume:'',cui:'',regcom:'',cnp:'',adresa:'',localitate:'',judet:'',tel:'',email:''},linii:[feLine()]}}
 function feFromDof(d){const on=tvaOn(),c=dofCalc(d);const f=newFcMan();const{kind,id,creat,arhivat,...cl}=d.client||{};f.cli={...f.cli,...cl};
  f.linii=(d.linii||[]).filter(l=>String(l.den||'').trim()||num(l.pu)).map(l=>({den:String(l.den||'').trim()+(String(l.carac||'').trim()?' – '+String(l.carac).trim():''),um:l.um||'buc',cant:num(l.cant)||1,pu:r2(num(l.pu)),tva:on?num(l.tva??S.set.tva):0}));
- if(c.man&&r2(c.manF)){const ml={den:'Manoperă',um:'serv.',cant:1,pu:r2(c.manF),tva:on?num(S.set.tvaMan??S.set.tva):0};f.linii.push(ml);const b0=ml.pu;let best=b0,bd=1e9;for(let k=-5;k<=5;k++){ml.pu=r2(b0+k/100);const e=Math.abs(fcTot({furn:{tvaOn:on},linii:f.linii}).tot-c.tot);if(e<bd-1e-9){bd=e;best=ml.pu}}ml.pu=best}if(!f.linii.length)f.linii=[feLine()];
+ if(c.man&&r2(c.manF)){const ml={den:'Manoperă',um:'serv.',cant:1,pu:r2(c.manF),tva:on?num(S.set.tvaMan??S.set.tva):0};f.linii.push(ml);const b0=ml.pu;let best=b0,bd=1e9;for(const k of [0,1,-1,2,-2,3,-3,4,-4,5,-5]){ml.pu=r2(b0+k/100);const e=Math.abs(fcTot({furn:{tvaOn:on},linii:f.linii}).tot-c.tot);if(e<bd-1e-9){bd=e;best=ml.pu}}ml.pu=best}fcAjust(f.linii,on,c.tot);f.ajSig=ajSig(f.linii);if(!f.linii.length)f.linii=[feLine()];
  f.devNr=d.nr||'';f.devSerie=d.serie||'';f.devData=d.data;f.devLbl=d.tip==='of'?'ofertei':d.tip==='dv'?'devizului':'devizului ofertă';f.devNom=d.tip==='of'?'oferta':d.tip==='dv'?'devizul':'devizul ofertă';f.dofId=d.id;f.mod='det';return f}
 function feFromFct(x){const on=tvaOn();const f=newFcMan();const{tva,...cl}=x.cli||{};f.cli={...f.cli,...cl};
- f.linii=(x.linii||[]).filter(l=>!l.avId&&(String(l.den||'').trim()||num(l.pu))).map(l=>({den:String(l.den||''),um:l.um||'buc',cant:Math.abs(num(l.cant))||1,pu:r2(Math.abs(num(l.pu))),tva:on?num(l.tva):0}));if(!f.linii.length)f.linii=[feLine()];
+ f.linii=(x.linii||[]).filter(l=>!l.avId&&(String(l.den||'').trim()||num(l.pu))).map(l=>({den:String(l.den||''),um:l.um||'buc',cant:Math.abs(num(l.cant))||1,pu:r2(Math.abs(num(l.pu))),tva:on?num(l.tva):0}));if(f.linii.length===(x.linii||[]).length){fcAjust(f.linii,on,Math.abs(fcTot(x).tot));f.ajSig=ajSig(f.linii)}if(!f.linii.length)f.linii=[feLine()];
  if(String(x.ment||'').trim())f.ment=x.ment;f.dupOf=fcNr(x);f.mod='det';return f}
 function feLines(f,on){
- return (f.linii||[]).filter(l=>String(l.den||'').trim()||numRo(l.pu)).map(l=>({den:String(l.den||'').trim(),um:String(l.um||'buc').trim()||'buc',cant:r2(numRo(l.cant)||1),pu:r2(numRo(l.pu)),tva:on?num(l.tva):0}))
+ const R=(f.linii||[]).filter(l=>String(l.den||'').trim()||numRo(l.pu)).map(l=>({den:String(l.den||'').trim(),um:String(l.um||'buc').trim()||'buc',cant:r2(numRo(l.cant)||1),pu:r2(numRo(l.pu)),tva:on?num(l.tva):0,...(on&&l.tvaAj?{tvaAj:num(l.tvaAj)}:{})}));
+ if(f.ajSig!==ajSig(R))R.forEach(l=>delete l.tvaAj);return R
 }
 function feTot(f){const on=tvaOn();return fcTot({furn:{tvaOn:on},linii:feLines(f,on)})}
 /* prețuri în euro: factura rămâne în lei; cursul BNR al zilei facturii transformă prețurile scrise „150 eur” și poate apărea pe factură */
@@ -2001,7 +2010,7 @@ function vFeEd(){const f=FE,on=tvaOn(),nxt=num(S.set.next.fc)||1;
  <div class="row" style="justify-content:flex-end;gap:6px;margin:4px 0 20px"><button class="btn ghost" data-a="back">Anulează</button><button class="btn pri" data-a="fe-emit">${ST?'Emite factura storno':'Emite factura'}</button></div>
  </div></div></div>`}
 async function feEmit(){if(!rwCheck('fe'))return;const on=tvaOn();const f=clone(FE);delete f.dupOf;const recOf=f.recOf;delete f.recOf;delete f.rep;
- f.linii=feLines(f,on);
+ f.linii=feLines(f,on);delete f.ajSig;
  if(!f.linii.length){toast('Adaugă cel puțin un rând');return}
  if(f.tip==='storno'&&fcTot({furn:{tvaOn:on},linii:f.linii}).tot>=0){toast('La storno, totalul trebuie să fie cu minus. Pune cantitățile cu minus în față.');return}
  const c=f.cli||{};f.cli={tip:c.tip==='pj'?'pj':'pf',nume:String(c.nume||'').trim(),cui:String(c.cui||'').trim(),cnp:String(c.cnp||'').trim(),regcom:String(c.regcom||'').trim(),adresa:String(c.adresa||'').trim(),localitate:String(c.localitate||'').trim(),judet:String(c.judet||'').trim(),tel:c.tel||'',email:c.email||'',tva:c.tva!=null?!!c.tva:/^ro/i.test(String(c.cui||'').trim())};
@@ -2024,7 +2033,7 @@ async function stornoStart(q){if(view!=='facturi')await go('facturi');if(FE)retu
  const deja=S.fct.filter(x=>x.tip==='storno'&&x.stOf?.id===o.id);if(deja.length&&!await ask('Factura '+fcNr(o)+' are deja '+(deja.length===1?'factura storno '+fcNr(deja[0]):deja.length+' facturi storno')+'. Faci încă una?','Continuă','Anulează'))return;
  const f=newFcMan();f.tip='storno';f.cli=clone(o.cli||f.cli);f.scad=today();f.mod='det';
  f.stOf={id:o.id,nr:fcNr(o),idx:fcId(o),data:o.data||''};f.stLuc=o.lucId||null;
- f.linii=(o.linii||[]).map(l=>({den:String(l.den||''),um:l.um||'buc',cant:-num(l.cant),pu:r2(num(l.pu)),tva:num(l.tva)}));
+ f.linii=(o.linii||[]).map(l=>({den:String(l.den||''),um:l.um||'buc',cant:-num(l.cant),pu:r2(num(l.pu)),tva:num(l.tva)}));fcAjust(f.linii,tvaOn(),-fcTot(o).tot);f.ajSig=ajSig(f.linii);
  const m0=String(o.ment||'').trim();f.ment=('Stornarea facturii '+fcNr(o)+' din '+fd(o.data)+'.'+(m0?' '+m0:'')).trim();
  FE=f;dirty=false;render();window.scrollTo(0,0)}
 function fcPick(title,items,empty){return new Promise(res=>{modal(`<h2>${title}</h2>${items.length?`<div class="fcpick">${items.map(x=>`<button class="btn fcpi" data-m="${esc(x.id)}"><span class="t">${x.t}</span><span class="m">${x.m}</span>${x.b?`<span class="fcb">${x.b}</span>`:''}</button>`).join('')}</div>`:`<p class="empty">${empty}</p>`}<div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn ghost" data-m="x">Anulează</button></div>`);$('#mbox').onclick=ev=>{const b=ev.target.closest('[data-m]');if(!b)return;$('#mbox').onclick=null;closeModal();res(b.dataset.m==='x'?null:b.dataset.m)}})}
@@ -2043,7 +2052,7 @@ async function fcEmit(L,id,tip){const old=id&&byId('fct',id);if(old&&spvGata(old
  if(old&&old.tip==='avans'&&fcLuc(L).some(x=>x.tip==='finala')){toast('Lucrarea are deja factura finală, care stornează acest avans. Modifică întâi factura finală.');fcOpen(id);return}
  let f0=old;if(!f0){f0=newFc(L);f0.tip=tip||'full';if(f0.tip==='avans'){f0.avNr=fcLuc(L).filter(a=>a.tip==='avans').length+1;f0.mod='rand'}}
  const f=await fcForm(L,f0);if(!f)return;
- f.furn=fcFurn();f.cli=fcCli(L);f.linii=f.tip==='avans'?fcAvLine(L,f,f.avSuma):f.tip==='finala'?[...fcLines(L,f.mod),...fcStorno(L,f.id)]:fcLines(L,f.mod);if(f.tip==='finala')f.avIds=[...new Set(f.linii.filter(l=>l.avId).map(l=>l.avId))];f.devNr=L.deviz.nr;f.devSerie=L.deviz.serie||'';f.devData=L.deviz.data;
+ f.furn=fcFurn();f.cli=fcCli(L);f.linii=f.tip==='avans'?fcAvLine(L,f,f.avSuma):f.tip==='finala'?[...fcLines(L,f.mod),...fcStorno(L,f.id)]:fcLines(L,f.mod);if(f.tip==='finala')fcAjust(f.linii,tvaOn(),r2(devCalc(L).val-fcLuc(L).filter(a=>a.tip==='avans'&&a.id!==f.id).reduce((t,a)=>t+fcTot(a).tot,0)));if(f.tip==='finala')f.avIds=[...new Set(f.linii.filter(l=>l.avId).map(l=>l.avId))];f.devNr=L.deviz.nr;f.devSerie=L.deviz.serie||'';f.devData=L.deviz.data;
  const P=fcCheck(f);if(P.length&&!await ask('Pentru o factură completă și un fișier e-Factura valid lipsesc: '+P.join('; ')+'. Emiți totuși factura?','Emite oricum','Completează întâi'))return;
  if(!old){const o={serie:f.serie,nr:f.nr};await takeNr('fc',o);f.serie=o.serie;f.nr=o.nr;f.id=nid('fct')}else if(!String(f.nr).trim())f.nr=old.nr;
  if(!old&&S.fct.some(x=>x.id!==f.id&&String(x.serie||'').trim()===String(f.serie||'').trim()&&String(x.nr)===String(f.nr))&&!await ask('Există deja o factură '+fcNr(f)+'. Continui cu același număr?','Continuă','Anulează'))return;
