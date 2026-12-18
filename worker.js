@@ -14,11 +14,32 @@ async function apel(env,model,content,maxT=8000){const t0=Date.now();let r;
 function paginiPdf(b64){try{const t=atob(String(b64||''));const m=t.match(/\/Type\s*\/Page(?!s)/g);const c=[...t.matchAll(/\/Type\s*\/Pages\b[^>]*?\/Count\s+(\d+)|\/Count\s+(\d+)[^>]*?\/Type\s*\/Pages\b/g)].map(x=>+(x[1]||x[2])||0);return Math.max(1,m?m.length:0,...c)}catch(e){return 1}}
 // verificarea automată a unui bon citit: suma produselor trebuie să iasă cât totalul de pe document
 function verificaBon(text){let o=null;try{const t=String(text||'').replace(/```json|```/g,'');o=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))}catch(e){return{bun:false,motiv:'format'}}
- const L=Array.isArray(o.linii)?o.linii:[];if(!L.length)return{bun:false,motiv:'fara_produse'};
- if(L.some(l=>l.pret_unitar==null||l.sigur===false))return{bun:false,motiv:'nesigur',linii:L.length};
+ const L=Array.isArray(o?.linii)?o.linii:[];if(!L.length)return{bun:false,motiv:'fara_produse'};
+ const suspect={bun:false,motiv:'nesigur',linii:L.length};
+ if(typeof o.preturi_cu_tva!=='boolean'||L.some(l=>!l||!(l.cantitate>0)||l.cota_tva==null||l.sigur===false))return suspect;
  const tot=Number(o.total);if(!isFinite(tot)||tot<=0)return{bun:false,motiv:'fara_total',linii:L.length};
- const cu=o.preturi_cu_tva!==false;const suma=L.reduce((s,l)=>{const v=(Number(l.cantitate)||1)*(Number(l.pret_unitar)||0);return s+(cu?v:v*(1+(Number(l.cota_tva)||21)/100))},0);
- const dif=Math.abs(suma-tot);return{bun:dif<=Math.max(1,tot*0.01),motiv:'total',linii:L.length,suma:+suma.toFixed(2),total:tot,dif:+dif.toFixed(2)}}
+ const gr=new Map(),add=(rate,v)=>gr.set(+rate,(gr.get(+rate)||0)+Math.round(v*100));
+ const delta=a=>a?.suma!=null&&a.suma>=0&&['reducere','majorare'].includes(a.tip)?(a.tip==='reducere'?-1:1)*a.suma:NaN;
+ for(const l of L){
+  if(l.ajustari&&!Array.isArray(l.ajustari))return suspect;
+  const calc=l.pret_unitar==null?null:l.cantitate*l.pret_unitar+(l.ajustari||[]).reduce((s,a)=>s+delta(a),0);
+  const v=l.valoare??calc;
+  if(v==null||!(v>=0)||calc!=null&&Math.round(calc*100)!==Math.round(v*100))return suspect;
+  add(l.cota_tva,v)
+ }
+ if(o.ajustari&&!Array.isArray(o.ajustari))return suspect;
+ for(const a of o.ajustari||[]){
+  if(a?.cota_tva==null||!isFinite(delta(a)))return suspect;
+  add(a.cota_tva,delta(a))
+ }
+ let cents=0,vat=0;
+ for(const [t,v] of gr){
+  if(!(t>=0&&t<=100&&v>=0))return suspect;
+  const tax=o.preturi_cu_tva?v-Math.round(v*100/(100+t)):Math.round(v*t/100);
+  cents+=o.preturi_cu_tva?v:v+tax;vat+=tax
+ }
+ const dif=Math.abs(cents-Math.round(tot*100))/100;
+ return{bun:dif===0&&(o.tva_total==null||Math.round(o.tva_total*100)===vat),motiv:'total',linii:L.length,suma:cents/100,total:tot,dif}}
 export default{
  // fiecare rulare zilnică are cron-ul ei: o rulare = o limită de cereri externe (50 pe planul gratuit); vezi cron.js
  async scheduled(ev,env,ctx){const L=(n,p)=>ctx.waitUntil(p.catch(e=>console.log('cron '+n,String(e))));
@@ -119,7 +140,7 @@ export default{
    if(SC){prompt=SC.prompt(b);maxT=SC.max;if(!prompt||(SC.img&&!imgs.length))return J({error:'cerere'},400)}
    else return J({error:'versiune'},400) // fără sarcină cunoscută nu trimitem nimic la AI (versiunile vechi ale aplicației primesc „reîncarcă”)
    const content=[...imgs.map(i=>i.media_type==='application/pdf'?({type:'document',source:{type:'base64',media_type:'application/pdf',data:String(i.data||'')}}):({type:'image',source:{type:'base64',media_type:/^image\/(jpeg|png|webp|gif)$/.test(i.media_type)?i.media_type:'image/jpeg',data:String(i.data||'')}})),{type:'text',text:prompt}];
-   const bon=b.sarcina==='bon'||(!SC&&b.tip==='bon');
+   const bon=b.sarcina==='bon_v2';
    const R=await P.rezerva(env,A,U,nCit);
    if(!R.ok)return J({error:'limita',citiri:{...U,folosite:R.cur},plan:A.plan,necesare:nCit},429);
    // comparare Sonnet / Haiku pe același document: doar cu codul de test (pentru verificarea calității)
