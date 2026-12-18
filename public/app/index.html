@@ -3200,9 +3200,39 @@ function emailPrompt(subj,file){const fe=S.set.email||'';modal(`<h2>Trimite pe e
   if($('#em-o').value.trim()!==(S.set.emailExtra||''))put({...S.set,emailExtra:$('#em-o').value.trim()});
   const href=`mailto:${to.map(encodeURIComponent).join(',')}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent('Atașat: '+file)}`;
   $('#em-r').innerHTML=`<a class="btn dark" href="${esc(href)}" style="display:inline-flex;align-items:center;text-decoration:none">Deschide e-mailul către ${esc(to.join(', '))}</a><p class="hint" style="margin-top:8px">Atașează fișierul ${esc(file)} din Descărcări. Trimiterea complet automată, cu atașament, vine în versiunea Adevio de pe site.</p>`;b.remove()}}
-function xls(sheets){if(!window.XLSX){toast('Modulul Excel nu s-a încărcat.');return null}const wb=XLSX.utils.book_new();for(const [n,r] of sheets)XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(r.length?[...r,{},{[Object.keys(r[0])[0]]:'Creat cu Adevio · adevio.ro'}]:[{'':'(gol)'}]),n.slice(0,31));return new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})])}
+// SheetJS nu scrie opțiunile de încadrare. Le adăugăm fiecărei foi din XLSX.
+async function excelA4(wb){
+ try{
+  const zip=await JSZip.loadAsync(XLSX.write(wb,{bookType:'xlsx',type:'array'}));
+  for(const [i,name] of wb.SheetNames.entries()){
+   const file='xl/worksheets/sheet'+(i+1)+'.xml';
+   const doc=new DOMParser().parseFromString(await zip.file(file).async('string'),'application/xml');
+   const root=doc.documentElement;
+   if(root.localName!=='worksheet')throw Error('Foaie Excel invalidă');
+   const create=tag=>doc.createElementNS(root.namespaceURI,tag);
+   let props=root.querySelector('sheetPr');
+   if(!props){props=create('sheetPr');root.prepend(props)}
+   const fit=create('pageSetUpPr');
+   fit.setAttribute('fitToPage','1');props.append(fit);
+   const ws=wb.Sheets[name],cols=XLSX.utils.decode_range(ws['!ref']||'A1').e.c+1;
+   let width=0;
+   for(let c=0;c<cols;c++)width+=ws['!cols']?.[c]?.wch??10;
+   // Aceste exporturi conțin doar celule, urmate eventual de ignoredErrors.
+   const margins=create('pageMargins'),setup=create('pageSetup');
+   for(const side of ['left','right','top','bottom','header','footer'])
+    margins.setAttribute(side,side==='header'||side==='footer'?'0.2':'0.4');
+   setup.setAttribute('paperSize','9'); // A4
+   setup.setAttribute('orientation',width>95?'landscape':'portrait');
+   setup.setAttribute('fitToWidth','1');setup.setAttribute('fitToHeight','1');
+   root.querySelector('sheetData').after(margins,setup);
+   zip.file(file,new XMLSerializer().serializeToString(doc));
+  }
+  return await zip.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+ }catch(e){console.error(e);toast('Nu am putut genera fișierul Excel. Reîncarcă pagina și încearcă din nou.');return null}
+}
+function xls(sheets){if(!window.XLSX){toast('Modulul Excel nu s-a încărcat.');return null}const wb=XLSX.utils.book_new();for(const [n,r] of sheets)XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(r.length?[...r,{},{[Object.keys(r[0])[0]]:'Creat cu Adevio · adevio.ro'}]:[{'':'(gol)'}]),n.slice(0,31));return excelA4(wb)}
 function wsFrom(rows,widths){const ws={};let mc=0;rows.forEach((row,ri)=>{(row||[]).forEach((v,ci)=>{if(v===''||v==null)return;let c;if(typeof v==='object'){c={t:'n',z:'#,##0.00',...v};if(c.v==null)delete c.v}else if(typeof v==='number')c={t:'n',v:r2(v),z:'#,##0.00'};else c={t:'s',v:String(v)};ws[XLSX.utils.encode_cell({r:ri,c:ci})]=c;if(ci>mc)mc=ci})});ws['!ref']=XLSX.utils.encode_range({s:{r:0,c:0},e:{r:Math.max(rows.length-1,0),c:mc}});if(widths)ws['!cols']=widths.map(w=>({wch:w}));return ws}
-function xlsBook(sheets){if(!window.XLSX){toast('Modulul Excel nu s-a încărcat. Reîncarcă pagina și încearcă din nou.');return null}const wb=XLSX.utils.book_new();const used=new Set();sheets.forEach(([n,rows,w])=>{rows=[...rows,[],['Creat cu Adevio · adevio.ro']];let nm=String(n||'Foaie').replace(/[\\/?*\[\]:]/g,' ').slice(0,31);while(used.has(nm))nm=nm.slice(0,28)+' '+used.size;used.add(nm);XLSX.utils.book_append_sheet(wb,wsFrom(rows,w),nm)});return new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function xlsBook(sheets){if(!window.XLSX){toast('Modulul Excel nu s-a încărcat. Reîncarcă pagina și încearcă din nou.');return null}const wb=XLSX.utils.book_new();const used=new Set();sheets.forEach(([n,rows,w])=>{rows=[...rows,[],['Creat cu Adevio · adevio.ro']];let nm=String(n||'Foaie').replace(/[\\/?*\[\]:]/g,' ').slice(0,31);while(used.has(nm))nm=nm.slice(0,28)+' '+used.size;used.add(nm);XLSX.utils.book_append_sheet(wb,wsFrom(rows,w),nm)});return excelA4(wb)}
 const xI=v=>({v,z:'0'}),xQ=v=>({v:r2(v),z:'#,##0.###'});
 function xFirm(){const s=S.set;return [['Furnizor:',s.nume||''],['Nr. Reg. Com.:',s.regcom||''],['CIF:',s.cif||''],['Sediul:',(s.sediu||'')+(s.judet?', jud. '+s.judet:'')],['Cont (IBAN):',s.iban||''],['Banca:',s.banca||'']]}
 function xCli(L,t){const c=byId('cli',L.clientId)||L.client||{};return [[(t||'Cumpărător')+':',c.nume||''],c.tip==='pj'?['CUI:',c.cui||'']:['CNP:',c.cnp||''],...(c.tip==='pj'&&c.regcom?[['Nr. Reg. Com.:',c.regcom]]:[]),['Adresa:',[c.adresa||L.adresa,c.localitate,c.judet?'jud. '+c.judet:''].filter(x=>String(x||'').trim()).join(', ')]]}
@@ -3219,7 +3249,7 @@ function xReport(R0){const C=COLS[R0.src],cols=R0.cols.filter(k=>C[k]);const row
  const a=R.length+1;rows.forEach((r,i)=>R.push([xI(i+1),...cols.map(k=>{const v=C[k](r);return typeof v==='number'?v:String(v??'')})]));const bb=R.length;
  if(rows.length)R.push(['Total',...cols.map((k,j)=>{if(typeof C[k](rows[0])!=='number'||/^(Nr|TVA|Cantitate|Stoc|Pret)/.test(k))return '';const cl=XLSX.utils.encode_col(j+1);return {f:`SUM(${cl}${a}:${cl}${bb})`,v:r2(rows.reduce((s,r)=>s+num(C[k](r)),0))}})]);
  return [R0.titlu||'Raport',R,[10,...cols.map(()=>18)]]}
-function xlsAll(){const b=xls([['Lucrari',repRows({src:'lucrari'}).map(L=>Object.fromEntries(Object.entries(COLS.lucrari).map(([k,f])=>[lbl(k),f(L)])))],['Materiale devize',repRows({src:'linii'}).map(r=>Object.fromEntries(Object.entries(COLS.linii).map(([k,f])=>[lbl(k),f(r)])))],['Documente',repRows({src:'documente'}).map(r=>Object.fromEntries(Object.entries(COLS.documente).map(([k,f])=>[lbl(k),f(r)])))],['Stoc',S.mat.map(m=>Object.fromEntries(Object.entries(COLS.stoc).map(([k,f])=>[lbl(k),f(m)])))],['Clienti',S.cli.map(c=>({Nume:c.nume,Tip:c.tip==='pj'?'Firmă':'Persoană fizică',CUI:c.cui||'',Adresa:c.adresa||'',Telefon:c.tel||'',Email:c.email||''}))]]);if(b)dl('adevio-export-'+today()+'.xlsx',b)}
+async function xlsAll(){const b=await xls([['Lucrari',repRows({src:'lucrari'}).map(L=>Object.fromEntries(Object.entries(COLS.lucrari).map(([k,f])=>[lbl(k),f(L)])))],['Materiale devize',repRows({src:'linii'}).map(r=>Object.fromEntries(Object.entries(COLS.linii).map(([k,f])=>[lbl(k),f(r)])))],['Documente',repRows({src:'documente'}).map(r=>Object.fromEntries(Object.entries(COLS.documente).map(([k,f])=>[lbl(k),f(r)])))],['Stoc',S.mat.map(m=>Object.fromEntries(Object.entries(COLS.stoc).map(([k,f])=>[lbl(k),f(m)])))],['Clienti',S.cli.map(c=>({Nume:c.nume,Tip:c.tip==='pj'?'Firmă':'Persoană fizică',CUI:c.cui||'',Adresa:c.adresa||'',Telefon:c.tel||'',Email:c.email||''}))]]);if(b)dl('adevio-export-'+today()+'.xlsx',b)}
 
 /* ---------- AI și SPV ---------- */
 const PDFMAX=30;const isPdf=f=>!!f&&(f.type==='application/pdf'||/\.pdf$/i.test(f.name||''));const isImg=f=>!!f&&(/^image\//.test(f.type)||/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name||''));
@@ -3667,7 +3697,13 @@ function startImgs(fs){const d=DD;const[f,...rest]=fs;d.file=f;d.pdf=isPdf(f)?{n
 async function leaveOk(){if(LOCKV){if(!await lockLeave())return false;return true}if(!dirty)return true;const r=await ask('Ai modificări nesalvate.','Salvează','Nu salva','Anulează');if(r===2)return false;if(r===1){if(BD)return !!(await brSave());if(FD){if(contNecesar()||!await rwCheck('dof'))return false;if(!FD.linii.some(l=>String(l.den).trim())){toast('Adaugă cel puțin un rând');return false}await dofSave();return true}if(FE){$('[data-a="fe-emit"]')?.click();return false}if(CR||CRM){$('.savebar [data-a^="save"]')?.click();return false}if(cur?.t==='luc'){if(!await rwLuc())return false;await saveLuc()}else if(DD)return await rwCheck('doc')&&await saveDoc()}dirty=false;return true}
 async function route(){const h=location.hash.slice(1);const nv=V[h]?h:'acasa';if(nv!==view&&(dirty||LOCKV)){if(!await leaveOk()){history.replaceState(null,'','#'+view);return}}if(nv!==view){NAVS=[];PV=null;SPVST=null;SPVL=null;cur=null;LD=null;SV=null;INV=null;FD=null;FE=null;DD=null;MD=null;CD=null;BD=null;RD=null;CR=null;CRM=null;if(nv!=='setari')SD=null}view=nv;render();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
-async function go(v,push=true){if(!await leaveOk())return;if(v==='acasa')NAVS=[];else if(push&&v!==view&&view!=='acasa'){NAVS.push(view);if(NAVS.length>20)NAVS.shift()}cur=null;LD=null;SV=null;INV=null;FD=null;FE=null;DD=null;SPVL=null;SPVST=null;MD=null;CD=null;BD=null;RD=null;CR=null;CRM=null;SD=null;dirty=false;view=v;if(location.hash!=='#'+v)location.hash=v;render();window.scrollTo(0,0)}
+// Pe secțiunea deja activă, browserul nu emite hashchange.
+$('#nav').addEventListener('click',e=>{
+ const link=e.target.closest('a[data-v]');
+ if(!PV||link?.dataset.v!==view||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();go(view);
+});
+async function go(v,push=true){if(!await leaveOk())return;PV=null;if(v==='acasa')NAVS=[];else if(push&&v!==view&&view!=='acasa'){NAVS.push(view);if(NAVS.length>20)NAVS.shift()}cur=null;LD=null;SV=null;INV=null;FD=null;FE=null;DD=null;SPVL=null;SPVST=null;MD=null;CD=null;BD=null;RD=null;CR=null;CRM=null;SD=null;dirty=false;view=v;if(location.hash!=='#'+v)location.hash=v;render();window.scrollTo(0,0)}
 function setPath(o,p,v){const k=p.split('.');let t=o;for(let i=0;i<k.length-1;i++){t=t[k[i]];if(t==null)return}t[k.at(-1)]=v}
 const CTX=()=>({fe:FE,dof:FD,luc:LD,doc:DD,mat:MD,cli:CD,set:SD,br:BD,rep:RD,ctr:CR,ctm:CRM});
 
@@ -3748,7 +3784,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  case'rl-gen':{const m=($('#rl-luna')||{}).value||today().slice(0,7);const R=rapLunar(m);const nm='Raport-lunar-'+m;preview(shell(nm,R.h),nm,false,'Raportul lunar al firmei · '+R.lun,()=>[xHtml('Raport '+m,R.h)]);break}
  case'xf-xls':{const m=($('#xf-luna')||{}).value||today().slice(0,7);const F=S.fct.filter(f=>ym(f.data)===m).sort((a,b)=>String(a.data).localeCompare(String(b.data))||num(a.nr)-num(b.nr));if(!F.length){toast('Nicio factură în luna aleasă');break}
   const A=[['FACTURI EMISE · '+m],[],['Serie','Număr','Data','Scadență','Tip','Client','CIF/CNP','Reg. Com.','Adresa','Localitate','Județ','Produs / serviciu','UM','Cantitate','Preț unitar fără TVA','Cota TVA %','Valoare fără TVA','TVA','Total']];F.forEach(f=>{const c=f.cli;f.linii.forEach(l=>{const v=r2(num(l.cant)*num(l.pu)),t=f.furn.tvaOn?r2(v*num(l.tva)/100):0;A.push([f.serie||'',String(f.nr),fd(f.data),f.scad?fd(f.scad):'',fcTip(f),c.nume,c.tip==='pj'?c.cui:c.cnp,c.regcom||'',c.adresa||'',c.localitate||'',c.judet||'',l.den,l.um,num(l.cant),num(l.pu),f.furn.tvaOn?num(l.tva):0,v,t,r2(v+t)])})});
-  const SH=[['Facturi',A,[8,8,11,11,14,26,14,14,28,14,12,34,6,9,13,9,13,11,13]]];if(!planOk('expfct')){xPrev('Facturi-'+m,SH,'Facturile lunii '+m);break}const bl=xlsBook(SH);if(bl)await dl('Facturi-'+m+'.xlsx',bl);break}
+  const SH=[['Facturi',A,[8,8,11,11,14,26,14,14,28,14,12,34,6,9,13,9,13,11,13]]];if(!planOk('expfct')){xPrev('Facturi-'+m,SH,'Facturile lunii '+m);break}const bl=await xlsBook(SH);if(bl)await dl('Facturi-'+m+'.xlsx',bl);break}
  case'xf-zip':{if(!planOk('expfct')){upsell('expfct');break}const m=($('#xf-luna')||{}).value||today().slice(0,7);const F=S.fct.filter(f=>ym(f.data)===m);if(!F.length){toast('Nicio factură în luna aleasă');break}await dl('Facturi-XML-'+m+'.zip',zipStore(F.map(f=>({name:'Factura-'+fname(fcId(f))+'.xml',data:fcXml(f)}))));toast(F.length+' fișiere XML în arhivă');break}
  case'lf-clr':LF[view]={...LF[view],q:'',de:'',pana:''};render();break;
  case'lc-open':ctOpen(id);break;
@@ -3883,7 +3919,7 @@ case'ms-drum':case'ms-mem':case'ms-rev':{if(!planOk('mesaje')){upsell('mesaje');
   const trimis=k==='ok'||k==='man';
   await put({...f,termenLegalEmitere:legal.value,spv:{...f.spv,trimis,acceptata:k==='ok',respinsa:k==='err',data:trimis?(f.spv?.data||spvAzi()):''}});
   closeModal();render.keep=true;render();toast('Starea și termenul SPV au fost actualizate');break}
- case'pv-xls':{if(docLock()){docLockHit();break}if(contNecesar())break;if(!PV?.xf)break;const bl=xlsBook(PV.xf());if(bl)await dl(PV.name+'.xlsx',bl);break}
+ case'pv-xls':{if(docLock()){docLockHit();break}if(contNecesar())break;if(!PV?.xf)break;const name=PV.name,bl=await xlsBook(PV.xf());if(bl)await dl(name+'.xlsx',bl);break}
  case'pv-sign':{if(docLock()){docLockHit();break}if(!PV)break;const r=await sigPad('Semnătura clientului','Clientul semnează pe ecran. Semnătura apare pe document, în locul pentru beneficiar. Nu e obligatorie.',true);if(!r)break;const nm=PV.name;const ex=sgnRec(nm);const rec={kind:'sgn',id:ex?.id||nid('sgn'),nm,cli:r.img,eu:r.eu,data:today()};await put(rec);const P0=PV;preview(P0.raw||P0.html,P0.name,P0.land,P0.subj,P0.xf);Object.assign(PV,{fct:P0.fct,retLuc:P0.retLuc});render();toast('Semnătura a fost pusă pe document');break}
  case'pv-unsign':{if(!PV)break;const ex=sgnRec(PV.name);if(!ex||!await ask('Scoți semnătura clientului de pe acest document?','Scoate','Anulează'))break;await del(ex.id);const P0=PV;preview(P0.raw||P0.html,P0.name,P0.land,P0.subj,P0.xf);Object.assign(PV,{fct:P0.fct,retLuc:P0.retLuc});render();break}
  case'set-semn':{const r=await sigPad('Semnătura mea','O desenezi o singură dată. O poți pune pe documente când semnează și clientul.',false);if(!r)break;await put({...S.set,semn:r.img});if(typeof SD!=='undefined'&&SD)SD.semn=r.img;render.keep=true;render();toast('Semnătura ta a fost salvată');break}
@@ -3903,7 +3939,7 @@ case'ms-drum':case'ms-mem':case'ms-rev':{if(!planOk('mesaje')){upsell('mesaje');
   const A=[['INTRĂRI (BONURI ȘI FACTURI) · '+m],[],['Data','Notă recepție nr.','Furnizor','CUI','Tip document','Nr. document','Fără TVA','TVA','Total','Destinație']];const a0=A.length+1;D.forEach(d=>{let f=0,t=0;d.linii.forEach(l=>{const v=dLine(d,l);f+=num(l.cant)*v.fara;t+=num(l.cant)*v.fara*v.t/100});A.push([fd(d.data),d.rec?xI(d.rec.nr):'',d.furnizor||'',d.cui||'',tipLbl(d.tip),d.nr||'',r2(f),r2(t),docTotal(d),gestLbl(d)])});const a1=A.length;if(D.length)A.push(['TOTAL','','','','','',{f:`SUM(G${a0}:G${a1})`},{f:`SUM(H${a0}:H${a1})`},{f:`SUM(I${a0}:I${a1})`}]);
   const Ls=S.luc.filter(L=>L.deviz?.nr&&String(L.deviz.data).slice(0,7)===m);const B=[['DEVIZE · '+m],[],['Nr. deviz','Data','Client','Lucrare','Fără TVA','TVA','Total']];const b0=B.length+1;Ls.forEach(L=>{const c=devCalc(L);B.push([String(L.deviz.nr),fd(L.deviz.data),cliName(L),L.titlu,c.totF,c.totT,c.val])});const b1=B.length;if(Ls.length)B.push(['TOTAL','','','',{f:`SUM(E${b0}:E${b1})`},{f:`SUM(F${b0}:F${b1})`},{f:`SUM(G${b0}:G${b1})`}]);
   const C=[['ÎNCASĂRI · '+m],[],['Data încasării','Client','Lucrare','Tranșa','Sumă']];const c0=C.length+1;S.luc.forEach(L=>(L.plati||[]).forEach(p=>{if(p.inc&&String(p.dataInc||'').slice(0,7)===m)C.push([fd(p.dataInc),cliName(L),L.titlu,p.den||'',r2(plSum(p,ofTotal(L)||devCalc(L).val))])}));const c1=C.length;if(c1>=c0)C.push(['TOTAL','','','',{f:`SUM(E${c0}:E${c1})`}]);
-  const SH=[['Intrări',A,[12,11,28,14,14,14,13,12,13,30]],['Devize',B,[10,12,24,34,13,12,13]],['Încasări',C,[14,24,34,18,13]]];if(!planOk('avansat')){xPrev('Export-contabil-'+m,SH,'Export pentru contabil · '+m);break}const bl=xlsBook(SH);if(bl)await dl('Contabilitate-'+m+'.xlsx',bl);break}
+  const SH=[['Intrări',A,[12,11,28,14,14,14,13,12,13,30]],['Devize',B,[10,12,24,34,13,12,13]],['Încasări',C,[14,24,34,18,13]]];if(!planOk('avansat')){xPrev('Export-contabil-'+m,SH,'Export pentru contabil · '+m);break}const bl=await xlsBook(SH);if(bl)await dl('Contabilitate-'+m+'.xlsx',bl);break}
  case'pl-add':LD.plati=LD.plati||[];LD.plati.push({den:'Tranșa '+(LD.plati.length+1),proc:'',suma:'',scad:'',inc:false});dirty=true;render.keep=true;render();break;
  case'pl-std':LD.plati=[{den:'Avans la semnare',proc:30,suma:'',scad:today(),inc:false},{den:'La livrarea materialelor',proc:40,suma:'',scad:'',inc:false},{den:'La recepție',proc:30,suma:'',scad:'',inc:false}];dirty=true;render.keep=true;render();break;
  case'pl-rm':LD.plati.splice(+id,1);dirty=true;render.keep=true;render();break;
@@ -4045,9 +4081,9 @@ case'ms-drum':case'ms-mem':case'ms-rev':{if(!planOk('mesaje')){upsell('mesaje');
  case'rep-del':if(await ask('Ștergi șablonul de raport?','Șterge','Anulează')){await del(id);render()}break;
  case'rep-html':{const rows=repRows(RD),C=COLS[RD.src];const tot={};const body=rows.map((r,i)=>`<tr><td class="c">${i+1}</td>${RD.cols.map(k=>{const v=C[k](r);if(typeof v==='number'&&!/^(Nr|TVA|Cantitate)/.test(k))tot[k]=(tot[k]||0)+v;return `<td class="${typeof v==='number'?'n':''}">${typeof v==='number'?lei(v):esc(v)}</td>`}).join('')}</tr>`).join('');
   {const R1=clone(RD);pdf(shell(RD.titlu,`<p>${furnBox()}</p><h1>${esc(RD.titlu.toUpperCase())}</h1>${RD.src!=='stoc'?`<p style="text-align:center">Perioada: ${fd(RD.de)} - ${fd(RD.pana)}</p>`:''}<table><tr><th>Nr. Crt.</th>${RD.cols.map(k=>`<th>${esc(lbl(k))}</th>`).join('')}</tr>${body}<tr><td></td>${RD.cols.map(k=>`<td class="n"><b>${k in tot?lei(tot[k]):''}</b></td>`).join('')}</tr></table>`),fname(RD.titlu),RD.cols.length>6,RD.titlu,()=>[xReport(R1)])}break}
- case'rep-xls':{const C=COLS[RD.src];const x=xls([[RD.titlu,repRows(RD).map((r,i)=>({'Nr. Crt.':i+1,...Object.fromEntries(RD.cols.map(k=>[lbl(k),C[k](r)]))}))]]);if(x)dl(fname(RD.titlu)+'.xlsx',x);break}
+ case'rep-xls':{const C=COLS[RD.src],name=fname(RD.titlu);const x=await xls([[RD.titlu,repRows(RD).map((r,i)=>({'Nr. Crt.':i+1,...Object.fromEntries(RD.cols.map(k=>[lbl(k),C[k](r)]))}))]]);if(x)await dl(name+'.xlsx',x);break}
  case'lot':{if(!planOk('avansat')){upsell('avansat');break}const de=$('#lot-de').value,pa=$('#lot-pana').value;const L=S.luc.filter(x=>x.deviz?.nr&&x.status!=='anulata'&&x.deviz.data>=de&&x.deviz.data<=pa);if(!L.length){toast('Niciun deviz în perioada aleasă');break}await pdf(shell('Devize',L.map((x,i)=>`<div class="${i<L.length-1?'pg':''}">${docDeviz(x)}</div>`).join('')),`Devize-${de}-${pa}`,false,'Devize',()=>L.map(xDeviz));break}
- case'xls-all':xlsAll();break;
+ case'xls-all':await xlsAll();break;
  case'ct':CT=b.dataset.k;render();break;
  case'mc-k':MC.k=b.dataset.k;MC.mk=MC.k;render.keep=true;render();break;
  case'mc-luc':{const v=mcCur();let R=null;try{R=MCALC[MC.k].calc(v)}catch(e){}if(!R||!R.r.length){toast('Completează întâi dimensiunile');break}const Ls=S.luc.filter(L=>L.status!=='anulata').slice().sort((a,b)=>String(b.creat||'').localeCompare(String(a.creat||''))).slice(0,15);if(!Ls.length){toast('Nu ai încă nicio lucrare.');break}
