@@ -538,6 +538,20 @@ body:has(.sat-home) #nav svg{stroke-linecap:round;stroke-linejoin:round;stroke-w
 .schg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-bottom:12px}.schb{min-height:44px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;padding:6px 10px;text-align:left}.schb.on{background:#F5B700;border-color:#F5B700;color:#16181C}.schsvg{width:100%;max-width:640px;height:auto;display:block;margin:6px auto 10px;background:#fff;border:1px solid var(--line);border-radius:12px}.schsvg text{font:600 11px Inter,system-ui,sans-serif;fill:#16181C}.schleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;margin:0 0 10px}.schleg i{display:inline-block;width:22px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}.ghid{display:grid;gap:10px}.ghid .card{margin:0}.ghid h3{margin:0 0 4px;font-size:16px}.ghid p{margin:4px 0}.ghid ul{margin:4px 0 0;padding-left:18px}
 /* telefon: starea sincronizării nu mai intră peste butonul (i) */
 @media(max-width:480px){header #mode{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}}
+/* Acasă: grilă cu etichete sub iconițe pe ecrane tactile mici. */
+@media screen and (max-width:640px) and (pointer:coarse) and (hover:none){
+ #view .sat-modules .apps{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 0;margin-inline:-5px}
+ #view .sat-modules .apps>.app{
+  grid-column:auto;flex-direction:column;justify-content:flex-start;align-items:center;
+  min-width:0;min-height:0;padding:0;gap:7px;background:transparent;border:0;box-shadow:none;
+  text-align:center;font-size:clamp(11.5px,3vw,13px);line-height:1.26;font-weight:500;letter-spacing:-.03em
+ }
+ #view .sat-modules .app .ai{--size:clamp(48px,16.28vw,64px)}
+ #view .sat-modules .app>span:last-child{max-width:100%;padding-inline:1px;text-wrap:balance}
+ #view .sat-modules .app .tsub{font-size:.94em;margin-top:1px;line-height:1.25}
+ #view .sat-modules .tgrp{margin-bottom:18px}
+ #view .sat-modules .apps+.tgrp{margin-top:28px}
+}
 /* laptop: butoane compacte (iconiță mică + nume pe rând, 4 pe rând), ca să încapă toate pe un ecran */
 @media(min-width:900px){
  .sat-home{--sat-gap:8px}
