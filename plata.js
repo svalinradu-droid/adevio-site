@@ -631,13 +631,21 @@ export async function anunta(req,env){
 }
 export async function feedback(req,env){
  let b={};try{b=await req.json()}catch(e){}
- const stele=Math.round(+b.stele||0);if(stele<1||stele>5)return J({error:'stele'},400);
+ const contact=b.sursa==='contact';
+ const stele=contact?0:Math.round(+b.stele||0);if(!contact&&(!Number.isFinite(stele)||stele<1||stele>5))return J({error:'stele'},400);
  const pro=String(b.pro||'').trim().slice(0,3000),contra=String(b.contra||'').trim().slice(0,3000),idei=String(b.idei||'').trim().slice(0,3000);
  const email=/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(String(b.email||'').trim())?String(b.email).trim().slice(0,120):'';
  const nume=String(b.nume||'').trim().slice(0,80),sursa=b.sursa==='app'?'aplicație':'site',ver=String(b.versiune||'').slice(0,20);
  if(String(b.web||''))return J({ok:true}); // capcană pentru roboți
  if(env.LIC){const ip=req.headers.get('cf-connecting-ip')||'?';const k='ipf:'+ip+':'+new Date().toISOString().slice(0,10);const n=+(await env.LIC.get(k)||0);if(n>=10)return J({error:'prea_multe'},429);await env.LIC.put(k,String(n+1),{expirationTtl:2*86400})}
  const plan=b.code?(await auth(env,b.code)).plan||'':'';
+ if(contact){
+  const mesaj=String(b.mesaj||'').trim();
+  if(!mesaj||mesaj.length>3000||!email||email.length!==String(b.email).trim().length||/[<>"]/.test(email))return J({error:'date'},400);
+  const html=cadru('Mesaj de pe site','<p>'+esc(nume)+' · '+esc(email)+'</p><div style="white-space:pre-wrap">'+esc(mesaj)+'</div>');
+  const ok=emailOn(env)&&await trimiteEmail(env,{to:'contact@adevio.ro',replyTo:email,subiect:'Mesaj de pe adevio.ro',html,text:nume+' · '+email+'\n'+mesaj});
+  return ok?J({ok:true}):J({error:'trimitere'},503);
+ }
  const rec={data:nowIso(),stele,pro,contra,idei,email,nume,sursa,ver,plan};
  if(env.LIC)await env.LIC.put(cheieNoua('fb'),JSON.stringify(rec),{expirationTtl:730*86400});
  const st='★'.repeat(stele)+'☆'.repeat(5-stele);

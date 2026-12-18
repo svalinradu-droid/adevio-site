@@ -284,3 +284,18 @@ test('Oblio: reverificare după 503, oprire la confirmare, limite și prevenirea
  assert.equal((await sim([],zile,true)).at(-1)[0],0);
  assert.equal((await sim([],[[22,null],[23,0],[24,-1]])).at(-1)[0],0);
 });
+
+test('Contact site: verificare, destinatar, răspuns și eroare de livrare',async t=>{
+ const send=(b,env={})=>P.feedback(new Request('https://adevio.ro/api/feedback',{
+  method:'POST',body:JSON.stringify({sursa:'contact',email:'ana@example.com',mesaj:'<test>',...b})
+ }),env);
+ assert.equal((await send({mesaj:'  '})).status,400);
+ assert.equal((await send({email:'ana'})).status,400);
+ assert.equal((await send({})).status,503);
+ let mail;
+ t.mock.method(globalThis,'fetch',async(u,o)=>{mail=JSON.parse(o.body);return Response.json({messageId:'demo'})});
+ assert.equal((await send({},{BREVO_API_KEY:'test'})).status,200);
+ assert.equal(mail.to[0].email,'contact@adevio.ro');
+ assert.equal(mail.replyTo.email,'ana@example.com');
+ assert.match(mail.htmlContent,/&lt;test&gt;/);
+});
