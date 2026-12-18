@@ -1297,27 +1297,22 @@ const schBox=(x,y,w,hh,t,t2)=>`<rect x="${x}" y="${y}" width="${w}" height="${hh
 const schBulb=(x,y,t)=>`<circle cx="${x}" cy="${y}" r="17" fill="#FFF7D6" stroke="#16181C" stroke-width="1.5"/><path d="M${x-11} ${y-11} L${x+11} ${y+11} M${x+11} ${y-11} L${x-11} ${y+11}" stroke="#16181C" stroke-width="1.5"/>${t?`<text x="${x}" y="${y+33}" text-anchor="middle">${t}</text>`:''}`;
 const schSrc=()=>schBox(8,40,62,150,'Tablou','')+`<text x="76" y="53">L</text><text x="76" y="103">N</text><text x="76" y="153">PE</text>`;
 function schSonerie(){
- return `<rect x="7" y="7" width="386" height="222" rx="10" fill="#fff9f2" stroke="#ad805b" stroke-dasharray="5 4"/>
- <text x="200" y="26" text-anchor="middle" style="font-size:13px">Tablou electric · 230 V~</text>
- <text x="200" y="44" text-anchor="middle">După protecția diferențială</text>
- ${schBox(22,56,112,28,'Distribuitor L')}${schBox(266,56,112,28,'Bară de nul N')}
- ${schW([[78,84],[78,104]],'L')}${schBox(33,104,90,32,'MCB · 1P')}
- ${schW([[78,136],[78,153],[145,153],[145,170]],'L')}
- ${schW([[322,84],[322,153],[255,153],[255,170]],'N')}
- <text x="88" y="98">IN</text><text x="88" y="148">OUT</text>
- <text x="155" y="163">L</text><text x="235" y="163">N</text>
- <rect x="97" y="170" width="206" height="48" rx="8" fill="#f4f5f7" stroke="#16181c" stroke-width="1.5"/>
- <text x="200" y="189" text-anchor="middle">Transformator de siguranță</text>
- <text x="200" y="206" text-anchor="middle">230 V~ / 12 V~ · clasa II</text>
- <g fill="none" stroke="#11796f" stroke-width="4" stroke-linejoin="round">
- <path d="M145 218 V244 H69 V288 H104 M144 288 H232 M255 218 V244 H356 V288 H322"/>
- </g>
- ${schDot(145,170)}${schDot(255,170)}${schDot(145,218)}${schDot(255,218)}
- <text x="200" y="249" text-anchor="middle" style="fill:#11796f;font-size:13px">12 V~ · SELV</text>
- <path d="M104 288 L141 271" stroke="#16181c" stroke-width="3"/>
- ${schDot(104,288)}${schDot(144,288)}
- <text x="124" y="311" text-anchor="middle">Buton normal deschis</text>
- ${schBox(232,267,90,42,'Sonerie','12 V~')}`
+ return `<rect x="8" y="7" width="384" height="185" rx="10" fill="#fafafa" stroke="#9299a3" stroke-dasharray="5 4"/>
+ <text x="200" y="26" text-anchor="middle" style="font-size:14px">Tablou electric · 230 V~</text>
+ ${schBox(115,38,170,34,'Diferențial (RCD)')}
+ ${schW([[144,72],[144,88],[81,88],[81,106]],'L')}
+ ${schW([[256,72],[256,88],[319,88],[319,106]],'N')}
+ <text x="129" y="84" style="fill:#8B5A2B">L</text>
+ <text x="264" y="84" style="fill:#2F6FD6">N</text>
+ <rect x="26" y="131" width="348" height="19" fill="#e1e5ea" stroke="#a8afb9"/>
+ <text x="200" y="145" text-anchor="middle">Șină DIN</text>
+ ${schBox(43,106,76,70,'MCB','1P')}${schBox(281,106,76,70,'Sonerie','230 V~')}
+ ${schW([[81,176],[81,220],[178,220]],'L')}
+ ${schW([[222,220],[319,220],[319,176]],'R')}
+ <path d="M178 220 L217 204" stroke="#16181C" stroke-width="3"/>
+ ${schDot(178,220)}${schDot(222,220)}
+ <text x="200" y="242" text-anchor="middle" style="font-size:13px">Buton la ușă · 230 V~</text>
+ <text x="200" y="259" text-anchor="middle">Normal deschis, cu revenire</text>`
 }
 const SCH={
  simplu:['Bec cu întrerupător simplu',()=>schSrc()+schW([[70,60],[170,60]],'L')+schBox(170,40,60,40,'Întrerupător')+schW([[230,60],[330,60],[330,103]],'R')+schW([[70,110],[290,110],[290,120],[313,120]],'N')+schW([[70,160],[330,160],[330,137]],'PE')+schBulb(330,120,''),
@@ -1334,12 +1329,12 @@ const SCH={
   'Faza intră în doză și se împarte: o punte merge la priză, cealaltă la întrerupător. Din întrerupător pleacă firul de retur spre bec. Nulul merge la priză și la bec, împământarea la priză și la corpul lămpii.'],
  senzor:['Bec cu senzor de mișcare',()=>schSrc()+schW([[70,60],[160,60]],'L')+schBox(160,40,80,56,'Senzor','L · N · L′')+schW([[70,110],[140,110],[140,88],[160,88]],'N')+schW([[240,68],[330,68],[330,98]],'R')+schW([[140,110],[300,110],[300,115],[313,115]],'N')+schDot(140,110)+schW([[70,160],[330,160],[330,132]],'PE')+schBulb(330,115,''),
   'Senzorul are trei borne: L (faza), N (nulul, pentru alimentarea lui) și L′ (ieșirea spre bec). Când simte mișcare, trimite faza pe L′ și becul se aprinde pentru timpul reglat.'],
- sonerie:['Sonerie din tablou · 12 V~',schSonerie,
- 'Faza (L) din distribuitorul tabloului intră în MCB-ul monopolar. Ieșirea acestuia alimentează borna L a transformatorului. Nulul (N) vine de la bara de nul aferentă aceleiași protecții diferențiale. Transformatorul de clasa II din exemplu nu are bornă PE. Pe partea de 12 V~, o bornă alimentează soneria prin buton, iar cealaltă se leagă direct la sonerie. La apăsare se închide circuitul. Nu lega ieșirea SELV la N sau PE. Alege protecția după conductoare și fișa transformatorului. Respectă marcajele aparatelor și separă cablajul de 12 V de cel de 230 V.']};
+ sonerie:['Sonerie',schSonerie,
+ 'Sonerie modulară de 230 V~ cu două borne, montată pe șină DIN. Faza (L) de la ieșirea diferențialului trece prin MCB, apoi prin butonul de la ușă și ajunge la sonerie. Cealaltă bornă a soneriei se leagă la nulul (N) de după același diferențial. La apăsare, butonul închide circuitul. Butonul și cablajul până la ușă trebuie să fie adecvate pentru 230 V~. Respectă bornele indicate de producător. Calibrul MCB se alege după conductoare și fișa aparatului.']};
 function schemeHtml(){const k=elCur().v.scheme.k;const s=SCH[k]||SCH.simplu;
  return `<div class="schg">${Object.entries(SCH).map(([id,x])=>`<button class="schb${id===k?' on':''}" data-a="el-sch" data-k="${id}">${esc(x[0])}</button>`).join('')}</div>
- <h2>${esc(s[0])}</h2><svg class="schsvg" viewBox="0 0 400 ${k==='sonerie'?325:205}" role="img" aria-label="${esc(s[0])}">${s[1]()}</svg>
- ${k==='sonerie'?'<div class="schleg"><span><i style="background:#8B5A2B"></i>fază (L)</span><span><i style="background:#2F6FD6"></i>nul (N)</span><span><i style="background:#11796f"></i>circuit de 12 V~ (culoare ilustrativă)</span></div>':'<div class="schleg"><span><i style="background:#8B5A2B"></i>fază (L) · maro</span><span><i style="background:#2F6FD6"></i>nul (N) · albastru</span><span><i style="background:repeating-linear-gradient(90deg,#2E9E4A 0 6px,#F2C200 6px 12px)"></i>împământare (PE) · galben-verde</span><span><i style="background:#16181C"></i>retur spre bec · negru</span><span><i style="background:#8A8F98"></i>fire de legătură · gri</span></div>'}
+ <h2>${esc(s[0])}</h2><svg class="schsvg" viewBox="0 0 400 ${k==='sonerie'?270:205}" role="img" aria-label="${esc(s[0])}">${s[1]()}</svg>
+ ${k==='sonerie'?'<div class="schleg"><span><i style="background:#8B5A2B"></i>fază (L)</span><span><i style="background:#2F6FD6"></i>nul (N)</span><span><i style="background:#16181C"></i>fază de la buton</span></div>':'<div class="schleg"><span><i style="background:#8B5A2B"></i>fază (L) · maro</span><span><i style="background:#2F6FD6"></i>nul (N) · albastru</span><span><i style="background:repeating-linear-gradient(90deg,#2E9E4A 0 6px,#F2C200 6px 12px)"></i>împământare (PE) · galben-verde</span><span><i style="background:#16181C"></i>retur spre bec · negru</span><span><i style="background:#8A8F98"></i>fire de legătură · gri</span></div>'}
  <p>${esc(s[2])}</p><p class="hint">Schemă de principiu, pentru înțelegere. Înainte de orice lucrare se oprește curentul din tablou și se verifică lipsa tensiunii. Lucrările la instalația electrică le face un electrician autorizat ANRE, după normativul I7.</p>`}
 const GHID=[
  ['Contactor','Un semnal de comandă alimentează bobina și schimbă poziția contactelor de putere. De exemplu, un termostat poate comanda un încălzitor prin contactor.',['Verifică tensiunea bobinei A1–A2 și tipul de curent (AC sau DC).','Alege contactele după sarcină și categoria de utilizare (de exemplu AC-3 pentru pornirea motoarelor asincrone cu rotor în scurtcircuit).','Contactorul nu asigură protecția la suprasarcină sau scurtcircuit.']],
