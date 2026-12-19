@@ -214,7 +214,7 @@ export const mail={
  repornit:l=>({subiect:'Abonamentul Adevio continuă',html:cadru('Ne bucurăm că rămâi!',`<p>Abonamentul <b>Adevio ${PLANS[l.plan]?.nume||''}</b> a fost repornit și se reînnoiește normal pe <b>${fmtData(l.expira)}</b>. Codul tău rămâne <b>${esc(l.cod)}</b>.</p>`),text:`Abonamentul Adevio a fost repornit și se reînnoiește pe ${fmtData(l.expira)}.`}),
  pasiOprire:()=>({subiect:'Cum oprești abonamentul Adevio',html:cadru('Cum oprești abonamentul',`<p>Bună,</p><p>Am primit mesajul tău. Abonamentul se oprește din aplicație, în mai puțin de un minut:</p><ol style="padding-left:20px"><li>Deschide aplicația Adevio (adevio.ro/app) pe telefonul sau calculatorul pe care lucrezi.</li><li>Apasă <b>Cont</b> (omulețul din dreapta sus).</li><li>La <b>Abonament</b>, apasă <b>Oprește abonamentul</b>.</li><li>Confirmă cu <b>Da, oprește abonamentul</b>.</li></ol><p>Nu se mai ia niciun ban de pe card. Folosești aplicația până la sfârșitul perioadei deja plătite, iar datele tale rămân pe dispozitiv. Primești imediat un e-mail de confirmare.</p>${btn(SITE+'/app/#setari','Deschide Cont → Abonament')}<p>Nu găsești butonul sau nu ai acces la aplicație? Răspunde la acest e-mail cu codul tău Adevio (începe cu ADV-) sau cu e-mailul folosit la plată și oprim noi abonamentul în cel mult o zi lucrătoare.</p><p style="font-size:13px;color:#7a7268">Pașii sunt și aici: ${SITE}/oprire-abonament.html</p>`),text:`Abonamentul se oprește din aplicație: deschide adevio.ro/app → Cont → Abonament → Oprește abonamentul → Da, oprește abonamentul. Nu se mai ia niciun ban de pe card; folosești aplicația până la sfârșitul perioadei plătite. Nu găsești butonul? Răspunde la acest e-mail cu codul tău Adevio sau e-mailul folosit la plată. Pași: ${SITE}/oprire-abonament.html`}),
  incheiat:l=>({subiect:'Abonamentul Adevio s-a încheiat',html:cadru('Abonament încheiat',`<p>Abonamentul <b>Adevio ${PLANS[l.plan]?.nume||''}</b> nu se mai reînnoiește. Poți folosi aplicația cu toate funcțiile până pe <b>${fmtData(l.expira)}</b>.</p><p>Datele tale rămân pe dispozitiv. Te poți reabona oricând de pe site.</p>${btn(SITE+'/#preturi','Vezi pachetele')}`),text:`Abonamentul Adevio nu se mai reînnoiește. Ai acces până pe ${fmtData(l.expira)}. Te poți reabona de pe ${SITE}/#preturi.`}),
- proba:l=>({subiect:'Codul tău Adevio: '+l.cod,html:cadru('Codul tău Adevio',`<p>Bună,</p><p>Ai cerut un cod pentru aplicația Adevio. Codul tău este:</p>${cutieCod(l.cod)}<p>Deschide aplicația cu butonul de mai jos, de pe telefonul sau laptopul pe care lucrezi, și codul se pune singur:</p>${btn(SITE+'/app/?cod='+encodeURIComponent(l.cod),'Deschide Adevio')}<p>Sau scrie codul în aplicație, la <b>Cont → Abonament</b>, și apasă „Activează”.</p><p style="font-size:13px;color:#7a7268">Codul merge pe ${GRATUIT.dev} dispozitive, de exemplu telefonul și laptopul. Păstrează mesajul acesta. Dacă nu ai cerut tu codul, nu trebuie să faci nimic.</p>`),text:`Bună,\n\nAi cerut un cod pentru aplicația Adevio. Codul tău este: ${l.cod}\n\nDeschide aplicația cu linkul de mai jos și codul se pune singur:\n${SITE}/app/?cod=${l.cod}\n\nSau scrie codul în aplicație, la Cont → Abonament.\n\nCodul merge pe ${GRATUIT.dev} dispozitive, de exemplu telefonul și laptopul. Dacă nu ai cerut tu codul, nu trebuie să faci nimic.\n\nAdevio · adevio.ro`}),
+ proba:l=>({subiect:'Codul tău de acces Adevio',html:cadru('Codul tău Adevio',`<p>Bună,</p><p>Ai cerut un cod pentru aplicația Adevio. Codul tău este:</p>${cutieCod(l.cod)}<p>Deschide aplicația cu butonul de mai jos, de pe telefonul sau laptopul pe care lucrezi, și codul se pune singur:</p>${btn(SITE+'/app/?cod='+encodeURIComponent(l.cod),'Deschide Adevio')}<p>Sau scrie codul în aplicație, la <b>Cont → Abonament</b>, și apasă „Activează”.</p><p style="font-size:13px;color:#7a7268">Codul merge pe ${GRATUIT.dev} dispozitive, de exemplu telefonul și laptopul. Păstrează mesajul acesta. Dacă nu ai cerut tu codul, nu trebuie să faci nimic.</p>`),text:`Bună,\n\nAi cerut un cod pentru aplicația Adevio. Codul tău este: ${l.cod}\n\nDeschide aplicația cu linkul de mai jos și codul se pune singur:\n${SITE}/app/?cod=${l.cod}\n\nSau scrie codul în aplicație, la Cont → Abonament.\n\nCodul merge pe ${GRATUIT.dev} dispozitive, de exemplu telefonul și laptopul. Dacă nu ai cerut tu codul, nu trebuie să faci nimic.\n\nAdevio · adevio.ro`}),
 };
 
 // ---------- alerte pentru tine: apar în pagina de administrare (Probleme) și, cu e-mailul configurat, la FEEDBACK_TO ----------
@@ -449,7 +449,7 @@ function mailRecuperare(l){
  const nota=gratuit?'Pe planul Gratuit, lucrările rămân pe dispozitiv. Pe un dispozitiv nou, restaurează copia de siguranță din Cont → Date → Încarcă backup.':'';
  const mesaj='Ai deja un cod Adevio. Îți retrimitem același cod. Perioada de probă și abonamentul rămân neschimbate.';
  const url=SITE+'/app/?cod='+encodeURIComponent(l.cod);
- return {subiect:'Codul tău Adevio: '+l.cod,
+ return {subiect:'Codul tău de acces Adevio',
   html:cadru('Codul tău Adevio',`<p>${mesaj}</p>${cutieCod(l.cod)}${btn(url,'Deschide Adevio')}<p>Sau introdu codul în Cont → Abonament și apasă „Activează”.</p>${nota?'<p>'+nota+'</p>':''}<p>Nu comunica acest cod altor persoane. Dacă nu ai solicitat mesajul, îl poți ignora.</p>`),
   text:[mesaj,l.cod,url,'Introdu codul în Cont → Abonament și apasă „Activează”.',nota,'Nu comunica acest cod altor persoane. Dacă nu ai solicitat mesajul, îl poți ignora.'].filter(Boolean).join('\n\n')}
 }
@@ -595,8 +595,16 @@ export async function admin(req,env){
   case'problemaRezolvata':{const t=await env.LIC.get(String(b.id||''));if(!t)return J({ok:false});const o=JSON.parse(t);o.stare=b.redeschide?'nou':'rezolvat';await env.LIC.put(String(b.id),JSON.stringify(o),{expirationTtl:730*86400});return J({ok:true})}
   case'feedback':{if(!env.LIC)return J({error:'fara_kv'},503);const out=[];for(const k of await ultimele(env,'fb',150))out.push({id:k.name,...JSON.parse(await env.LIC.get(k.name)||'{}')});return J({ok:true,feedback:out})}
   case'feedbackSterge':{const id=String(b.id||'');if(!id.startsWith('fb:'))return J({ok:false});await env.LIC.delete(id);return J({ok:true})}
-  case'lansare':{if(!env.LIC)return J({error:'fara_kv'},503);const out=[];for(const k of await ultimele(env,'wl',1000))out.push({id:k.name,...JSON.parse(await env.LIC.get(k.name)||'{}')});return J({ok:true,lansare:out})}
-  case'lansareSterge':{const id=String(b.id||'');if(!id.startsWith('wl:'))return J({ok:false});await env.LIC.delete(id);return J({ok:true})}
+  case'lansare':{
+   if(!env.LIC)return J({error:'fara_kv'},503);
+   const stari=new Map((await env.LIC.list({prefix:'wls:wl:',limit:1000})).keys.map(k=>[k.name.slice(4),k.metadata?.stare]));
+   const out=[];
+   for(const k of await ultimele(env,'wl',1000)){
+    const rec=await kv.get(env,k.name);
+    if(rec)out.push({id:k.name,...rec,notificare:stari.get(k.name)||'necunoscut'});
+   }
+   return J({ok:true,lansare:out})}
+  case'lansareSterge':{const id=String(b.id||'');if(!id.startsWith('wl:'))return J({ok:false});await Promise.all([id,'wls:'+id,'wlq:'+id].map(k=>env.LIC.delete(k)));return J({ok:true})}
   case'copii':return J({ok:true,copii:await SY.copii(env,normCod(b.cod))});
   case'copie':{const t=await SY.copie(env,normCod(b.cod),String(b.zi||''));return t?new Response(t,{headers:{'content-type':'application/json; charset=utf-8','content-disposition':'attachment; filename="adevio-'+normCod(b.cod)+'-'+String(b.zi||'')+'.json"'}}):J({ok:false},404)}
   case'restaureaza':return J({ok:await SY.restaureaza(env,normCod(b.cod),String(b.zi||''))});
@@ -612,21 +620,55 @@ export async function admin(req,env){
 
 // ---------- feedback (site + aplicație) → e-mail la contact@adevio.ro, cu Reply-To pe clientul care a scris ----------
 // „Anunță-mă la lansare” de pe site: se salvează în KV (wl:...) și, cu e-mailul configurat, îți vine pe FEEDBACK_TO.
+const contactEmail=v=>/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v);
+const contactTel=v=>/^\+?[0-9 ().-]+$/.test(v)&&/^\+?\d{8,15}$/.test(v.replace(/[ ().-]/g,''));
+const termenWl=365*86400;
+async function trimiteWl(env,{nume,contact,meserie,oras,fact}){
+ if(!emailOn(env))return false;
+ const email=contactEmail(contact);
+ try{
+ const rand=(t,v)=>v?`<tr><td style="padding:4px 12px 4px 0;color:#666">${t}</td><td><b>${esc(v)}</b></td></tr>`:'';
+  return await trimiteEmail(env,{to:env.FEEDBACK_TO||'contact@adevio.ro',replyTo:email?contact:undefined,subiect:'Anunță-mă la lansare – '+nume,html:cadru('Înscriere nouă pentru lansare',`<table>${rand('Nume',nume)}${rand('Contact',contact)}${rand('Meserie',meserie)}${rand('Oraș',oras)}${rand('Facturează cu',fact)}</table>`),text:`Nume: ${nume}\nContact: ${contact}\nMeserie: ${meserie}\nOraș: ${oras}\nFacturează cu: ${fact}`});
+ }catch{console.log('lansare: eroare de transport');return false}
+}
+// În coadă stau doar referințe. Recitim înscrierea înainte de fiecare încercare.
+async function notificaWl(env,id,rec,incercare=0,now=Date.now()){
+ const ok=await trimiteWl(env,rec);
+ const stare=ok?'trimis':incercare<3?'asteapta':'esuat';
+ const expiration=Math.floor(Date.parse(rec.data)/1000)+termenWl;
+ if(stare==='asteapta'){
+  const dupa=now+[5,30,120][incercare]*60000;
+  await env.LIC.put('wlq:'+id,'1',{expiration,metadata:{dupa,incercare:incercare+1}});
+ }else if(incercare)await env.LIC.delete('wlq:'+id);
+ await env.LIC.put('wls:'+id,stare,{expiration,metadata:{stare}});
+}
+export async function reiaLansare(env,now=Date.now()){
+ if(!env.LIC||!emailOn(env))return;
+ const q=await env.LIC.list({prefix:'wlq:',limit:1000});
+ const due=q.keys.filter(x=>x.metadata?.dupa<=now).sort((a,b)=>a.metadata.dupa-b.metadata.dupa);
+ for(const {name,metadata} of due.slice(0,12)){
+  const id=name.slice(4);
+  try{
+   const rec=await kv.get(env,id);
+   if(!rec){await env.LIC.delete(name);continue}
+   await notificaWl(env,id,rec,metadata.incercare,now);
+  }catch{console.log('lansare: reîncercare nefinalizată')}
+ }
+}
 export async function anunta(req,env){
  let b={};try{b=await req.json()}catch(e){}
  if(String(b.web||''))return J({ok:true}); // capcană pentru roboți
  const c=v=>String(v||'').trim();
  const nume=c(b.nume).slice(0,80),contact=c(b.contact).slice(0,120),meserie=c(b.meserie).slice(0,60),oras=c(b.oras).slice(0,60),fact=c(b.fact).slice(0,60);
  if(!nume||!contact)return J({error:'lipsa'},400);
- const email=/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(contact),tel=/^[+0-9 ().-]{8,20}$/.test(contact);
+ const email=contactEmail(contact),tel=contactTel(contact);
  if(!email&&!tel)return J({error:'contact'},400);
  if(!env.LIC)return J({error:'neconfigurat'},503);
  const ip=req.headers.get('cf-connecting-ip')||'?';const ki='ipw:'+ip+':'+new Date().toISOString().slice(0,10);const n=+(await env.LIC.get(ki)||0);if(n>=5)return J({error:'prea_multe'},429);await env.LIC.put(ki,String(n+1),{expirationTtl:2*86400});
  const rec={data:nowIso(),nume,contact,meserie,oras,fact};
- await env.LIC.put(cheieNoua('wl'),JSON.stringify(rec),{expirationTtl:365*86400}); // confidențialitate: cel mult 12 luni
- if(emailOn(env)){const rand=(t,v)=>v?`<tr><td style="padding:4px 12px 4px 0;color:#666">${t}</td><td><b>${esc(v)}</b></td></tr>`:'';
-  const ok=await trimiteEmail(env,{to:env.FEEDBACK_TO||'contact@adevio.ro',replyTo:email?contact:undefined,subiect:'Anunță-mă la lansare – '+nume,html:cadru('Înscriere nouă pentru lansare',`<table>${rand('Nume',nume)}${rand('Contact',contact)}${rand('Meserie',meserie)}${rand('Oraș',oras)}${rand('Facturează cu',fact)}</table>`),text:`Nume: ${nume}\nContact: ${contact}\nMeserie: ${meserie}\nOraș: ${oras}\nFacturează cu: ${fact}`});
-  if(!ok)console.log('anunta email')}
+ const id=cheieNoua('wl');
+ await env.LIC.put(id,JSON.stringify(rec),{expirationTtl:termenWl});
+ try{await notificaWl(env,id,rec)}catch{console.log('lansare: stare notificare nesalvată')}
  return J({ok:true});
 }
 export async function feedback(req,env){

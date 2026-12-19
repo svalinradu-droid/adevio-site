@@ -44,6 +44,7 @@ export default{
  // fiecare rulare zilnică are cron-ul ei: o rulare = o limită de cereri externe (50 pe planul gratuit); vezi cron.js
  async scheduled(ev,env,ctx){const L=(n,p)=>ctx.waitUntil(p.catch(e=>console.log('cron '+n,String(e))));
   switch(ev.cron){
+   case'*/15 * * * *':return L('lansare',P.reiaLansare(env));
    case'27 7 * * *':return L('rem',R.zilnic(env));
    case'37 7 * * *':return L('spv',SPV.zilnic(env));
    case'47 7 * * *':return L('oblio',oblioZilnic(env));

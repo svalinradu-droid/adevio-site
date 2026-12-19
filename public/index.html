@@ -41,7 +41,7 @@
    <h1 id="h1">Devize și facturi pentru meseriași, <em>din poza bonului.</em></h1>
    <p class="lead">În demo, adaugi produsele manual sau le imporți din factura XML din SPV. Adaugi manopera și trimiți devizul prin WhatsApp sau e-mail. <strong>La lansare</strong>, AI-ul va prelua produsele, cantitățile și prețurile direct din poza bonului sau a facturii.</p>
    <div class="cta"><a class="btn btn-or" href="/app/">Deschide aplicația <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-line" href="#pret">Vezi prețurile</a></div>
-   <p class="fact"><b>Gratuit pentru totdeauna:</b> devize și oferte nelimitate, fără card.</p>
+   <p class="fact"><b>Încearcă gratuit, fără cont.</b> Pentru salvare și export primești un <a href="/proba">cod gratuit prin e-mail</a>. Fără parolă sau card.</p>
    <ul class="chips" aria-label="Meserii"><li>Instalații</li><li>Electrice</li><li>Construcții</li><li>Finisaje</li><li>Zugrăveli</li><li>Tâmplărie</li><li>Climatizare</li><li>Acoperișuri</li></ul>
   </div>
   <div class="heromedia">
@@ -179,7 +179,7 @@
    <div class="plan"><h3>Gratuit</h3><p class="who">Pentru devize din când în când</p><div class="pr"><span class="num" data-m="0" data-y="0">0</span><small data-m="€ / lună" data-y="€ / an">€ / lună</small></div><p class="yr"><span data-m="Fără card, pentru totdeauna" data-y="Fără card, pentru totdeauna">Fără card, pentru totdeauna</span></p><p class="lim"><b>Nelimitat:</b> lucrări, devize și oferte<br>Citiri cu AI: le cumperi când ai nevoie (100 la 4 €)</p>
     <ul><li>PDF și Excel pe WhatsApp sau e-mail</li><li>Semnătura clientului pe ecran</li><li>Toate calculatoarele</li></ul>
     <details><summary>Tot ce include</summary><ul><li>Lucrări, devize, oferte și Deviz / Ofertă rapid, fără lucrare</li><li>PDF și Excel cu mențiunea „Document creat cu Adevio”</li><li>Calculator, suprafețe și volume, scări, acoperiș (tablă sau țiglă)</li><li>Necesar de materiale: gresie și faianță, parchet și rigips, vopsea, tencuială, șapă, beton, zidărie, polistiren</li><li>Rețete beton și calcul calorifer</li><li>Calculator electric: electrocasnice, secțiune cablu, putere și branșament, scheme, ghid tablou electric, iluminat, priză de pământ, culori</li><li>Debitare: plan de tăiere pentru plăci și bare</li><li>Notițe</li><li>Pe 2 dispozitive, de exemplu telefonul și laptopul, fiecare cu datele lui; în alb sau negru</li></ul></details>
-    <a class="btn btn-line pbtn" href="/app/">Începe gratuit</a><p class="pn">Fără card și fără cont. Datele se salvează local. Fă periodic o copie de siguranță.</p></div>
+    <a class="btn btn-line pbtn" href="/app/">Începe gratuit</a><p class="pn">Explorezi fără cont. Pentru salvare și export ceri un <a href="/proba">cod gratuit</a> prin e-mail. Datele se salvează local. Fă periodic o copie de siguranță.</p></div>
    <div class="plan"><h3>Deviz</h3><p class="who">Pentru meseriașul care face devize și oferte</p><div class="pr"><span class="num" data-m="4" data-y="40">4</span><small data-m="€ / lună" data-y="€ / an">€ / lună</small></div><p class="yr"><span data-m="sau 40 € pe an" data-y="adică 3,33 € pe lună">sau 40 € pe an</span></p><p class="lim"><b>Nelimitat:</b> lucrări, devize, clienți<br><b>50</b> de citiri cu AI pe lună</p>
     <ul><li>PDF cu logo-ul tău, fără mențiunea Adevio</li><li>Clienți cu datele din ANAF</li><li>Telefon și laptop sincronizate</li></ul>
     <details><summary>Tot ce include</summary><ul><li>Tot ce are Gratuit</li><li>Listă devize, cu căutare după client, număr, lucrare și perioadă</li><li>Proces-verbal de recepție, certificat de garanție, fișă de intervenție</li><li>Calendar cu programări și mementouri</li><li>Mesaje pentru client: sunt pe drum, memento programare, cerere de recenzie Google</li><li>Copie de siguranță zilnică, păstrată 8 zile, inclusă în preț</li></ul></details>
@@ -199,7 +199,7 @@
    <form class="wl" id="wl">
     <h3>Anunță-mă la lansare</h3>
     <label>Nume<input name="nume" required autocomplete="name"></label>
-    <label>Telefon sau e-mail<input name="tel" required></label>
+    <label>Telefon sau e-mail<input name="tel" required maxlength="120" placeholder="0721 234 567 sau nume@exemplu.ro"></label>
     <label>Meseria<select name="meserie"><option value="">Alege meseria (opțional)</option><option>Instalator</option><option>Electrician</option><option>Constructor / finisaje</option><option>Zugrav</option><option>Tâmplar</option><option>Climatizare</option><option>Altă meserie</option></select></label>
     <label>Orașul<input name="oras"></label>
     <label class="full">Cu ce faci facturile acum?<select name="fact"><option value="">Alege o opțiune (opțional)</option><option>Oblio</option><option>SmartBill</option><option>FGO</option><option>Alt program</option><option>Le face contabilul</option><option>Nu emit facturi încă</option></select></label>
@@ -254,7 +254,12 @@
 
 <script>
 (function(){var f=document.getElementById('wl');if(!f)return;var m=document.getElementById('wlmsg'),bt=f.querySelector('button[type=submit]');
-f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f),o={};d.forEach(function(v,k){o[k]=v});
+f.addEventListener('submit',function(e){e.preventDefault();if(bt.disabled)return;
+ var contact=f.elements.tel.value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(contact)&&!(/^\+?[0-9 ().-]+$/.test(contact)&&/^\+?\d{8,15}$/.test(contact.replace(/[ ().-]/g,'')))){
+  m.className='full wlmsg err';m.textContent='Scrie un număr de telefon cu 8–15 cifre sau o adresă de e-mail validă.';f.elements.tel.focus();return
+ }
+ var d=new FormData(f),o={};d.forEach(function(v,k){o[k]=v});
  bt.disabled=true;m.className='full wlmsg';m.textContent='Se trimite…';
  fetch('/api/anunta',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({nume:o.nume,contact:o.tel,meserie:o.meserie,oras:o.oras,fact:o.fact,web:o.web})}).then(function(r){return r.json().then(function(x){return{ok:r.ok,x:x}})}).then(function(r){
   if(r.ok&&r.x.ok){f.reset();m.className='full wlmsg ok';m.textContent='Mulțumim! Te anunțăm când pornește Adevio.';bt.disabled=false;return}

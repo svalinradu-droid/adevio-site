@@ -732,7 +732,16 @@ function setTheme(t){try{t==='auto'?localStorage.removeItem('adevio.theme'):loca
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{thmIcon();if(view==='setari')render()})}catch(e){}
 async function init(){
  const fall=async()=>{if(ready||fall.on)return;fall.on=true;mode='local';local=await lsLoad();load(Object.values(local));try{const fn=localStorage.getItem('adevio.fnou');if(fn){localStorage.removeItem('adevio.fnou');if(!S.set.nume){S.set.nume=fn;local[S.set.id]=clone(S.set);lsMark(S.set.id);lsSave()}}}catch(e){}ready=true;if(instalat()){try{localStorage.setItem('adevio.instalat','1')}catch(e){}}route();stoPersist(instalat()||Object.keys(local).length>30)};
- const C=window.claude;if(!C||!C.use){SA=true;if(/^https:$/.test(location.protocol)&&/(^|\.)adevio\.ro$|\.workers\.dev$/.test(location.hostname)){AI=SRVAI;AIimg=true}licLoad();await fall();if(instOn()&&'serviceWorker' in navigator){navigator.serviceWorker.register('/app/sw.js',{scope:'/app/'}).catch(()=>{})}{let qi=false;try{qi=new URLSearchParams(location.search).has('instalare')}catch(e){}if(qi){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>{if(!instalat())instaleaza()},1200)}}{let qs='',qm='';try{const u=new URLSearchParams(location.search);qs=u.get('spv')||'';qm=u.get('m')||''}catch(e){}if(qs){history.replaceState(null,'',location.pathname);const t0=Date.now();const run=async()=>{if(!ready&&Date.now()-t0<15000){setTimeout(run,300);return}await go('spv');if(qs==='ok'){toast('Gata, SPV e conectat. Aduc facturile primite…');try{await syNow(true)}catch(e){}render.keep=true;render()}else toast(qm==='anulat'||qm==='access_denied'?'Conectarea la SPV a fost anulată.':qm==='expirat'?'Conectarea a durat prea mult. Mai încearcă o dată.':'Nu am putut conecta SPV. Mai încearcă o dată; dacă nu merge, scrie-ne.')};setTimeout(run,400)}}{let qc='';try{qc=new URLSearchParams(location.search).get('cod')||''}catch(e){}if(qc&&onSrv()){try{localStorage.setItem('adevio.cod',qc.trim().toUpperCase())}catch(e){}history.replaceState(null,'',location.pathname+location.hash);licSync().then(async()=>{if(exBuy()&&S.set.exv!==9)await exClear()}).then(()=>toast(licOk()?'Cod activat: '+(PLN[LIC.plan]||LIC.plan):'Codul nu a putut fi verificat. Uită-te în Cont → Abonament.'))}else licSync()}if(!S.set.onb&&!S.luc.length&&!FIRMA)demo();else if(!FIRMA&&S.set.onb&&!S.set.exv&&!licOk()&&S.luc.some(l=>/Exemplu|Model/.test(cliName(l)||'')))exExtra(false).then(()=>render());if(S.set.id&&!S.set.brPub){put({...S.set,modBr:true,brPub:true,tiles:S.set.tiles.includes('debit')?S.set.tiles:[...S.set.tiles,'debit']}).then(()=>render()).catch(()=>{})}return}
+ const C=window.claude;if(!C||!C.use){SA=true;if(/^https:$/.test(location.protocol)&&/(^|\.)adevio\.ro$|\.workers\.dev$/.test(location.hostname)){AI=SRVAI;AIimg=true}licLoad();await fall();if(instOn()&&'serviceWorker' in navigator){navigator.serviceWorker.register('/app/sw.js',{scope:'/app/'}).catch(()=>{})}{let qi=false;try{qi=new URLSearchParams(location.search).has('instalare')}catch(e){}if(qi){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>{if(!instalat())instaleaza()},1200)}}{let qs='',qm='';try{const u=new URLSearchParams(location.search);qs=u.get('spv')||'';qm=u.get('m')||''}catch(e){}if(qs){history.replaceState(null,'',location.pathname);const t0=Date.now();const run=async()=>{if(!ready&&Date.now()-t0<15000){setTimeout(run,300);return}await go('spv');if(qs==='ok'){toast('Gata, SPV e conectat. Aduc facturile primite…');try{await syNow(true)}catch(e){}render.keep=true;render()}else toast(qm==='anulat'||qm==='access_denied'?'Conectarea la SPV a fost anulată.':qm==='expirat'?'Conectarea a durat prea mult. Mai încearcă o dată.':'Nu am putut conecta SPV. Mai încearcă o dată; dacă nu merge, scrie-ne.')};setTimeout(run,400)}}{let qc='';try{qc=new URLSearchParams(location.search).get('cod')||''}catch(e){}if(qc&&onSrv()){CODGA=true;history.replaceState(null,'',location.pathname+location.hash);
+ const v=qc.trim().toUpperCase();
+ licSync(false,v).then(async stare=>{
+  if(stare==='depasit')return;
+  if(['retea','stocare','cod'].includes(stare)){
+   await go('setari');const input=$('#abon [data-lic-code]');
+   if(input){input.value=v;input.focus()}
+  }
+  toast(mesajActivare(stare))
+ })}else licSync()}if(!S.set.onb&&!S.luc.length&&!FIRMA)demo();else if(!FIRMA&&S.set.onb&&!S.set.exv&&!licOk()&&S.luc.some(l=>/Exemplu|Model/.test(cliName(l)||'')))exExtra(false).then(()=>render());if(S.set.id&&!S.set.brPub){put({...S.set,modBr:true,brPub:true,tiles:S.set.tiles.includes('debit')?S.set.tiles:[...S.set.tiles,'debit']}).then(()=>render()).catch(()=>{})}return}
  const t=setTimeout(()=>{if(!ready){fall();toast('Contul nu răspunde. Lucrezi pe acest dispozitiv.')}},10000);
  C.use('downloads').then(d=>DL=d).catch(()=>{});
  C.use('sample').then(async s=>{AI=s;if(s){try{AIimg=!!(await s.limits()).images}catch(e){}}}).catch(()=>{});
@@ -1014,6 +1023,20 @@ function clLmtd(tur,ret,ti){if(!(tur>ret)||!(ret>ti))return 0;return (tur-ret)/M
 const CLD50=clLmtd(75,65,20);
 /* Romcim ULTRA 42,5R, sac 40 kg: [clasa, marca veche, folosire, m³ beton/sac, găleți nisip, găleți pietriș (4–8 + 8–16), găleți apă] */
 const BETON=[['C8/10','B150','egalizări, umpluturi, beton de curățenie',0.166,7.4,11.4,3.2],['C12/15','B200','fundații simple, alei, trotuare',0.153,6.7,10.4,3.0],['C16/20','B250','fundații, plăci pe sol, garduri',0.125,5.2,8,2.6],['C20/25','B350','stâlpi, grinzi, plăci (casă)',0.114,4.6,7.2,2.4],['C25/30','B400','structură, terase, rampe',0.095,3.7,6,2],['C30/37','B450','exterior expus la îngheț și sare, platforme',0.090,3.7,5.6,1.8]];
+function comparaElemente(P,we0,ti,tur,ret){
+ return [[75,65],[55,45],[45,35]].map(([t,r])=>{
+  const delta=clLmtd(t,r,ti);
+  const putere=delta>0?we0*Math.pow(delta/CLD50,1.3):0;
+  return {t,r,ales:t===tur&&r===ret,n:putere>0?Math.ceil(P/putere):null};
+ })
+}
+function tabelElemente(randuri){
+ if(!randuri)return '';
+ return '<h3 style="margin-top:16px">Cum influențează apa numărul de elemente</h3>'+
+ '<p class="hint">Cu apă mai rece, fiecare element încălzește mai puțin. În deviz intră doar rezultatul pentru sursa aleasă.</p>'+
+ '<table class="tbl" style="min-width:0"><thead><tr><th>Tur / retur</th><th class="n">Elemente</th></tr></thead><tbody>'+
+ randuri.map(x=>'<tr><td>'+x.t+' / '+x.r+' °C'+(x.ales?' · ales':'')+'</td><td class="n"><b>'+(x.n??'—')+'</b></td></tr>').join('')+'</tbody></table>';
+}
 const MCALC={
  calorifer:{own:1,t:'Calcul calorifer',ic:'♨',hint:'Necesarul se calculează pe volumul camerei, după izolație, pereții spre exterior și temperatura de afară din zona ta. Puterile caloriferelor sunt valori de catalog; le schimbi cu cele din fișa produsului tău.',
   f:[['mod','Vreau să aflu','nec',{opt:[['nec','Ce calorifer îmi trebuie'],['ver','Dacă ajunge caloriferul meu']]}],['L','Lungimea camerei (m)',''],['l','Lățimea camerei (m)',''],['H','Înălțimea camerei (m)','2.6'],['ti','Temperatura dorită în cameră (°C; baie 24)','20'],
@@ -1034,8 +1057,8 @@ const MCALC={
    ['pw','Puterea caloriferului tău din fișă, la 75/65/20 °C (W; gol = din tabel)','',{show:v=>v.mod==='ver'&&clRad(v)}],
    ['pel','Puterea aparatului electric (W)','2000',{show:v=>v.mod==='ver'&&v.src==='ed'}],
    ['rez','Rezervă pentru încălzire rapidă (%)','10']],
-  calc(v){const L=mcN(v.L),l=mcN(v.l),H=mcN(v.H);if(!L||!l||!H)return null;const ti=mcN(v.ti)||20,te=CLZ[v.zona]??-15,q=CLQ[v.izo]||0.8;
-   const k=({0:0.9,1:1,2:1.1,3:1.2}[v.pe]??1)*(v.fm==='da'?1.1:1)*(v.sus==='pod'?1.1:1)*(v.jos==='rece'?1.05:1);const V=L*l*H;const P0=V*q*(ti-te)*k;const rz=mcN(v.rez);const P=P0*(1+rz/100);
+  calc(v){const L=mcN(v.L),l=mcN(v.l),H=mcN(v.H);if(L<=0||l<=0||H<=0||mcN(v.rez)<0||mcN(v.we)<0)return null;const ti=mcN(v.ti)||20,te=CLZ[v.zona]??-15,q=CLQ[v.izo]||0.8;
+   const k=({0:0.9,1:1,2:1.1,3:1.2}[v.pe]??1)*(v.fm==='da'?1.1:1)*(v.sus==='pod'?1.1:1)*(v.jos==='rece'?1.05:1);const V=L*l*H;const P0=V*q*(ti-te)*k;const rz=mcN(v.rez);const P=P0*(1+rz/100);if(!(P>0))return null;
    const r=[['Necesarul de căldură al camerei',Math.round(P),'W',mcFmt(V,1)+' m³ × '+mcFmt(q,2)+' W/m³·K × '+mcFmt(ti-te,0)+' °C'+(k!==1?' × '+mcFmt(k,3)+' (pereți, ferestre, pod, pivniță)':'')+(rz?' + '+rz+'% rezervă':''),'i']];
    const ver=v.mod==='ver';
    if(v.src==='ed'){if(ver){const pe=mcN(v.pel);if(!pe)return null;const ok=pe>=P;r.push([ok?'Aparatul ajunge':'Aparatul nu ajunge',ok?'+'+Math.round(pe-P):'−'+Math.round(P-pe),'W',ok?'are '+pe+' W, camera cere '+Math.round(P)+' W':'are '+pe+' W; ar mai trebui un aparat de cel puțin '+CLEP.find(x=>x>=P-pe)+' W',ok?'ok':'ko'])}
@@ -1056,9 +1079,9 @@ const MCALC={
      r.push([ok?'Caloriferul ajunge':'Caloriferul nu ajunge',ok?'+'+Math.round(Pc-P):'−'+Math.round(P-Pc),'W','dă '+Math.round(Pc)+' W la apa ta; camera cere '+Math.round(P)+' W',ok?'ok':'ko']);
      if(!ok){const lip=Math.ceil((P-Pc)/we);r.push(['Elemente de adăugat',lip,'elemente','de '+mcFmt(we0,0)+' W la 75/65/20 °C','i']);const need=CLD50*Math.pow(P/P50,1/1.3);const turN=Math.round(ti+need+5);r.push(['Sau apă mai caldă pe tur',turN<=80?turN:'peste 80',turN<=80?'°C':'','cu retur cam cu 10 °C mai rece','i'])}
      return{r,n:nota}}
-    let n=Math.ceil(P/we);const two=n>20;r.push([tipT+', '+ax+' mm între axe',n,'elemente',(two?'împărțit în 2 calorifere de câte '+Math.ceil(n/2)+' elemente · ':'')+mcFmt(we0,0)+' W pe element la 75/65/20 °C, '+Math.round(we)+' W la apa ta'+(mcN(v.we)?'':' (valoare tipică)')]);
+    const n=Math.ceil(P/we),two=n>20;const impartire=two?Math.ceil(n/2)+' + '+Math.floor(n/2):'';r.push([tipT+', '+ax+' mm între axe',n,'elemente',(two?'2 calorifere cu '+impartire+' elemente · ':'')+mcFmt(we0,0)+' W pe element la 75/65/20 °C, '+Math.round(we)+' W la apa ta'+(mcN(v.we)?'':' (valoare tipică)')]);
     r.push(['Robineți tur și retur',two?2:1,'seturi','unul pentru fiecare calorifer'],['Kit de montaj (dopuri, reducții, aerisitor, console)',two?2:1,'buc','']);
-    return{r,n:nota+' Puterea pe element diferă de la un model la altul: scrie valoarea din fișa caloriferului ales.'}}
+    return{r,comparatie:comparaElemente(P,we0,ti,tur,ret),n:nota+' Puterea pe element diferă de la un model la altul: scrie valoarea din fișa caloriferului ales.'}}
    const hh=v.hh||'600';const pw=(CLPW[v.tip]||CLPW.o22)[hh];const wmm=pw*f/1000;
    if(ver){const Lr=mcN(v.Lr);if(!Lr&&!mcN(v.pw))return null;const P50=mcN(v.pw)||pw*Lr/1000;const Pc=P50*f;const ok=Pc>=P;
     r.push([ok?'Caloriferul ajunge':'Caloriferul nu ajunge',ok?'+'+Math.round(Pc-P):'−'+Math.round(P-Pc),'W','dă '+Math.round(Pc)+' W la apa ta ('+Math.round(P50)+' W în catalog); camera cere '+Math.round(P)+' W',ok?'ok':'ko']);
@@ -1158,7 +1181,7 @@ const MCEX={gresie:{A:'12',L:'2.4',H:'2.5'},vopsea:{P:'14'},tencuiala:{A:'30'},s
 function mcCur(){if(!MC)MC={k:'gresie',v:{}};MC.nex=MC.nex||{};const k=MC.k;if(!MC.v[k]){const o={};MCALC[k].f.forEach(([id,,d])=>o[id]=d);if(!MC.nex[k]&&MCEX[k]){Object.assign(o,MCEX[k]);o.__ex=1}MC.v[k]=o}return MC.v[k]}
 function mcResHtml(){const k=MC.k,C=MCALC[k],v=mcCur();let R=null;try{R=C.calc(v)}catch(e){R=null}
  if(!R||!R.r.length)return `<p class="empty">Completează dimensiunile din stânga.</p>`;
- return `<table class="tbl" style="min-width:0"><thead><tr><th>Material</th><th class="n">Cantitate</th><th>U.M.</th></tr></thead><tbody>${R.r.map(x=>`<tr class="${x[4]==='ok'?'mcok':x[4]==='ko'?'mcko':x[4]?'mci':''}"><td><b>${esc(x[0])}</b>${x[3]?`<div class="m">${esc(x[3])}</div>`:''}</td><td class="n"><b>${typeof x[1]==='string'?esc(x[1]):mcFmt(x[1])}</b></td><td>${esc(x[2])}</td></tr>`).join('')}</tbody></table><p class="hint" style="margin-top:8px">${esc(R.n)} ${MCALC[k].own||k==='beton'?'Rezultatul este orientativ.':'Cantitățile sunt orientative; verifică fișa tehnică a produsului pe care îl folosești.'}</p>`}
+ return `<table class="tbl" style="min-width:0"><thead><tr><th>Material</th><th class="n">Cantitate</th><th>U.M.</th></tr></thead><tbody>${R.r.map(x=>`<tr class="${x[4]==='ok'?'mcok':x[4]==='ko'?'mcko':x[4]?'mci':''}"><td><b>${esc(x[0])}</b>${x[3]?`<div class="m">${esc(x[3])}</div>`:''}</td><td class="n"><b>${typeof x[1]==='string'?esc(x[1]):mcFmt(x[1])}</b></td><td>${esc(x[2])}</td></tr>`).join('')}</tbody></table>${tabelElemente(R.comparatie)}<p class="hint" style="margin-top:8px">${esc(R.n)} ${MCALC[k].own||k==='beton'?'Rezultatul este orientativ.':'Cantitățile sunt orientative; verifică fișa tehnică a produsului pe care îl folosești.'}</p>`}
 function mcBody(){const k=MC.k,C=MCALC[k],v=mcCur();
  return `<div class="split2"><div class="card" id="mc-form"><h2>${esc(C.t)}</h2>${v.__ex?'<p class="hint" style="margin:0 0 8px"><b>Exemplu.</b> Valorile de început sunt un exemplu; le schimbi cu ale tale sau apeși „Șterge”.</p>':''}<div class="dbg">${C.f.filter(x=>!x[3]?.show||x[3].show(v)).map(([id,lab,,o])=>o?.opt?`<label>${esc(lab)}<select data-mc="${id}" data-mcr="1">${o.opt.map(([k,t])=>`<option value="${k}" ${String(v[id])===k?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`:`<label>${esc(lab)}<input data-mc="${id}" inputmode="decimal" value="${esc(v[id]??'')}"></label>`).join('')}</div><p class="hint" style="margin-top:8px">${esc(C.hint||'Consumurile și pierderile sunt completate cu valori obișnuite. Le schimbi după produsul tău.')}</p></div>
  <div class="card"><div class="row" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2 style="margin:0">Rezultat</h2></div><div class="bgrid b3" style="margin-top:8px"><button class="btn sm" data-a="mc-luc">Pune în deviz</button><button class="btn sm" data-a="mc-note">Trimite în notițe</button><button class="btn sm ghost danger" data-a="mc-clr">Șterge</button></div><div id="mc-res" style="margin-top:8px">${mcResHtml()}</div></div></div>`}
@@ -3191,7 +3214,8 @@ function limLuc(){return null}
 function codgOn(){let c='';try{c=localStorage.getItem('adevio.cod')||''}catch(e){}return onSrv()&&!c&&!licOk()&&!!(PLATI||CONTG||contTest())}
 function codgUI(){const b=$('#codg');if(!b)return;const on=codgOn();b.hidden=!on;b.closest('header')?.classList.toggle('cg',on)}
 // la fiecare deschidere a aplicației, cât timp nu are cod: fereastra cu cererea codului gratuit (după bulele de ajutor și fără să întrerupă altă fereastră)
-let CODGA=false;function codgAuto(n=0){if(CODGA||!codgOn())return;if(n>40){CODGA=true;return}
+const activareDirecta=location.hash==='#setari'&&new URLSearchParams(location.search).get('activare')==='1';
+let CODGA=activareDirecta;function codgAuto(n=0){if(CODGA||!codgOn())return;if(view==='setari'){CODGA=true;return}if(n>40){CODGA=true;return}
  if(!ready||PV||TURI>=0||$('#modal.on')||($('#hb')&&$('#hb').innerHTML.trim())){setTimeout(()=>codgAuto(n+1),1500);return}
  CODGA=true;CONTPEND=null;contForm()}
 function contTest(){try{return localStorage.getItem('adevio.testcont')==='1'}catch(e){return false}}
@@ -3285,14 +3309,54 @@ function vBkm(){if(!onSrv()||!EMAILON||!licOk())return'';const z=bkmZile();const
  <p class="hint" style="margin:6px 0 8px">Îți trimitem fișierul cu toate datele la adresa pe care ai primit codul${e?' ('+esc(e)+')':''}. Îl păstrezi în e-mail și, dacă schimbi telefonul, îl încarci de aici, cu „Încarcă backup”. ${t?'Ultimul trimis: '+fd(new Date(t).toISOString().slice(0,10))+'.':'Primul pleacă la '+(z||14)+' zile de la primele date salvate.'}</p>
  <button class="btn sm" data-a="bkm-now">Trimite acum pe e-mail</button></div>`}
 function mutaModal(){const n=LIC?.max||2;modal(`<h2>Codul e folosit deja pe ${n===1?'un dispozitiv':n+' dispozitive'}</h2><p>Codul tău merge pe cel mult ${n===1?'un dispozitiv':n+' dispozitive'} și le folosești deja pe toate.</p><p>Îl poți muta pe acest dispozitiv: îți trimitem un e-mail pe adresa codului, alegi acolo dispozitivul pe care nu-l mai folosești, apoi te întorci aici.</p><div class="row" style="justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn ghost" data-a="modal-x">Nu acum</button><button class="btn pri" data-a="lic-muta">Mută codul pe acest dispozitiv</button></div>`)}
-async function licSync(fara){if(!onSrv())return;
- try{const st=await (await fetch('/api/plata/stare')).json();PLATI=!!st.activ;CONTG=!!st.proba;EMAILON=!!st.configurat?.email;localStorage.setItem('adevio.emailon',EMAILON?'1':'0');localStorage.setItem('adevio.plati',PLATI?'1':'0');localStorage.setItem('adevio.contg',CONTG?'1':'0')}catch(e){}
- let code='';try{code=localStorage.getItem('adevio.cod')||''}catch(e){}
+let verificareNr=0;
+function mesajActivare(stare){
+ if(stare==='activ')return 'Cod activat: '+(PLN[LIC.plan]||LIC.plan);
+ if(stare==='expirat')return 'Codul e bun, dar abonamentul a expirat.';
+ if(stare==='dispozitive')return 'Codul e folosit deja pe alt dispozitiv.';
+ if(stare==='cod')return 'Cod greșit. Verifică literele și cifrele.';
+ if(stare==='stocare')return 'Nu putem salva codul. Verifică permisiunile de stocare ale browserului.';
+ return 'Nu am putut verifica momentan codul. Verifică internetul și încearcă din nou. Codul rămâne în câmp.';
+}
+async function licSync(fara,candidat){
+ if(!onSrv())return 'retea'; // verificarea codului necesită o conexiune
+ const nr=++verificareNr;
+ if(!candidat){
+  try{const st=await (await fetch('/api/plata/stare',{signal:AbortSignal.timeout?.(10000)})).json();if(nr!==verificareNr)return 'depasit';PLATI=!!st.activ;CONTG=!!st.proba;EMAILON=!!st.configurat?.email;localStorage.setItem('adevio.emailon',EMAILON?'1':'0');localStorage.setItem('adevio.plati',PLATI?'1':'0');localStorage.setItem('adevio.contg',CONTG?'1':'0')}catch(e){}
+ }
+ if(nr!==verificareNr)return 'depasit';
+ let code=candidat||'',stare='fara';
+ if(!code)try{code=localStorage.getItem('adevio.cod')||''}catch(e){}
  if(!code){LIC=null;try{localStorage.removeItem('adevio.lic')}catch(e){}}
- else{try{const r=await fetch('/api/licenta',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code,dev:devId(),devNume:devNume()})});const d=await r.json().catch(()=>({}));if(r.status===401||r.status===402||r.status===403||r.ok){LIC={...d,t:Date.now()};licSave()}}catch(e){}}
- if(!fara&&LIC&&LIC.motiv==='dispozitive'&&ready)mutaModal();
- if(ready&&licOk()){if(exBuy()&&S.set.exv!==9&&typeof exClear==='function'){try{await exClear()}catch(e){}}bunVenit();if(syOn())syNow();setTimeout(bkmAuto,4000)}modeLbl();codgUI();setTimeout(codgAuto,1200);
- if(ready&&(view==='setari'||view==='acasa'||VFEAT[view])){render.keep=true;render()}}
+ else{
+  stare='retea';
+  try{
+   const r=await fetch('/api/licenta',{method:'POST',headers:{'content-type':'application/json'},signal:AbortSignal.timeout?.(12000),body:JSON.stringify({code,dev:devId(),devNume:devNume()})});
+   const d=await r.json();
+   if(nr!==verificareNr)return 'depasit';
+   if(r.ok&&d?.ok===true&&typeof d.plan==='string')stare='activ';
+   else if(d?.ok===false&&d.motiv&&({401:'cod',402:'expirat',403:'dispozitive'})[r.status]===d.motiv)stare=d.motiv;
+   // Ne bazăm pe răspunsul acestei încercări, niciodată pe o licență din cache.
+   if(stare!=='retea'){
+    if(candidat&&stare==='cod')return stare;
+    if(candidat)try{localStorage.setItem('adevio.cod',code)}catch{return 'stocare'}
+    LIC={...d,t:Date.now()};licSave()
+   }
+  }catch{stare='retea'}
+  if(nr!==verificareNr)return 'depasit';
+  if(candidat&&stare==='retea')return stare;
+ }
+ if(!fara&&stare==='dispozitive'&&ready)mutaModal();
+ if(ready&&stare==='activ'&&licOk()){if(exBuy()&&S.set.exv!==9&&typeof exClear==='function'){try{await exClear()}catch(e){}}bunVenit();if(syOn())syNow();setTimeout(bkmAuto,4000)}modeLbl();codgUI();setTimeout(codgAuto,1200);
+ if(ready&&(view==='setari'||view==='acasa'||VFEAT[view])){
+  const field=$('#abon [data-lic-code]'),typed=field?.value,focused=field&&field===document.activeElement;
+  render.keep=true;render();
+  const next=$('#abon [data-lic-code]');
+  if(next&&typed)next.value=typed;
+  if(next&&(focused||activareDirecta))next.focus({preventScroll:true});
+ }
+ return stare
+}
 function vAbon(){if(!onSrv())return'';const L=LIC;const ok=licOk();const fd=d=>d?new Date(d).toLocaleDateString('ro-RO'):'';
  let st='';
  if(ok){const c=L.citiri||{};const tot=c.limita==null?null:(c.limita+(c.extra||0));
@@ -3302,7 +3366,7 @@ function vAbon(){if(!onSrv())return'';const L=LIC;const ok=licOk();const fd=d=>d
   ${licOprit()&&L.ultimaZi?`<p class="abstop"><b>Abonamentul e oprit.</b> Nu se mai ia niciun ban de pe card. Folosești toate funcțiile până pe ${fdZ(L.ultimaZi)} inclusiv; din ${fdZ(ziUrm(L.ultimaZi))} expiră accesul la funcțiile plătite. Datele rămân pe dispozitiv.</p>`:''}<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">${PLATI&&L.poatePortal?'<button class="btn sm" data-a="lic-portal">Cardul și facturile</button>':''}${['proba','gratuit','deviz','meserias','basic'].includes(L.plan)?'<a class="btn sm'+(['proba','gratuit'].includes(L.plan)?' pri':'')+'" href="/#pret" target="_blank" rel="noopener">'+(['proba','gratuit'].includes(L.plan)?'Alege un pachet':'Treci la un pachet mai mare')+'</a>':''}${L.email?'<button class="btn sm" data-a="rec-active">Retrimite codul pe e-mail</button>':''}<button class="btn sm ghost" data-a="lic-out">Schimbă codul</button></div><p class="hint" id="rec-status" role="status" style="overflow-wrap:anywhere"></p>${PLATI&&L.poatePortal&&!['proba','test','gratuit'].includes(L.plan)?(licOprit()?(L.stare!=='anulat'?'<div style="margin-top:12px"><button class="btn sm pri" data-a="lic-repornire">Repornește abonamentul</button></div>':''):'<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)"><button class="btn sm ghost danger" data-a="lic-stop">Oprește abonamentul</button><div class="m" style="margin-top:4px">Fără telefoane și fără formulare: un clic și o confirmare.</div><div class="m" style="margin-top:8px">În 14 zile de la prima plată te poți retrage din contract, cu banii înapoi: <a href="/retragere?cod='+encodeURIComponent(localStorage.getItem('adevio.cod')||'')+'" target="_blank" rel="noopener">Retrageți-vă din contract aici</a></div></div>'):''}`}
  else if(L&&L.motiv==='dispozitive'){st=`<p><b>Codul tău e folosit deja pe ${L.max===1?'un dispozitiv':(L.max||2)+' dispozitive'}.</b> Îl poți muta pe acest dispozitiv: îți trimitem un e-mail și alegi acolo dispozitivul pe care nu-l mai folosești.</p><div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn pri sm" data-a="lic-muta">Mută codul pe acest dispozitiv</button><button class="btn sm ghost" data-a="lic-out">Schimbă codul</button></div>`}
  else if(L&&(L.motiv==='expirat'||licExp())){st=`<p><b>Abonamentul ${PLN[L.plan]||''} a expirat${L.expira?' pe '+fd(L.expira):''}.</b> Datele tale sunt în siguranță. Te reabonezi de pe site și primești un cod nou pe e-mail.</p><div class="row" style="gap:8px;margin-top:8px"><a class="btn pri sm" href="/#pret" target="_blank" rel="noopener">Reînnoiește</a><button class="btn sm ghost" data-a="lic-out">Schimbă codul</button></div>`}
- else{st=`<p class="hint" style="margin-bottom:8px">${L&&L.motiv==='cod'?'<b>Codul salvat nu e valid.</b> ':''}Scrie codul primit pe e-mail, după plată sau gratuit. Folosește același cod pe telefon și pe laptop.</p><div class="row inb" style="gap:6px"><input id="lic-in" placeholder="ADV-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" spellcheck="false" style="text-transform:uppercase"><button class="btn pri" data-a="lic-act">Activează</button></div>${recLink}${PLATI||CONTG||contTest()?'<p class="hint" style="margin-top:8px">Nu ai cod? <button type="button" class="btn sm" style="margin:0 4px" data-a="cont-form">Primește un cod gratuit</button> sau <a href="/#pret" target="_blank" rel="noopener">vezi pachetele</a>.</p>':''}`}
+ else{st=`<p class="hint" style="margin-bottom:8px">${L&&L.motiv==='cod'?'<b>Codul salvat nu e valid.</b> ':''}Scrie codul primit pe e-mail, după plată sau gratuit. Folosește același cod pe telefon și pe laptop.</p><div class="row inb" style="gap:6px"><input id="lic-in" data-lic-code aria-label="Cod de activare" placeholder="ADV-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" spellcheck="false" style="text-transform:uppercase"><button class="btn pri" data-a="lic-act">Activează</button></div>${recLink}${PLATI||CONTG||contTest()?'<p class="hint" style="margin-top:8px">Nu ai cod? <button type="button" class="btn sm" style="margin:0 4px" data-a="cont-form">Primește un cod gratuit</button> sau <a href="/#pret" target="_blank" rel="noopener">vezi pachetele</a>.</p>':''}`}
  return `<div class="card" id="abon"><h2>Abonament</h2>${st}</div>`}
 const onSrv=()=>/^https:$/.test(location.protocol)&&/(^|\.)adevio\.ro$|\.workers\.dev$/.test(location.hostname);
 async function anaf(cui){const c=String(cui||'').replace(/\D/g,'');if(!c){toast('Scrie întâi CUI-ul');return null}
@@ -3798,7 +3862,7 @@ let HOPEN=null,STQ=false;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#hb .hx')?.click()});
 function helpKey(){if(PV||STQ||!ready||(!S.set.onb&&view==='acasa'))return null;if(view==='lucrari'&&cur?.t==='luc')return 'lt-'+LT;if(view==='stoc'&&MD)return MD.id?'mat':null;if(view==='stoc'&&SV)return 'stoc-'+SV;if(view==='oferte'&&FD)return 'dof';if(cur||DD||MD||CD||BD||RD||FD||FE)return null;return view}
 function helpUI(){const k=helpKey(),h=HELP[k];const bt=$('#hi');if(bt)bt.hidden=!h;const hb=$('#hb');if(!hb)return;const seen=(S.set.help||{})[k];
- if(!h||(seen&&HOPEN!==k)){hb.innerHTML='';return}
+ if(!h||((seen||(k==='setari'&&activareDirecta))&&HOPEN!==k)){hb.innerHTML='';return}
  const ik=(k.startsWith('lt-')?'lucrari':k==='mat'||k.startsWith('stoc')?'stoc':k==='dof'?'oferte':k==='documente'?'incarca':k==='borderou'?'debit':k==='setari'?'cont':k);hb.innerHTML=`<div class="hbg" data-a="help-x"></div><div class="hbub" role="dialog" aria-modal="true" aria-label="${esc(h[0])}"><button class="hx" data-a="help-x" aria-label="Închide">✕</button><div class="hic">${ico(ik)}</div><b>${esc(h[0])}</b><p>${esc(h[1])}</p><button class="hok" data-a="help-x">Am înțeles</button><span class="hm2">Pentru a reciti explicațiile, apasă „Cum se folosește?” în dreapta sus.</span></div>`;if(HOPEN===k)hb.querySelector('.hok').focus({preventScroll:true})}
 // ---- Debitare: plăci (PAL, MDF, sticlă, tablă) și bare (țevi, profile, lemn) — calcul pe dispozitiv, fără internet ----
 let DT='placa',DBX=null,DBR=null,DBST=false;
@@ -4119,7 +4183,7 @@ case'ms-drum':case'ms-mem':case'ms-rev':{if(!planOk('mesaje')){upsell('mesaje');
  case'feedback':if(window.adevioFeedback){let code='';try{code=localStorage.getItem('adevio.cod')||''}catch(e){}window.adevioFeedback({sursa:'app',versiune:APPV,code})}else toast('Scrie-ne la contact@adevio.ro');break;
  case'install':await instaleaza();break;
  case'install-nu':try{localStorage.setItem('adevio.instNu',String(Date.now()))}catch(e){}render.keep=true;render();break;
- case'go-set':$('#modal').classList.remove('on');await go('setari');setTimeout(()=>{const e=$('#abon');if(e)e.scrollIntoView({block:'start'})},50);break;
+ case'go-set':CODGA=true;closeModal();await go('setari');setTimeout(()=>{const e=$('#abon');if(e){e.scrollIntoView({block:'start'});e.querySelector('[data-lic-code]')?.focus({preventScroll:true})}},50);break;
  case'rec-form':recForm();break;
  case'rec-send':case'rec-active':await recSend(b,a==='rec-active');break;
  case'cont-form':contForm();break;
@@ -4128,11 +4192,27 @@ case'ms-drum':case'ms-mem':case'ms-rev':{if(!planOk('mesaje')){upsell('mesaje');
   let d={},st=0;try{const r=await fetch('/api/proba',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:em,dev:devId(),noutati:!!$('#cn-nou')?.checked})});st=r.status;d=await r.json().catch(()=>({}))}catch(e){}
   b.disabled=false;
   if(d.cod){try{localStorage.setItem('adevio.cod',d.cod)}catch(e){}await licSync();modal(`<h2>Contul tău e gata</h2><p>Codul tău Adevio este:</p><p style="font-size:22px;font-weight:700;letter-spacing:.04em;margin:6px 0 10px;user-select:all">${esc(d.cod)}</p><p class="hint">Notează-l sau fă o poză. Cu el intri în cont pe alt telefon sau pe laptop (Contul meu → Am deja un cod).</p><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn pri" data-a="cont-ok">Am notat, continui</button></div>`);render.keep=true;render();break}
-  if(d.ok&&d.trimis){modal(`<h2>Verifică e-mailul</h2><p>Am trimis codul la <b style="overflow-wrap:anywhere">${esc(em)}</b>. Dacă ai deja un cod gratuit, primești același cod. Apasă butonul din mesaj sau introdu codul aici.</p><div class="row inb" style="gap:6px;margin-top:8px"><input id="lic-in" placeholder="ADV-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" spellcheck="false" style="text-transform:uppercase"><button class="btn pri" data-a="lic-act">Activează</button></div><p class="hint" style="margin-top:8px">Nu găsești mesajul? Uită-te și în Spam sau Promoții.</p>`);break}
+  if(d.ok&&d.trimis){CODGA=true;modal(`<h2>Verifică e-mailul</h2><p>Am trimis codul la <b style="overflow-wrap:anywhere">${esc(em)}</b>. Dacă ai deja un cod gratuit, primești același cod. Apasă butonul din mesaj sau introdu codul aici.</p><div class="row inb" style="gap:6px;margin-top:8px"><input id="lic-dialog" data-lic-code aria-label="Cod din e-mail" placeholder="ADV-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" spellcheck="false" style="text-transform:uppercase"><button class="btn pri" data-a="lic-act">Activează</button></div><p class="hint" style="margin-top:8px">Nu găsești mesajul? Uită-te și în Spam sau Promoții.</p><div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn ghost" data-a="cont-form">Schimbă adresa</button><button type="button" class="btn ghost" data-a="modal-x">Închide</button></div>`);$('#lic-dialog')?.focus();break}
   if(d.error==='dispozitiv'){modal(`<h2>Ai deja un cod pe acest dispozitiv</h2><p>Pe acest dispozitiv s-a făcut deja un cod Adevio${d.email?' cu adresa <b>'+esc(d.email)+'</b>':''}. Pe un dispozitiv se poate face un singur cod gratuit.</p>${d.retrimis?'<p>Ți l-am trimis din nou pe adresa aceea. Uită-te și în Spam sau Promoții.</p>':recLink}<div class="row" style="justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn ghost" data-a="modal-x">Închide</button><button class="btn pri" data-a="go-set">Am codul, îl scriu</button></div>`);break}
   if(['asteapta','email_oprit','trimitere'].includes(d.error)){toast(recError(d));break}
   toast(st===403?'Conturile gratuite se deschid la lansare.':d.error==='prea_multe'?'Prea multe încercări azi de pe această rețea. Mai încearcă mâine.':d.error==='email'?'Adresa de e-mail nu pare corectă.':d.error==='exista'?'Ai primit deja un cod pe adresa asta. Apasă „Am deja un cod” și scrie-l.':'Nu am putut face contul acum. Mai încearcă puțin mai târziu.');break}
- case'lic-act':{const v=($('#lic-in')?.value||'').trim().toUpperCase().replace(/\s+/g,'');if(!v){toast('Scrie codul');break}try{localStorage.setItem('adevio.cod',v)}catch(e){}toast('Verific codul…');await licSync();if(exBuy()&&S.set.exv!==9){const n=await exClear();if(n)toast('Am șters datele de exemplu')}toast(licOk()?'Cod activat: '+(PLN[LIC.plan]||LIC.plan):LIC?.motiv==='expirat'?'Codul e bun, dar abonamentul a expirat.':LIC?.motiv==='dispozitive'?'Codul e folosit deja pe alt dispozitiv.':'Cod greșit. Verifică literele și cifrele.');if(licOk()&&$('#modal.on #lic-in')){closeModal();const pb=CONTPEND;CONTPEND=null;if(pb){const a2=pb.dataset.a,i2=pb.dataset.i;setTimeout(()=>{const el=[...document.querySelectorAll(`[data-a="${a2}"]`)].find(x=>(i2==null||x.dataset.i===i2)&&x.offsetParent!==null);if(el)el.click()},80)}}render.keep=true;render();break}
+ case'lic-act':{
+  const input=b.closest('.inb')?.querySelector('[data-lic-code]');
+  const v=(input?.value||'').trim().toUpperCase().replace(/\s+/g,'');
+  if(!v){toast('Scrie codul');input?.focus();break}
+  if(b.disabled)break;
+  const dialog=b.closest('#mbox');
+  b.disabled=true;input.readOnly=true;toast('Verific codul…');
+  let rezultat;
+  try{rezultat=await licSync(false,v)}finally{b.disabled=false;input.readOnly=false}
+  if(rezultat==='depasit')break;
+  toast(mesajActivare(rezultat));
+  if(rezultat==='activ'&&dialog){
+   if(dialog.contains(b))closeModal();
+   const pb=CONTPEND;CONTPEND=null;if(pb){const a2=pb.dataset.a,i2=pb.dataset.i;setTimeout(()=>{const el=[...document.querySelectorAll(`[data-a="${a2}"]`)].find(x=>(i2==null||x.dataset.i===i2)&&x.offsetParent!==null);if(el)el.click()},80)}
+  }
+  break
+ }
   case'lic-muta':{let code='';try{code=localStorage.getItem('adevio.cod')||''}catch(e){}if(!code){toast('Scrie întâi codul');break}b.disabled=true;let d={},st=0;
   try{const r=await fetch('/api/licenta/muta',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code,dev:devId(),devNume:devNume()})});st=r.status;d=await r.json().catch(()=>({}))}catch(e){}
   b.disabled=false;
@@ -4140,7 +4220,7 @@ case'ms-drum':case'ms-mem':case'ms-rev':{if(!planOk('mesaje')){upsell('mesaje');
   if(d.trimis){modal(`<h2>Verifică e-mailul</h2><p>Ți-am trimis un e-mail la <b>${esc(d.email||'')}</b>. Deschide-l, pe orice dispozitiv, și alege dispozitivul pe care nu-l mai folosești.</p><p>Apoi întoarce-te aici și apasă „Am confirmat”.</p><p class="hint">Linkul din e-mail merge o oră. Nu găsești mesajul? Uită-te și în Spam sau Promoții.</p><div class="row" style="justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn ghost" data-a="modal-x">Mai târziu</button><button class="btn pri" data-a="lic-muta-ok">Am confirmat</button></div>`);break}
   toast(d.error==='fara_email'?'Codul tău nu are o adresă de e-mail. Scrie-ne la contact@adevio.ro.':d.error==='prea_multe'?'Ai cerut de prea multe ori azi. Mai încearcă mâine.':d.error==='email_off'?'Nu putem trimite e-mailuri acum. Scrie-ne la contact@adevio.ro.':'Nu am putut trimite e-mailul. Mai încearcă puțin mai târziu.');break}
   case'lic-muta-ok':{b.disabled=true;await licSync(true);b.disabled=false;if(licOk()){closeModal();toast('Gata, codul merge acum pe acest dispozitiv');render.keep=true;render()}else toast('Încă nu ai ales dispozitivul în e-mail. Deschide linkul din mesaj.');break}
- case'lic-out':try{localStorage.removeItem('adevio.cod');localStorage.removeItem('adevio.lic')}catch(e){}LIC=null;render.keep=true;render();break;
+ case'lic-out':verificareNr++;try{localStorage.removeItem('adevio.cod');localStorage.removeItem('adevio.lic')}catch(e){}LIC=null;render.keep=true;render();break;
  case'lic-portal':case'lic-extra':{let code='';try{code=localStorage.getItem('adevio.cod')||''}catch(e){}toast('Deschid pagina de plată…');try{const r=await fetch(a==='lic-portal'?'/api/plata/portal':'/api/plata/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(a==='lic-portal'?{code}:{code,tip:'citiri'})});const d=await r.json();if(d.url){location.href=d.url}else toast('Nu am putut deschide pagina ('+(d.error||r.status)+').')}catch(e){toast('Fără conexiune. Mai încearcă.')}break}
  case'lic-stop':{if(!LIC||!LIC.expira)break;const z=LIC.ultimaZi||new Date(LIC.expira).toISOString().slice(0,10);modal(`<h2>Oprești abonamentul?</h2><p>Nu se mai ia niciun ban de pe card.</p><p>Folosești toate funcțiile până pe <b>${fdZ(z)} inclusiv</b>. Din <b>${fdZ(ziUrm(z))}</b> expiră accesul la funcțiile plătite. Lucrările și documentele făcute rămân pe acest dispozitiv.</p><label style="display:block;margin-top:10px">De ce pleci? (opțional, ne ajută să îmbunătățim)<textarea id="stop-motiv" rows="3" style="width:100%;margin-top:4px"></textarea></label><div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn danger" data-a="lic-stop-ok">Da, oprește abonamentul</button><button class="btn" data-a="modal-x">Nu, rămân</button></div>`);break}
  case'lic-stop-ok':case'lic-repornire':{let code='';try{code=localStorage.getItem('adevio.cod')||''}catch(e){}const stop=a==='lic-stop-ok';const motiv=$('#stop-motiv')?.value||'';$('#modal').classList.remove('on');toast(stop?'Opresc abonamentul…':'Repornesc abonamentul…');try{const r=await fetch(stop?'/api/plata/opreste':'/api/plata/reporneste',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code,motiv})});const d=await r.json().catch(()=>({}));if(d.ok){await licSync();toast(stop?'Abonamentul e oprit. Ai acces până pe '+fdZ(d.ultimaZi)+' inclusiv. Ți-am trimis și un e-mail.':'Abonamentul a fost repornit.')}else toast(d.error==='incheiat'?'Abonamentul s-a încheiat deja. Te poți reabona de pe site.':'Nu am putut. Mai încearcă sau scrie-ne la contact@adevio.ro.')}catch(e){toast('Fără conexiune. Mai încearcă.')}render.keep=true;render();break}

@@ -23,7 +23,7 @@ button.b{width:100%}.box{box-shadow:0 6px 24px #251e1308}
 <button class="b" type="submit">Trimite-mi codul</button>
 </form>
 <p id="msg" role="status" aria-live="polite" class="m"></p>
-<div id="done" hidden><a class="b" href="/app/#setari">Am primit codul</a>
+<div id="done" hidden><a class="b" href="/app/?activare=1#setari">Am primit codul</a>
 <p>În aplicație, mergi la <b>Cont → Abonament</b>, introdu codul și apasă „Activează”.</p>
 <a href="" id="retry">Schimbă adresa</a></div>
 </div>
@@ -63,7 +63,7 @@ f.onsubmit=async e=>{
   const r=await fetch('/api/proba',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
   const d=await r.json();
   if(!r.ok||!d.ok){
-   const errors={dispozitiv:'Pe acest dispozitiv există deja un cod. '+(d.retrimis?'L-am retrimis la adresa asociată.':'Folosește „Recuperează-l” cu adresa inițială.'),email:'Verifică adresa de e-mail.',prea_multe:'Prea multe cereri azi din această rețea. Încearcă mâine.',inchis:'Înscrierile sunt momentan oprite.'};
+   const errors={dispozitiv:'Pe acest dispozitiv există deja un cod. '+(d.retrimis?'L-am retrimis la adresa asociată.':'Folosește „Recuperează-l” cu adresa inițială.'),email:'Verifică adresa de e-mail.',prea_multe:'Prea multe cereri azi din această rețea. Încearcă mâine.',inchis:'Înscrierile sunt momentan oprite.',trimitere:'Nu am putut trimite e-mailul. Încearcă din nou peste un minut.',email_oprit:'Trimiterea codurilor este temporar indisponibilă.'};
    msg.className='m err';
    msg.textContent=d.error==='asteapta'?'Încearcă din nou peste '+(d.sec>60?Math.ceil(d.sec/60)+' min':d.sec+' sec')+'. '+hint:errors[d.error]||'Nu am putut procesa cererea. Încearcă din nou mai târziu.';
    return
