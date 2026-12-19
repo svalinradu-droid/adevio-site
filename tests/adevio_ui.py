@@ -175,12 +175,9 @@ def flows(browser, engine):
         expect(loc("#modal.on")).to_have_count(0)
         expect(loc("#abon")).to_contain_text("Gratuit")
         print(engine,"OK · activare din fereastră, offline, 503, 401 și reîncercare",flush=True)
-        page.goto(ORIGIN+"/app/#calorifer")
-        def dismiss():
-            if loc('#hb .hok').is_visible():
-                loc('#hb .hok').click()
-                expect(loc('#hb .hok')).to_have_count(0)
-        dismiss()
+        page.goto(ORIGIN+"/app/?activare=1#calorifer")
+        expect(loc("#mc-form")).to_be_visible()
+        page.add_locator_handler(loc("#hb .hok"),lambda: loc("#hb .hok").click())
         loc('[data-mc="tip"]').select_option("al")
         loc('[data-mc="L"]').fill("4")
         loc('[data-mc="l"]').fill("3,5")
@@ -195,12 +192,10 @@ def flows(browser, engine):
         job=choice.get_attribute("data-m")
         choice.click()
         expect(loc("#toast")).to_contain_text("Adăugat în deviz")
-        page.goto(ORIGIN+"/app/#lucrari")
-        dismiss()
+        page.goto(ORIGIN+"/app/?activare=1#lucrari")
+        expect(loc('[data-a="open-luc"]').first).to_be_visible()
         loc(f'[data-a="open-luc"][data-i="{job}"]').first.click()
-        dismiss()
         loc('[data-a="lt"][data-k="deviz"]').click()
-        dismiss()
         radiator = loc('div.ln').filter(has=loc('input[data-f^="deviz.manual"][value*="Calorifer din aluminiu"]')).last
         expect(radiator.locator('input[data-f$=".cant"]')).to_have_value("21")
         print(engine,"OK · calorifer 11/36/21, împărțire 11+10 și deviz 21",flush=True)
@@ -208,7 +203,7 @@ def flows(browser, engine):
     except Exception:
         Path("test-results").mkdir(exist_ok=True)
         page.screenshot(path=f"test-results/flux-{engine}.png",timeout=5000)
-        print("Erori JS",errors,file=sys.stderr)
+        print("Erori JS",errors,"ajutor:",loc("#hb").all_inner_texts(),file=sys.stderr)
         raise
     finally:
         ctx.close()

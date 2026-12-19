@@ -74,3 +74,26 @@ test('Prima emitere și recuperarea au subiect neutru, codul rămâne în mesaj'
     assert.ok(m.htmlContent.includes(code)&&m.textContent.includes(code));
   }
 });
+
+import {rezultatAdevio} from '../statistici.js';
+test('Statistici oprite implicit. La activare se trimit doar câmpurile permise',async t=>{
+  const sent=[],tasks=[],ctx={waitUntil(task){tasks.push(task)}};
+  t.mock.method(globalThis,'fetch',async(url,init)=>{
+    sent.push([url,JSON.parse(init.body)]);
+    return new Response('',{status:200});
+  });
+  const reply=new Response('continut privat',{status:202});
+  const env={POSTHOG_HOST:'https://eu.i.posthog.com',POSTHOG_PROJECT_TOKEN:'test'};
+  assert.equal(rezultatAdevio(env,ctx,'/api/proba',reply),reply);
+  env.POSTHOG_ACTIV='1';
+  rezultatAdevio(env,ctx,'/api/altceva',reply);
+  assert.equal(tasks.length,0);
+  for(let i=0;i<2;i++)assert.equal(rezultatAdevio(env,ctx,'/api/proba',reply),reply);
+  await Promise.all(tasks);
+  assert.equal(sent.length,2);
+  assert.equal(sent[0][1].event,'adevio_recuperare_cod');
+  const data=sent[0][1].properties;
+  assert.notEqual(data.distinct_id,sent[1][1].properties.distinct_id);
+  assert.deepEqual(data,{distinct_id:data.distinct_id,http_status:202,$process_person_profile:false,$geoip_disable:true});
+  assert.equal(await reply.text(),'continut privat');
+});

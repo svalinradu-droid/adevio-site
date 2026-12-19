@@ -1,5 +1,6 @@
 // Adevio: site static + /api/plata, /api/licenta, /api/proba (abonamente, vezi plata.js) + /api/ai (citire bonuri cu Claude) + /api/anaf (date firmă după CUI, validare XML e-Factura). Cheia stă doar în secretul ANTHROPIC_API_KEY.
 import*as P from './plata.js';
+import {rezultatAdevio} from './statistici.js';
 import*as S from './sync.js';import*as A from './arhiva.js';import*as R from './reamintiri.js';export {ContSync} from './cont-do.js';import {oblio,zilnic as oblioZilnic} from './oblio.js';import {curs,zilnic as cursZilnic} from './curs.js';import * as SPV from './spv.js';import {SARCINI} from './prompts.js';
 const J=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'}});
 const MODEL='claude-sonnet-5-5',MODEL_IEFTIN='claude-haiku-5-5';
@@ -90,11 +91,11 @@ export default{
     if(r==='/api/plata/reporneste')return await P.opreste(req,env,true);
     if(r==='/api/plata/admin')return await P.admin(req,env);
     if(r==='/api/plata/retragere')return await P.retragere(req,env);if(r==='/api/plata/backup')return await P.backupEmail(req,env);
-    if(r==='/api/licenta')return await P.licenta(req,env);
+    if(r==='/api/licenta')return rezultatAdevio(env,ctx,r,await P.licenta(req,env));
     if(r==='/api/licenta/muta')return await P.muta(req,env);
-    if(r==='/api/proba')return await P.proba(req,env,ctx);
+    if(r==='/api/proba')return rezultatAdevio(env,ctx,r,await P.proba(req,env,ctx));
     if(r==='/api/feedback')return await P.feedback(req,env);
-    if(r==='/api/anunta')return await P.anunta(req,env);
+    if(r==='/api/anunta')return rezultatAdevio(env,ctx,r,await P.anunta(req,env));
    }catch(e){console.log('plata',r,String(e));return J({error:'server',detail:String(e.message||e).slice(0,200)},502)}
    return J({error:'necunoscut'},404);
   }

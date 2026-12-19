@@ -3214,7 +3214,7 @@ function limLuc(){return null}
 function codgOn(){let c='';try{c=localStorage.getItem('adevio.cod')||''}catch(e){}return onSrv()&&!c&&!licOk()&&!!(PLATI||CONTG||contTest())}
 function codgUI(){const b=$('#codg');if(!b)return;const on=codgOn();b.hidden=!on;b.closest('header')?.classList.toggle('cg',on)}
 // la fiecare deschidere a aplicației, cât timp nu are cod: fereastra cu cererea codului gratuit (după bulele de ajutor și fără să întrerupă altă fereastră)
-const activareDirecta=location.hash==='#setari'&&new URLSearchParams(location.search).get('activare')==='1';
+let activareDirecta=location.hash==='#setari'&&new URLSearchParams(location.search).get('activare')==='1';
 let CODGA=activareDirecta;function codgAuto(n=0){if(CODGA||!codgOn())return;if(view==='setari'){CODGA=true;return}if(n>40){CODGA=true;return}
  if(!ready||PV||TURI>=0||$('#modal.on')||($('#hb')&&$('#hb').innerHTML.trim())){setTimeout(()=>codgAuto(n+1),1500);return}
  CODGA=true;CONTPEND=null;contForm()}
@@ -3319,7 +3319,7 @@ function mesajActivare(stare){
  return 'Nu am putut verifica momentan codul. Verifică internetul și încearcă din nou. Codul rămâne în câmp.';
 }
 async function licSync(fara,candidat){
- if(!onSrv())return 'retea'; // verificarea codului necesită o conexiune
+ if(!onSrv())return 'retea';
  const nr=++verificareNr;
  if(!candidat){
   try{const st=await (await fetch('/api/plata/stare',{signal:AbortSignal.timeout?.(10000)})).json();if(nr!==verificareNr)return 'depasit';PLATI=!!st.activ;CONTG=!!st.proba;EMAILON=!!st.configurat?.email;localStorage.setItem('adevio.emailon',EMAILON?'1':'0');localStorage.setItem('adevio.plati',PLATI?'1':'0');localStorage.setItem('adevio.contg',CONTG?'1':'0')}catch(e){}
@@ -3349,11 +3349,7 @@ async function licSync(fara,candidat){
  if(!fara&&stare==='dispozitive'&&ready)mutaModal();
  if(ready&&stare==='activ'&&licOk()){if(exBuy()&&S.set.exv!==9&&typeof exClear==='function'){try{await exClear()}catch(e){}}bunVenit();if(syOn())syNow();setTimeout(bkmAuto,4000)}modeLbl();codgUI();setTimeout(codgAuto,1200);
  if(ready&&(view==='setari'||view==='acasa'||VFEAT[view])){
-  const field=$('#abon [data-lic-code]'),typed=field?.value,focused=field&&field===document.activeElement;
   render.keep=true;render();
-  const next=$('#abon [data-lic-code]');
-  if(next&&typed)next.value=typed;
-  if(next&&(focused||activareDirecta))next.focus({preventScroll:true});
  }
  return stare
 }
@@ -4005,10 +4001,18 @@ document.addEventListener('input',e=>{const t=e.target;if(t&&t.dataset&&t.datase
 document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.lf&&LF[view]){LF[view][t.dataset.lf]=t.value;const r=$('#lres');if(r)r.innerHTML=lfRes(view)}if(t&&t.type==='checkbox'){const l=t.closest('.tog');if(l)l.classList.toggle('on',t.checked)}},true);
 const V={spv:vSpv,restante:vRestante,facturi:()=>FE?vFeEd():vLista('facturi'),ldev:()=>vLista('ldev'),lctr:()=>vLista('lctr'),materiale:vMateriale,electric:vElectric,calorifer:vCalorifer,beton:vBeton,bconsum:vBc,fmag:vFmag,sitstoc:vStocPer,inventar:vInv,rlunar:vRLunar,expcont:vExpCont,calendar:vCalendar,debitare:vDebitare,receptii:vReceptii,notite:vNotite,calc:vCalc,devize:vDevize,oferte:vOferte,acasa:vAcasa,lucrari:vLucrari,documente:vDocumente,stoc:vStoc,clienti:vClienti,rapoarte:vRapoarte,borderou:vBorderou,contracte:vContracte,setari:vSetari};
 function render(){setTimeout(totopUI,0);setTimeout(codgUI,0);setTimeout(turTry,0);if(TURI>=0&&view!=='acasa')turEnd();thmIcon();document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));{const nb=$('#nav-br');if(nb)nb.style.display=modBr()?'':'none'}modeLbl();
- if(!ready)return;const y=window.scrollY;const showBack=view!=='acasa'||onbEdit||PV;const sq=!PV&&!cur&&!SV&&!FD&&!DD&&!MD&&!CD&&SQ[view];const lt=!PV&&cur?.t==='luc'&&view==='lucrari';$('#view').innerHTML=(SA&&!licOk()?`<div class="demobar">Versiune demo · datele rămân doar pe acest dispozitiv · <a href="/">adevio.ro</a></div>`:'')+(showBack?`<div class="topbar"><button class="backtop" data-a="back" style="margin:0" aria-label="Înapoi">←<span class="${lt?'backlbl':''}"> Înapoi</span></button>${sq?`<input data-q="${sq[0]}" value="${esc(q[sq[0]])}" placeholder="${sq[1]}" type="search">`:''}<button type="button" class="usage-help" id="hi" data-a="help-i" aria-haspopup="dialog" aria-controls="hb" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 5 2.2c-1.3 1-2 1.3-2 2.8M12 17h.01"/></svg>Cum se folosește?</button></div>`:'')+((PV?docLock():lockView())?vLockBar(pvFeat()||VFEAT[view]):'')+(PV?vPreview():V[view]())+`<datalist id="dl-nom">${nomen().slice(0,400).map(n=>`<option value="${esc(n.den)}">`).join('')}</datalist><datalist id="dl-jud">${Object.values(JUD).map(j=>`<option value="${j}">`).join('')}</datalist><datalist id="dl-cli">${S.cli.filter(c=>!c.arhivat).map(c=>`<option value="${esc(c.nume)}">`).join('')}</datalist>`;
+ if(!ready)return;
+ const vechiCod=$('#abon [data-lic-code]'),inCod=vechiCod&&document.activeElement===vechiCod;
+ const y=window.scrollY;const showBack=view!=='acasa'||onbEdit||PV;const sq=!PV&&!cur&&!SV&&!FD&&!DD&&!MD&&!CD&&SQ[view];const lt=!PV&&cur?.t==='luc'&&view==='lucrari';$('#view').innerHTML=(SA&&!licOk()?`<div class="demobar">Versiune demo · datele rămân doar pe acest dispozitiv · <a href="/">adevio.ro</a></div>`:'')+(showBack?`<div class="topbar"><button class="backtop" data-a="back" style="margin:0" aria-label="Înapoi">←<span class="${lt?'backlbl':''}"> Înapoi</span></button>${sq?`<input data-q="${sq[0]}" value="${esc(q[sq[0]])}" placeholder="${sq[1]}" type="search">`:''}<button type="button" class="usage-help" id="hi" data-a="help-i" aria-haspopup="dialog" aria-controls="hb" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 5 2.2c-1.3 1-2 1.3-2 2.8M12 17h.01"/></svg>Cum se folosește?</button></div>`:'')+((PV?docLock():lockView())?vLockBar(pvFeat()||VFEAT[view]):'')+(PV?vPreview():V[view]())+`<datalist id="dl-nom">${nomen().slice(0,400).map(n=>`<option value="${esc(n.den)}">`).join('')}</datalist><datalist id="dl-jud">${Object.values(JUD).map(j=>`<option value="${j}">`).join('')}</datalist><datalist id="dl-cli">${S.cli.filter(c=>!c.arhivat).map(c=>`<option value="${esc(c.nume)}">`).join('')}</datalist>`;
  if(view==='acasa')placeHomeDate();
  const fpi=$('#f-fpr');if(fpi)fpi.onchange=()=>{const fs=[...fpi.files];fpi.value='';if(fs.length)fprFisiere(fs)};const fi=$('#f-img');if(fi)fi.onchange=()=>{const fs=[...fi.files];if(!fs.length)return;startImgs(fs)};const lgi=$('#logo-in');if(lgi)lgi.onchange=async()=>{const f=lgi.files[0];lgi.value='';if(!f)return;if(!planOk('logo')){upsell('logo');return}try{const src=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(f)});const im=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=src});const k=Math.min(1,480/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);let u=c.toDataURL('image/png');if(u.length>180000)u=c.toDataURL('image/webp',.9);if(u.length>180000||!/^data:image\/webp/.test(u)&&u.length>180000)u=c.toDataURL('image/jpeg',.88);SD.logo=u;dirty=true;render.keep=true;render();toast('Logo încărcat. Apasă „Salvează setările”.')}catch(e){toast('Nu am putut citi imaginea')}};const cmi=$('#ctm-in');if(cmi)cmi.onchange=()=>{if(!planOk('ctai')){cmi.value='';upsell('ctai');return}const f=cmi.files[0];cmi.value='';if(f)ctImport(f)};const fint=$('#f-int');if(fint)fint.onchange=()=>{const fl=[...fint.files];fint.value='';if(fl.length)brReadForms(fl)};const fs=$('#f-spv');if(fs)fs.onchange=()=>fs.files[0]&&readSPV(fs.files[0]);
- const fr=$('#f-rest');if(fr)fr.onchange=()=>fr.files[0]&&restore(fr.files[0]);setHdrH();if(render.keep)window.scrollTo(0,y);render.keep=false;fitLive();calcUp();helpUI()}
+ const fr=$('#f-rest');if(fr)fr.onchange=()=>fr.files[0]&&restore(fr.files[0]);setHdrH();if(render.keep)window.scrollTo(0,y);render.keep=false;fitLive();calcUp();helpUI();
+ const campCod=$('#abon [data-lic-code]');
+ if(campCod){
+  if(vechiCod?.value)campCod.value=vechiCod.value;
+  if(inCod||(!vechiCod&&activareDirecta))campCod.focus({preventScroll:true})
+ }
+}
 window.addEventListener('resize',()=>{fitLive();setHdrH()});
 function setHdrH(){const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hdrH',h.offsetHeight+'px')}
 setTimeout(setHdrH,0);
@@ -4183,7 +4187,7 @@ case'ms-drum':case'ms-mem':case'ms-rev':{if(!planOk('mesaje')){upsell('mesaje');
  case'feedback':if(window.adevioFeedback){let code='';try{code=localStorage.getItem('adevio.cod')||''}catch(e){}window.adevioFeedback({sursa:'app',versiune:APPV,code})}else toast('Scrie-ne la contact@adevio.ro');break;
  case'install':await instaleaza();break;
  case'install-nu':try{localStorage.setItem('adevio.instNu',String(Date.now()))}catch(e){}render.keep=true;render();break;
- case'go-set':CODGA=true;closeModal();await go('setari');setTimeout(()=>{const e=$('#abon');if(e){e.scrollIntoView({block:'start'});e.querySelector('[data-lic-code]')?.focus({preventScroll:true})}},50);break;
+ case'go-set':CODGA=true;activareDirecta=true;closeModal();await go('setari');setTimeout(()=>{const e=$('#abon');if(e){e.scrollIntoView({block:'start'});e.querySelector('[data-lic-code]')?.focus({preventScroll:true})}},50);break;
  case'rec-form':recForm();break;
  case'rec-send':case'rec-active':await recSend(b,a==='rec-active');break;
  case'cont-form':contForm();break;
